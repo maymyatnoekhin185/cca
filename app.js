@@ -18,7 +18,7 @@
   /* ================= State ================= */
   const L = Object.assign({
     query: "", searchedLabel: "", region: "all", status: "ready", view: "list",
-    filters: { services: [], states: [], weekends: [] }, sort: "soonest",
+    filters: { services: [], states: [], weekends: [] }, sort: "rated",
     selectedId: "nelson-bay", loc: "idle", showAll: false,
   }, load("cc-locator", {}));
   if (L.status === "loading") L.status = "ready";
@@ -39,7 +39,7 @@
     const m = h.match(/^\/store\/([\w-]+)/);
     document.body.classList.remove("has-mcta");
     if (m) renderDetails(m[1]);
-    else { L.view = h.startsWith("/map") ? "map" : "list"; saveL(); renderLocator(); }
+    else { if (h.startsWith("/map") && isMobile()) history.replaceState(null, "", "#/"); L.view = h.startsWith("/map") && !isMobile() ? "map" : "list"; saveL(); renderLocator(); }
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
     if (m && /#book$/.test(h)) setTimeout(() => scrollToId("book"), 60); // "More times" deep link
@@ -56,7 +56,7 @@
       f.services.every((x) => s.services.includes(x)) &&
       (f.states.length === 0 || f.states.includes(s.state)) &&
       (!f.weekends.includes("sat") || s.sat) && (!f.weekends.includes("sun") || s.sun));
-    const by = { nearest: (a, b) => a.km - b.km, rated: (a, b) => b.rating - a.rating || b.reviews - a.reviews, soonest: (a, b) => a.slot - b.slot || a.km - b.km };
+    const by = { nearest: (a, b) => a.km - b.km, rated: (a, b) => b.rating - a.rating || b.reviews - a.reviews, soonest: (a, b) => (b.bookable - a.bookable) || (a.bookable ? a.slot - b.slot : 0) || a.km - b.km };
     return list.sort(by[L.sort]);
   }
   const filterCount = () => L.filters.services.length + L.filters.states.length + L.filters.weekends.length;
@@ -128,8 +128,7 @@
     const el = $("#mobile-row"); if (!el) return;
     const n = filterCount();
     el.innerHTML = `
-      <button type="button" class="chip ${n ? "is-selected" : ""}" data-action="open-filter-sheet">${n ? `Filters (${n})` : "Filters"} ${icon(n ? "chevron-blue.svg" : "chevron.svg", 14)}</button>
-      <button type="button" class="btn btn--secondary btn--sm btn--icon-right" data-action="toggle-view">${L.view === "map" ? `Close map ${icon("close.svg", 20)}` : `Map view ${icon("map-trifold.svg", 20)}`}</button>`;
+      <button type="button" class="chip ${n ? "is-selected" : ""}" data-action="open-filter-sheet">${n ? `Filters (${n})` : "Filters"} ${icon(n ? "chevron-blue.svg" : "chevron.svg", 14)}</button>`;
   }
 
   function renderNotice() {
@@ -175,9 +174,10 @@
   }
 
   /* ----- Desktop store card (option C: photo on top, chosen 2026-11-26). Mobile keeps the featured/compact card. ----- */
-  const useGridCard = () => !isMobile();
-  const statusHTML = (s) => `<span class="status ${/^Closed/.test(s.open) ? "status--closed" : ""}"><span class="status__dot" aria-hidden="true"></span>${esc(s.open)}</span>`;
-  const ratingHTML = (s) => `<span class="vrating">${icon("star.svg", 14)}<b>${s.rating}</b><span>(${s.reviews})</span></span>`;
+  const useGridCard = () => !isMobile() && L.view !== "map";
+  const statusClass = (s) => s.status === "soon" ? "status--soon" : s.status === "temp" ? "status--temp" : /^Closed/.test(s.open) ? "status--closed" : "";
+  const statusHTML = (s) => `<span class="status ${statusClass(s)}"><span class="status__dot" aria-hidden="true"></span>${esc(s.open)}</span>`;
+  const ratingHTML = (s) => s.status === "soon" ? `<span class="vnew">New store</span>` : `<span class="vrating">${icon("star.svg", 14)}<b>${s.rating}</b><span>(${s.reviews})</span></span>`;
   function gridCardHTML(s) {
     const sel = s.id === L.selectedId ? "is-selected" : "";
     return `<article class="vcard-c ${sel}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
@@ -187,8 +187,15 @@
         <p class="vline">${esc(s.address)}</p>
         <p class="vline">${statusHTML(s)}<span class="vsep" aria-hidden="true">·</span>${ratingHTML(s)}</p>
       </div>
-      <div class="vcard-c__foot"><p class="vcard-c__next"><span class="vlabel">Next free measure</span><span class="vtime">${esc(s.earliest)}</span></p>
-        <div class="vcard-c__btns"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a><button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button></div></div></article>`;
+      <div class="vcard-c__foot">${gridFootHTML(s)}</div></article>`;
+  }
+  // Card footer by store type: bookable (calendar on) / no calendar (call to book) / coming soon or temporarily closed (no booking).
+  function gridFootHTML(s) {
+    if (s.bookable) return `<p class="vcard-c__next"><span class="vlabel">Next free measure</span><span class="vtime">${esc(s.earliest)}</span></p>
+        <div class="vcard-c__btns"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a><button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button></div>`;
+    if (!s.status) return `<p class="vcard-c__next"><span class="vlabel">Free measure</span><span class="vtime vtime--sm">Call the store to book</span></p>
+        <div class="vcard-c__btns"><a class="btn btn--secondary btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone.svg", 20)}Call store</a><a class="btn btn--primary" href="#/store/${s.id}">View store page</a></div>`;
+    return `<div class="vcard-c__btns"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a></div>`;
   }
 
   function cardHTML(s, i) {
@@ -200,17 +207,28 @@
       <div class="scard__details">
         <div class="scard__name-row"><h2 class="scard__name">${esc(s.name)}</h2><span class="scard__km">${s.km.toFixed(1)} km</span></div>
         <div class="meta-row"><span class="scard__addr">${esc(s.address)}</span>
-          <span class="meta-item"><span aria-hidden="true">·</span><span class="rating"><span class="stars" aria-hidden="true">${icon("star.svg", 12).repeat(5)}</span><span class="rating__score">${s.rating}</span><span class="rating__count">(${s.reviews})</span></span></span>
-          <span class="meta-item"><span aria-hidden="true">·</span>${esc(s.open)}</span></div>
-        <div class="scard__tags"><span class="tag">Free measure</span><span class="tag">Carpet</span><span class="tag">Timber</span><span class="tag">Blinds</span></div>
+          ${s.status === "soon" ? "" : `<span class="meta-item"><span aria-hidden="true">·</span><span class="rating"><span class="stars" aria-hidden="true">${icon("star.svg", 12).repeat(5)}</span><span class="rating__score">${s.rating}</span><span class="rating__count">(${s.reviews})</span></span></span>`}
+          <span class="meta-item"><span aria-hidden="true">·</span>${statusHTML(s)}</span></div>
+        <div class="scard__tags">${s.services.map((id) => `<span class="tag tag--plain">${esc(D.SERVICES.find((x) => x.id === id).label)}</span>`).join("")}</div>
       </div>
-      <div class="scard__booking">
+      ${rowBookingHTML(s, featured)}
+    </article>`;
+  }
+  function rowBookingHTML(s, featured) {
+    if (s.bookable) return `<div class="scard__booking">
         <p class="scard__next-label">Earliest measure</p>
         <p class="scard__next">${esc(s.earliest)}</p>
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button>
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
-      </div>
-    </article>`;
+      </div>`;
+    if (!s.status) return `<div class="scard__booking">
+        <p class="scard__next-label">Free measure</p>
+        <p class="scard__next">Call the store to book</p>
+        <a class="btn btn--primary btn--block" href="#/store/${s.id}">View store page</a>
+        <a class="btn btn--secondary btn--block btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone.svg", 20)}Call store</a>
+      </div>`;
+    if (isMobile() && !featured) return "";
+    return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a></div>`;
   }
 
   function renderResults() {
@@ -264,7 +282,7 @@
     const target = L.view === "map" ? (isMobile() ? $("#map-mobile") : $("#map-desktop")) : null;
     const other = isMobile() ? $("#map-desktop") : $("#map-mobile");
     if (other) other.innerHTML = "";
-    if (!target) { const mm = $("#map-mobile"); if (mm) mm.innerHTML = ""; return; }
+    if (!target || isMobile()) { const mm = $("#map-mobile"); if (mm) mm.innerHTML = ""; return; }
     const list = L.status === "ready" ? resultsList() : [];
     const sel = list.find((s) => s.id === L.selectedId);
     target.innerHTML = `<div class="mapbox ${isMobile() ? "mapbox--mobile" : ""}" id="mapbox" aria-label="Map of stores">
@@ -298,8 +316,8 @@
   }
   function ssbarHTML(s) {
     return `<div class="ssbar" role="region" aria-label="Selected store">
-      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta">${s.km.toFixed(1)} km · ${esc(s.shortAddress)}</p></div></div>
-      <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a><button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button></div>
+      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta">${s.km.toFixed(1)} km · ${esc(s.shortAddress)}</p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}</div></div>
+      <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${s.bookable ? `<button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button>` : !s.status ? `<a class="btn btn--primary btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone-white.svg", 20)}Call store</a>` : ""}</div>
       <button type="button" class="ssbar__close" data-action="close-ssbar" aria-label="Close selected store">${icon("close.svg", 24)}</button></div>`;
   }
   // Drag to pan
@@ -834,7 +852,7 @@
     const b = e.target.closest("[data-proto]"); if (!b) return;
     const k = b.dataset.proto;
     $("#proto-panel").hidden = true; $(".proto__toggle").setAttribute("aria-expanded", "false");
-    const reset = () => { L.query = ""; L.searchedLabel = ""; L.region = "all"; L.status = "ready"; L.loc = "idle"; L.filters = { services: [], states: [], weekends: [] }; L.sort = "soonest"; L.selectedId = "nelson-bay"; L.showAll = false; };
+    const reset = () => { L.query = ""; L.searchedLabel = ""; L.region = "all"; L.status = "ready"; L.loc = "idle"; L.filters = { services: [], states: [], weekends: [] }; L.sort = "rated"; L.selectedId = "nelson-bay"; L.showAll = false; };
     const toLocator = (view = "list") => { const h = view === "map" ? "#/map" : "#/"; if (location.hash !== h) { location.hash = h; return true; } route(); return false; };
     const after = (fn) => setTimeout(fn, 60);
     switch (k) {

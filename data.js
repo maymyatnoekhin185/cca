@@ -14,8 +14,8 @@ window.CC_DATA = (() => {
     { id: "sun", label: "Open Sunday" },
   ];
   const SORTS = [
-    { id: "nearest", label: "Nearest", short: "Nearest" },
     { id: "rated", label: "Top rated", short: "Top rated" },
+    { id: "nearest", label: "Nearest", short: "Nearest" },
     { id: "soonest", label: "Soonest available", short: "Soonest" },
   ];
 
@@ -23,15 +23,17 @@ window.CC_DATA = (() => {
   const STORES = [
     { id: "nelson-bay", name: "Nelson Bay Carpet Court", short: "Nelson Bay", km: 3.2, address: "11 Shearwater Drive, Taylors Beach", shortAddress: "11 Shearwater Dr, Taylors Beach", suburb: "Taylors Beach NSW 2316", phone: "02 4981 9266", open: "Open till 5pm", earliest: "Thu 10 Sept, 9:00am", slot: 3 * 1440 + 540, rating: 4.8, reviews: 84, img: "assets/img/store-image.png", state: "NSW", services: ["measure", "install", "blinds", "trade"], sat: true, sun: false, pin: { x: 45, y: 31 } },
     { id: "salamander-bay", name: "Salamander Bay Carpet Court", short: "Salamander Bay", km: 5.8, address: "2 Town Centre Circuit, Salamander Bay", shortAddress: "2 Town Centre Cct, Salamander Bay", suburb: "Salamander Bay NSW 2317", phone: "02 4984 1022", open: "Open till 5pm", earliest: "Thu 10 Sept, 1:00pm", slot: 3 * 1440 + 780, rating: 4.9, reviews: 112, img: "assets/img/store-image1.png", state: "NSW", services: ["measure", "install", "blinds"], sat: false, sun: false, pin: { x: 73.5, y: 23 } },
-    { id: "raymond-terrace", name: "Raymond Terrace Carpet Court", short: "Raymond Terrace", km: 21.4, address: "45 William Street, Raymond Terrace", shortAddress: "45 William St, Raymond Terrace", suburb: "Raymond Terrace NSW 2324", phone: "02 4987 3310", open: "Open till 5:30pm", earliest: "Fri 11 Sept, 9:30am", slot: 4 * 1440 + 570, rating: 4.7, reviews: 63, img: "assets/img/store-image2.png", state: "NSW", services: ["measure", "install", "trade", "commercial"], sat: true, sun: false, pin: { x: 59.7, y: 60 } },
+    { id: "raymond-terrace", name: "Raymond Terrace Carpet Court", short: "Raymond Terrace", km: 21.4, address: "45 William Street, Raymond Terrace", shortAddress: "45 William St, Raymond Terrace", suburb: "Raymond Terrace NSW 2324", phone: "02 4987 3310", open: "Open till 5:30pm", earliest: "Fri 11 Sept, 9:30am", slot: 4 * 1440 + 570, calendar: false, rating: 4.7, reviews: 63, img: "assets/img/store-image2.png", state: "NSW", services: ["measure", "install", "trade", "commercial"], sat: true, sun: false, pin: { x: 59.7, y: 60 } },
     { id: "maitland", name: "Maitland Carpet Court", short: "Maitland", km: 38.0, address: "102 New England Highway, Rutherford", shortAddress: "102 New England Hwy, Rutherford", suburb: "Rutherford NSW 2320", phone: "02 4932 7788", open: "Open till 5pm", earliest: "Fri 11 Sept, 11:00am", slot: 4 * 1440 + 660, rating: 4.6, reviews: 51, img: "assets/img/store-image3.png", state: "NSW", services: ["measure", "install", "blinds", "commercial"], sat: false, sun: false, pin: { x: 77.6, y: 67 } },
     { id: "charlestown", name: "Charlestown Carpet Court", short: "Charlestown", km: 44.6, address: "8 Pearson Street, Charlestown", shortAddress: "8 Pearson St, Charlestown", suburb: "Charlestown NSW 2290", phone: "02 4943 2211", open: "Closed · opens 9am", earliest: "Mon 14 Sept, 9:00am", slot: 7 * 1440 + 540, rating: 4.8, reviews: 97, img: "assets/img/store-image4.png", state: "NSW", services: ["measure", "blinds"], sat: false, sun: false, pin: { x: 30, y: 78 } },
-    { id: "kotara", name: "Kotara Carpet Court", short: "Kotara", km: 46.1, address: "22 Park Avenue, Kotara", shortAddress: "22 Park Ave, Kotara", suburb: "Kotara NSW 2289", phone: "02 4957 6060", open: "Open till 5pm", earliest: "Mon 14 Sept, 10:30am", slot: 7 * 1440 + 630, rating: 4.5, reviews: 40, img: "assets/img/store-image5.png", state: "NSW", services: ["measure", "install", "blinds", "trade", "commercial"], sat: true, sun: true, pin: { x: 18, y: 64 } },
-    { id: "belmont", name: "Belmont Carpet Court", short: "Belmont", km: 49.3, address: "380 Pacific Highway, Belmont", shortAddress: "380 Pacific Hwy, Belmont", suburb: "Belmont NSW 2280", phone: "02 4945 1188", open: "Open till 4pm", earliest: "Tue 15 Sept, 9:00am", slot: 8 * 1440 + 540, rating: 4.7, reviews: 72, img: "assets/img/store-image6.png", state: "NSW", services: ["measure", "install"], sat: true, sun: false, pin: { x: 38, y: 88 } },
+    { id: "kotara", name: "Kotara Carpet Court", short: "Kotara", km: 46.1, address: "22 Park Avenue, Kotara", shortAddress: "22 Park Ave, Kotara", suburb: "Kotara NSW 2289", phone: "02 4957 6060", open: "Temporarily closed · reopens 12 Jan", status: "temp", calendar: false, earliest: "Mon 14 Sept, 10:30am", slot: 7 * 1440 + 630, rating: 4.5, reviews: 40, img: "assets/img/store-image5.png", state: "NSW", services: ["measure", "install", "blinds", "trade", "commercial"], sat: true, sun: true, pin: { x: 18, y: 64 } },
+    { id: "belmont", name: "Belmont Carpet Court", short: "Belmont", km: 49.3, address: "380 Pacific Highway, Belmont", shortAddress: "380 Pacific Hwy, Belmont", suburb: "Belmont NSW 2280", phone: "02 4945 1188", open: "Coming soon · opening Feb 2027", status: "soon", calendar: false, earliest: "Tue 15 Sept, 9:00am", slot: 8 * 1440 + 540, rating: 0, reviews: 0, img: "assets/img/store-image6.png", state: "NSW", services: ["measure", "install"], sat: true, sun: false, pin: { x: 38, y: 88 } },
   ];
 
   const GEO = {"nelson-bay":[-32.7218,152.1438],"salamander-bay":[-32.7225,152.079],"raymond-terrace":[-32.7618,151.7447],"maitland":[-32.7186,151.5278],"charlestown":[-32.9645,151.6929],"kotara":[-32.9407,151.6939],"belmont":[-33.0381,151.6603]};
   STORES.forEach((s) => { s.geo = GEO[s.id]; });
+  // Only stores with a booking calendar (and open for business) show "Next free measure" and can be booked online.
+  STORES.forEach((s) => { s.bookable = s.calendar !== false && !s.status; });
 
   // The Store Details design is for South Melbourne (opened from the header's store selector).
   const DETAIL_ONLY = { id: "south-melbourne", name: "South Melbourne Carpet Court", short: "South Melbourne", address: "216 York St, South Melbourne VIC 3205", phone: "02 4981 9266" };

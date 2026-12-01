@@ -197,6 +197,11 @@ main { outline: none; }
 .status { display: inline-flex; align-items: center; gap: 6px; color: var(--success); font-weight: 500; }
 .status__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .status--closed { color: var(--error); }
+.status--soon { color: var(--blue); }
+.status--temp { color: var(--text-60); }
+.vnew { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--blue); }
+.vtime--sm { font-size: 14px; }
+.tag--plain { background: var(--grey-1); text-decoration: none; font-weight: 400; color: var(--text-60, #63666a); }
 .vrating { display: inline-flex; align-items: center; gap: 4px; color: var(--text-60); }
 .vrating b { font-weight: 500; color: var(--black); }
 .vrating img { width: 14px; height: 14px; }
@@ -715,3 +720,7 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 @media (max-width: 1023px) { .locbtn--icon.is-located, .locbtn--icon.is-off, .locbtn--icon.is-loading { padding: 0; } }
 .locbtn.is-off img { opacity: .55; }
 @media (max-width: 1023px) { .mapbox__area { top: 58px; } .mapbox__type { left: 8px; top: 8px; } .mapbox__fs { right: 8px; top: 8px; } }
+
+/* Desktop map view row card: address on its own line, then rating · status (client: the "text version" card, 2026-11-27) */
+.loc-split .scard__addr { flex-basis: 100%; }
+.loc-split .scard__addr + .meta-item > span[aria-hidden="true"]:first-child { display: none; }
