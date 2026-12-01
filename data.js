@@ -32,6 +32,17 @@ window.CC_DATA = (() => {
 
   const GEO = {"nelson-bay":[-32.7218,152.1438],"salamander-bay":[-32.7225,152.079],"raymond-terrace":[-32.7618,151.7447],"maitland":[-32.7186,151.5278],"charlestown":[-32.9645,151.6929],"kotara":[-32.9407,151.6939],"belmont":[-33.0381,151.6603]};
   STORES.forEach((s) => { s.geo = GEO[s.id]; });
+  // Next three free measure times per store (card option E).
+  const SLOTS = {
+    "nelson-bay": [["Thu 10 Sept", "9:00am"], ["Thu 10 Sept", "1:30pm"], ["Fri 11 Sept", "10:30am"]],
+    "salamander-bay": [["Thu 10 Sept", "1:00pm"], ["Fri 11 Sept", "9:00am"], ["Fri 11 Sept", "2:30pm"]],
+    "raymond-terrace": [["Fri 11 Sept", "9:30am"], ["Fri 11 Sept", "3:00pm"], ["Sat 12 Sept", "10:00am"]],
+    "maitland": [["Fri 11 Sept", "11:00am"], ["Mon 14 Sept", "9:00am"], ["Mon 14 Sept", "1:00pm"]],
+    "charlestown": [["Mon 14 Sept", "9:00am"], ["Mon 14 Sept", "11:30am"], ["Tue 15 Sept", "10:00am"]],
+    "kotara": [["Mon 14 Sept", "10:30am"], ["Tue 15 Sept", "9:00am"], ["Tue 15 Sept", "2:00pm"]],
+    "belmont": [["Tue 15 Sept", "9:00am"], ["Tue 15 Sept", "1:00pm"], ["Wed 16 Sept", "9:30am"]],
+  };
+  STORES.forEach((s) => { s.slots = SLOTS[s.id]; });
   // Only stores with a booking calendar (and open for business) show "Next free measure" and can be booked online.
   STORES.forEach((s) => { s.bookable = s.calendar !== false && !s.status; });
 

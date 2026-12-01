@@ -198,8 +198,74 @@
     return `<div class="vcard-c__btns"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a></div>`;
   }
 
+  /* ----- Card options (prototype only, so May can compare desktop card designs; 2026-12-01) ----- */
+  const CARD_OPTS = [["auto", "As designed"], ["row", "Row · text card"], ["a", "A · Store list"], ["b", "B · Directory rows"], ["c", "C · Photo grid"], ["d", "D · Split card"], ["e", "E · Time slots"]];
+  let cardOpt = (() => { try { const m = location.search.match(/[?&]card=(\w+)/); const v = (m && m[1]) || localStorage.getItem("cc-card-opt"); return CARD_OPTS.some(([k]) => k === v) ? v : "auto"; } catch { return "auto"; } })();
+  const effCard = () => isMobile() ? "mobile" : cardOpt !== "auto" ? cardOpt : L.view === "map" ? "row" : "c";
+  function cardSwitcher() {
+    return `<div class="card-switch" role="group" aria-label="Store card options (prototype)"><span>Card options</span>${CARD_OPTS.map(([k, l]) => `<button type="button" data-action="card-opt" data-opt="${k}" aria-pressed="${cardOpt === k}">${l}</button>`).join("")}</div>`;
+  }
+  const SERVICES_SHOWN = (s) => s.services.map((id) => D.SERVICES.find((x) => x.id === id).label);
+  const tick = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // Booking bits shared by the options: bookable / call to book / no booking (coming soon, temporarily closed).
+  const nextTxt = (s) => s.bookable ? `<p class="vlabel">Next free measure</p><p class="vtime">${esc(s.earliest)}</p>` : !s.status ? `<p class="vlabel">Free measure</p><p class="vtime vtime--sm">Call the store to book</p>` : "";
+  const bookBtn = (s, cls) => s.bookable ? `<button type="button" class="btn ${cls}" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button>` : !s.status ? `<a class="btn ${cls.replace("btn--primary", "btn--secondary")} btn--icon-left" href="tel:${s.phone.replace(/\s/g, "")}">${icon("phone.svg", 20)}Call store</a>` : `<a class="btn ${cls.replace("btn--primary", "btn--secondary")}" href="#/store/${s.id}">View store page</a>`;
+  function cardVariant(s, k) {
+    const sel = s.id === L.selectedId ? "is-selected" : "";
+    if (k === "a") return `<article class="vcard-a ${sel}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
+      <img class="vcard-a__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />
+      <div class="vcard-a__info">
+        <h2 class="vcard-a__name"><a href="#/store/${s.id}">${esc(s.name)}</a></h2>
+        <p class="vline">${esc(s.address)} · ${s.km.toFixed(1)} km away</p>
+        <p class="vline">${statusHTML(s)}<span class="vsep" aria-hidden="true">·</span>${ratingHTML(s)}</p>
+        <ul class="vservices" aria-label="Services">${SERVICES_SHOWN(s).map((t) => `<li>${tick}${esc(t)}</li>`).join("")}</ul>
+      </div>
+      <div class="vcard-a__book">${nextTxt(s)}${bookBtn(s, "btn--primary btn--block")}<a class="vlink" href="#/store/${s.id}">Store details <span aria-hidden="true">›</span></a></div></article>`;
+    if (k === "b") return `<article class="vrow ${sel}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
+      <div class="vrow__store"><h2 class="vrow__name"><a href="#/store/${s.id}">${esc(s.name)}</a></h2><p class="vline">${esc(s.address)}</p></div>
+      <p class="vrow__km">${s.km.toFixed(1)} km</p>
+      <div class="vrow__meta"><p class="vline">${statusHTML(s)}</p><p class="vline">${ratingHTML(s)}</p></div>
+      <div class="vrow__next">${nextTxt(s)}</div>
+      <div class="vrow__cta">${bookBtn(s, "btn--secondary btn--sm")}<a class="vlink" href="#/store/${s.id}">Details <span aria-hidden="true">›</span></a></div></article>`;
+    if (k === "d") {
+      const pinIco = `<span class="ico">${icon("store-locator.svg", 18)}</span>`;
+      const clockIco = `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>`;
+      const starIco = `<span class="ico">${icon("star.svg", 18)}</span>`;
+      const toolIco = `<span class="ico" style="color:var(--success)">${tick}</span>`;
+      return `<article class="vcard-d ${sel}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
+      <div class="vcard-d__media"><img src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" /></div>
+      <div class="vcard-d__body">
+        <div class="vcard-d__head"><h2 class="vcard-d__name"><a href="#/store/${s.id}">${esc(s.name)}</a></h2><span class="vcard-d__km">${s.km.toFixed(1)} km</span></div>
+        <ul class="vinfo">
+          <li>${pinIco}${esc(s.address)}</li>
+          <li>${clockIco}${statusHTML(s)}</li>
+          ${s.status === "soon" ? "" : `<li>${starIco}<span><b style="color:var(--black);font-weight:500">${s.rating}</b> from ${s.reviews} Google reviews</span></li>`}
+          <li>${toolIco}${SERVICES_SHOWN(s).map(esc).join(" · ")}</li>
+        </ul>
+        <div class="vnext"><div class="vnext__txt">${nextTxt(s)}</div>
+          <div class="vnext__actions"><a class="vlink" href="#/store/${s.id}">Store details</a>${bookBtn(s, "btn--primary btn--sm")}</div></div>
+      </div></article>`;
+    }
+    // e: time slots
+    return `<article class="vcard-e ${sel}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
+      <img class="vcard-e__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />
+      <div class="vcard-e__info">
+        <h2 class="vcard-e__name"><a href="#/store/${s.id}">${esc(s.name)}</a></h2>
+        <p class="vline">${esc(s.address)} · ${s.km.toFixed(1)} km</p>
+        <p class="vline">${statusHTML(s)}<span class="vsep" aria-hidden="true">·</span>${ratingHTML(s)}</p>
+      </div>
+      <div class="vcard-e__slots">${s.bookable
+        ? `<p class="vlabel">Book a free measure: pick a time</p>
+        <div class="vslots">${s.slots.map(([d, t]) => `<button type="button" class="vslot" data-action="open-chat" data-context="book-store" data-id="${s.id}" data-when="${esc(d + ", " + t)}" aria-label="Book ${esc(d)}, ${t}"><small>${esc(d)}</small><b>${t}</b></button>`).join("")}</div>
+        <div class="vcard-e__foot"><a class="vlink" href="#/store/${s.id}">Store details</a><a class="vlink" href="#/store/${s.id}#book">More times</a></div>`
+        : `${nextTxt(s)}<div class="vcard-e__foot">${bookBtn(s, "btn--primary btn--sm")}<a class="vlink" href="#/store/${s.id}">Store details</a></div>`}
+      </div></article>`;
+  }
+
   function cardHTML(s, i) {
-    if (useGridCard()) return gridCardHTML(s);
+    const k = effCard();
+    if (k === "c") return gridCardHTML(s);
+    if (["a", "b", "d", "e"].includes(k)) return cardVariant(s, k);
     const sel = s.id === L.selectedId;
     const featured = sel || (!L.selectedId && i === 0);
     return `<article class="scard ${sel ? "is-selected" : ""} ${featured ? "is-featured" : ""}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
@@ -258,7 +324,8 @@
     }
     if (!list.some((s) => s.id === L.selectedId)) L.selectedId = list[0].id;
     const limit = isMobile() && !L.showAll ? 4 : list.length;
-    el.innerHTML = `<div class="results ${useGridCard() ? "results--c" : ""}">${list.slice(0, limit).map(cardHTML).join("")}</div>${limit < list.length ? `<button type="button" class="link-btn show-more" data-action="show-more">Show more (${list.length - limit})</button>` : ""}`;
+    const k = effCard();
+    el.innerHTML = `${isMobile() ? "" : cardSwitcher()}<div class="results ${["a", "b", "c", "d", "e"].includes(k) ? "results--" + k : ""}">${list.slice(0, limit).map(cardHTML).join("")}</div>${limit < list.length ? `<button type="button" class="link-btn show-more" data-action="show-more">Show more (${list.length - limit})</button>` : ""}`;
   }
 
   /* ----- Map ----- */
@@ -731,6 +798,7 @@
     const act = a.dataset.action;
     switch (act) {
       case "close-promo": $("#promo").hidden = true; try { sessionStorage.setItem("cc-promo-closed", "1"); } catch {} break;
+      case "card-opt": cardOpt = a.dataset.opt; try { localStorage.setItem("cc-card-opt", cardOpt); } catch {} renderResults(); $(`.card-switch [data-opt="${cardOpt}"]`)?.focus(); break;
       case "toggle-view": e.preventDefault(); location.hash = L.view === "map" ? "#/" : "#/map"; break;
       case "clear-q": { leaveLocation(); const i = $("#loc-q"); i.value = ""; L.query = ""; a.hidden = true; i.focus(); suggestIdx = -1; renderSuggest(true); saveL(); break; }
       case "pick": { const v = a.dataset.value; $("#loc-q").value = v; $(".searchbox__clear").hidden = false; renderSuggest(false); runSearch(v); break; }
