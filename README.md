@@ -7,7 +7,7 @@ One repo for all the Carpet Court page prototypes (plain HTML, CSS and JS, built
 | Page | Folder | Live link | Status |
 |---|---|---|---|
 | Store Locator + Store Details | `store-pages/` | https://maymyatnoekhin185.github.io/cca/store-pages/ | Live |
-| Microsite (Home, About us, …) | `microsite/` | https://maymyatnoekhin185.github.io/cca/microsite/ (once merged) | In progress (`microsite/start`) |
+| Microsite (Home, About us, …) | `microsite/` | https://maymyatnoekhin185.github.io/cca/microsite/ | Placeholder (Home, About us, Areas, Our work to come) |
 | Studio page | `studio/` | https://maymyatnoekhin185.github.io/cca/studio/ | Placeholder |
 | Programmatic page | `programmatic/` | https://maymyatnoekhin185.github.io/cca/programmatic/ | Placeholder |
 
