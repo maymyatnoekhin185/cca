@@ -1,8 +1,36 @@
-# Carpet Court store pages: clickable prototype
+# Carpet Court pages: clickable prototypes
 
-A clickable prototype of the Carpet Court **Store Locator** and **Store Details** pages, built in plain HTML, CSS and JS from the Figma designs (CC Style Guide components, "Store Pages" screens). It lets the team and the client click through both pages on a computer or a phone before the real build.
+One repo for all Carpet Court page designs. Each page is a clickable prototype in plain HTML, CSS and JS, built from the Figma designs, in its own folder.
 
-**Live link:** https://maymyatnoekhin185.github.io/cca-store-pages/
+**Live site:** https://maymyatnoekhin185.github.io/cca/
+
+| Page | Folder | Live link |
+|---|---|---|
+| Store Locator and Store Details | `store-pages/` | https://maymyatnoekhin185.github.io/cca/store-pages/ |
+
+## How the repo is organised
+- **`main`** is the one approved version. GitHub Pages serves it, so every page is live at once.
+- **One folder per page** (`store-pages/`, later `microsite/`, `studio/`, and so on). Each folder has its own `index.html`, `assets/` and `UX.md`.
+- **Branches are for work in progress**, named `<page>/<change>`, for example `store-pages/new-filters` or `microsite/hero`. Merge into `main` when approved. `dev` is the shared working branch.
+- Adding a page: create the folder with an `index.html`, then add a link to it in the root `index.html` and in the table above.
+
+## Run it locally
+You only need Node. There's nothing to install.
+
+```powershell
+node dev-server.mjs
+```
+
+Then open http://localhost:5173/ (page list) or http://localhost:5173/store-pages/.
+
+## Deploy
+GitHub Pages serves the `main` branch from the repo root. Work happens on `dev` or a page branch; merge into `main` when a version is approved, and the live link updates within a minute or two.
+
+---
+
+# Store pages (`store-pages/`)
+
+A clickable prototype of the **Store Locator** and **Store Details** pages, built from the Figma designs (CC Style Guide components, "Store Pages" screens). It lets the team and the client click through both pages on a computer or a phone before the real build.
 
 ## What's in it
 - **Store Locator** (`#/` list, `#/map` map view):
@@ -26,19 +54,7 @@ A clickable prototype of the Carpet Court **Store Locator** and **Store Details*
 - **"Prototype" button** (bottom left): jump straight to any state, such as No results, Error, Location blocked, Filters open, Video full screen or Booking with a time picked.
 - Each page has its own address, so a copied link opens the same page. A refresh keeps your search, filters and view for the session.
 
-## Run it locally
-You only need Node. There's nothing to install.
-
-```powershell
-node dev-server.mjs
-```
-
-Then open http://localhost:5173.
-
-## Deploy
-GitHub Pages serves the `main` branch from the repo root. Work happens on `dev`; merge `dev` into `main` when a version is approved, and the live link updates within a minute or two.
-
-## Files
+## Files (in `store-pages/`)
 | File | What it is |
 |---|---|
 | `index.html` | Page shell: header, footer, overlay root, prototype panel |
@@ -46,7 +62,6 @@ GitHub Pages serves the `main` branch from the repo root. Work happens on `dev`;
 | `data.js` | Sample stores, suburbs, FAQs and opening hours |
 | `styles.css` | Styles and CC tokens (colours, type, buttons), desktop and mobile |
 | `assets/` | Icons, images and Brother 1816 fonts from the Figma files |
-| `dev-server.mjs` | Local preview server with no dependencies |
 | `UX.md` | Scenarios and intended behaviour |
 
 ## Design source

@@ -1,4 +1,5 @@
-// Zero-dependency static server for local preview: node dev-server.mjs [port]
+// Zero-dependency static server for the whole repo: node dev-server.mjs [port]
+// Each page lives at http://localhost:5173/<page-folder>/ , e.g. /store-pages/
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -18,7 +19,7 @@ const types = {
 
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const file = normalize(join(root, path === "/" ? "index.html" : path));
+  const file = normalize(join(root, path.endsWith("/") ? path + "index.html" : path)); // folders serve their index.html
   if (!file.startsWith(root)) return res.writeHead(403).end();
   try {
     const body = await readFile(file);
