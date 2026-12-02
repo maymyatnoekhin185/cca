@@ -1,0 +1,23 @@
+/* Micro site prototype styles.
+   Fonts and colours come from ../shared/brand.css (loaded first in index.html). Don't redefine them here. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Brother 1816", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--black);
+  background: var(--page);
+}
+
+#app {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.eyebrow { margin: 0 0 4px; color: var(--text-60); font-size: 14px; }
+h1 { margin: 0 0 16px; font-weight: 500; font-size: 28px; line-height: 36px; }
+a { color: var(--blue); }
