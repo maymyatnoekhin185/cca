@@ -43,27 +43,36 @@ cca/
 
 - When the ticket is ready, merge its branch into `main`. It goes live in 1–2 minutes. Then delete the branch.
 - There is **no shared `dev` branch** any more.
+- When a ticket branch is merged, delete it (`git branch -d <branch>` and `git push origin --delete <branch>`).
 
-### 3. One Claude session per ticket, in its own worktree
-A worktree is a separate copy of the repo on your computer, on its own branch. Sessions in different worktrees can never:
-- overwrite each other's files,
-- switch each other's branch,
-- commit each other's unfinished work.
+### 3. One folder, switch branches (one session at a time)
+All work happens in **one folder**: `C:\Users\Htet\CCA - Store Pages\cca-store-pages`. There are no extra copies and no worktrees. Each ticket is a branch you switch to in that folder.
 
-**In the Claude app:** start the session with **worktree** turned on, and name the branch after the ticket.
-
-**By hand:**
+**Starting or continuing a ticket:**
 ```powershell
-git worktree add "..\cca-worktrees\store-pages-1527-locator" store-pages/1527-locator
+git status                          # must say "nothing to commit"
+git switch store-pages/1527-locator # the ticket's branch
+git pull                            # get the latest from GitHub
 ```
-Open that folder for the ticket. When it's merged, remove it with `git worktree remove <folder>`.
+
+**Before switching to another ticket:** commit (and push) your changes first, so nothing is left behind:
+```powershell
+git add -A
+git commit -m "what changed"
+git push
+git switch main
+```
+
+**Only one Claude session works in the folder at a time.** Every session shares the same folder, so a branch switch in one session changes the files for all of them.
+- Finish, commit and push in one session before starting another.
+- If `git status` shows changes you didn't make, stop and ask May. They belong to another ticket.
 
 **Never** do any of these from a page's ticket branch:
 - rename the repo,
 - move page folders,
 - change `shared/`.
 
-Do them on their own branch and tell the other sessions.
+Do them on their own branch and tell May.
 
 ## Run it locally
 You only need Node. There's nothing to install.
