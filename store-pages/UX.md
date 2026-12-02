@@ -1,38 +1,429 @@
-# UX: store pages prototype
+# Store pages: UX spec (Store Locator + Store Details)
 
-Who uses it: people looking for their nearest Carpet Court, mostly on a phone, often while doing something else. They come from search or the header's store selector, compare a few stores, then book a free measure or visit a store page.
+OpenProject epic #1527. #1528 is the Store Locator ("Find a store"). #1792 is the Store Details page ("Landing").
+This is design only: Figma, desktop and mobile, using the Carpet Court design system (CC Style Guide: Brother 1816, Primary Blue #3e87cb, Primary Black #382e2c).
+The wireframes are the layout reference and are not edited: "Locator - LATEST" and "Landing - LATEST".
 
-## Store Locator
-| Scenario | Behaviour |
+## Who and where
+- **Who.** A shopper who wants their nearest showroom, or wants to book a free measure.
+  - Usually on a phone, often one-handed, sometimes mid-search from a product page.
+  - Also on desktop, comparing options.
+- **Goals:**
+  - Find a store near me or near a suburb.
+  - See whether it's open now.
+  - Book a measure or ask for a callback.
+  - Call the store or get directions.
+  - Learn about the store: team, reviews, services, FAQs.
+- **Usage patterns.** People leave and come back later. They switch away to Maps, the phone dialler or Instagram and return. They type on small keyboards.
+
+---
+
+## A. Store Locator: every clickable thing and what happens
+
+| # | Control | Where | What happens | Screen or component |
+|---|---|---|---|---|
+| L1 | Search field (focus, empty) | Both | A panel opens: "Use my current location" + recent searches | **Search Suggestions / Recent** (new) |
+| L2 | Search field (typing 3+ characters) | Both | Matching suburbs appear, with the matched part in bold. Arrow keys / Enter / click pick one and run the search. | **Search Suggestions / Suggestions** (new) |
+| L3 | Search field (no match) | Both | "No suburbs match…". Pressing Search with a postcode still works. | **Search Suggestions / No match** (new) |
+| L4 | Clear (X) in the field | Both | Empties the field and returns to the default list. Filters are kept. | Search Bar (existing) |
+| L5 | Search button / Enter | Both | Loading skeletons → results sorted by distance. Header reads "X stores near 2315". | **Store Card Skeleton** (new) → existing Search results frame |
+| L6 | Use my location | Both | Loading → Success (results sorted by distance, nearest store selected) or Blocked. Doesn't change "my store". | Location Button + Location Notice (done; mock-ups exist) |
+| L7 | Map view / Close map | Both | Toggles the map. Desktop splits list and map; mobile shows the map above the list. Filters and search are kept. | Existing Map view frames |
+| L8 | Filter chips: Services, State, Weekends | Desktop | Dropdown with checkboxes + Clear / Apply. Results change only on Apply. The chip then shows a summary, e.g. "Timber +1". | Filter Dropdown (done; mock-ups exist) |
+| L9 | "Filters (4)" chip | Mobile | Bottom sheet with Sort + all filters. "Show X stores" applies. | Filter Sheet (done; mock-up exists) |
+| L10 | Sort chips: Nearest, Top rated, Soonest available | Both | Single-select; the list re-sorts immediately. No new screen. | Filter Chip Option (existing) |
+| L11 | Store card (anywhere outside the buttons) | Both | Selects the card (blue border) and highlights its map pin. On mobile, a compact card expands. | Store Card Selected (existing) |
+| L12 | **Book this time** | Both | **Updated 2026-11-26 (user):** no popup form. It opens the AI chat booking flow, as in the old flow, which isn't designed in the store pages. The Booking Modal screens were removed from the Design file; the Booking Modal component is still in the Style Guide. | AI chat (existing) |
+| L13 | View store page / Store page | Both | Opens Store Details (#1792). Back returns to the same results, filters and scroll position. | – |
+| L14 | Rating "4.8 (84)" | Both | Not a link (avoids a third tap target on the card). | – |
+| L15 | Service tags | Both | Not clickable. | – |
+| L16 | Show more | Both | The button shows loading and 4 more cards are added below. The button hides when all stores are shown. | Button (existing) + skeleton |
+| L17 | Map pin | Both | Selects the store, scrolls its card into view, and shows the Map Popup. | Map Pin / Map Popup (existing) |
+| L18 | Map popup "Book now" | Both | Same as L12. | Booking Modal |
+| L19 | Map drag / zoom | Both | A "Search this area" button appears; clicking it updates the list and pins for the visible map. | **Search Area Button** (new) |
+| L20 | Zoom + / − | Both | Map zoom. | Map provider UI |
+| L21 | No results (search or filters) | Both | A message with "Clear filters" (keeps the search) and "Search another suburb". | **Results Message / No results** (new) |
+| L22 | Results failed to load | Both | A message with "Try again". Search and filters are kept. | **Results Message / Error** (new) |
+
+Global header and footer items (promo bar close, logo, mega menu, store selector, account, wishlist, cart, Room Visualiser, cross-sell cards, newsletter, footer links) are existing site components and out of scope.
+
+### Desktop filter dropdowns
+- Clicking Services, State or Weekends opens a Filter Dropdown under that chip.
+- The dropdown has a checkbox list, Clear (text button) and Apply (primary).
+- Results only change on Apply.
+- The chip then shows a count, e.g. "Services (2)", in its Selected state.
+- Clicking outside or pressing Esc closes the dropdown without applying.
+
+### Mobile filters
+- Mobile shows one "Filters" chip.
+- Tapping it opens the Filter Sheet (bottom sheet):
+  - Sort by (radio)
+  - Services, State and Weekends (checkboxes)
+  - A sticky footer with Clear all and "Show X stores". The count updates live.
+- Close (X) or swiping down discards changes.
+
+### Use my location
+1. **Click.** The Location Button goes to Loading. A Location Notice, "Finding your location…", shows under the search row.
+2. **Success:**
+   - The search field shows the current location.
+   - The Location Button changes to Located.
+   - The notice reads "Showing stores near your current location · Change".
+   - The Results Header reads "X stores near you".
+   - The list is re-sorted by distance, with the nearest card selected.
+3. **Blocked or failed.** An error notice explains how to allow location or type a suburb instead. The search field keeps focus and nothing the user typed is lost.
+
+On mobile the location button is icon-only.
+
+### Placeholder filter lists (to be confirmed)
+- **Services:** In-home measure, Installation, Blinds & curtains, Trade, Commercial.
+- **State:** NSW, VIC, QLD, SA, WA, TAS, ACT, NT.
+- **Weekends:** Open Saturday, Open Sunday.
+
+---
+
+## B. Store Details: every clickable thing and what happens
+
+| # | Control | Where | What happens | Screen or component |
+|---|---|---|---|---|
+| D1 | Breadcrumbs (Home / Store locator) | Both | Navigates. "Store locator" returns to the last results if there were any. | Breadcrumbs (existing) |
+| D2 | Hero "Book a free consultation" | Both | Desktop: focuses the Booking Panel in the right column (scroll + short highlight). Mobile: scrolls to the Book online section. | – |
+| D3 | Hero "Full store details" | Both | Scrolls to the Visit section (address, hours, phone). | – |
+| D4 | Hero "Get directions" | Both | Google Maps directions in a new tab (mobile: the Maps app). | External |
+| D5 | Rating "4.8 (84)" | Both | Scrolls to Reviews. | – |
+| D6 | "View full hours" | Both | Desktop: hours popover under the link. Mobile: bottom sheet. Close with X, Esc or a click outside. | **Opening Hours List / Popover** (new) |
+| D7 | Sub-nav tabs (Team … Visit; mobile starts with "Book") | Both | Smooth scroll to the section. The active tab follows the scroll. The nav sticks to the top after scrolling past it. Desktop sticky adds the store name and a "Book a free consultation" button. | **Section Tab + Store Sub Nav (Top/Sticky)** (new) |
+| D8 | Team cards | Both | Not clickable. | **Team Member Card** (new) |
+| D9 | "Take a look inside" video | Both | Opens the Video Modal: desktop overlay, mobile full screen. Autoplay is muted with captions on. Closing returns to the same place. | **Video Card + Video Modal** (new) |
+| D10 | Award cards | Both | Not clickable. | **Award Card** (new) |
+| D11 | Promo cards | Both | Open the promotion page. Hover zooms the image and underlines the title. | **Promo Card** (new) |
+| D12 | Service items | Both | Not clickable. | **Service Item** (new) |
+| D13 | "Read them on Google" | Both | Google reviews in a new tab. | **Reviews Summary** (new) |
+| D14 | Review cards | Both | Not clickable. Quotes are cut at 4 lines. | **Review Card** (new) |
+| D15 | "Why us" video | Both | Video Modal. | Video Card (Feature) |
+| D16 | Service area chips | Both | Not clickable (they're information). | Tag (existing) |
+| D17 | "View on Instagram" | Both | Opens the store's Instagram in a new tab. | Button (existing) |
+| D18 | Instagram tiles | Both | Each opens its post in a new tab. Hover shows an overlay with the Instagram icon. | **Social Tile** (new) |
+| D19 | FAQ question | Both | Expands or collapses the answer (plus/minus). More than one can be open. | **FAQ Item** (new) |
+| D20 | FAQ video | Both | Video Modal. | Video Card (Feature) |
+| D21 | Visit "Get directions" | Both | Same as D4. | External |
+| D22 | Visit phone number | Both | Mobile: calls (tel:). Desktop: shows the number; clicking also uses tel:. | Phone Number Button (existing) |
+| D23 | Booking: previous/next month | Both | Changes month. "Previous" is disabled on the current month. | **Booking Panel** (new) |
+| D24 | Booking: a day | Both | Available days only → shows that day's times ("Thu 10 Sept · 4 times left"). | **Date Cell** (new) |
+| D25 | Booking: a time | Both | Selects that time (only one at a time) and enables Continue. | **Time Slot** (new) |
+| D26 | Booking: Continue | Both | Goes to "Your details" (2 fields: name, mobile) with a summary and a "Change" link. | Booking Panel / Your details |
+| D27 | Booking: Confirm booking | Both | Button loads → Confirmed (Add to calendar, Get directions). If the time was just taken, or a field is wrong → error step; typed details are kept. | Booking Panel / Your details - error, Confirmed |
+| D28 | Booking: Request a callback | Both | Callback form (name, mobile, best time) → Callback sent. "Back to booking" returns. | Booking Panel / Callback, Callback sent |
+| D29 | Map card | Both | Map drag/zoom. "Get directions" is the same as D4. | **Store Map Card** (new) |
+| D30 | Mobile sticky bar: phone | Mobile | Calls the store. | **Sticky CTA Bar** (new) |
+| D31 | Mobile sticky bar: "Book measure" | Mobile | Scrolls to the Book online section. The bar appears after the hero buttons scroll away. It hides while the Book online section is on screen (it would repeat it), near the footer, and while the keyboard is open. | Sticky CTA Bar |
+
+**Desktop exception:** there's no sticky bottom bar on desktop. Instead the Booking Panel column stays sticky on the right, so booking is always visible.
+
+---
+
+## C. Screens still needed
+
+**Built 2026-11-24** as Design-file mock-ups in two new sections, cloned from the existing frames (originals untouched). Each screen comes in desktop and mobile.
+
+**Store Locator**: section "Locator - More interaction states (mock-ups)" (7892:10192), cloned from "Locator - CC Design System". 8 desktop + 8 mobile:
+- Search focused: Recent searches.
+- Typing: Suggestions.
+- Searching: Loading skeletons.
+- No results.
+- Error loading stores.
+- ~~Book this time: Your details / Confirmed~~: removed 2026-11-26. "Book this time" opens the AI chat instead.
+- Map moved: Search this area. The map popup closes when the map is dragged.
+
+**Store Details**: section "Store Details - Interaction states (mock-ups)" (7895:15274), cloned from the "Landing - LATEST" wireframes. 11 desktop + 11 mobile:
+- Scrolled, desktop: the sticky sub-nav and the pinned booking column, shown as a 1680×1000 viewport.
+- Scrolled, mobile: the sticky sub-nav and the Sticky CTA Bar, shown as a 360×812 viewport.
+- View full hours: a popover on desktop, a bottom sheet on mobile.
+- Video playing: a modal on desktop, full screen on mobile.
+- Booking, all 7 steps: Pick a date, Pick a time, Your details, Your details - error, Confirmed, Callback, Callback sent.
+  - Desktop: in the right column.
+  - Mobile: the viewport is scrolled to the Book section, the "Book" tab is active and the CTA bar is hidden.
+- FAQ: first item expanded.
+
+Mobile modals and sheets sit at the bottom of the first 800px viewport, over a 40% black scrim. This is the same pattern as the earlier Filters sheet mock-up.
+
+## D. New components (CC Style Guide → page "💠 Store Pages - New Components")
+
+| Section | Components |
 |---|---|
-| First visit | The list shows all nearby stores, sorted by Soonest available, with the first one selected. The count reads "N stores within 50 km". |
-| Focus the search field (empty) | A list shows "Use my current location" and up to 3 recent searches. |
-| Type 3+ characters | Suburb suggestions appear, with the matching part in bold. Arrow keys move the highlight, and Enter or click picks one and searches. Esc or clicking outside closes the list, and the typed text is kept. |
-| No suburb matches | The list reads 'No suburbs match "…"'. Check the spelling, or search by postcode. Search still works for postcodes. |
-| Search runs | Loading skeletons show for about a second, then results. Filters and sort are kept. |
-| Search outside the area | "No stores within 50 km of …" offers "Search another suburb". |
-| Filters leave nothing | "No stores match those filters" offers Clear filters and Search another suburb. |
-| Stores fail to load | "We couldn't load stores" with Try again. The search and filters are kept. |
-| Use my location | The button reads "Locating…" with a notice. If allowed, it reads "My location", with a notice and a Change link. If blocked, a red-bordered notice explains how to allow it or search instead. |
-| Desktop filters | Each chip opens a dropdown. Changes are drafts until Apply. Clear empties the group, and clicking outside or Esc cancels. Chips show a count, for example "Services (1)". |
-| Mobile filters | One "Filters" chip opens a 600px bottom sheet. The list scrolls, while the title and the Clear all / "Show N stores" buttons stay put. The count updates live. |
-| Map view | Desktop: the list sits on the left and the map on the right, filling the screen and sticking. Mobile: the map appears above the cards. Clicking a pin selects the store, and the selected store bar shows View store page and Book now. Close deselects. |
-| Drag the map | "Search this area" appears at the top. It shows "Searching..." and then refreshes the results. |
-| Mobile list | The selected card is full (photo, earliest time, buttons), and the others are compact. Tapping a compact card expands it. Show more reveals the rest. |
-| Book this time / Book now | Opens the AI chat with the store and time. There is no form. |
-| Refresh or come back | Search, filters, sort, view and selection are kept for the session. Recent searches persist on the device. |
+| Section 1 (published) | Rating, Filter Chip, Store Card, Results Header, Map Pin, Map Popup |
+| Store Locator - Interaction components (published) | Filter Option, Filter Dropdown, Filter Sheet, Location Button, Location Notice |
+| Booking - shared (published) | Date Cell, Time Slot, Booking Panel (7 steps) |
+| Store Details - Content components (published; Video Modal has one small unpublished change, see below) | Store Section Header, Team Member Card, Video Card, Video Modal, Award Card, Promo Card, Service Item, Review Card, Reviews Summary, FAQ Item, Opening Hours List, Section Tab, Store Sub Nav, Sticky CTA Bar (mobile only), Store Map Card, Social Tile |
+| Store Locator - Search, loading, empty + booking modal (published) | Search Suggestions, Store Card Skeleton, Results Message, Search Area Button, Booking Modal |
 
-## Store Details
-| Scenario | Behaviour |
+**Tint fix (2026-11-24):** in the Design file, a library colour variable with paint opacity renders at full strength. Example: a Primary Blue fill at 12% shows as solid blue, so the day numbers can't be seen. Rule: build tints and overlays as a separate layer that uses layer opacity, never paint opacity. Date Cell (Available) and Video Modal (overlay and close button) are fixed in the Style Guide. The fix was republished, and all 21 mock-up instances were swapped to the new versions on 2026-11-24.
+
+**Video Modal top bar:** now stretches with the modal width. It is published, and the mock-ups use the latest version.
+
+All new components have Desktop and Mobile variants. The exceptions are the Filter Dropdown (desktop) / Filter Sheet (mobile) pair, and the Sticky CTA Bar (mobile only).
+
+**Typography (2026-11-24): Brother 1816 only.**
+- My 484 component text layers are now linked to the CC text styles (Header/H1–H6, Paragraph...). The exceptions:
+  - 28 calendar weekday labels: Brother Regular at 10px. Paragraph XSmall is 12px, which would break the calendar grid.
+  - "Taylor" in search suggestions: Brother Bold, to highlight the typed text.
+  - 2 review quotes: Paragraph Small Ita, which is Brother "Regular talic".
+- **Design-file screens (2026-11-25):** every text layer in the 4 Locator / Store Details sections (6,887) is now Brother 1816. Text inside instances is linked to the CC styles as overrides. Exceptions:
+  - 35 weekday labels: Brother at 10px.
+  - The Video Modal instances were swapped to the republished version, so the close button now sits top-right.
+- The wireframe texts in the Store Details mock-ups that used fonts that aren't installed (Liberation Sans, WenQuanYi, Abhaya Libre) were recreated in Brother at the same size.
+- The "Locator - LATEST" and "Landing - LATEST" wireframes are left untouched.
+
+**Open font issues in the CC Style Guide** (shared library, needs a decision):
+- Fixed 2026-11-25: Book, Book Italic and "Regular talic" are now visible to Figma after the fonts were re-uploaded. "Regular talic" is the italic font file's real name.
+- Still open:
+  - weight/Bold is "Boldld" (a typo) in the Tablet and Mobile modes.
+  - weight/SemiBold points to a SemiBold font that isn't installed.
+
+**Labels (2026-11-25):** the placeholder text is replaced with real labels, in the Style Guide components and in the Design-file screens.
+
+- **Buttons:**
+  - Store card: Book this time, View store page.
+  - Map popup: Book now.
+  - Page: Search, Use my location, Map view / List view.
+  - Filters: Clear, Apply, Clear all, Show 4 stores.
+  - Booking: Continue, Request a callback, Confirm booking, Add to calendar, Get directions, Request callback, Back to booking.
+  - Empty and error states: Clear filters, Search another suburb, Try again.
+  - Store Details: Book a free consultation, Book measure, Read them on Google.
+- **Inputs:** Full name shows "Your full name" and Mobile shows "04XX XXX XXX". The error state shows typed values ("Sam Taylor", "0412 345") in Text Black.
+- **Search:** the placeholder reads "Enter suburb or postcode" and the search-results state reads "2315".
+- **Store tags:** Free measure, Carpet, Timber, Blinds (placeholder services).
+## Round 3 (2026-11-25) — feedback fixes
+
+**New Style Guide components** (section "Store Locator - Search bar, map pins + selected store (v2)"):
+- **Location Search Bar** (Desktop/Mobile × Default/Focused/Filled):
+  - A pill with a search icon and the placeholder "Enter your suburb or postcode".
+  - Clear (X) shows once there is text.
+  - Replaces the site-wide Search Bar on store pages.
+- **Store Map Pin** (Desktop/Mobile × Default/Selected):
+  - A brand-blue pin badge. Selected adds a halo and the store label.
+  - Mobile sizes (changed 2026-11-25 at the user's request):
+    - Default: 24px (icon 14).
+    - Selected: 76×76 (halo 50, badge 38, icon 20).
+  - Desktop sizes: Default 36, Selected 97×98.
+- **Selected Store Bar** (Desktop/Mobile):
+  - Floats at the bottom of the map with the store, distance and address, plus View store page / Book now.
+  - Uses brand colours and CC buttons. On mobile the buttons are full width and 44px tall.
+  - 2026-11-26 mobile compact version, so it can float on the 287px mobile map like desktop:
+    - 312×116, padding 12, gap 10.
+    - Pin badge 32, close icon 20.
+    - Address on one line, cut off with "…".
+    - Both buttons kept at 44px tall and split the width.
+    - It sits 8px from the map's bottom and sides. The map leaves the selected pin visible above the card.
+    - Applied 2026-11-26 in "Map view" and "Map moved: Search this area": absolute inside the map canvas, constraints stretch/bottom.
+  - Store Card fix (2026-11-26): the meta row (address · rating · open hours) and the service tags now wrap instead of clipping.
+    - Each "·" is grouped with the item after it, so on a narrow card (e.g. 830px desktop map view) "· Open till 5pm" moves to the next line whole.
+    - Wide cards look unchanged.
+  - Same day, after the user's own Style Guide edits were published, 557 design-screen instances were updated to latest, LATEST wireframes excluded:
+    - Store Card 196, Service Item 75, FAQ Item 60, Award Card 45, Location Search Bar 32, Results Header 30, Review Card 30, Store Sub Nav 23, Filter Chip 19, Store Map Card 15 and others.
+
+**Component fixes:**
+- Hidden 100px "Spacer" frames inflated these components, and are fixed:
+  - Filter Dropdown footer (Clear/Apply)
+  - Filter Sheet header
+  - Results Header
+  - Store Sub Nav (sticky)
+- Filter footer padding is now 8px all round.
+- The Reviews Summary "Read them on Google" icon is now an external-link icon.
+
+**Screens:**
+- **Search row:**
+  - Search / Use my location / Map view now sit 12px apart. The row used space-between, which pushed the buttons together.
+  - Icons now match their labels: Use my location = NavigationArrow, Map view = MapTrifold, List view = ListBullets, external links = ArrowSquareOut.
+- **Hours popover:** re-anchored directly under "View full hours". It had drifted after the font change.
+- **Store Details:** all 11 desktop screens and the mobile screens are rebuilt in place from components:
+  - Store Sub Nav, Section Header, Team Member Card, Video Card, Award, Promo, Service Item, Reviews Summary / Review Card, Tags, Social Tile, FAQ Item, Opening Hours List, Booking Panel, Store Map Card and CC Buttons.
+- **Photos:** free-licence Unsplash photos are placed in every image placeholder. They're kept in the "Photo library (Unsplash, free licence)" frame on the Design page.
+
+**Applied after the publish (2026-11-25):**
+- All 32 Locator search fields are now Location Search Bar:
+  - Default on landing, location and booking screens.
+  - Focused on "Search focused" and "Typing".
+  - Filled with "2315" on results, loading, no results, error and map-moved screens.
+- 16 map pins are now Store Map Pin (4 map views: 1 Selected "Nelson Bay" plus 3 Default each). Pins are centred on where the old pin heads were.
+- The Map Popup is replaced by Selected Store Bar:
+  - Desktop: floats 16px above the bottom of the map, centred.
+  - Mobile: a full-width card directly under the map, so the map stays visible.
+- 1,000+ Store Pages instances were updated to their latest published versions, with overrides and photos kept. These include Results Header, Filter Dropdown/Sheet/Chip, Store Card, Store Sub Nav, Reviews Summary and the Store Details cards. The filter dropdown footer is now tight (8px padding).
+
+## Round 4 (2026-11-25): wireframe look and times on arrival
+The user prefers the wireframe's softer look to the hi-fi one, and wants time choice visible on the booking panel.
+- **Booking Panel, "Pick a date" step** (the resting state on the page):
+  - The earliest available day (Tue 8 Sept) is pre-selected, and its time slots show straight away. The customer picks a time with one click instead of two.
+  - Continue stays disabled until a time is chosen. The note reads "Pick a time to continue. Two fields after that, no account needed."
+  - "Pick a time" stays the time-chosen state: 10:30am ✓, Continue enabled.
+- **Section cards:**
+  - The border is now Grey 1 (#f5f5f5), not Grey 2, with radius 16. This applies to the 150 section frames in the Design file plus the Booking Panel, Store Map Card and Opening Hours List.
+  - Inner items (service, review, award and FAQ cards, time slots) keep a light Grey 2 border.
+- **Calendar:** a white card with a soft shadow (0/1/6, 10%) instead of a grey border. Available days use the Soft Grey Back fill with blue numbers, like the wireframe.
+- **Time slots:** radius 8, Grey 2 border.
+- **Section labels:** "BOOK ONLINE", "MEET THE TEAM" and so on are now Header/H5 in capitals (uppercase characters, so the CC style stays linked). Desktop section titles are Header/H2 (24). This applies to Store Section Header, Booking Panel, Reviews Summary and Store Map Card.
+- **Kept from CC:** the "Request a callback" button stays the CC Secondary button. The wireframe's light-blue tinted button isn't in the CC Button set.
+- **Applied after the publish (2026-11-25):** the Design-file instances are updated to latest:
+  - 135 Store Section Header, 20 Booking Panel, 4 Booking Modal, 15 Reviews Summary, 15 Store Map Card, 17 Opening Hours List;
+  - 8 Store Map Pin, 6 Location Button, 6 Location Notice, 2 Sticky CTA Bar.
+  - All overlines are already capitals.
+  - 56 calendar days in the Design file had old blank-fill overrides and now match the component (day 8 solid blue, available days soft grey).
+  - Checked on screen: desktop scrolled mock and mobile Store Details.
+  - At the user's request, the shared CC Breadcrumbs Module (14), Trophy (30) and CheckCircle (90) instances were also updated to latest. 31 of them sit in the "Landing - LATEST" wireframe section.
+
+## Use my location: feedback in the field and button (2026-11-26)
+- **No boxes.** The notice boxes were removed, and the popover and toast options were dropped.
+
+| State | Search field | Location button | Extra |
+|---|---|---|---|
+| Locating | "Finding your location…" | "Locating…" with a spinner | — |
+| Located | Location Search Bar State=Located: "Current location" in blue with the location arrow; ✕ clears it, and typing replaces it | "My location" | Count reads "N stores near you" |
+| Blocked | — | Location Button State=Off: grey "Location off"; tapping it tries again | Location Notice: one line with the Info icon, in Native Alerts/Error (#de4343). Sits right under the search; clears on typing or searching |
+
+- **Applied to:** the live link, the Style Guide (the notice's Locating and Success variants were removed), and the six "Use my location" screens in the Design file.
+
+## Find us map like carpetcourt.com.au (2026-11-26)
+- **Live link:** a real Google map (free embed, no API key).
+  - Map / Satellite buttons sit top-left and a full-screen button top-right.
+  - A "Review us on Google" badge sits bottom-right and links to the store's Google reviews.
+  - Our Store Map Pin (Selected, with the store name) sits on the store until the visitor clicks the map. The embed can't show a custom pin, so Google's own pin takes over once the map is live.
+- **Style Guide Store Map Card:** the map is 300 tall on desktop and 260 on mobile, with radius 12 and a soft shadow. It has the same controls and badge, and the "Google" wordmark is in Brother 1816 in Google's colours.
+- **Design file:** 10 visible cards updated, with map images kept. The hidden booking screens were left alone.
+
+## Store Locator map view: Google map + Close map (2026-11-26)
+- **Base map.** A real Google map (free embed), not clickable itself, sits under our own clickable Store Map Pins.
+  - The pins are on each store's real town (Web Mercator from the map centre and zoom).
+  - Desktop: zoom 10 (9 when the column is under 700 px), centred -32.86, 151.84.
+  - Mobile: zoom 8, centred further south (-33.12) so every pin sits above the selected-store bar.
+- **Controls.** These match the Find us map: Map / Satellite top-left, full screen top-right, and on desktop zoom +/− under full screen. Mobile has no zoom buttons (pinch).
+- **Toggle.** In map view the button reads "Close map ✕" (it was "List view"). It returns to the list.
+- **Applied to:** the live link and the Design file. Both map-view screens and both "Map moved" mocks have the Google map image, 7 pins on real towns, the controls and "Close map".
+  - The mobile "Map moved" mock is zoomed out one step so "Search this area" doesn't cover any pins.
+  - The Style Guide was not changed, at the user's request.
+
+## Client feedback round (Figma comments 27 Nov, done 2026-12-01)
+| Comment | Behaviour now |
 |---|---|
-| Arrive | Hero with name, address, rating, today's hours, and Book a free consultation / Full store details / Get directions. |
-| View full hours | Desktop: a popover under the link that closes on outside click or Esc. Mobile: a bottom sheet. |
-| Scroll | The sub-nav sticks and highlights the current section. On desktop, the stuck bar also shows the store name and Book a free consultation. |
-| Booking panel | Tue 8 Sept is pre-selected with its times. Pick a time and Continue is enabled, then opens the AI chat with the day and time. The month arrows move between September and October. |
-| Request a callback | Opens the AI chat. |
-| Videos | Compact "Take a look inside" opens full screen. Feature videos play in place, and full screen opens the modal. Exit full screen returns to the inline video, still playing. Close (X) stops it. |
-| FAQ | An accordion: + becomes − and the answer shows. |
-| Mobile | The Book tab and booking panel come first. After you scroll past the hero buttons, a sticky bar shows the store, a call button and "Book measure". |
+| "Soonest available" can't be the default sort (not every store takes appointments) | The default sort is **Top rated**, and the pills read Top rated · Nearest · Soonest available. With Soonest available, stores that take bookings come first by first free time, then the rest by distance. |
+| Next free measure only where the store has a calendar | **Calendar** stores show "Next free measure" + "Book this time". **No calendar**: "Free measure · Call the store to book" with "Call store" (tel:) and "View store page". The map bar shows "Call store" instead of "Book now". |
+| Coming soon + Temporarily closed statuses | **Coming soon** (Primary Blue, "Coming soon · opening Feb 2027"): no rating ("New store") and no booking. **Temporarily closed** (grey Text 60, "Temporarily closed · reopens 12 Jan"): no booking. Both show only "View store page". |
+| Desktop map view: text cards, not photo cards | The map view list uses the **Store Row Card**: thumbnail, name, km, address, rating · status, service tags, and booking on the right. The photo grid card stays for the list view. |
+| Mobile map is tricky and annoying | **No map on mobile.** The "Map view" button is gone and `#/map` on a phone opens the list. Directions live on the store page ("Find us" + Get directions). |
+
+- Sample data: Raymond Terrace has no calendar, Kotara is temporarily closed and Belmont is coming soon.
+- Style Guide:
+  - New **Store Status** component: Open / Closed / Coming soon / Temporarily closed, each in Default and Small.
+  - **Store Card** has a new Booking property: Calendar / Call / None.
+  - New **Store Row Card** component: State × Booking.
+  - **Results Header**: Top rated is first and selected.
+- Design file (updated 2026-12-01, the user asked not to hide screens):
+  - The two mobile map screens are visible again with their map canvas and "Close map" button hidden. The mobile "Map view" buttons are hidden.
+  - Top rated is selected in every sort chip and in the filter sheet.
+  - The cards follow after the Style Guide is published.
+- Mobile map replacement is still open. Ideas proposed: "Directions" on each card, "Show on map" opening a full-screen map on request, a static mini map on the selected card, or a full-screen map mode with a card carousel.
+- **Decided 2026-12-02 (May):**
+  - **Desktop:** the text **Store Row Card** on every screen, in the list and the map view. The photo grid and the card options were removed from the live link. In the Design file, 82 desktop cards on 15 screens were replaced with Store Row Card instances, and the card lists now stack vertically.
+  - **Mobile cards:** they stay as they were.
+  - **Mobile map:** option A. Every mobile card has a link that opens Google Maps directions in the Maps app: "Get directions" on the featured card, "Directions" on compact cards. There is still no in-page map.
+  - **Style Guide:**
+    - Store Card mobile variants have the Directions links.
+    - Store Card Skeleton has a new "Device=Desktop Row" variant.
+    - The orphan "Open status" text property was removed from Store Card.
+    - Both components were published on 2026-12-02 and applied to the Design file:
+      - All 91 mobile Store Cards are on the new version with Directions links. Raymond Terrace is Call, Kotara is Temporarily closed, Belmont is Coming soon with no rating, and Charlestown is Closed.
+      - The "My store action" link inside the cards is hidden for now; it isn't on the live link yet.
+      - The four desktop loading skeletons use the "Desktop Row" variant.
+- (Earlier, now removed) Card options A–E were on the live link as a prototype switcher ("Card options" above the results, or `?card=a|b|c|d|e|row`) so May can pick one. The client doesn't see a choice.
+
+## Store card option C and bigger text (2026-11-26)
+- **Decision:** the user chose card option C (photo grid) after comparing options live. Options A, B, D and E were removed.
+- **Desktop Store Card (458 wide):**
+  - Photo 16:10 on top, then the name and distance, the address (14px), and the open status. Status is green with a dot, or red for "Closed…" set as an instance override. A compact single-star rating follows.
+  - The footer has "Next free measure" with the time (H4), then View store page and Book this time side by side.
+  - Service tags are hidden by default.
+- **Store lists:** "Store Results Cards" are now wrap grids, 3 columns at 1408 and 2 in map view at 830.
+- **Store Card Skeleton (desktop):** the same card shape.
+- **Mobile Store Card:** unchanged.
+- **Bigger text:** Location Notice, FAQ Item and Opening Hours List text went from 12px to 14px (Header/H5 for medium, Paragraph Small Reg 14 for regular). The same applies on the live link.
+- **Applied to:** the Style Guide, the Design file (173 cards with photos kept, 8 Closed stores in red, 40 stale text overrides reset) and the live link.
+
+## Booking and callback screens hidden (2026-11-26, user)
+- The user hid every screen for the booking steps and the request-a-callback flow (Your details, Confirmed, Callback, Callback sent and similar). Booking now opens the AI chat, so those flows aren't needed for now.
+- They're hidden, not deleted, so they can come back. Leave them hidden and don't update or check them unless the user asks.
+
+## Store Map Card pin (2026-11-26)
+- The "Find us" map now uses the same **Store Map Pin** as the Store Locator, replacing the old "C" pin.
+  - It's the Selected state (halo plus store label), labelled "South Melbourne".
+  - Desktop uses the desktop pin (97px), mobile the mobile pin (76px).
+  - The pin is centred in the map.
+  - Applied after publish: 15 Store Map Card instances, with map images kept. The same update also brought in the user's Store Section Header (132, +4px), Search Suggestions (4, +6px) and Sticky CTA Bar (2) edits.
+
+## Booking Panel grouping like the wireframe (2026-11-26)
+- **The user's rule:** follow CC for fonts, colours and style, but follow the wireframe for how sections are grouped and laid out.
+- **Change:** in the Pick a date and Pick a time steps (desktop and mobile), the calendar, the times (label and slots), Continue and the small note now sit together in one inner **Booking card**.
+  - The card is white with a soft shadow, radius 12, padding 16 on desktop and 12 on mobile.
+  - "Rather we called you?" and Request a callback stay outside the card, below the divider, as in the wireframe.
+  - The calendar inside the card no longer has its own shadow or padding.
+- The other steps (Your details, Confirmed, Callback) weren't in the wireframe screenshots and are unchanged.
+- **Applied 2026-11-26 after publish:** Booking Panel (20), Video Card (45), Video Modal (2), plus the user's own Search Suggestions (4) and Results Message (4) edits.
+  - All booking panels show the inner card, and their selected days and times survived the update.
+  - The full-screen and exit buttons were checked on desktop and mobile.
+
+## Video full-screen controls (2026-11-26)
+- **Inline video ("Why us", Video Card Size=Feature, desktop and mobile):**
+  - The video plays in place.
+  - A **Full screen button** sits at the bottom right of the thumbnail, inset 12. It's a 40px dark circle like the play button, with a white CC CornersOut (Bold) icon.
+  - It opens the Video Modal.
+- **Video Modal (full screen, desktop and mobile):**
+  - An **Exit full screen button** at the bottom right of the player uses the CC CornersIn icon (desktop 44px inset 16, mobile 40px inset 12). It returns to the small inline player and keeps playing.
+  - The top-right X still closes the video.
+- **Video Card Size=Compact** ("Take a look inside" on Meet the team) is unchanged: tapping it opens the modal directly.
+
+## Filter Sheet at real phone height (2026-11-26)
+- **Problem:** the client may ask how the filter sheet behaves on a real phone. The mock sat on a 3,168px-tall page, but a phone shows about 812px: 642px of page between Safari's top bar (94) and bottom bar (76).
+- **Component change (Filter Sheet):**
+  - A fixed 600px bottom sheet.
+  - The handle and "Filters" title stay at the top, and the "Clear all" / "Show N stores" footer stays at the bottom with a soft upward shadow.
+  - Only the filter list scrolls: clip plus vertical overflow, so it scrolls in the prototype.
+  - A thin Grey 3 scroll indicator (3×220) on the right shows there's more. The next group title ("State") peeks above the footer as a second cue.
+- **New screen:** "Mock - Mobile - Filters sheet open (real phone height 812)", beside the original Filters screen. The original long screen is kept.
+  - The Browser Footer is pinned at the bottom (y 736).
+  - The scrim covers only the page area (94 → 736).
+  - The sheet sits from 136 to 736, leaving a strip of dimmed page visible above it.
+
+## Mobile browser header (2026-11-26)
+- On all 26 mobile screens built with the design system, the grey wireframe "Mobile Header" placeholder is replaced by the CC Style Guide **Mobile Browser (State=Header)** component.
+  - It shows a real status bar (12:00, wifi, battery) and the Safari address bar reading "carpetcourt.com.au".
+  - The LATEST wireframe sections are untouched.
+- **Address text:** the component's text used "SF Pro Text", which isn't installed, so the address is set in Brother 1816 Regular 17.
+- **Height:** the new header is 23px taller than the placeholder (94 vs 71). Overlays tied to page content moved down 23px: the Filter Sheet, and Search Suggestions under the search bar.
+- **Scrims:** they now start below the browser header and stop above the Browser Footer. Browser chrome isn't dimmed by a page overlay.
+
+## Design rules
+- Use CC Style Guide variables and text styles only: no PIMS styles, no Plus Jakarta Sans.
+- Reuse existing components: Button, Search Bar, Text Input, Checkbox, Tag, Operating Hours, Phone Number Button, Breadcrumbs, Navigation Bar, Footer.
+- Design every state, not just the default: default, hover/focus, selected, loading, empty, error.
+- Touch targets are at least 44px on mobile.
+- Never lose typed input: search text, filters and booking details survive errors and going back.
+
+## Open questions (for the designer)
+1. What do "ON" / "OFF" mean in the Landing frame names? Which of the two mobile frames is the target?
+2. The mobile Landing sub-nav has "Services" twice. I assumed the order: Book, Team, Promotions, Services, Why us, Reviews, Areas, Socials, FAQs, Visit.
+3. ~~Does "Book this time" on the Locator open a modal?~~ Answered 2026-11-26: no. It opens the AI chat (old flow).
+4. Is there a "Make this my store" action on Store Details? It's not in the wireframe, but the header has a store selector.
+5. Wireframe copy issues:
+   - "What we're recognised ror" (typo).
+   - "What's on at Nelson Bay" appears on the South Melbourne page.
+   - "Two fields after this" — I assumed name + mobile.
+6. Does the real map use a specific provider? This affects the pin, popup and "Search this area" styling.
+7. Final filter lists: Services, State, Weekends.
+
+## Verification
+| Area | Components built | Screens built | Checked |
+|---|---|---|---|
+| Locator filters + location | yes | yes (10 mock-ups) | screenshots |
+| Locator search/loading/empty/booking | yes | after library publish | component screenshots |
+| Store Details content + booking | yes | after library publish | component screenshots |
 
 ## Entry points: how people reach a store page
 Three surfaces, three jobs. "My store" is one saved choice shared by all of them.
