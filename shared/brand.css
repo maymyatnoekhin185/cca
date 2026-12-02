@@ -1,0 +1,32 @@
+/* Carpet Court brand: shared by every page in this repo (store-pages, microsite, studio, programmatic).
+   Fonts: Brother 1816 (licensed for this project). Colours: CC Style Guide (Figma) variables.
+   Use it with:  <link rel="stylesheet" href="../shared/brand.css" />  or  @import url("../shared/brand.css");  */
+
+@font-face { font-family: "Brother 1816"; src: url("fonts/Brother1816-Book.ttf") format("truetype"); font-weight: 350; font-style: normal; font-display: swap; }
+@font-face { font-family: "Brother 1816"; src: url("fonts/Brother1816-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Brother 1816"; src: url("fonts/Brother1816-Regulartalic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Brother 1816"; src: url("fonts/Brother1816-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Brother 1816"; src: url("fonts/Brother1816-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --blue: #3e87cb;
+  --blue-tint: #d8edff;
+  --black: #382e2c;
+  --cool-grey: #63666a;
+  --text-60: #4f4f4f;
+  --text-30: #666468;
+  --text-20: #8c8b8e;
+  --grey-1: #f5f5f5;
+  --grey-2: #d6d5d7;
+  --soft: #f7f8f8;
+  --page: #f8fafc;
+  --footer-bg: #f4f5f5;
+  --success: #2ba35d;
+  --error: #de4343;
+  --disabled: #d9d9d6;
+  --star: #cb8b2a;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 1px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 1px 10px rgba(0, 0, 0, 0.1);
+}
+

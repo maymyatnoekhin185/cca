@@ -9,7 +9,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const mq = window.matchMedia("(max-width: 1023px)");
   const isMobile = () => mq.matches;
-  const icon = (name, w = 24, h = w, alt = "") => `<img src="assets/icons/${name}" alt="${alt}" width="${w}" height="${h}" />`;
+  const icon = (name, w = 24, h = w, alt = "") => `<img src="../shared/icons/${name}" alt="${alt}" width="${w}" height="${h}" />`;
   const storeById = (id) => D.STORES.find((s) => s.id === id);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const store = (k, v) => { try { v === undefined ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -65,7 +65,7 @@
     return { title: "", list, all: `#/?q=${encodeURIComponent(SP.q.trim())}` };
   }
   function pickerBodyHTML() {
-    if (SP.mode === "locating") return `<p class="sp__status" role="status"><img class="spin" src="assets/icons/spinner.svg" alt="" width="20" height="20" />Finding your location…</p>`;
+    if (SP.mode === "locating") return `<p class="sp__status" role="status"><img class="spin" src="../shared/icons/spinner.svg" alt="" width="20" height="20" />Finding your location…</p>`;
     if (SP.mode === "blocked") return `<p class="sp__status sp__status--warn" role="status">${infoIco()}<span>Location is off. Allow it in your browser, or type a suburb or postcode.</span></p>`;
     const r = pickerList();
     if (r) {
@@ -222,7 +222,7 @@
     const slot = $("#locbtn-slot"); if (!slot) return;
     const st = L.loc, off = st === "blocked";
     const cls = st === "locating" ? "is-loading" : st === "success" ? "is-located" : off ? "is-off" : "";
-    const ic = st === "locating" ? `<img class="spin" src="assets/icons/spinner.svg" alt="" width="20" height="20" />` : st === "success" ? icon("location-located.svg", 20) : off ? icon("navigation-arrow.svg") : icon("navigation-arrow.svg");
+    const ic = st === "locating" ? `<img class="spin" src="../shared/icons/spinner.svg" alt="" width="20" height="20" />` : st === "success" ? icon("location-located.svg", 20) : off ? icon("navigation-arrow.svg") : icon("navigation-arrow.svg");
     const txt = st === "locating" ? "Locating…" : st === "success" ? "My location" : off ? "Location off" : "Use my location";
     slot.innerHTML = `<button type="button" class="btn btn--secondary btn--icon-left locbtn locbtn--icon ${cls}" data-action="use-location" aria-label="${off ? "Location off. Try again" : txt}" ${st === "locating" ? 'aria-busy="true"' : ""}>${ic}<span class="locbtn__txt">${txt}</span></button>`;
   }
@@ -233,7 +233,7 @@
     box.classList.toggle("is-located", located);
     i.placeholder = L.loc === "locating" ? "Finding your location…" : "Enter your suburb or postcode";
     if (located) { i.value = "Current location"; const c = $(".searchbox__clear"); if (c) c.hidden = false; }
-    const ic = $(".searchbox__field > img"); if (ic) ic.src = located ? "assets/icons/location-located.svg" : "assets/icons/magnifying-glass.svg";
+    const ic = $(".searchbox__field > img"); if (ic) ic.src = located ? "../shared/icons/location-located.svg" : "../shared/icons/magnifying-glass.svg";
   }
   function leaveLocation() { if (L.loc === "idle") return; L.loc = "idle"; renderLocBtn(); renderNotice(); renderRH(); syncField(); saveL(); }
 
@@ -394,7 +394,7 @@
       <div class="gmap__type mapbox__type" role="group" aria-label="Map type"><button type="button" data-action="lmap-type" data-t="m" aria-pressed="${mapState.t === "m"}">Map</button><button type="button" data-action="lmap-type" data-t="k" aria-pressed="${mapState.t === "k"}">Satellite</button></div>
       <button type="button" class="gmap__fs mapbox__fs" data-action="lmap-full" aria-label="View map full screen"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="mapbox__zoom"><button type="button" data-action="zoom" data-z="1" aria-label="Zoom in">+</button><button type="button" data-action="zoom" data-z="-1" aria-label="Zoom out">−</button></div>
-      ${mapState.moved || mapState.areaLoading ? `<button type="button" class="mapbox__area" data-action="search-area" ${mapState.areaLoading ? "aria-busy=true" : ""}>${mapState.areaLoading ? `<img class="spin" src="assets/icons/circle-notch.svg" alt="" width="18" height="18" />Searching...` : `${icon("arrow-clockwise.svg", 18)}Search this area`}</button>` : ""}
+      ${mapState.moved || mapState.areaLoading ? `<button type="button" class="mapbox__area" data-action="search-area" ${mapState.areaLoading ? "aria-busy=true" : ""}>${mapState.areaLoading ? `<img class="spin" src="../shared/icons/circle-notch.svg" alt="" width="18" height="18" />Searching...` : `${icon("arrow-clockwise.svg", 18)}Search this area`}</button>` : ""}
       ${sel ? ssbarHTML(sel) : ""}
     </div>`;
     fitMap(); positionPins();
@@ -700,7 +700,7 @@
         <div class="cal">
           <div class="cal__head"><div class="cal__month"><p class="h5" aria-live="polite">${MONTHS[m]} ${y}</p>
             <button type="button" class="cal__nav cal__nav--prev" data-action="month" data-dir="-1" aria-label="Previous month" ${m <= 8 ? "disabled" : ""}>${icon(m <= 8 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg", 20)}</button>
-            <button type="button" class="cal__nav" data-action="month" data-dir="1" aria-label="Next month" ${m >= 9 ? "disabled" : ""}><img src="assets/icons/${m >= 9 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg"}" alt="" width="20" height="20" style="${m >= 9 ? "transform:rotate(180deg)" : ""}" /></button></div>
+            <button type="button" class="cal__nav" data-action="month" data-dir="1" aria-label="Next month" ${m >= 9 ? "disabled" : ""}><img src="../shared/icons/${m >= 9 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg"}" alt="" width="20" height="20" style="${m >= 9 ? "transform:rotate(180deg)" : ""}" /></button></div>
           </div>
           <div class="cal__grid" role="group" aria-label="${MONTHS[m]} ${y}">${["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].map((w) => `<span class="cal__wd" aria-hidden="true">${w}</span>`).join("")}${cells.join("")}</div>
         </div>

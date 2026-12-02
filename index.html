@@ -4,21 +4,30 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Carpet Court pages: prototypes</title>
+  <link rel="stylesheet" href="shared/brand.css" />
   <style>
-    body { font: 16px/1.5 system-ui, sans-serif; color: #382e2c; max-width: 640px; margin: 48px auto; padding: 0 16px; }
-    h1 { font-size: 24px; margin: 0 0 4px; }
-    p { margin: 0 0 24px; color: #5b5250; }
+    body { margin: 0; font-family: "Brother 1816", system-ui, sans-serif; color: var(--black); background: var(--page); font-size: 16px; line-height: 1.5; }
+    main { max-width: 640px; margin: 48px auto; padding: 0 16px; }
+    h1 { font-weight: 500; font-size: 28px; line-height: 36px; margin: 0 0 4px; }
+    p { margin: 0 0 24px; color: var(--text-60); }
     ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    a { display: block; padding: 16px; border: 1px solid #d6d5d7; border-radius: 8px; color: #3e87cb; text-decoration: none; font-weight: 600; }
-    a:hover { border-color: #3e87cb; }
-    a span { display: block; color: #5b5250; font-weight: 400; font-size: 14px; }
+    .page { display: block; padding: 16px; background: #fff; border: 1px solid var(--grey-2); border-radius: 8px; color: var(--blue); text-decoration: none; font-weight: 500; font-size: 18px; }
+    a.page:hover { border-color: var(--blue); }
+    .page span { display: block; color: var(--text-60); font-weight: 400; font-size: 14px; }
+    .page--soon { color: var(--text-60); background: transparent; border-style: dashed; }
+    .page .tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 50px; background: var(--grey-1); color: var(--text-60); font-size: 12px; font-weight: 500; vertical-align: middle; }
   </style>
 </head>
 <body>
-  <h1>Carpet Court pages</h1>
-  <p>Clickable prototypes, one folder per page. Sample content only.</p>
-  <ul>
-    <li><a href="store-pages/">Store pages<span>Store Locator and Store Details, desktop and mobile</span></a></li>
-  </ul>
+  <main>
+    <h1>Carpet Court pages</h1>
+    <p>Clickable prototypes, one folder per page. Sample content only.</p>
+    <ul>
+      <li><a class="page" href="store-pages/">Store pages<span>Store Locator and Store Details, desktop and mobile</span></a></li>
+      <li><div class="page page--soon">Microsite<span class="tag">In progress</span><span>Home, About us and more</span></div></li>
+      <li><a class="page page--soon" href="studio/">Studio page<span class="tag">Not started</span><span>Placeholder</span></a></li>
+      <li><a class="page page--soon" href="programmatic/">Programmatic page<span class="tag">Not started</span><span>Placeholder</span></a></li>
+    </ul>
+  </main>
 </body>
 </html>

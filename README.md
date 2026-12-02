@@ -1,18 +1,69 @@
 # Carpet Court pages: clickable prototypes
 
-One repo for all Carpet Court page designs. Each page is a clickable prototype in plain HTML, CSS and JS, built from the Figma designs, in its own folder.
+One repo for all the Carpet Court page prototypes (plain HTML, CSS and JS, built from the Figma designs). Each page group has its own folder, and everything on `main` is live.
 
-**Live site:** https://maymyatnoekhin185.github.io/cca/
+**Live site (page list):** https://maymyatnoekhin185.github.io/cca/
 
-| Page | Folder | Live link |
-|---|---|---|
-| Store Locator and Store Details | `store-pages/` | https://maymyatnoekhin185.github.io/cca/store-pages/ |
+| Page | Folder | Live link | Status |
+|---|---|---|---|
+| Store Locator + Store Details | `store-pages/` | https://maymyatnoekhin185.github.io/cca/store-pages/ | Live |
+| Microsite (Home, About us, …) | `microsite/` | https://maymyatnoekhin185.github.io/cca/microsite/ (once merged) | In progress (`microsite/start`) |
+| Studio page | `studio/` | https://maymyatnoekhin185.github.io/cca/studio/ | Placeholder |
+| Programmatic page | `programmatic/` | https://maymyatnoekhin185.github.io/cca/programmatic/ | Placeholder |
 
-## How the repo is organised
-- **`main`** is the one approved version. GitHub Pages serves it, so every page is live at once.
-- **One folder per page** (`store-pages/`, later `microsite/`, `studio/`, and so on). Each folder has its own `index.html`, `assets/` and `UX.md`.
-- **Branches are for work in progress**, named `<page>/<change>`, for example `store-pages/new-filters` or `microsite/hero`. Merge into `main` when approved. `dev` is the shared working branch.
-- Adding a page: create the folder with an `index.html`, then add a link to it in the root `index.html` and in the table above.
+## How we work (read this first)
+
+### 1. One folder per page
+```
+cca/
+├── index.html      page list (links for the client)
+├── shared/         used by every page: brand.css (Brother 1816 + CC colours), fonts/, icons/
+├── store-pages/    Store Locator + Store Details (own index.html, app.js, styles.css, assets/img, UX.md)
+├── microsite/      Home, About us, …
+├── studio/         Studio page
+└── programmatic/   Programmatic page
+```
+- A page only changes files in **its own folder**.
+- **`shared/`** is used by every page. Load it with `<link rel="stylesheet" href="../shared/brand.css" />` and icons from `../shared/icons/`.
+  - Change it on its own branch (`shared/<change>`), then check every page before merging.
+- Each page keeps its images in its own `assets/img/`.
+- **Adding a page:** create the folder with an `index.html` and a `UX.md`, then add it to the root `index.html` and the table above.
+
+### 2. `main` = live, one branch per ticket
+- **`main` is what the client sees.** GitHub Pages serves it, so only finished, reviewed work goes there.
+- **Every ticket gets its own short branch,** named `<page>/<ticket number>-<short name>`:
+
+  | Ticket | Branch |
+  |---|---|
+  | Store Locator (#1527) | `store-pages/1527-locator` |
+  | Store Details (#1528) | `store-pages/1528-details` |
+  | Microsite Home | `microsite/<ticket>-home` |
+  | Studio page | `studio/<ticket>-<name>` |
+  | Programmatic page | `programmatic/<ticket>-<name>` |
+
+- When the ticket is ready, merge its branch into `main`. It goes live in 1–2 minutes. Then delete the branch.
+- There is **no shared `dev` branch** any more.
+
+### 3. One Claude session per ticket, in its own worktree
+A worktree is a separate copy of the repo on your computer, on its own branch. Sessions in different worktrees can never:
+- overwrite each other's files,
+- switch each other's branch,
+- commit each other's unfinished work.
+
+**In the Claude app:** start the session with **worktree** turned on, and name the branch after the ticket.
+
+**By hand:**
+```powershell
+git worktree add "..\cca-worktrees\store-pages-1527-locator" store-pages/1527-locator
+```
+Open that folder for the ticket. When it's merged, remove it with `git worktree remove <folder>`.
+
+**Never** do any of these from a page's ticket branch:
+- rename the repo,
+- move page folders,
+- change `shared/`.
+
+Do them on their own branch and tell the other sessions.
 
 ## Run it locally
 You only need Node. There's nothing to install.
@@ -24,7 +75,11 @@ node dev-server.mjs
 Then open http://localhost:5173/ (page list) or http://localhost:5173/store-pages/.
 
 ## Deploy
-GitHub Pages serves the `main` branch from the repo root. Work happens on `dev` or a page branch; merge into `main` when a version is approved, and the live link updates within a minute or two.
+GitHub Pages serves the `main` branch from the repo root. Merge a ticket branch into `main` and the live link updates within a minute or two. If it doesn't, run:
+
+```powershell
+gh api -X POST repos/maymyatnoekhin185/cca/pages/builds
+```
 
 ---
 
@@ -60,8 +115,8 @@ A clickable prototype of the **Store Locator** and **Store Details** pages, buil
 | `index.html` | Page shell: header, footer, overlay root, prototype panel |
 | `app.js` | Router, Store Locator, Store Details, overlays, prototype states |
 | `data.js` | Sample stores, suburbs, FAQs and opening hours |
-| `styles.css` | Styles and CC tokens (colours, type, buttons), desktop and mobile |
-| `assets/` | Icons, images and Brother 1816 fonts from the Figma files |
+| `styles.css` | Page styles (layout, buttons), desktop and mobile. Fonts and colour tokens come from `../shared/brand.css` |
+| `assets/img/` | Images for these pages. Icons and fonts are in `../shared/` |
 | `UX.md` | Scenarios and intended behaviour |
 
 ## Design source
