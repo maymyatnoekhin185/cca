@@ -76,8 +76,6 @@ main { outline: none; }
 .hdr-store[aria-current] { color: var(--blue); }
 .hdr-storelinks { display: flex; align-items: center; gap: 4px; }
 .hdr-store--mine span { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-.hdr-store--find { font-weight: 400; font-size: 14px; color: var(--cool-grey); text-decoration: underline; text-underline-offset: 3px; padding-left: 12px; border-left: 1px solid var(--grey-2); border-radius: 0; }
-.hdr-store--find:hover { color: var(--black); }
 .hdr-store__chev { transform: rotate(90deg); }
 .hdr-store:hover, .hdr-aux__btn:hover { background: var(--soft); }
 .hdr-primary { display: flex; padding-bottom: 4px; }
@@ -613,13 +611,14 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
           .results { gap: 12px; padding-top: 8px; }
   .scard { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; }
   .scard.is-selected { padding: 15px; }
-  .scard__img { width: 100%; height: 160px; order: 2; }
+  .scard__media { order: 2; }
+  .scard__img { width: 100%; height: 160px; }
   .scard__details { order: 1; }
   .scard__booking { order: 3; width: 100%; text-align: left; }
   .scard__name { font-size: 16px; line-height: 20px; }
   .scard__tags { display: none; }
   .scard__booking .btn { min-height: 38px; font-size: 14px; padding-top: 8px; padding-bottom: 8px; }
-  .scard:not(.is-featured) .scard__img, .scard:not(.is-featured) .scard__booking .btn, .scard:not(.is-featured) .scard__addr { display: none; }
+  .scard:not(.is-featured) .scard__media, .scard:not(.is-featured) .scard__booking .btn, .scard:not(.is-featured) .scard__addr { display: none; }
   .scard:not(.is-featured) .scard__booking { flex-direction: row; gap: 4px; border-top: 1px solid var(--grey-1); padding-top: 8px; }
   .scard:not(.is-featured) .scard__next-label, .scard:not(.is-featured) .scard__next { font-size: 12px; font-weight: 400; color: var(--text-60); line-height: 16px; }
   .scard.is-featured .scard__booking { border-top: 0; }
@@ -717,33 +716,19 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 
 
 /* ===== Entry points: header link + "My store" ===== */
-.mybadge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 8px; border-radius: 50px; background: var(--blue); color: #fff; font-weight: 500; font-size: 12px; line-height: 16px; }
-.mybadge img { width: 12px; height: 12px; }
-.mystore-btn { font-size: 14px; color: var(--blue); }
-.mystore-btn:hover { color: var(--black); }
-.vline--my { margin-top: 2px; }
-.scard__my { display: none; }
-.scard.is-featured .scard__my { display: block; text-align: left; }
 .ssbar__my { line-height: 16px; }
-.ssbar__my .mystore-btn { font-size: 12px; }
 .hero__mystore { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
 .hdr-mstore { display: none; }
 
 @media (max-width: 1023px) {
   .hdr-mstore { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 16px; background: var(--soft); border-top: 1px solid var(--grey-1); font-size: 14px; line-height: 20px; }
   .hdr-mstore__mine { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
-  .hdr-mstore__find { flex: none; color: var(--cool-grey); text-decoration: underline; text-underline-offset: 3px; padding-left: 12px; border-left: 1px solid var(--grey-2); }
   .hdr-mstore__label { color: var(--text-60); flex: none; }
   .hdr-mstore__name { color: var(--blue); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hdr-mstore__label[hidden] { display: none; }
   .hdr-mstore__chev { transform: rotate(-90deg); }
 }
 
-/* Desktop: every row card offers "Make this my store" (mobile keeps it on the featured card only). */
-@media (min-width: 1024px) {
-  .scard .scard__my, .scard.is-featured .scard__my { display: block; text-align: center; } /* same place whether or not the card is selected */
-  .loc-split .scard .scard__my { flex: 1 1 100%; text-align: left; }
-}
 
 /* ===== Home page (quick copy of staging.carpetcourt.com.au) ===== */
 .hhero { position: relative; max-width: 1400px; margin: 24px auto 0; overflow: hidden; border-radius: 16px; }
@@ -792,8 +777,41 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .htrend__grid { grid-template-columns: 1fr; gap: 32px; }
 }
 
-/* Saved store: badge + Remove sit together wherever "Make this my store" was. */
-.mystore-set { display: inline-flex; align-items: center; gap: 10px; }
-.mystore-remove { font-size: 14px; color: var(--cool-grey); }
-.mystore-remove:hover { color: var(--black); }
-.ssbar__my .mystore-remove { font-size: 12px; }
+
+/* ===== My store pill (one control: Set as my store / My store ✕) ===== */
+.mypill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--grey-2); background: #fff; color: var(--black); font-weight: 500; font-size: 12px; line-height: 1; white-space: nowrap; cursor: pointer; }
+.mypill:hover { border-color: var(--blue); color: var(--blue); }
+.mypill img { width: 14px; height: 14px; }
+.mypill.is-on { border-color: transparent; background: var(--blue-tint); color: #1f5f99; padding-right: 4px; cursor: default; }
+.mypill__x { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.mypill__x:hover { background: rgba(31,95,153,.12); }
+.mypill__x img { width: 12px; height: 12px; }
+.scard__media { position: relative; flex: none; }
+.mypill--media { display: none; }
+.scard__name-row .mypill { margin-left: 4px; }
+.ssbar__my { line-height: 0; margin-top: 2px; }
+@media (max-width: 1023px) {
+  .mypill--row { display: none; }
+  .scard.is-featured .mypill--media { display: inline-flex; position: absolute; left: 8px; top: 8px; }
+}
+/* Header: saved store opens a small menu */
+.hdr-mine { position: relative; }
+.hdr-store--mine { background: none; border: 0; font-family: inherit; cursor: pointer; }
+.hdr-store--mine span { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.hdr-store--mine[aria-expanded="true"] { background: var(--soft); }
+.hdr-store--mine[aria-expanded="true"] img:last-child { transform: rotate(180deg); }
+.hdr-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; min-width: 240px; background: #fff; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,.16); padding: 6px; display: flex; flex-direction: column; }
+.hdr-menu a, .hdr-menu button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 20px; color: var(--black); text-decoration: none; text-align: left; width: 100%; }
+.hdr-menu a:hover, .hdr-menu button:hover, .hdr-menu :focus-visible { background: var(--soft); }
+.hdr-menu button { color: var(--text-60); }
+.hdr-menu img { width: 20px; height: 20px; }
+@media (max-width: 1023px) {
+  .hdr-mine--m { flex: 1 1 auto; min-width: 0; position: static; }
+  .hdr-mine--m .hdr-mstore__mine { width: 100%; background: none; border: 0; font: inherit; cursor: pointer; }
+  .hdr-mine--m .hdr-mstore__mine > img:last-child { margin-left: auto; flex: none; }
+  .hdr-mine--m .hdr-mstore__mine[aria-expanded="true"] > img:last-child { transform: rotate(180deg); }
+  .hdr-mine--m .hdr-menu { left: 8px; right: 8px; top: 100%; }
+  .hdr-mstore { position: relative; }
+}
+.toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+.toast__act { color: #9fd0ff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }

@@ -40,22 +40,26 @@
   const anyStore = (id) => storeById(id) || (id === SM.id ? { ...SM, suburb: "South Melbourne VIC 3205", km: null, open: "Open till 5pm" } : null);
   if (MY.id && !anyStore(MY.id)) MY.id = null;
   const isMy = (id) => MY.id === id;
+  // One control everywhere: "Set as my store" (outline pill) becomes "My store ✕" (soft blue pill). ✕ removes it.
   const myStoreHTML = (id, cls = "") => isMy(id)
-    ? `<span class="mystore-set ${cls}"><span class="mybadge">${icon("check-white.svg", 12)}My store</span><button type="button" class="link-btn mystore-remove" data-action="clear-store" aria-label="Remove ${esc(anyStore(id).name)} as my store">Remove</button></span>`
-    : `<button type="button" class="link-btn mystore-btn ${cls}" data-action="set-store" data-id="${id}">Make this my store</button>`;
+    ? `<span class="mypill is-on ${cls}">${icon("map-pin-blue.svg", 14)}My store<button type="button" class="mypill__x" data-action="clear-store" aria-label="Remove ${esc(anyStore(id).name)} as my store">${icon("close.svg", 14)}</button></span>`
+    : `<button type="button" class="mypill ${cls}" data-action="set-store" data-id="${id}">${icon("store-locator.svg", 14)}Set as my store</button>`;
 
   // Header entry point: "Find your local store" (or the saved store's name) always opens the Find a store page. No dropdown.
+  let hdrMenu = false; // header "My store" menu open?
   function renderHeaderStore() {
     const s = MY.id && anyStore(MY.id);
     const h = location.hash.replace(/^#/, "").split("?")[0] || "/";
     const onFind = h.startsWith("/stores"), onMine = s && h.startsWith(`/store/${s.id}`);
     const cur = (on) => (on ? ' aria-current="page"' : "");
-    // No store saved: one link to Find a store. Store saved: the name opens its store page, "Find a store" opens the locator.
+    // No store saved: one link to Find a store. Store saved: the name opens a small menu (store page, find another, remove).
+    const menu = (k) => `<div class="hdr-menu" id="hdr-menu-${k}" role="menu"><a role="menuitem" href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}View store page</a><a role="menuitem" href="#/stores">${icon("magnifying-glass.svg", 20)}Find another store</a><button type="button" role="menuitem" data-action="clear-store">${icon("close.svg", 20)}Remove my store</button></div>`;
+    const btn = (k, inner, cls) => `<button type="button" class="${cls}" data-action="hdr-menu" aria-haspopup="menu" aria-expanded="${hdrMenu}" aria-controls="hdr-menu-${k}"${cur(onMine)}>${inner}</button>`;
     $("#hdr-storelinks").innerHTML = s
-      ? `<a class="hdr-store hdr-store--mine" href="#/store/${s.id}"${cur(onMine)}>${icon("store-locator.svg")}<span>${esc(s.name)}</span></a><a class="hdr-store hdr-store--find" href="#/stores"${cur(onFind)}>Find a store</a>`
+      ? `<div class="hdr-mine">${btn("d", `${icon("store-locator.svg")}<span>${esc(s.name)}</span>${icon("chevron.svg", 14)}`, "hdr-store hdr-store--mine")}${hdrMenu ? menu("d") : ""}</div>`
       : `<a class="hdr-store" href="#/stores"${cur(onFind)}>${icon("store-locator.svg")}<span>Find your local store</span></a>`;
     $("#hdr-mstore").innerHTML = s
-      ? `<a class="hdr-mstore__mine" href="#/store/${s.id}"${cur(onMine)}>${icon("store-locator.svg", 20)}<span class="hdr-mstore__label">My store</span><span class="hdr-mstore__name">${esc(s.name)}</span></a><a class="hdr-mstore__find" href="#/stores"${cur(onFind)}>Find a store</a>`
+      ? `<div class="hdr-mine hdr-mine--m">${btn("m", `${icon("store-locator.svg", 20)}<span class="hdr-mstore__label">My store</span><span class="hdr-mstore__name">${esc(s.name)}</span>${icon("chevron.svg", 14)}`, "hdr-mstore__mine")}${hdrMenu ? menu("m") : ""}</div>`
       : `<a class="hdr-mstore__mine" href="#/stores"${cur(onFind)}>${icon("store-locator.svg", 20)}<span class="hdr-mstore__name">Find your local store</span><img class="hdr-mstore__chev" src="../shared/icons/chevron.svg" alt="" width="14" height="14" /></a>`;
   }
   function setMyStore(id) {
@@ -65,7 +69,8 @@
   // "Remove" next to the My store badge: back to no saved store (header reads "Find your local store" again).
   function clearMyStore() {
     if (!MY.id) return;
-    const s = anyStore(MY.id); MY.id = null; saveMy(); refreshMyStoreUI(); toast(`${s ? s.name : "Store"} is no longer your store`);
+    const prev = MY.id, s = anyStore(prev); MY.id = null; hdrMenu = false; saveMy(); refreshMyStoreUI();
+    toast(`${s ? s.name : "Store"} is no longer your store`, { label: "Undo", run: () => setMyStore(prev) });
   }
   function refreshMyStoreUI() {
     renderHeaderStore();
@@ -79,7 +84,7 @@
      #/stores           Find a store (list)         #/stores/map   map view (desktop only)
      #/stores?q=2315    Find a store with a search  #/store/<id>   Store page */
   function route() {
-    closeOverlays();
+    closeOverlays(); hdrMenu = false;
     $$(".ftr__col").forEach((d) => (d.open = !isMobile())); // footer link groups fold away on mobile
     let [h, qs = ""] = (location.hash.replace(/^#/, "") || "/").split("?");
     if (h.startsWith("/map")) { history.replaceState(null, "", "#/stores/map"); h = "/stores/map"; } // old links
@@ -285,9 +290,9 @@
     const sel = s.id === L.selectedId && (isMobile() || L.view === "map"); // the desktop list has no selected card: a click opens the store page
     const featured = sel || (!L.selectedId && i === 0);
     return `<article class="scard ${sel ? "is-selected" : ""} ${featured ? "is-featured" : ""}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
-      <img class="scard__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />
+      <div class="scard__media"><img class="scard__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />${myStoreHTML(s.id, "mypill--media")}</div>
       <div class="scard__details">
-        <div class="scard__name-row"><h2 class="scard__name">${esc(s.name)}</h2><span class="scard__km">${s.km.toFixed(1)} km</span></div>
+        <div class="scard__name-row"><h2 class="scard__name">${esc(s.name)}</h2><span class="scard__km">${s.km.toFixed(1)} km</span>${myStoreHTML(s.id, "mypill--row")}</div>
         <div class="meta-row"><span class="scard__addr">${esc(s.address)}</span>
           ${s.status === "soon" ? "" : `<span class="meta-item"><span aria-hidden="true">·</span><span class="rating"><span class="stars" aria-hidden="true">${icon("star.svg", 12).repeat(5)}</span><span class="rating__score">${s.rating}</span><span class="rating__count">(${s.reviews})</span></span></span>`}
           <span class="meta-item"><span aria-hidden="true">·</span>${statusHTML(s)}</span></div>
@@ -304,7 +309,6 @@
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button>
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
         ${dir}
-        <p class="scard__my">${myStoreHTML(s.id)}</p>
       </div>`;
     if (!s.status) return `<div class="scard__booking">
         <p class="scard__next-label">Free measure</p>
@@ -312,10 +316,9 @@
         <a class="btn btn--primary btn--block" href="#/store/${s.id}">View store page</a>
         <a class="btn btn--secondary btn--block btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone.svg", 20)}Call store</a>
         ${dir}
-        <p class="scard__my">${myStoreHTML(s.id)}</p>
       </div>`;
     if (isMobile() && !featured) return `<div class="scard__booking scard__booking--dir">${dir}</div>`;
-    return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}<p class="scard__my">${myStoreHTML(s.id)}</p></div>`;
+    return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}</div>`;
   }
 
   function renderResults() {
@@ -567,7 +570,7 @@
   }
 
   function heroMyStoreHTML(st) {
-    return `${isMy(st.id) ? myStoreHTML(st.id) : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${st.id}">Make this my store</button>`}<a class="link-btn" href="#/stores">All stores</a>`;
+    return `${myStoreHTML(st.id)}<a class="link-btn" href="#/stores">All stores</a>`;
   }
   function renderDetails(id) {
     const st = detailStore(id);
@@ -800,7 +803,12 @@
     } else if (!on && pl) { clearInterval(p._timer); pl.remove(); $(".vfeature__play", p).focus(); }
   }
 
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("is-on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("is-on"), 2600); }
+  function toast(msg, action) {
+    const t = $("#toast"); t._act = action ? action.run : null;
+    t.innerHTML = esc(msg) + (action ? ` <button type="button" class="toast__act" data-action="toast-act">${esc(action.label)}</button>` : "");
+    t.classList.toggle("has-action", !!action); t.classList.add("is-on");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("is-on", "has-action"), action ? 6000 : 2600);
+  }
   function scrollToId(id) {
     const el = document.getElementById(id); if (!el) return;
     if (id === "book" && !isMobile()) { // the booking panel sits in the sticky column: scroll to the top of the columns
@@ -818,6 +826,7 @@
     if (openDrop && !e.target.closest(".chip-wrap")) closeDropdown();
     if (!e.target.closest("#searchbox") && !$("#suggest")?.hidden) renderSuggest(false);
     if (overlayKind === "hours" && !isMobile() && !e.target.closest(".popover") && !(a && a.dataset.action === "hours")) closeOverlays({ restore: false });
+    if (hdrMenu && !e.target.closest(".hdr-mine")) { hdrMenu = false; renderHeaderStore(); }
     if (!a) return;
     const act = a.dataset.action;
     switch (act) {
@@ -838,7 +847,7 @@
       case "retry": fetchStores(); break;
       case "show-more": L.showAll = true; renderResults(); saveL(); break;
       case "select-store": {
-        if (e.target.closest("a,button")) break;
+        if (e.target.closest("a,button,.mypill")) break;
         if (!isMobile() && L.view !== "map") { location.hash = `#/store/${a.dataset.id}`; break; } // desktop list: the whole card opens the store page
         L.selectedId = a.dataset.id; renderResults(); renderMap(); saveL(); break;
       }
@@ -854,6 +863,8 @@
       case "search-area": mapState.areaLoading = true; mapState.moved = false; renderMap(); setTimeout(() => { mapState.areaLoading = false; L.region = "all"; L.searchedLabel = "this area"; fetchStores(300); }, 900); break;
       case "set-store": e.preventDefault(); setMyStore(a.dataset.id); break;
       case "clear-store": e.preventDefault(); clearMyStore(); break;
+      case "hdr-menu": hdrMenu = !hdrMenu; renderHeaderStore(); if (hdrMenu) $(`#hdr-menu-${isMobile() ? "m" : "d"} [role=menuitem]`)?.focus(); break;
+      case "toast-act": { const t = $("#toast"), run = t._act; t._act = null; t.classList.remove("is-on", "has-action"); if (run) run(); break; }
       case "hhero": goSlide(slide + Number(a.dataset.dir)); break;
       case "hhero-go": goSlide(Number(a.dataset.i)); break;
       case "open-chat": e.preventDefault(); openChat(a.dataset.context, a); break;
@@ -926,6 +937,7 @@
       else if (e.key === "Tab") renderSuggest(false);
       return;
     }
+    if (e.key === "Escape" && hdrMenu) { hdrMenu = false; renderHeaderStore(); $(isMobile() ? ".hdr-mstore__mine" : ".hdr-store--mine")?.focus(); return; }
     if (e.key === "Escape") {
       if (overlayKind) { const v = $(".vmodal__close", overlayRoot); if (v) v.click(); else closeOverlays(); }
       else if (openDrop) closeDropdown();
