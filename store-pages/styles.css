@@ -791,3 +791,9 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .htrend__head h2 { font-size: 22px; }
   .htrend__grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* Saved store: badge + Remove sit together wherever "Make this my store" was. */
+.mystore-set { display: inline-flex; align-items: center; gap: 10px; }
+.mystore-remove { font-size: 14px; color: var(--cool-grey); }
+.mystore-remove:hover { color: var(--black); }
+.ssbar__my .mystore-remove { font-size: 12px; }

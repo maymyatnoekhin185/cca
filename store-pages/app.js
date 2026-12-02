@@ -41,7 +41,7 @@
   if (MY.id && !anyStore(MY.id)) MY.id = null;
   const isMy = (id) => MY.id === id;
   const myStoreHTML = (id, cls = "") => isMy(id)
-    ? `<span class="mybadge ${cls}">${icon("check-white.svg", 12)}My store</span>`
+    ? `<span class="mystore-set ${cls}"><span class="mybadge">${icon("check-white.svg", 12)}My store</span><button type="button" class="link-btn mystore-remove" data-action="clear-store" aria-label="Remove ${esc(anyStore(id).name)} as my store">Remove</button></span>`
     : `<button type="button" class="link-btn mystore-btn ${cls}" data-action="set-store" data-id="${id}">Make this my store</button>`;
 
   // Header entry point: "Find your local store" (or the saved store's name) always opens the Find a store page. No dropdown.
@@ -61,6 +61,11 @@
   function setMyStore(id) {
     const s = anyStore(id); if (!s || MY.id === id) return;
     MY.id = id; saveMy(); refreshMyStoreUI(); toast(`My store is now ${s.name}`);
+  }
+  // "Remove" next to the My store badge: back to no saved store (header reads "Find your local store" again).
+  function clearMyStore() {
+    if (!MY.id) return;
+    const s = anyStore(MY.id); MY.id = null; saveMy(); refreshMyStoreUI(); toast(`${s ? s.name : "Store"} is no longer your store`);
   }
   function refreshMyStoreUI() {
     renderHeaderStore();
@@ -562,7 +567,7 @@
   }
 
   function heroMyStoreHTML(st) {
-    return `${isMy(st.id) ? `${myStoreHTML(st.id)}<a class="link-btn" href="#/stores">Change store</a>` : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${st.id}">Make this my store</button>`}<a class="link-btn" href="#/stores">All stores</a>`;
+    return `${isMy(st.id) ? myStoreHTML(st.id) : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${st.id}">Make this my store</button>`}<a class="link-btn" href="#/stores">All stores</a>`;
   }
   function renderDetails(id) {
     const st = detailStore(id);
@@ -848,6 +853,7 @@
       case "zoom": mapState.z = Math.max(1, Math.min(1.6, mapState.z + Number(a.dataset.z) * 0.2)); renderMap(); break;
       case "search-area": mapState.areaLoading = true; mapState.moved = false; renderMap(); setTimeout(() => { mapState.areaLoading = false; L.region = "all"; L.searchedLabel = "this area"; fetchStores(300); }, 900); break;
       case "set-store": e.preventDefault(); setMyStore(a.dataset.id); break;
+      case "clear-store": e.preventDefault(); clearMyStore(); break;
       case "hhero": goSlide(slide + Number(a.dataset.dir)); break;
       case "hhero-go": goSlide(Number(a.dataset.i)); break;
       case "open-chat": e.preventDefault(); openChat(a.dataset.context, a); break;

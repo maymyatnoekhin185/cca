@@ -438,8 +438,10 @@ Decided 3 Dec 2026: the prototype starts on a home page like staging.carpetcourt
 |---|---|
 | First visit (no store saved) | Header (desktop, next to Room Visualiser) and the mobile strip under the header read "Find your local store". |
 | Click "Find your local store" | Opens the Find a store page. On that page the header link turns blue. |
-| Other ways in | Home page "200 stores" text has a "Find your local store" link. Footer "Store Locator". Store page breadcrumb "Find a store", "All stores" and "Change store". |
+| Other ways in | Home page "200 stores" text has a "Find your local store" link. Footer "Store Locator". Store page breadcrumb "Find a store" and "All stores". |
 | Make this my store | On every desktop locator card, the open mobile card, the map bar and the store page. It then reads "✓ My store", and the header shows that store's name. Browsing, selecting a card or tapping a pin never changes it. |
+| Saving a store is optional | Nobody has to pick one. Without a saved store the header always reads "Find your local store". |
+| Remove a saved store | Next to every "✓ My store" badge (card, map bar, store page) there is a "Remove" link. It clears the saved store, the header goes back to "Find your local store", the card shows "Make this my store" again, and a toast confirms. |
 | Store saved | Header shows two links: the store name (opens that store's page) and "Find a store" (opens the Find a store page). Mobile strip: "My store <name>" on the left, "Find a store" on the right. |
 | Desktop store cards | Hover: blue border. Click anywhere on the card (list view): opens the store page. Map view: click selects the store on the map (blue border stays). "Make this my store" stays in the same place on every card. |
 | Logo | Back to the home page. |
