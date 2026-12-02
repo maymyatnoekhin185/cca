@@ -426,29 +426,26 @@ The user prefers the wireframe's softer look to the hi-fi one, and wants time ch
 | Store Details content + booking | yes | after library publish | component screenshots |
 
 ## Entry points: how people reach a store page
-Three surfaces, three jobs. "My store" is one saved choice shared by all of them.
-| Surface | Job |
-|---|---|
-| Header store selector | Quick, saved "My store" that follows the person around the site. Change it fast, without leaving the page. |
-| Store Locator (`#/`, `#/map`) | Discover and compare stores: map, filters, full list. |
-| Store Details (`#/store/<id>`) | Everything about one store. |
+Decided 3 Dec 2026: the prototype starts on a home page like staging.carpetcourt.com.au. The header's "Find your local store" opens the Find a store page directly. The staging dropdown is not used.
+
+| Page | Address | Job |
+|---|---|---|
+| Home | `#/` | Quick copy of the staging home page, so the client can see where the entry point sits. |
+| Find a store | `#/stores`, `#/stores/map` (desktop only) | Discover and compare stores: search, filters, list and map. |
+| Store page | `#/store/<id>` | Everything about one store. |
 
 | Scenario | Behaviour |
 |---|---|
-| No store chosen yet | Header reads "Find a store". The dropdown has the suburb/postcode field, "Use my current location" and "Browse all stores on map". |
-| Store chosen | Header reads the store name. The dropdown shows its name (links to the store page), today's hours, "View store details", Clear, and the same search, location and browse options below. |
-| Type in the header search | From 3 characters (or 2 digits) up to 3 matching stores appear with a Select button. More than 3: "See all N stores" opens the locator with the search filled in. Enter does the same. Typed text is kept if the dropdown closes. |
-| Nothing matches | "No stores near …" with "Search in the store locator". |
-| Use my current location (header) | Shows "Locating…", then the 3 nearest stores with Select. If blocked: "Location is off. Allow it in your browser, or type a suburb or postcode." |
-| Select a store (header) | Dropdown closes, header updates, a toast confirms. The old store moves to "Previous store", which is the one-tap undo. |
-| Previous store | Only shown when it differs from the current store. |
-| Clear | Removes My store. Header goes back to "Find a store". The store page and locator stay as they are. |
-| Locator card / map bar | Tapping the card or "View store page" opens the details. A separate "Make this my store" sets it; it then reads "✓ My store". Browsing, selecting a card or tapping a pin never changes My store. |
-| Details page | Shows "✓ My store" with Change store, or "Make this my store". "All stores" goes back to the locator. |
-| Locator opened from the header | Search is filled in and results load. Opened from "Use my location": the location search runs. |
-| Mobile | A "My store" strip sits under the header bar and opens the same picker as a bottom sheet. |
-| Dropdown behaviour | Closes on Esc, outside click, focus leaving, or opening a page. Focus returns to the header button. Changing between mobile and desktop width closes it. |
+| First visit (no store saved) | Header (desktop, next to Room Visualiser) and the mobile strip under the header read "Find your local store". |
+| Click "Find your local store" | Opens the Find a store page. On that page the header link turns blue. |
+| Other ways in | Home page "200 stores" text has a "Find your local store" link. Footer "Store Locator". Store page breadcrumb "Find a store", "All stores" and "Change store". |
+| Make this my store | On every desktop locator card, the open mobile card, the map bar and the store page. It then reads "✓ My store", and the header shows that store's name. Browsing, selecting a card or tapping a pin never changes it. |
+| Store saved, click the header | The header shows the store name, and it still opens the Find a store page, where the store's card shows "✓ My store". |
+| Logo | Back to the home page. |
+| Old links | `#/map` opens `#/stores/map`. |
 | Come back later | My store is saved on the device (and would be saved to the account when signed in). |
+
+Open question: should the header, once a store is saved, open that store's page instead of Find a store? For now it opens Find a store every time.
 
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.

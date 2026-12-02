@@ -32,100 +32,28 @@
   const DS = { month: 8, year: 2026, day: 8, time: null, playing: false };
 
   /* ================= My store (shared by header, locator and details) ================= */
-  const readMy = () => { try { const v = localStorage.getItem("cc-mystore"); return v === null ? "south-melbourne" : JSON.parse(v); } catch { return "south-melbourne"; } };
-  const MY = { id: readMy(), prev: (() => { try { return JSON.parse(localStorage.getItem("cc-prevstore")); } catch { return null; } })() };
-  const saveMy = () => { try { localStorage.setItem("cc-mystore", JSON.stringify(MY.id)); localStorage.setItem("cc-prevstore", JSON.stringify(MY.prev)); } catch {} };
+  // Fresh visitors have no store. "Make this my store" (locator card, map bar, store page) is the only way to set it.
+  const readMy = () => { try { return JSON.parse(localStorage.getItem("cc-mystore")); } catch { return null; } };
+  const MY = { id: readMy() };
+  const saveMy = () => { try { localStorage.setItem("cc-mystore", JSON.stringify(MY.id)); } catch {} };
   const SM = D.DETAIL_ONLY;
   const anyStore = (id) => storeById(id) || (id === SM.id ? { ...SM, suburb: "South Melbourne VIC 3205", km: null, open: "Open till 5pm" } : null);
   if (MY.id && !anyStore(MY.id)) MY.id = null;
-  if (MY.prev && !anyStore(MY.prev)) MY.prev = null;
-  const ALL_STORES = () => [...D.STORES, anyStore(SM.id)];
   const isMy = (id) => MY.id === id;
   const myStoreHTML = (id, cls = "") => isMy(id)
     ? `<span class="mybadge ${cls}">${icon("check-white.svg", 12)}My store</span>`
     : `<button type="button" class="link-btn mystore-btn ${cls}" data-action="set-store" data-id="${id}">Make this my store</button>`;
 
-  // Header picker: a dropdown on desktop, a bottom sheet on mobile. Typed text and results are kept while it is closed.
-  const SP = { q: "", mode: "idle" }; // mode: idle | query | locating | located | blocked
-  let picker = null; // null | "desktop" | "sheet"
+  // Header entry point: "Find your local store" (or the saved store's name) always opens the Find a store page. No dropdown.
   function renderHeaderStore() {
     const s = MY.id && anyStore(MY.id);
-    const name = s ? s.name : "Find a store";
-    $("#hdr-store-name").textContent = name;
-    $("#hdr-mstore-name").textContent = name;
+    $("#hdr-store-name").textContent = s ? s.name : "Find your local store";
+    $("#hdr-mstore-name").textContent = s ? s.name : "Find your local store";
     $(".hdr-mstore__label").hidden = !s;
-  }
-  function storeMeta(s) { return [s.suburb || s.address, s.km != null ? `${s.km.toFixed(1)} km` : null].filter(Boolean).join(" · "); }
-  function pickerList() {
-    const t = SP.q.trim().toLowerCase();
-    if (SP.mode === "located") return { title: "Nearest to you", list: [...D.STORES].sort((a, b) => a.km - b.km), all: "#/?loc=1" };
-    if (SP.mode !== "query") return null;
-    let list = ALL_STORES().filter((s) => `${s.name} ${s.suburb || ""} ${s.address || ""}`.toLowerCase().includes(t));
-    if (!list.length && resolveQuery(SP.q).region === "all") list = [...D.STORES].sort((a, b) => a.km - b.km);
-    return { title: "", list, all: `#/?q=${encodeURIComponent(SP.q.trim())}` };
-  }
-  function pickerBodyHTML() {
-    if (SP.mode === "locating") return `<p class="sp__status" role="status"><img class="spin" src="../shared/icons/spinner.svg" alt="" width="20" height="20" />Finding your location…</p>`;
-    if (SP.mode === "blocked") return `<p class="sp__status sp__status--warn" role="status">${infoIco()}<span>Location is off. Allow it in your browser, or type a suburb or postcode.</span></p>`;
-    const r = pickerList();
-    if (r) {
-      if (!r.list.length) return `<div class="sp__empty" role="status"><p>No stores near “${esc(SP.q.trim())}”.</p><p class="sp__hint">Check the spelling, or search by postcode.</p><a class="btn btn--secondary btn--sm" href="${r.all}">Search in the store locator</a></div>`;
-      const top = r.list.slice(0, 3);
-      return `${r.title ? `<p class="sp__label">${r.title}</p>` : ""}<ul class="sp__list">${top.map((s) => `<li class="sp__res"><div class="sp__res-t"><p class="sp__res-name">${esc(s.name)}</p><p class="sp__res-meta">${esc(storeMeta(s))}</p></div>${isMy(s.id) ? `<span class="mybadge">${icon("check-white.svg", 12)}My store</span>` : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${s.id}" aria-label="Select ${esc(s.name)}">Select</button>`}</li>`).join("")}</ul>${r.list.length > 3 ? `<a class="sp__more" href="${r.all}">See all ${r.list.length} stores</a>` : ""}`;
-    }
-    const prev = MY.prev && MY.prev !== MY.id ? anyStore(MY.prev) : null;
-    return `${prev ? `<p class="sp__label">Previous store</p><button type="button" class="sp__prev" data-action="set-store" data-id="${prev.id}">${esc(prev.name)}</button>` : ""}`;
-  }
-  function pickerHTML(inSheet) {
-    const s = MY.id && anyStore(MY.id);
-    const x = `<button type="button" class="sp__x" data-action="close-picker" aria-label="Close store picker">${icon("close.svg", 20)}</button>`;
-    const head = s
-      ? `<div class="sp__cur"><div class="sp__row"><span class="sp__pin">${icon("map-pin-blue.svg", 24)}</span><a class="sp__name" href="#/store/${s.id}">${esc(s.name)}</a><button type="button" class="sp__clear" data-action="clear-mystore">Clear</button>${x}</div>
-          <div class="sp__row sp__row--sub"><span class="sp__today"><b>Today:</b> 9:00 am - 5:00 pm</span><a class="sp__details" href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}View store details</a></div></div>`
-      : `<div class="sp__row"><p class="h4 sp__title" id="sp-title">Find your store</p>${x}</div>`;
-    return `<div class="sp ${inSheet ? "sp--sheet" : ""}">${head}
-      <form class="sp__form" id="sp-form" role="search" autocomplete="off" novalidate>
-        <label class="sr-only" for="hdr-q">Suburb or postcode</label>
-        <div class="sp__field">${icon("magnifying-glass.svg", 20)}<input id="hdr-q" type="text" enterkeyhint="search" placeholder="Enter your suburb or postcode" value="${esc(SP.mode === "query" ? SP.q : "")}" /></div>
-      </form>
-      <div id="sp-body" aria-live="polite">${pickerBodyHTML()}</div>
-      <button type="button" class="sp__loc" data-action="hdr-locate">${icon("navigation-arrow.svg")}Use My Current Location</button>
-      <a class="sp__all" href="#/map">Browse all stores on map ${icon("right-arrow24-outline.svg", 20)}</a></div>`;
-  }
-  function renderPickerBody() { const b = $("#sp-body"); if (b) b.innerHTML = pickerBodyHTML(); }
-  function openPicker(focusInput = true) {
-    if (picker) closePicker(false);
-    if (isMobile()) {
-      picker = "sheet";
-      openSheet(`<div class="sheet__handle"><span></span></div><div class="sheet__head"><h2 class="h3" id="sheet-title">${MY.id ? "Your store" : "Find a store"}</h2><button type="button" class="popover__close" data-action="close-picker" aria-label="Close store picker">${icon("close.svg", 24)}</button></div><div class="sheet__body" id="sheet-body">${pickerHTML(true)}</div>`, "sheet-title");
-      $(".sheet .sp__x")?.remove();
-      lastFocus = $("#hdr-mstore-btn");
-    } else {
-      picker = "desktop";
-      const p = $("#storepick"); p.innerHTML = pickerHTML(false); p.hidden = false;
-      $("#hdr-store-btn").setAttribute("aria-expanded", "true");
-    }
-    if (focusInput) setTimeout(() => $("#hdr-q")?.focus(), 40);
-  }
-  function closePicker(restoreFocus = true) {
-    if (!picker) return;
-    const kind = picker; picker = null;
-    $("#hdr-store-btn").setAttribute("aria-expanded", "false");
-    const p = $("#storepick"); p.hidden = true; p.innerHTML = "";
-    if (kind === "sheet") closeOverlays({ restore: false });
-    if (restoreFocus) ($("#hdr-mstore-btn").offsetParent ? $("#hdr-mstore-btn") : $("#hdr-store-btn")).focus({ preventScroll: true });
   }
   function setMyStore(id) {
     const s = anyStore(id); if (!s || MY.id === id) return;
-    if (MY.id) MY.prev = MY.id;
-    MY.id = id; saveMy(); SP.q = ""; SP.mode = "idle";
-    closePicker(); refreshMyStoreUI(); toast(`My store is now ${s.name}`);
-  }
-  function clearMyStore() {
-    if (!MY.id) return;
-    MY.prev = MY.id; MY.id = null; saveMy(); SP.q = ""; SP.mode = "idle";
-    if (picker) { const b = $(picker === "sheet" ? "#sheet-body" : "#storepick"); const keep = picker; b.innerHTML = pickerHTML(keep === "sheet"); if (keep === "sheet") $(".sheet .sp__x")?.remove(); $("#hdr-q")?.focus(); }
-    refreshMyStoreUI(); toast("My store cleared");
+    MY.id = id; saveMy(); refreshMyStoreUI(); toast(`My store is now ${s.name}`);
   }
   function refreshMyStoreUI() {
     renderHeaderStore();
@@ -133,33 +61,79 @@
     const bar = $(".ssbar"); if (bar) { const s = storeById(L.selectedId); if (s) bar.outerHTML = ssbarHTML(s); }
     const hm = $("#hero-mystore"); if (hm) hm.innerHTML = heroMyStoreHTML(detailStore(DS.storeId));
   }
-  function pickerLocate() {
-    SP.mode = "locating"; SP.q = ""; const i = $("#hdr-q"); if (i) i.value = ""; renderPickerBody();
-    const done = (ok) => { if (!picker) { SP.mode = ok ? "located" : "blocked"; return; } SP.mode = ok ? "located" : "blocked"; renderPickerBody(); };
-    if (!navigator.geolocation) return setTimeout(() => done(false), 600);
-    navigator.geolocation.getCurrentPosition(() => done(true), () => done(false), { timeout: 8000, maximumAge: 600000 });
-  }
 
-  /* ================= Router ================= */
+  /* ================= Router =================
+     #/                 Home page (like staging.carpetcourt.com.au)
+     #/stores           Find a store (list)         #/stores/map   map view (desktop only)
+     #/stores?q=2315    Find a store with a search  #/store/<id>   Store page */
   function route() {
-    closeOverlays(); closePicker(false);
+    closeOverlays();
     $$(".ftr__col").forEach((d) => (d.open = !isMobile())); // footer link groups fold away on mobile
-    const [h, qs = ""] = (location.hash.replace(/^#/, "") || "/").split("?");
+    let [h, qs = ""] = (location.hash.replace(/^#/, "") || "/").split("?");
+    if (h.startsWith("/map")) { history.replaceState(null, "", "#/stores/map"); h = "/stores/map"; } // old links
     const params = new URLSearchParams(qs);
     const m = h.match(/^\/store\/([\w-]+)/);
     document.body.classList.remove("has-mcta");
+    $$(".hdr-store, .hdr-mstore").forEach((a) => a.toggleAttribute("aria-current", h.startsWith("/stores")));
     if (m) renderDetails(m[1]);
-    else {
-      if (h.startsWith("/map") && isMobile()) history.replaceState(null, "", "#/"); // no map view on mobile (client feedback 27 Nov)
-      L.view = h.startsWith("/map") && !isMobile() ? "map" : "list"; saveL(); renderLocator();
+    else if (h.startsWith("/stores")) {
+      const map = h.startsWith("/stores/map");
+      if (map && isMobile()) history.replaceState(null, "", "#/stores"); // no map view on mobile (client feedback 27 Nov)
+      L.view = map && !isMobile() ? "map" : "list"; saveL(); renderLocator();
       if (params.get("q")) { const q = params.get("q"); $("#loc-q").value = q; $(".searchbox__clear").hidden = false; runSearch(q); }
       else if (params.get("loc")) useLocation();
-    }
+    } else renderHome();
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
     if (m && /#book$/.test(h)) setTimeout(() => scrollToId("book"), 60); // "More times" deep link
   }
   window.addEventListener("hashchange", route);
+
+  /* ================= Home page (quick copy of the staging home page, to show where "Find your local store" lives) ================= */
+  const SLIDES = [
+    { img: "hero-1-consult", alt: "Book a free measure and quote", href: "#", chat: true },
+    { img: "hero-2-rugs", alt: "Free delivery on rugs online", href: "#" },
+    { img: "hero-3-catalogue", alt: "Summer catalogue", href: "#" },
+    { img: "hero-4-windows", alt: "Curtains and blinds", href: "#" },
+  ];
+  const TRENDS = [
+    ["trend-1", "Flooring & windows forecast", "It's that time of year when the clever interiors forecasters treat us to their predictions about what we will be craving next for our living spaces."],
+    ["trend-2", "Flooring details to consider", "Choosing flooring is about more than colour and durability. Discover how finish, plank width, grain and laying direction shape your space."],
+    ["trend-3", "Shift to natural materials", "The desire now is to make a home feel real, comfortable and natural to touch: a feeling of ease in response to the world outside."],
+  ];
+  let slide = 0;
+  function renderHome() {
+    document.title = "Shop Carpets, Rugs, Flooring, Curtains + Blinds For Your Home | Carpet Court";
+    const H = "assets/img/home/";
+    app.innerHTML = `
+      <section class="hhero" aria-roledescription="carousel" aria-label="Offers">
+        <div class="hhero__track" id="hhero-track" style="transform:translateX(-${slide * 100}%)">${SLIDES.map((sl, i) => `<a class="hhero__slide" href="${sl.href}" ${sl.chat ? 'data-action="open-chat" data-context="consultation"' : ""} aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}: ${esc(sl.alt)}" ${i === slide ? "" : 'aria-hidden="true" tabindex="-1"'}><picture><source media="(max-width: 767px)" srcset="${H}${sl.img}-m.webp" /><img src="${H}${sl.img}.webp" alt="${esc(sl.alt)}" ${i ? 'loading="lazy"' : ""} /></picture></a>`).join("")}</div>
+        <button type="button" class="hhero__arrow hhero__arrow--prev" data-action="hhero" data-dir="-1" aria-label="Previous slide">${icon("chevron.svg", 18)}</button>
+        <button type="button" class="hhero__arrow hhero__arrow--next" data-action="hhero" data-dir="1" aria-label="Next slide">${icon("chevron.svg", 18)}</button>
+        <div class="hhero__dots">${SLIDES.map((_, i) => `<button type="button" class="hhero__dot ${i === slide ? "is-on" : ""}" data-action="hhero-go" data-i="${i}" aria-label="Go to slide ${i + 1}" ${i === slide ? 'aria-current="true"' : ""}></button>`).join("")}</div>
+      </section>
+      <section class="hintro wrap">
+        <img class="hintro__img" src="${H}dream-it.webp" alt="Dream it. Style it. Live it." />
+        <div class="hintro__text">
+          <p>Carpet Court has a growing network of over 200 stores across every state and territory. Each location is proudly Australian, as well as locally owned and operated.</p>
+          <p>In many cases, the people who own the store are the same people who work in the store. This means that our people work hard to give you exactly what you want at the best possible price.</p>
+          <a class="hintro__link" href="#/stores">${icon("store-locator.svg", 20)}Find your local store</a>
+        </div>
+      </section>
+      <section class="hcats wrap" aria-label="Shop by category">${[["cat-carpet", "Carpet"], ["cat-flooring", "Flooring"], ["cat-curtains", "Curtains &amp; Blinds"], ["cat-rugs", "Rugs"]].map(([img, l]) => `<a class="hcat" href="#"><img src="${H}${img}.webp" alt="" loading="lazy" /><span>${l}</span></a>`).join("")}</section>
+      <section class="htrend wrap" aria-labelledby="htrend-title">
+        <div class="htrend__head"><h2 id="htrend-title">Trending styles</h2><p>Get inspiration from the latest interior design gurus. They will help you discover future trends, product inspiration, design concepts and more.</p></div>
+        <div class="htrend__grid">${TRENDS.map(([img, t, d]) => `<article class="htcard"><img src="${H}${img}.webp" alt="" loading="lazy" /><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="btn btn--secondary btn--sm" href="#">Read article</a></article>`).join("")}</div>
+        <a class="htrend__more" href="#">Find more inspiration</a>
+      </section>`;
+  }
+  function goSlide(i) {
+    slide = (i + SLIDES.length) % SLIDES.length;
+    const t = $("#hhero-track"); if (!t) return;
+    t.style.transform = `translateX(-${slide * 100}%)`;
+    $$(".hhero__slide", t).forEach((a, k) => { a.toggleAttribute("aria-hidden", k !== slide); a.tabIndex = k === slide ? 0 : -1; });
+    $$(".hhero__dot").forEach((d, k) => { d.classList.toggle("is-on", k === slide); d.toggleAttribute("aria-current", k === slide); });
+  }
 
   /* ================= Store Locator ================= */
   function resultsList() {
@@ -581,7 +555,7 @@
   }
 
   function heroMyStoreHTML(st) {
-    return `${isMy(st.id) ? `${myStoreHTML(st.id)}<button type="button" class="link-btn" data-action="open-picker">Change store</button>` : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${st.id}">Make this my store</button>`}<a class="link-btn" href="#/">All stores</a>`;
+    return `${isMy(st.id) ? `${myStoreHTML(st.id)}<a class="link-btn" href="#/stores">Change store</a>` : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${st.id}">Make this my store</button>`}<a class="link-btn" href="#/stores">All stores</a>`;
   }
   function renderDetails(id) {
     const st = detailStore(id);
@@ -592,7 +566,7 @@
       <section class="hero">
         <img class="hero__bg" src="assets/img/d-hero-sections.png" alt="" />
         <div class="hero__inner wrap">
-          <p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/">Store locator</a></p>
+          <p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/stores">Find a store</a></p>
           <div class="hero__main">
             <div>
               <p class="hero__badge">Locally owned since 2001</p>
@@ -798,7 +772,6 @@
   function closeOverlays(opts = {}) {
     if (!overlayRoot.innerHTML) return;
     overlayRoot.innerHTML = ""; document.body.style.overflow = ""; sheetHooks = null; overlayKind = null;
-    if (picker === "sheet") picker = null;
     if (opts.restore !== false && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
 
@@ -832,13 +805,12 @@
     // Close popups when clicking elsewhere
     if (openDrop && !e.target.closest(".chip-wrap")) closeDropdown();
     if (!e.target.closest("#searchbox") && !$("#suggest")?.hidden) renderSuggest(false);
-    if (picker === "desktop" && !e.target.closest("#hdr-storewrap") && !e.target.closest('[data-action="open-picker"]')) closePicker(false);
     if (overlayKind === "hours" && !isMobile() && !e.target.closest(".popover") && !(a && a.dataset.action === "hours")) closeOverlays({ restore: false });
     if (!a) return;
     const act = a.dataset.action;
     switch (act) {
       case "close-promo": $("#promo").hidden = true; try { sessionStorage.setItem("cc-promo-closed", "1"); } catch {} break;
-      case "toggle-view": e.preventDefault(); location.hash = L.view === "map" ? "#/" : "#/map"; break;
+      case "toggle-view": e.preventDefault(); location.hash = L.view === "map" ? "#/stores" : "#/stores/map"; break;
       case "clear-q": { leaveLocation(); const i = $("#loc-q"); i.value = ""; L.query = ""; a.hidden = true; i.focus(); suggestIdx = -1; renderSuggest(true); saveL(); break; }
       case "pick": { const v = a.dataset.value; $("#loc-q").value = v; $(".searchbox__clear").hidden = false; renderSuggest(false); runSearch(v); break; }
       case "use-location": e.preventDefault(); useLocation(); break;
@@ -867,12 +839,9 @@
       case "lmap-full": { const b = $("#mapbox"); if (document.fullscreenElement) document.exitFullscreen(); else if (b && b.requestFullscreen) b.requestFullscreen(); break; }
       case "zoom": mapState.z = Math.max(1, Math.min(1.6, mapState.z + Number(a.dataset.z) * 0.2)); renderMap(); break;
       case "search-area": mapState.areaLoading = true; mapState.moved = false; renderMap(); setTimeout(() => { mapState.areaLoading = false; L.region = "all"; L.searchedLabel = "this area"; fetchStores(300); }, 900); break;
-      case "toggle-picker": if (picker === "desktop") closePicker(); else openPicker(); break;
-      case "open-picker": { const go = () => openPicker(); if (!isMobile() && scrollY > 0) { window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(go, 250); } else go(); break; }
-      case "close-picker": closePicker(); break;
       case "set-store": e.preventDefault(); setMyStore(a.dataset.id); break;
-      case "clear-mystore": clearMyStore(); break;
-      case "hdr-locate": pickerLocate(); break;
+      case "hhero": goSlide(slide + Number(a.dataset.dir)); break;
+      case "hhero-go": goSlide(Number(a.dataset.i)); break;
       case "open-chat": e.preventDefault(); openChat(a.dataset.context, a); break;
       case "close-overlay": {
         const exitId = a.dataset.exit, stopId = a.dataset.stop;
@@ -918,13 +887,6 @@
       if (!i.value.trim()) { i.focus(); renderSuggest(true); return; }
       renderSuggest(false); runSearch(i.value);
     }
-    if (e.target.id === "sp-form") {
-      e.preventDefault();
-      const q = $("#hdr-q").value.trim();
-      if (!q) { $("#hdr-q").focus(); return; }
-      location.hash = `#/?q=${encodeURIComponent(q)}`; // Enter = the full results in the locator
-      if (location.hash === `#/?q=${encodeURIComponent(q)}`) route();
-    }
     if (e.target.matches(".ftr__signup")) {
       e.preventDefault();
       const inp = $("#ftr-email"), msg = $(".ftr__signup-msg"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
@@ -934,20 +896,13 @@
   });
 
   document.addEventListener("input", (e) => {
-    if (e.target.id === "hdr-q") {
-      const v = e.target.value, t = v.trim();
-      SP.q = v; SP.mode = t.length >= 3 || /^\d{2,}$/.test(t) ? "query" : "idle";
-      renderPickerBody(); return;
-    }
     if (e.target.id === "loc-q") { if (L.loc === "success") e.target.value = e.data || ""; leaveLocation(); L.query = e.target.value; $(".searchbox__clear").hidden = !e.target.value; suggestIdx = -1; renderSuggest(true); saveL(); }
   });
   document.addEventListener("focusin", (e) => {
-    if (picker === "desktop" && !e.target.closest("#hdr-storewrap")) closePicker(false);
     if (e.target.id === "loc-q") { if (L.loc === "success") e.target.select(); renderSuggest(true); }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && picker === "desktop") { e.preventDefault(); closePicker(); return; }
     if (e.target.id === "loc-q" && !$("#suggest").hidden) {
       const items = suggestItems();
       if (e.key === "ArrowDown" && items.length) { e.preventDefault(); suggestIdx = (suggestIdx + 1) % items.length; renderSuggest(true); }
@@ -972,7 +927,7 @@
   });
 
   // Re-render on breakpoint change so layouts swap cleanly (e.g. rotating a tablet).
-  mq.addEventListener("change", () => { closePicker(false); closeOverlays({ restore: false }); route(); });
+  mq.addEventListener("change", () => { closeOverlays({ restore: false }); route(); });
 
   /* ================= Prototype state jumper ================= */
   $("#proto-panel").addEventListener("click", (e) => {
@@ -980,9 +935,10 @@
     const k = b.dataset.proto;
     $("#proto-panel").hidden = true; $(".proto__toggle").setAttribute("aria-expanded", "false");
     const reset = () => { L.query = ""; L.searchedLabel = ""; L.region = "all"; L.status = "ready"; L.loc = "idle"; L.filters = { services: [], states: [], weekends: [] }; L.sort = "rated"; L.selectedId = "nelson-bay"; L.showAll = false; };
-    const toLocator = (view = "list") => { const h = view === "map" ? "#/map" : "#/"; if (location.hash !== h) { location.hash = h; return true; } route(); return false; };
+    const toLocator = (view = "list") => { const h = view === "map" ? "#/stores/map" : "#/stores"; if (location.hash !== h) { location.hash = h; return true; } route(); return false; };
     const after = (fn) => setTimeout(fn, 60);
     switch (k) {
+      case "home": location.hash = "#/"; break;
       case "locator": reset(); toLocator(); break;
       case "results": reset(); toLocator(); after(() => { $("#loc-q").value = "2315"; runSearch("2315"); }); break;
       case "map": reset(); L.query = "2315"; L.searchedLabel = "2315"; toLocator("map"); break;
