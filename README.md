@@ -45,27 +45,32 @@ cca/
 - There is **no shared `dev` branch** any more.
 - When a ticket branch is merged, delete it (`git branch -d <branch>` and `git push origin --delete <branch>`).
 
-### 3. One folder, switch branches (one session at a time)
-All work happens in **one folder**: `C:\Users\Htet\CCA - Store Pages\cca-store-pages`. There are no extra copies and no worktrees. Each ticket is a branch you switch to in that folder.
+### 3. One Claude session per ticket, each in its own worktree
+May often runs two sessions at once (for example store pages and microsite). If two sessions share one folder, a branch switch in one changes the files under the other. To prevent that, each session gets its own copy of the repo, called a **worktree**, on its own branch.
 
-**Starting or continuing a ticket:**
-```powershell
-git status                          # must say "nothing to commit"
-git switch store-pages/1527-locator # the ticket's branch
-git pull                            # get the latest from GitHub
+```
+cca-store-pages        → main (home base: never work here directly)
+worktree (session A)   → microsite/<ticket>-home
+worktree (session B)   → store-pages/1528-details
+                                ↓ merge when May says it's ready
+                              main → live site
 ```
 
-**Before switching to another ticket:** commit (and push) your changes first, so nothing is left behind:
-```powershell
-git add -A
-git commit -m "what changed"
-git push
-git switch main
-```
+**Starting a ticket (Claude app):**
+1. Start a new session in `cca-store-pages` with **worktree turned on**.
+2. Name the branch after the ticket, for example `microsite/1530-home`.
+3. The app creates the worktree folder and cleans it up when the session ends.
 
-**Only one Claude session works in the folder at a time.** Every session shares the same folder, so a branch switch in one session changes the files for all of them.
-- Finish, commit and push in one session before starting another.
-- If `git status` shows changes you didn't make, stop and ask May. They belong to another ticket.
+**While working:**
+- Commit and push often. Branches are shared, so every worktree and GitHub see your commits.
+- Only change your page's folder, never `shared/` or another page.
+
+**Finishing a ticket:**
+1. Commit and push the branch.
+2. When May approves, merge it into `main`. It goes live in 1–2 minutes.
+3. Delete the branch.
+
+**Keep `cca-store-pages` on `main` and clean.** If `git status` there shows changes nobody expected, stop and ask May.
 
 **Never** do any of these from a page's ticket branch:
 - rename the repo,
