@@ -780,3 +780,9 @@ button.hdr-store { background: none; border: 0; font-family: inherit; color: var
   .sp--sheet .sp__field { height: 48px; }
   .sheet__body > .sp { padding-bottom: 8px; }
 }
+
+/* Desktop: every row card offers "Make this my store" (mobile keeps it on the featured card only). */
+@media (min-width: 1024px) {
+  .scard__my { display: block; text-align: center; }
+  .loc-split .scard__my { flex: 1 1 100%; text-align: left; }
+}
