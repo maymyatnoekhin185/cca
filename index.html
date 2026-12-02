@@ -7,7 +7,7 @@
   <meta name="description" content="Clickable prototype of the Carpet Court Store Locator and Store Details pages." />
   <link rel="preload" href="assets/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
@@ -34,7 +34,10 @@
         </div>
       </div>
       <div class="hdr-aux wrap">
-        <a class="hdr-store" href="#/store/south-melbourne"><img src="assets/icons/store-locator.svg" alt="" width="24" height="24" /><span>South Melbourne Carpet Court</span><img class="hdr-store__chev" src="assets/icons/right-arrow24-outline.svg" alt="" width="24" height="24" /></a>
+        <div class="hdr-storewrap" id="hdr-storewrap">
+          <button type="button" class="hdr-store" id="hdr-store-btn" data-action="toggle-picker" aria-haspopup="dialog" aria-expanded="false" aria-controls="storepick"><img src="assets/icons/store-locator.svg" alt="" width="24" height="24" /><span id="hdr-store-name">South Melbourne Carpet Court</span><img class="hdr-store__chev" src="assets/icons/right-arrow24-outline.svg" alt="" width="24" height="24" /></button>
+          <div class="storepick" id="storepick" role="dialog" aria-label="Choose your store" hidden></div>
+        </div>
         <a class="hdr-aux__btn" href="#"><img src="assets/icons/visualiser1.svg" alt="" width="24" height="24" />Room Visualiser</a>
       </div>
       <nav class="hdr-primary wrap" aria-label="Main">
@@ -54,6 +57,7 @@
         <button type="button" class="icon-btn icon-btn--sm" aria-label="Cart"><img src="assets/icons/m-cart.svg" alt="" width="20" height="20" /></button>
       </div>
     </div>
+    <button type="button" class="hdr-mstore" id="hdr-mstore-btn" data-action="toggle-picker" aria-haspopup="dialog"><img src="assets/icons/store-locator.svg" alt="" width="20" height="20" /><span class="hdr-mstore__label">My store</span><span class="hdr-mstore__name" id="hdr-mstore-name">South Melbourne Carpet Court</span><img class="hdr-mstore__chev" src="assets/icons/chevron.svg" alt="" width="14" height="14" /></button>
   </header>
 
   <main id="app" tabindex="-1"></main>
@@ -132,7 +136,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="data.js?v=27"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

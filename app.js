@@ -31,20 +31,133 @@
 
   const DS = { month: 8, year: 2026, day: 8, time: null, playing: false };
 
+  /* ================= My store (shared by header, locator and details) ================= */
+  const readMy = () => { try { const v = localStorage.getItem("cc-mystore"); return v === null ? "south-melbourne" : JSON.parse(v); } catch { return "south-melbourne"; } };
+  const MY = { id: readMy(), prev: (() => { try { return JSON.parse(localStorage.getItem("cc-prevstore")); } catch { return null; } })() };
+  const saveMy = () => { try { localStorage.setItem("cc-mystore", JSON.stringify(MY.id)); localStorage.setItem("cc-prevstore", JSON.stringify(MY.prev)); } catch {} };
+  const SM = D.DETAIL_ONLY;
+  const anyStore = (id) => storeById(id) || (id === SM.id ? { ...SM, suburb: "South Melbourne VIC 3205", km: null, open: "Open till 5pm" } : null);
+  if (MY.id && !anyStore(MY.id)) MY.id = null;
+  if (MY.prev && !anyStore(MY.prev)) MY.prev = null;
+  const ALL_STORES = () => [...D.STORES, anyStore(SM.id)];
+  const isMy = (id) => MY.id === id;
+  const myStoreHTML = (id, cls = "") => isMy(id)
+    ? `<span class="mybadge ${cls}">${icon("check-white.svg", 12)}My store</span>`
+    : `<button type="button" class="link-btn mystore-btn ${cls}" data-action="set-store" data-id="${id}">Make this my store</button>`;
+
+  // Header picker: a dropdown on desktop, a bottom sheet on mobile. Typed text and results are kept while it is closed.
+  const SP = { q: "", mode: "idle" }; // mode: idle | query | locating | located | blocked
+  let picker = null; // null | "desktop" | "sheet"
+  function renderHeaderStore() {
+    const s = MY.id && anyStore(MY.id);
+    const name = s ? s.name : "Find a store";
+    $("#hdr-store-name").textContent = name;
+    $("#hdr-mstore-name").textContent = name;
+    $(".hdr-mstore__label").hidden = !s;
+  }
+  function storeMeta(s) { return [s.suburb || s.address, s.km != null ? `${s.km.toFixed(1)} km` : null].filter(Boolean).join(" · "); }
+  function pickerList() {
+    const t = SP.q.trim().toLowerCase();
+    if (SP.mode === "located") return { title: "Nearest to you", list: [...D.STORES].sort((a, b) => a.km - b.km), all: "#/?loc=1" };
+    if (SP.mode !== "query") return null;
+    let list = ALL_STORES().filter((s) => `${s.name} ${s.suburb || ""} ${s.address || ""}`.toLowerCase().includes(t));
+    if (!list.length && resolveQuery(SP.q).region === "all") list = [...D.STORES].sort((a, b) => a.km - b.km);
+    return { title: "", list, all: `#/?q=${encodeURIComponent(SP.q.trim())}` };
+  }
+  function pickerBodyHTML() {
+    if (SP.mode === "locating") return `<p class="sp__status" role="status"><img class="spin" src="assets/icons/spinner.svg" alt="" width="20" height="20" />Finding your location…</p>`;
+    if (SP.mode === "blocked") return `<p class="sp__status sp__status--warn" role="status">${infoIco()}<span>Location is off. Allow it in your browser, or type a suburb or postcode.</span></p>`;
+    const r = pickerList();
+    if (r) {
+      if (!r.list.length) return `<div class="sp__empty" role="status"><p>No stores near “${esc(SP.q.trim())}”.</p><p class="sp__hint">Check the spelling, or search by postcode.</p><a class="btn btn--secondary btn--sm" href="${r.all}">Search in the store locator</a></div>`;
+      const top = r.list.slice(0, 3);
+      return `${r.title ? `<p class="sp__label">${r.title}</p>` : ""}<ul class="sp__list">${top.map((s) => `<li class="sp__res"><div class="sp__res-t"><p class="sp__res-name">${esc(s.name)}</p><p class="sp__res-meta">${esc(storeMeta(s))}</p></div>${isMy(s.id) ? `<span class="mybadge">${icon("check-white.svg", 12)}My store</span>` : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${s.id}" aria-label="Select ${esc(s.name)}">Select</button>`}</li>`).join("")}</ul>${r.list.length > 3 ? `<a class="sp__more" href="${r.all}">See all ${r.list.length} stores</a>` : ""}`;
+    }
+    const prev = MY.prev && MY.prev !== MY.id ? anyStore(MY.prev) : null;
+    return `${prev ? `<p class="sp__label">Previous store</p><button type="button" class="sp__prev" data-action="set-store" data-id="${prev.id}">${esc(prev.name)}</button>` : ""}`;
+  }
+  function pickerHTML(inSheet) {
+    const s = MY.id && anyStore(MY.id);
+    const x = `<button type="button" class="sp__x" data-action="close-picker" aria-label="Close store picker">${icon("close.svg", 20)}</button>`;
+    const head = s
+      ? `<div class="sp__cur"><div class="sp__row"><span class="sp__pin">${icon("map-pin-blue.svg", 24)}</span><a class="sp__name" href="#/store/${s.id}">${esc(s.name)}</a><button type="button" class="sp__clear" data-action="clear-mystore">Clear</button>${x}</div>
+          <div class="sp__row sp__row--sub"><span class="sp__today"><b>Today:</b> 9:00 am - 5:00 pm</span><a class="sp__details" href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}View store details</a></div></div>`
+      : `<div class="sp__row"><p class="h4 sp__title" id="sp-title">Find your store</p>${x}</div>`;
+    return `<div class="sp ${inSheet ? "sp--sheet" : ""}">${head}
+      <form class="sp__form" id="sp-form" role="search" autocomplete="off" novalidate>
+        <label class="sr-only" for="hdr-q">Suburb or postcode</label>
+        <div class="sp__field">${icon("magnifying-glass.svg", 20)}<input id="hdr-q" type="text" enterkeyhint="search" placeholder="Enter your suburb or postcode" value="${esc(SP.mode === "query" ? SP.q : "")}" /></div>
+      </form>
+      <div id="sp-body" aria-live="polite">${pickerBodyHTML()}</div>
+      <button type="button" class="sp__loc" data-action="hdr-locate">${icon("navigation-arrow.svg")}Use My Current Location</button>
+      <a class="sp__all" href="#/map">Browse all stores on map ${icon("right-arrow24-outline.svg", 20)}</a></div>`;
+  }
+  function renderPickerBody() { const b = $("#sp-body"); if (b) b.innerHTML = pickerBodyHTML(); }
+  function openPicker(focusInput = true) {
+    if (picker) closePicker(false);
+    if (isMobile()) {
+      picker = "sheet";
+      openSheet(`<div class="sheet__handle"><span></span></div><div class="sheet__head"><h2 class="h3" id="sheet-title">${MY.id ? "Your store" : "Find a store"}</h2><button type="button" class="popover__close" data-action="close-picker" aria-label="Close store picker">${icon("close.svg", 24)}</button></div><div class="sheet__body" id="sheet-body">${pickerHTML(true)}</div>`, "sheet-title");
+      $(".sheet .sp__x")?.remove();
+      lastFocus = $("#hdr-mstore-btn");
+    } else {
+      picker = "desktop";
+      const p = $("#storepick"); p.innerHTML = pickerHTML(false); p.hidden = false;
+      $("#hdr-store-btn").setAttribute("aria-expanded", "true");
+    }
+    if (focusInput) setTimeout(() => $("#hdr-q")?.focus(), 40);
+  }
+  function closePicker(restoreFocus = true) {
+    if (!picker) return;
+    const kind = picker; picker = null;
+    $("#hdr-store-btn").setAttribute("aria-expanded", "false");
+    const p = $("#storepick"); p.hidden = true; p.innerHTML = "";
+    if (kind === "sheet") closeOverlays({ restore: false });
+    if (restoreFocus) ($("#hdr-mstore-btn").offsetParent ? $("#hdr-mstore-btn") : $("#hdr-store-btn")).focus({ preventScroll: true });
+  }
+  function setMyStore(id) {
+    const s = anyStore(id); if (!s || MY.id === id) return;
+    if (MY.id) MY.prev = MY.id;
+    MY.id = id; saveMy(); SP.q = ""; SP.mode = "idle";
+    closePicker(); refreshMyStoreUI(); toast(`My store is now ${s.name}`);
+  }
+  function clearMyStore() {
+    if (!MY.id) return;
+    MY.prev = MY.id; MY.id = null; saveMy(); SP.q = ""; SP.mode = "idle";
+    if (picker) { const b = $(picker === "sheet" ? "#sheet-body" : "#storepick"); const keep = picker; b.innerHTML = pickerHTML(keep === "sheet"); if (keep === "sheet") $(".sheet .sp__x")?.remove(); $("#hdr-q")?.focus(); }
+    refreshMyStoreUI(); toast("My store cleared");
+  }
+  function refreshMyStoreUI() {
+    renderHeaderStore();
+    if ($("#results")) renderResults();
+    const bar = $(".ssbar"); if (bar) { const s = storeById(L.selectedId); if (s) bar.outerHTML = ssbarHTML(s); }
+    const hm = $("#hero-mystore"); if (hm) hm.innerHTML = heroMyStoreHTML(detailStore(DS.storeId));
+  }
+  function pickerLocate() {
+    SP.mode = "locating"; SP.q = ""; const i = $("#hdr-q"); if (i) i.value = ""; renderPickerBody();
+    const done = (ok) => { if (!picker) { SP.mode = ok ? "located" : "blocked"; return; } SP.mode = ok ? "located" : "blocked"; renderPickerBody(); };
+    if (!navigator.geolocation) return setTimeout(() => done(false), 600);
+    navigator.geolocation.getCurrentPosition(() => done(true), () => done(false), { timeout: 8000, maximumAge: 600000 });
+  }
+
   /* ================= Router ================= */
   function route() {
-    closeOverlays();
+    closeOverlays(); closePicker(false);
     $$(".ftr__col").forEach((d) => (d.open = !isMobile())); // footer link groups fold away on mobile
-    const h = location.hash.replace(/^#/, "") || "/";
+    const [h, qs = ""] = (location.hash.replace(/^#/, "") || "/").split("?");
+    const params = new URLSearchParams(qs);
     const m = h.match(/^\/store\/([\w-]+)/);
     document.body.classList.remove("has-mcta");
     if (m) renderDetails(m[1]);
-    else { if (h.startsWith("/map") && isMobile()) history.replaceState(null, "", "#/"); L.view = h.startsWith("/map") && !isMobile() ? "map" : "list"; saveL(); renderLocator(); }
+    else {
+      if (h.startsWith("/map") && isMobile()) history.replaceState(null, "", "#/"); // no map view on mobile (client feedback 27 Nov)
+      L.view = h.startsWith("/map") && !isMobile() ? "map" : "list"; saveL(); renderLocator();
+      if (params.get("q")) { const q = params.get("q"); $("#loc-q").value = q; $(".searchbox__clear").hidden = false; runSearch(q); }
+      else if (params.get("loc")) useLocation();
+    }
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
     if (m && /#book$/.test(h)) setTimeout(() => scrollToId("book"), 60); // "More times" deep link
-  }
-  {
   }
   window.addEventListener("hashchange", route);
 
@@ -205,6 +318,7 @@
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button>
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
         ${dir}
+        <p class="scard__my">${myStoreHTML(s.id)}</p>
       </div>`;
     if (!s.status) return `<div class="scard__booking">
         <p class="scard__next-label">Free measure</p>
@@ -212,9 +326,10 @@
         <a class="btn btn--primary btn--block" href="#/store/${s.id}">View store page</a>
         <a class="btn btn--secondary btn--block btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone.svg", 20)}Call store</a>
         ${dir}
+        <p class="scard__my">${myStoreHTML(s.id)}</p>
       </div>`;
     if (isMobile() && !featured) return `<div class="scard__booking scard__booking--dir">${dir}</div>`;
-    return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}</div>`;
+    return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}<p class="scard__my">${myStoreHTML(s.id)}</p></div>`;
   }
 
   function renderResults() {
@@ -302,8 +417,8 @@
   }
   function ssbarHTML(s) {
     return `<div class="ssbar" role="region" aria-label="Selected store">
-      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta">${s.km.toFixed(1)} km · ${esc(s.shortAddress)}</p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}</div></div>
-      <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${s.bookable ? `<button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button>` : !s.status ? `<a class="btn btn--primary btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone-white.svg", 20)}Call store</a>` : ""}</div>
+      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta">${s.km.toFixed(1)} km · ${esc(s.shortAddress)}</p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}<p class="ssbar__my">${myStoreHTML(s.id)}</p></div></div>
+      <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${s.bookable ? `<button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button>` : !s.status ? `<a class="btn btn--primary btn--icon-left" href="${"tel:" + s.phone.replace(/s/g, "")}">${icon("phone-white.svg", 20)}Call store</a>` : ""}</div>
       <button type="button" class="ssbar__close" data-action="close-ssbar" aria-label="Close selected store">${icon("close.svg", 24)}</button></div>`;
   }
   // Drag to pan
@@ -465,6 +580,9 @@
       <a class="btn btn--secondary btn--block" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get directions</a></section>`;
   }
 
+  function heroMyStoreHTML(st) {
+    return `${isMy(st.id) ? `${myStoreHTML(st.id)}<button type="button" class="link-btn" data-action="open-picker">Change store</button>` : `<button type="button" class="btn btn--secondary btn--sm" data-action="set-store" data-id="${st.id}">Make this my store</button>`}<a class="link-btn" href="#/">All stores</a>`;
+  }
   function renderDetails(id) {
     const st = detailStore(id);
     document.title = `${st.name} | Carpet Court`;
@@ -481,6 +599,7 @@
               <h1 class="hero__name">${esc(st.name)}</h1>
               <p class="hero__desc">Carpet Court is a trusted carpet and flooring store in ${esc(st.short)} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.</p>
               <p class="hero__addr">${icon("d-store-locator1.svg")}${esc(st.fullAddress)}</p>
+              <p class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</p>
               <div class="hero__hours hours-anchor">
                 <span class="hero__rating">★★★★★ ${st.rating} <span>(${st.reviews})</span></span>
                 <span class="hero__today"><span>Today</span><span>9:00 am – 5:00 pm</span></span>
@@ -679,6 +798,7 @@
   function closeOverlays(opts = {}) {
     if (!overlayRoot.innerHTML) return;
     overlayRoot.innerHTML = ""; document.body.style.overflow = ""; sheetHooks = null; overlayKind = null;
+    if (picker === "sheet") picker = null;
     if (opts.restore !== false && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
 
@@ -712,6 +832,7 @@
     // Close popups when clicking elsewhere
     if (openDrop && !e.target.closest(".chip-wrap")) closeDropdown();
     if (!e.target.closest("#searchbox") && !$("#suggest")?.hidden) renderSuggest(false);
+    if (picker === "desktop" && !e.target.closest("#hdr-storewrap") && !e.target.closest('[data-action="open-picker"]')) closePicker(false);
     if (overlayKind === "hours" && !isMobile() && !e.target.closest(".popover") && !(a && a.dataset.action === "hours")) closeOverlays({ restore: false });
     if (!a) return;
     const act = a.dataset.action;
@@ -746,6 +867,12 @@
       case "lmap-full": { const b = $("#mapbox"); if (document.fullscreenElement) document.exitFullscreen(); else if (b && b.requestFullscreen) b.requestFullscreen(); break; }
       case "zoom": mapState.z = Math.max(1, Math.min(1.6, mapState.z + Number(a.dataset.z) * 0.2)); renderMap(); break;
       case "search-area": mapState.areaLoading = true; mapState.moved = false; renderMap(); setTimeout(() => { mapState.areaLoading = false; L.region = "all"; L.searchedLabel = "this area"; fetchStores(300); }, 900); break;
+      case "toggle-picker": if (picker === "desktop") closePicker(); else openPicker(); break;
+      case "open-picker": { const go = () => openPicker(); if (!isMobile() && scrollY > 0) { window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(go, 250); } else go(); break; }
+      case "close-picker": closePicker(); break;
+      case "set-store": e.preventDefault(); setMyStore(a.dataset.id); break;
+      case "clear-mystore": clearMyStore(); break;
+      case "hdr-locate": pickerLocate(); break;
       case "open-chat": e.preventDefault(); openChat(a.dataset.context, a); break;
       case "close-overlay": {
         const exitId = a.dataset.exit, stopId = a.dataset.stop;
@@ -791,6 +918,13 @@
       if (!i.value.trim()) { i.focus(); renderSuggest(true); return; }
       renderSuggest(false); runSearch(i.value);
     }
+    if (e.target.id === "sp-form") {
+      e.preventDefault();
+      const q = $("#hdr-q").value.trim();
+      if (!q) { $("#hdr-q").focus(); return; }
+      location.hash = `#/?q=${encodeURIComponent(q)}`; // Enter = the full results in the locator
+      if (location.hash === `#/?q=${encodeURIComponent(q)}`) route();
+    }
     if (e.target.matches(".ftr__signup")) {
       e.preventDefault();
       const inp = $("#ftr-email"), msg = $(".ftr__signup-msg"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
@@ -800,13 +934,20 @@
   });
 
   document.addEventListener("input", (e) => {
+    if (e.target.id === "hdr-q") {
+      const v = e.target.value, t = v.trim();
+      SP.q = v; SP.mode = t.length >= 3 || /^\d{2,}$/.test(t) ? "query" : "idle";
+      renderPickerBody(); return;
+    }
     if (e.target.id === "loc-q") { if (L.loc === "success") e.target.value = e.data || ""; leaveLocation(); L.query = e.target.value; $(".searchbox__clear").hidden = !e.target.value; suggestIdx = -1; renderSuggest(true); saveL(); }
   });
   document.addEventListener("focusin", (e) => {
+    if (picker === "desktop" && !e.target.closest("#hdr-storewrap")) closePicker(false);
     if (e.target.id === "loc-q") { if (L.loc === "success") e.target.select(); renderSuggest(true); }
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && picker === "desktop") { e.preventDefault(); closePicker(); return; }
     if (e.target.id === "loc-q" && !$("#suggest").hidden) {
       const items = suggestItems();
       if (e.key === "ArrowDown" && items.length) { e.preventDefault(); suggestIdx = (suggestIdx + 1) % items.length; renderSuggest(true); }
@@ -831,7 +972,7 @@
   });
 
   // Re-render on breakpoint change so layouts swap cleanly (e.g. rotating a tablet).
-  mq.addEventListener("change", () => { closeOverlays({ restore: false }); route(); });
+  mq.addEventListener("change", () => { closePicker(false); closeOverlays({ restore: false }); route(); });
 
   /* ================= Prototype state jumper ================= */
   $("#proto-panel").addEventListener("click", (e) => {
@@ -861,5 +1002,6 @@
 
   /* ================= Boot ================= */
   try { if (sessionStorage.getItem("cc-promo-closed")) $("#promo").hidden = true; } catch {}
+  renderHeaderStore();
   route();
 })();

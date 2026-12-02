@@ -34,6 +34,31 @@ Who uses it: people looking for their nearest Carpet Court, mostly on a phone, o
 | FAQ | An accordion: + becomes − and the answer shows. |
 | Mobile | The Book tab and booking panel come first. After you scroll past the hero buttons, a sticky bar shows the store, a call button and "Book measure". |
 
+## Entry points: how people reach a store page
+Three surfaces, three jobs. "My store" is one saved choice shared by all of them.
+| Surface | Job |
+|---|---|
+| Header store selector | Quick, saved "My store" that follows the person around the site. Change it fast, without leaving the page. |
+| Store Locator (`#/`, `#/map`) | Discover and compare stores: map, filters, full list. |
+| Store Details (`#/store/<id>`) | Everything about one store. |
+
+| Scenario | Behaviour |
+|---|---|
+| No store chosen yet | Header reads "Find a store". The dropdown has the suburb/postcode field, "Use my current location" and "Browse all stores on map". |
+| Store chosen | Header reads the store name. The dropdown shows its name (links to the store page), today's hours, "View store details", Clear, and the same search, location and browse options below. |
+| Type in the header search | From 3 characters (or 2 digits) up to 3 matching stores appear with a Select button. More than 3: "See all N stores" opens the locator with the search filled in. Enter does the same. Typed text is kept if the dropdown closes. |
+| Nothing matches | "No stores near …" with "Search in the store locator". |
+| Use my current location (header) | Shows "Locating…", then the 3 nearest stores with Select. If blocked: "Location is off. Allow it in your browser, or type a suburb or postcode." |
+| Select a store (header) | Dropdown closes, header updates, a toast confirms. The old store moves to "Previous store", which is the one-tap undo. |
+| Previous store | Only shown when it differs from the current store. |
+| Clear | Removes My store. Header goes back to "Find a store". The store page and locator stay as they are. |
+| Locator card / map bar | Tapping the card or "View store page" opens the details. A separate "Make this my store" sets it; it then reads "✓ My store". Browsing, selecting a card or tapping a pin never changes My store. |
+| Details page | Shows "✓ My store" with Change store, or "Make this my store". "All stores" goes back to the locator. |
+| Locator opened from the header | Search is filled in and results load. Opened from "Use my location": the location search runs. |
+| Mobile | A "My store" strip sits under the header bar and opens the same picker as a bottom sheet. |
+| Dropdown behaviour | Closes on Esc, outside click, focus leaving, or opening a page. Focus returns to the header button. Changing between mobile and desktop width closes it. |
+| Come back later | My store is saved on the device (and would be saved to the account when signed in). |
+
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.
 - Clear state at a glance: selected chips, cards and pins are blue, and counts are always visible.
