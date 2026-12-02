@@ -74,6 +74,10 @@ main { outline: none; }
 .hdr-store, .hdr-aux__btn { display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 6px 4px; border-radius: 4px; font-weight: 500; font-size: 16px; line-height: 1.2; text-decoration: none; }
 .hdr-store { color: var(--black); }
 .hdr-store[aria-current] { color: var(--blue); }
+.hdr-storelinks { display: flex; align-items: center; gap: 4px; }
+.hdr-store--mine span { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.hdr-store--find { font-weight: 400; font-size: 14px; color: var(--cool-grey); text-decoration: underline; text-underline-offset: 3px; padding-left: 12px; border-left: 1px solid var(--grey-2); border-radius: 0; }
+.hdr-store--find:hover { color: var(--black); }
 .hdr-store__chev { transform: rotate(90deg); }
 .hdr-store:hover, .hdr-aux__btn:hover { background: var(--soft); }
 .hdr-primary { display: flex; padding-bottom: 4px; }
@@ -234,7 +238,7 @@ main { outline: none; }
 
 .results { display: flex; flex-direction: column; gap: 16px; padding: 8px 0 16px; }
 .scard { display: flex; align-items: center; gap: 24px; padding: 16px 24px; background: #fff; border: 1px solid var(--grey-1); border-radius: 8px; transition: border-color .15s, box-shadow .15s; cursor: pointer; }
-.scard:hover { border-color: var(--cool-grey); box-shadow: var(--shadow-md); }
+.scard:hover { border-color: var(--blue); box-shadow: var(--shadow-md); }
 .scard.is-selected { border: 2px solid var(--blue); padding: 15px 23px; box-shadow: none; }
 .scard__img { width: 96px; height: 96px; border-radius: 8px; object-fit: cover; flex: none; background: var(--grey-1); }
 .scard__details { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -726,7 +730,9 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .hdr-mstore { display: none; }
 
 @media (max-width: 1023px) {
-  .hdr-mstore { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 16px; background: var(--soft); border-top: 1px solid var(--grey-1); font-size: 14px; line-height: 20px; text-align: left; }
+  .hdr-mstore { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 16px; background: var(--soft); border-top: 1px solid var(--grey-1); font-size: 14px; line-height: 20px; }
+  .hdr-mstore__mine { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+  .hdr-mstore__find { flex: none; color: var(--cool-grey); text-decoration: underline; text-underline-offset: 3px; padding-left: 12px; border-left: 1px solid var(--grey-2); }
   .hdr-mstore__label { color: var(--text-60); flex: none; }
   .hdr-mstore__name { color: var(--blue); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hdr-mstore__label[hidden] { display: none; }
@@ -735,8 +741,8 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 
 /* Desktop: every row card offers "Make this my store" (mobile keeps it on the featured card only). */
 @media (min-width: 1024px) {
-  .scard__my { display: block; text-align: center; }
-  .loc-split .scard__my { flex: 1 1 100%; text-align: left; }
+  .scard .scard__my, .scard.is-featured .scard__my { display: block; text-align: center; } /* same place whether or not the card is selected */
+  .loc-split .scard .scard__my { flex: 1 1 100%; text-align: left; }
 }
 
 /* ===== Home page (quick copy of staging.carpetcourt.com.au) ===== */

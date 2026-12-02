@@ -47,9 +47,16 @@
   // Header entry point: "Find your local store" (or the saved store's name) always opens the Find a store page. No dropdown.
   function renderHeaderStore() {
     const s = MY.id && anyStore(MY.id);
-    $("#hdr-store-name").textContent = s ? s.name : "Find your local store";
-    $("#hdr-mstore-name").textContent = s ? s.name : "Find your local store";
-    $(".hdr-mstore__label").hidden = !s;
+    const h = location.hash.replace(/^#/, "").split("?")[0] || "/";
+    const onFind = h.startsWith("/stores"), onMine = s && h.startsWith(`/store/${s.id}`);
+    const cur = (on) => (on ? ' aria-current="page"' : "");
+    // No store saved: one link to Find a store. Store saved: the name opens its store page, "Find a store" opens the locator.
+    $("#hdr-storelinks").innerHTML = s
+      ? `<a class="hdr-store hdr-store--mine" href="#/store/${s.id}"${cur(onMine)}>${icon("store-locator.svg")}<span>${esc(s.name)}</span></a><a class="hdr-store hdr-store--find" href="#/stores"${cur(onFind)}>Find a store</a>`
+      : `<a class="hdr-store" href="#/stores"${cur(onFind)}>${icon("store-locator.svg")}<span>Find your local store</span></a>`;
+    $("#hdr-mstore").innerHTML = s
+      ? `<a class="hdr-mstore__mine" href="#/store/${s.id}"${cur(onMine)}>${icon("store-locator.svg", 20)}<span class="hdr-mstore__label">My store</span><span class="hdr-mstore__name">${esc(s.name)}</span></a><a class="hdr-mstore__find" href="#/stores"${cur(onFind)}>Find a store</a>`
+      : `<a class="hdr-mstore__mine" href="#/stores"${cur(onFind)}>${icon("store-locator.svg", 20)}<span class="hdr-mstore__name">Find your local store</span><img class="hdr-mstore__chev" src="../shared/icons/chevron.svg" alt="" width="14" height="14" /></a>`;
   }
   function setMyStore(id) {
     const s = anyStore(id); if (!s || MY.id === id) return;
@@ -74,7 +81,7 @@
     const params = new URLSearchParams(qs);
     const m = h.match(/^\/store\/([\w-]+)/);
     document.body.classList.remove("has-mcta");
-    $$(".hdr-store, .hdr-mstore").forEach((a) => a.toggleAttribute("aria-current", h.startsWith("/stores")));
+    renderHeaderStore();
     if (m) renderDetails(m[1]);
     else if (h.startsWith("/stores")) {
       const map = h.startsWith("/stores/map");
@@ -270,7 +277,7 @@
   const dirLink = (s, label) => `<a class="scard__dir" href="${dirURL(s)}" target="_blank" rel="noopener">${label}</a>`;
 
   function cardHTML(s, i) {
-    const sel = s.id === L.selectedId;
+    const sel = s.id === L.selectedId && (isMobile() || L.view === "map"); // the desktop list has no selected card: a click opens the store page
     const featured = sel || (!L.selectedId && i === 0);
     return `<article class="scard ${sel ? "is-selected" : ""} ${featured ? "is-featured" : ""}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
       <img class="scard__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />
@@ -827,6 +834,7 @@
       case "show-more": L.showAll = true; renderResults(); saveL(); break;
       case "select-store": {
         if (e.target.closest("a,button")) break;
+        if (!isMobile() && L.view !== "map") { location.hash = `#/store/${a.dataset.id}`; break; } // desktop list: the whole card opens the store page
         L.selectedId = a.dataset.id; renderResults(); renderMap(); saveL(); break;
       }
       case "select-pin": {

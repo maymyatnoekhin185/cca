@@ -440,12 +440,12 @@ Decided 3 Dec 2026: the prototype starts on a home page like staging.carpetcourt
 | Click "Find your local store" | Opens the Find a store page. On that page the header link turns blue. |
 | Other ways in | Home page "200 stores" text has a "Find your local store" link. Footer "Store Locator". Store page breadcrumb "Find a store", "All stores" and "Change store". |
 | Make this my store | On every desktop locator card, the open mobile card, the map bar and the store page. It then reads "✓ My store", and the header shows that store's name. Browsing, selecting a card or tapping a pin never changes it. |
-| Store saved, click the header | The header shows the store name, and it still opens the Find a store page, where the store's card shows "✓ My store". |
+| Store saved | Header shows two links: the store name (opens that store's page) and "Find a store" (opens the Find a store page). Mobile strip: "My store <name>" on the left, "Find a store" on the right. |
+| Desktop store cards | Hover: blue border. Click anywhere on the card (list view): opens the store page. Map view: click selects the store on the map (blue border stays). "Make this my store" stays in the same place on every card. |
 | Logo | Back to the home page. |
 | Old links | `#/map` opens `#/stores/map`. |
 | Come back later | My store is saved on the device (and would be saved to the account when signed in). |
 
-Open question: should the header, once a store is saved, open that store's page instead of Find a store? For now it opens Find a store every time.
 
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.
