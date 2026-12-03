@@ -600,7 +600,8 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .locbtn--icon .locbtn__txt { display: none; }
   .loc__mobile-row { display: flex; gap: 8px; }
   .loc__mobile-row > * { flex: 1 1 0; }
-  .loc__mobile-row > .chip { min-height: 44px; } /* Filters matches the search controls */
+  .loc__mobile-row > .chip { min-height: 44px; padding-top: 9px; padding-bottom: 9px; font-size: 16px; font-weight: 500; line-height: 24px; gap: 8px; } /* Filters matches the Search button */
+  .loc__mobile-row > .chip img { width: 16px; height: 16px; }
   .btn--map-desktop, .rh--desktop { display: none !important; }
   .rh--mobile { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 0; border: 0; margin-top: 12px; }
   .rh--mobile .rh__sort { display: flex; gap: 8px; }
