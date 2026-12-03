@@ -458,6 +458,14 @@ Figma (Style Guide section "Store Selector - header picker + My store", 3 Dec 20
 - New **Toast** (Desktop/Mobile × Message/Undo).
 - **My Store Badge** and **Store Picker** are marked "NOT USED" in their descriptions. Delete them only with May's OK.
 
+Design file (published and applied 3 Dec 2026):
+- 273 Store Card, Store Row Card, Selected Store Bar, pill and strip instances were swapped to the latest version. The LATEST wireframe sections were not touched.
+- In "Entry points - mock-ups":
+  - Row 1 (desktop): No store saved, Store saved, Header menu open, Store removed (toast with Undo), then the Store page not / is My store.
+  - Row 2 (mobile): the same flow and order.
+  - The store pages use the pill and "Home / Find a store". "Change store" and the old button are hidden.
+  - Rows 3–4 hold the old header-picker screens, renamed "(not used)". Delete them only with May's OK.
+
 
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.
