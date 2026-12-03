@@ -718,7 +718,7 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 /* ===== Entry points: header link + "My store" ===== */
 .ssbar__my { line-height: 16px; }
 .hero__mystore { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
-.hdr-mstore { display: none; }
+.hdr-mstore { display: none !important; } /* replaced by the mobile menu (3 Dec 2026) */
 
 @media (max-width: 1023px) {
   .hdr-mstore { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 16px; background: var(--soft); border-top: 1px solid var(--grey-1); font-size: 14px; line-height: 20px; }
@@ -815,3 +815,35 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 }
 .toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
 .toast__act { color: #9fd0ff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Mobile menu (burger), like carpetcourt.com.au ===== */
+.mdrawer { display: none; }
+@media (max-width: 1023px) {
+  body.drawer-open { overflow: hidden; }
+  .mdrawer:not([hidden]) { display: flex; flex-direction: column; position: fixed; left: 0; bottom: 0; z-index: 60; width: min(400px, calc(100% - 64px)); background: #fff; overflow-y: auto; overscroll-behavior: contain; box-shadow: 4px 0 16px rgba(0,0,0,.12); animation: mdrawer-in .2s ease-out; }
+  @keyframes mdrawer-in { from { transform: translateX(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .mdrawer:not([hidden]) { animation: none; } }
+  .mdrawer__top { display: flex; flex-direction: column; gap: 12px; padding: 16px 12px; }
+  .mdrawer__consult { width: 100%; justify-content: center; min-height: 48px; border-radius: 999px; }
+  .mdrawer__search input { width: 100%; height: 52px; border: 0; border-radius: 8px; background: var(--soft); padding: 0 16px; font: inherit; font-size: 16px; color: var(--black); }
+  .mdrawer__search input::placeholder { color: var(--text-30, #8c8b8e); }
+  .mdcard { display: block; background: #fff; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,.1); text-decoration: none; color: var(--black); }
+  .mdcard__row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 16px; background: none; border: 0; font: inherit; text-align: left; color: var(--black); text-decoration: none; cursor: pointer; border-radius: 8px; }
+  .mdcard__txt { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+  .mdcard__label { font-size: 12px; line-height: 16px; color: var(--text-60); }
+  .mdcard__name { font-size: 16px; line-height: 22px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mdcard--mine .mdcard__name { color: var(--blue); white-space: normal; }
+  .mdcard__chev { flex: none; transition: transform .15s; }
+  .mdcard__row[aria-expanded="true"] .mdcard__chev { transform: rotate(180deg); }
+  .mdcard__menu { display: flex; flex-direction: column; padding: 0 6px 6px; border-top: 1px solid var(--grey-1, #f5f5f5); }
+  .mdcard__menu a, .mdcard__menu button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: 8px; font-size: 15px; color: var(--black); text-decoration: none; text-align: left; background: none; border: 0; font-family: inherit; cursor: pointer; }
+  .mdcard__menu button { color: var(--text-60); }
+  .mdcard__menu a:hover, .mdcard__menu button:hover { background: var(--soft); }
+  .mdnav { list-style: none; margin: 0; padding: 0; background: var(--soft); flex: 1 0 auto; }
+  .mdnav > li { border-bottom: 1px solid #e9e9ea; }
+  .mdnav__row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 64px; padding: 0 16px; background: none; border: 0; font: inherit; font-size: 18px; font-weight: 500; color: var(--black); text-decoration: none; text-align: left; cursor: pointer; }
+  .mdnav__row[aria-expanded="true"] .mdnav__chev { transform: rotate(180deg); }
+  .mdnav__sub { list-style: none; margin: 0; padding: 0 16px 12px; }
+  .mdnav__sub a { display: flex; align-items: center; min-height: 44px; padding-left: 12px; color: var(--black); text-decoration: none; font-size: 16px; }
+  .mdrawer__call { display: block; padding: 18px 16px 28px; text-align: center; color: var(--blue); font-weight: 500; text-decoration: none; background: var(--soft); }
+}
