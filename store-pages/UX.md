@@ -436,12 +436,13 @@ Decided 3 Dec 2026: the prototype starts on a home page like staging.carpetcourt
 
 | Scenario | Behaviour |
 |---|---|
-| First visit (no store saved) | Header (desktop, next to Room Visualiser) and the mobile strip under the header read "Find your local store". |
+| First visit (no store saved) | Desktop: the header (next to Room Visualiser) reads "Find your local store". Mobile: nothing under the header. "Find your local store" is a card in the burger menu (3 Dec 2026, same as carpetcourt.com.au). |
+| Mobile menu (burger) | The burger turns into ✕ and the menu opens from the left under the header. It holds: Book a free consultation, product search, the store card, Room Visualiser, then Carpet ▾ / Flooring ▾ / Curtains & Blinds / Rugs ▾ / Promotions / Commercial Flooring / Blog, then Call 1300 CARPET. The page behind doesn't scroll. Closes on ✕, Esc (focus back on the burger), a tap outside (that tap does nothing else), opening a page, or widening to desktop. Product search isn't in the prototype; submitting it shows a toast. |
 | Click "Find your local store" | Opens the Find a store page. On that page the header link turns blue. |
 | Other ways in | Home page "200 stores" text has a "Find your local store" link. Footer "Store Locator". Store page breadcrumb "Find a store" and "All stores". |
 | Set as my store (cards) | One pill control. Desktop: next to the store name on every card. Mobile: on the photo of the open card. Map bar and store page: same pill. Off: outline pill "Set as my store". On: soft blue pill "My store ✕" (not solid blue, so it never competes with Book this time). Browsing, selecting a card or tapping a pin never sets it. |
 | Remove a saved store | The ✕ in the "My store" pill, or "Remove my store" in the header menu. The header goes back to "Find your local store", and a toast says "<store> is no longer your store" with Undo (6 seconds). |
-| Store saved (header) | One control: the store name with a chevron. It opens a small menu: View store page, Find another store, Remove my store. Closes on Esc (focus back on the name), outside click or opening a page. Mobile: the "My store <name>" strip opens the same menu under it. |
+| Store saved (header) | One control: the store name with a chevron. It opens a small menu: View store page, Find another store, Remove my store. Closes on Esc (focus back on the name), outside click or opening a page. Mobile: the burger menu's store card shows "My store" and the name. Tapping it opens the same 3 options inline. After Remove, the menu stays open, the card reads "Find your local store" again and a toast offers Undo. |
 | Desktop store cards | Hover: blue border. Click anywhere on the card (list view): opens the store page; the pill and buttons keep their own action. Map view: click selects the store on the map (blue border stays). |
 | Saving a store is optional | Nobody has to pick one. Without a saved store the header always reads "Find your local store". |
 | Logo | Back to the home page. |

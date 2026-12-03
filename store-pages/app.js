@@ -58,9 +58,51 @@
     $("#hdr-storelinks").innerHTML = s
       ? `<div class="hdr-mine">${btn("d", `${icon("store-locator.svg")}<span>${esc(s.name)}</span>${icon("chevron.svg", 14)}`, "hdr-store hdr-store--mine")}${hdrMenu ? menu("d") : ""}</div>`
       : `<a class="hdr-store" href="#/stores"${cur(onFind)}>${icon("store-locator.svg")}<span>Find your local store</span></a>`;
-    $("#hdr-mstore").innerHTML = s
-      ? `<div class="hdr-mine hdr-mine--m">${btn("m", `${icon("store-locator.svg", 20)}<span class="hdr-mstore__label">My store</span><span class="hdr-mstore__name">${esc(s.name)}</span>${icon("chevron.svg", 14)}`, "hdr-mstore__mine")}${hdrMenu ? menu("m") : ""}</div>`
-      : `<a class="hdr-mstore__mine" href="#/stores"${cur(onFind)}>${icon("store-locator.svg", 20)}<span class="hdr-mstore__name">Find your local store</span><img class="hdr-mstore__chev" src="../shared/icons/chevron.svg" alt="" width="14" height="14" /></a>`;
+    if (drawer) renderDrawer();
+  }
+
+  /* Mobile menu (burger). Same layout as carpetcourt.com.au: consultation button, product search, store card,
+     Room Visualiser, category list, call link. The store card is the mobile entry point to Find a store. */
+  let drawer = false, drawerStore = false; const drawerOpenSubs = new Set();
+  const NAV = [
+    ["Carpet", ["All carpet", "Wool carpet", "Nylon carpet", "Carpet tiles"]],
+    ["Flooring", ["Hybrid", "Laminate", "Vinyl", "Timber"]],
+    ["Curtains & Blinds"],
+    ["Rugs", ["All rugs", "Custom rugs"]],
+    ["Promotions"], ["Commercial Flooring"], ["Blog"],
+  ];
+  function renderDrawer() {
+    const s = MY.id && anyStore(MY.id);
+    const storeCard = s
+      ? `<div class="mdcard mdcard--mine"><button type="button" class="mdcard__row" data-action="drawer-store" aria-expanded="${drawerStore}" aria-controls="md-store-menu">${icon("store-locator.svg", 24)}<span class="mdcard__txt"><span class="mdcard__label">My store</span><span class="mdcard__name">${esc(s.name)}</span></span><img class="mdcard__chev" src="../shared/icons/chevron.svg" alt="" width="16" height="16" /></button>${drawerStore ? `<div class="mdcard__menu" id="md-store-menu"><a href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}View store page</a><a href="#/stores">${icon("magnifying-glass.svg", 20)}Find another store</a><button type="button" data-action="clear-store">${icon("close.svg", 20)}Remove my store</button></div>` : ""}</div>`
+      : `<a class="mdcard mdcard__row" href="#/stores">${icon("store-locator.svg", 24)}<span class="mdcard__txt"><span class="mdcard__name">Find your local store</span></span></a>`;
+    const nav = NAV.map(([label, subs], i) => subs
+      ? `<li><button type="button" class="mdnav__row" data-action="drawer-sub" data-i="${i}" aria-expanded="${drawerOpenSubs.has(i)}" aria-controls="md-sub-${i}">${esc(label)}<img class="mdnav__chev" src="../shared/icons/chevron.svg" alt="" width="18" height="18" /></button>${drawerOpenSubs.has(i) ? `<ul class="mdnav__sub" id="md-sub-${i}">${subs.map((x) => `<li><a href="#">${esc(x)}</a></li>`).join("")}</ul>` : ""}</li>`
+      : `<li><a class="mdnav__row" href="#">${esc(label)}</a></li>`).join("");
+    $("#mdrawer").innerHTML = `<div class="mdrawer__top">
+        <button type="button" class="btn btn--outline-blue btn--icon-left mdrawer__consult" data-action="open-chat" data-context="consultation">${icon("consultation.svg")}Book a free consultation</button>
+        <form class="mdrawer__search" id="md-search" role="search"><label class="sr-only" for="md-q">Search products</label><input id="md-q" type="search" placeholder="Enter Keyword or Item" autocomplete="off" /></form>
+        ${storeCard}
+        <a class="mdcard mdcard__row" href="#">${icon("visualiser1.svg", 24)}<span class="mdcard__txt"><span class="mdcard__name">Room Visualiser</span></span></a>
+      </div>
+      <ul class="mdnav">${nav}</ul>
+      <a class="mdrawer__call" href="tel:1300227738">Call 1300 CARPET</a>`;
+  }
+  function openDrawer(on, { focus = true } = {}) {
+    if (drawer === on) return;
+    drawer = on; const d = $("#mdrawer"), b = $("#hdr-burger");
+    if (on) {
+      window.scrollTo(0, 0); renderDrawer(); d.hidden = false;
+      d.style.top = `${Math.max(0, $(".hdr-mobile").getBoundingClientRect().bottom)}px`;
+      document.body.classList.add("drawer-open");
+      if (focus) d.querySelector("button, a, input")?.focus({ preventScroll: true });
+    } else {
+      d.hidden = true; d.innerHTML = ""; drawerStore = false; drawerOpenSubs.clear();
+      document.body.classList.remove("drawer-open");
+      if (focus) b.focus({ preventScroll: true });
+    }
+    b.setAttribute("aria-expanded", String(on)); b.setAttribute("aria-label", on ? "Close menu" : "Open menu");
+    b.querySelector("img").outerHTML = on ? icon("close.svg", 24) : '<img src="../shared/icons/menu.svg" alt="" width="18" height="12" />';
   }
   function setMyStore(id) {
     const s = anyStore(id); if (!s || MY.id === id) return;
@@ -69,7 +111,7 @@
   // "Remove" next to the My store badge: back to no saved store (header reads "Find your local store" again).
   function clearMyStore() {
     if (!MY.id) return;
-    const prev = MY.id, s = anyStore(prev); MY.id = null; hdrMenu = false; saveMy(); refreshMyStoreUI();
+    const prev = MY.id, s = anyStore(prev); MY.id = null; hdrMenu = false; drawerStore = false; saveMy(); refreshMyStoreUI();
     toast(`${s ? s.name : "Store"} is no longer your store`, { label: "Undo", run: () => setMyStore(prev) });
   }
   function refreshMyStoreUI() {
@@ -84,7 +126,7 @@
      #/stores           Find a store (list)         #/stores/map   map view (desktop only)
      #/stores?q=2315    Find a store with a search  #/store/<id>   Store page */
   function route() {
-    closeOverlays(); hdrMenu = false;
+    closeOverlays(); hdrMenu = false; openDrawer(false, { focus: false });
     $$(".ftr__col").forEach((d) => (d.open = !isMobile())); // footer link groups fold away on mobile
     let [h, qs = ""] = (location.hash.replace(/^#/, "") || "/").split("?");
     if (h.startsWith("/map")) { history.replaceState(null, "", "#/stores/map"); h = "/stores/map"; } // old links
@@ -827,6 +869,7 @@
     if (!e.target.closest("#searchbox") && !$("#suggest")?.hidden) renderSuggest(false);
     if (overlayKind === "hours" && !isMobile() && !e.target.closest(".popover") && !(a && a.dataset.action === "hours")) closeOverlays({ restore: false });
     if (hdrMenu && !e.target.closest(".hdr-mine")) { hdrMenu = false; renderHeaderStore(); }
+    if (drawer && !e.target.closest("#mdrawer, #hdr-burger, #toast")) { e.preventDefault(); openDrawer(false, { focus: false }); return; }
     if (!a) return;
     const act = a.dataset.action;
     switch (act) {
@@ -863,7 +906,10 @@
       case "search-area": mapState.areaLoading = true; mapState.moved = false; renderMap(); setTimeout(() => { mapState.areaLoading = false; L.region = "all"; L.searchedLabel = "this area"; fetchStores(300); }, 900); break;
       case "set-store": e.preventDefault(); setMyStore(a.dataset.id); break;
       case "clear-store": e.preventDefault(); clearMyStore(); break;
-      case "hdr-menu": hdrMenu = !hdrMenu; renderHeaderStore(); if (hdrMenu) $(`#hdr-menu-${isMobile() ? "m" : "d"} [role=menuitem]`)?.focus(); break;
+      case "hdr-menu": hdrMenu = !hdrMenu; renderHeaderStore(); if (hdrMenu) $("#hdr-menu-d [role=menuitem]")?.focus(); break;
+      case "drawer": openDrawer(!drawer); break;
+      case "drawer-store": drawerStore = !drawerStore; renderDrawer(); $("#mdrawer .mdcard--mine .mdcard__row")?.focus(); break;
+      case "drawer-sub": { const i = Number(a.dataset.i); drawerOpenSubs.has(i) ? drawerOpenSubs.delete(i) : drawerOpenSubs.add(i); renderDrawer(); $(`#mdrawer [data-action="drawer-sub"][data-i="${i}"]`)?.focus(); break; }
       case "toast-act": { const t = $("#toast"), run = t._act; t._act = null; t.classList.remove("is-on", "has-action"); if (run) run(); break; }
       case "hhero": goSlide(slide + Number(a.dataset.dir)); break;
       case "hhero-go": goSlide(Number(a.dataset.i)); break;
@@ -905,6 +951,7 @@
   });
 
   document.addEventListener("submit", (e) => {
+    if (e.target.id === "md-search") { e.preventDefault(); toast("Product search isn't part of this prototype"); return; }
     if (e.target.id === "loc-form") {
       e.preventDefault();
       const i = $("#loc-q"), items = suggestItems();
@@ -937,7 +984,8 @@
       else if (e.key === "Tab") renderSuggest(false);
       return;
     }
-    if (e.key === "Escape" && hdrMenu) { hdrMenu = false; renderHeaderStore(); $(isMobile() ? ".hdr-mstore__mine" : ".hdr-store--mine")?.focus(); return; }
+    if (e.key === "Escape" && drawer) { openDrawer(false); return; }
+    if (e.key === "Escape" && hdrMenu) { hdrMenu = false; renderHeaderStore(); $(".hdr-store--mine")?.focus(); return; }
     if (e.key === "Escape") {
       if (overlayKind) { const v = $(".vmodal__close", overlayRoot); if (v) v.click(); else closeOverlays(); }
       else if (openDrop) closeDropdown();
@@ -953,7 +1001,7 @@
   });
 
   // Re-render on breakpoint change so layouts swap cleanly (e.g. rotating a tablet).
-  mq.addEventListener("change", () => { closeOverlays({ restore: false }); route(); });
+  mq.addEventListener("change", () => { closeOverlays({ restore: false }); openDrawer(false, { focus: false }); route(); });
 
   /* ================= Prototype state jumper ================= */
   $("#proto-panel").addEventListener("click", (e) => {
