@@ -3,17 +3,216 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Carpet Court micro site prototype</title>
-  <meta name="description" content="Clickable prototype of the Carpet Court micro site." />
+  <title>Carpet Court Nelson Bay: micro site prototype</title>
+  <meta name="description" content="Clickable prototype of a Carpet Court store micro site (Nelson Bay example)." />
+  <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=1" />
 </head>
 <body>
-  <main id="app">
-    <p class="eyebrow">Carpet Court</p>
-    <h1>Micro site</h1>
-    <p>Prototype placeholder. Build the pages here.</p>
-    <p><a href="../">Back to all pages</a></p>
+  <!-- Icons (Phosphor style, as in the CC Style Guide) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8H14a2.5 2.5 0 0 0-2.5 2.5V21M8.5 13.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.75" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5v6M12 16.5v-6M12 13.25a2.75 2.75 0 0 1 5.5 0v3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="7.6" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .8l1.55 3.32 3.6.42-2.66 2.47.7 3.57L6 8.8l-3.19 1.78.7-3.57L.85 4.54l3.6-.42z" fill="currentColor"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <!-- Micro site header: Carpet Court logo + store name + micro site pages. No Carpet Court site nav. -->
+  <header class="ms-hdr" id="ms-hdr">
+    <div class="ms-hdr__bar wrap">
+      <a class="ms-brand" href="#/" aria-label="Carpet Court Nelson Bay, home">
+        <img class="ms-brand__logo" src="../shared/icons/group.svg" alt="Carpet Court" width="140" height="14" />
+        <span class="ms-brand__div" aria-hidden="true"></span>
+        <span class="ms-brand__store">Nelson Bay</span>
+      </a>
+      <nav class="ms-nav" aria-label="Micro site">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/about" data-nav="about">About us</a>
+        <a href="#/areas" data-nav="areas">Areas we service</a>
+        <a href="#/work" data-nav="work">Our work</a>
+      </nav>
+      <button type="button" class="btn btn--primary ms-hdr__cta" data-action="book">Get a free quote</button>
+      <button type="button" class="ms-menu-btn" id="ms-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ms-menu">
+        <svg class="i24 ms-menu-btn__open"><use href="#i-list"/></svg>
+        <svg class="i24 ms-menu-btn__close"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <nav class="ms-menu" id="ms-menu" aria-label="Micro site" hidden>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/about" data-nav="about">About us</a>
+      <a href="#/areas" data-nav="areas">Areas we service</a>
+      <a href="#/work" data-nav="work">Our work</a>
+      <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free quote</button>
+    </nav>
+  </header>
+  <div class="ms-scrim" id="ms-scrim" hidden></div>
+
+  <main id="app" tabindex="-1">
+    <!-- ===== HOME ===== -->
+    <div class="view" data-view="home">
+      <section class="hero">
+        <picture>
+          <source media="(max-width: 1023px)" srcset="assets/img/hero-m.webp" />
+          <img class="hero__img" src="assets/img/hero.webp" alt="" />
+        </picture>
+        <div class="hero__inner wrap">
+          <p class="overline overline--light">Welcome to Carpet Court Nelson Bay</p>
+          <h1 class="hero__title">Beautiful floors and windows for Port Stephens homes</h1>
+          <p class="hero__lead">Carpet, hard flooring, blinds, curtains and rugs from your local team, with a free measure and quote at your place.</p>
+          <div class="hero__btns">
+            <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+            <a class="btn btn--glass" href="#/areas">Check we service your suburb</a>
+          </div>
+        </div>
+      </section>
+
+      <ul class="trust wrap" aria-label="Why book with us">
+        <li><svg class="i16"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
+        <li><svg class="i16"><use href="#i-check"/></svg>Samples brought to your door</li>
+        <li><svg class="i16"><use href="#i-check"/></svg>Installed by our local team</li>
+        <li><svg class="i16"><use href="#i-check"/></svg>Part of Australia's largest flooring and blinds retailer</li>
+      </ul>
+
+      <section class="sect welcome wrap" aria-labelledby="welcome-t">
+        <img class="welcome__img" src="assets/img/owner.jpg" alt="The owner of Carpet Court Nelson Bay in the showroom" width="400" height="400" loading="lazy" />
+        <div class="welcome__txt">
+          <div class="sect-hd">
+            <p class="overline">A welcome from the team</p>
+            <h2 class="h2" id="welcome-t">"Thanks for stopping by. We'd love to help with your home."</h2>
+          </div>
+          <p>Welcome message from the store owner goes here: a short, personal hello that says who runs the store, how long they've been part of the community and what customers can expect when they work with the team.</p>
+          <p>Whether you're updating a beach house, a rental or the family home, drop into the showroom or book a free visit and we'll bring the samples to you.</p>
+          <div class="welcome__sig"><p class="h4">Owner name</p><p class="p-xs muted">Owner, Carpet Court Nelson Bay</p></div>
+          <a class="text-link" href="#/about">Read our story<svg class="i16"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </section>
+
+      <section class="sect sect--soft" aria-labelledby="what-t">
+        <div class="wrap">
+          <div class="sect-hd"><p class="overline">What we do</p><h2 class="h2" id="what-t">Everything for your floors and windows</h2></div>
+          <ul class="cats swipe" role="list">
+            <li class="cat"><img src="assets/img/cat-carpet.webp" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">Carpet</h3><p class="p-14 muted">Soft, warm and quiet underfoot for bedrooms and living areas.</p></div></li>
+            <li class="cat"><img src="assets/img/cat-flooring.webp" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">Hard flooring</h3><p class="p-14 muted">Hybrid, timber, laminate and vinyl for busy, sandy homes.</p></div></li>
+            <li class="cat"><img src="assets/img/cat-curtains.webp" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">Blinds &amp; curtains</h3><p class="p-14 muted">Rollers, sheers and block-out to control light and privacy.</p></div></li>
+            <li class="cat"><img src="assets/img/cat-rugs.webp" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">Rugs</h3><p class="p-14 muted">The finishing touch for any room.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sect wrap" aria-labelledby="rev-t">
+        <div class="sect-hd sect-hd--row">
+          <div><p class="overline">Google reviews</p><h2 class="h2" id="rev-t">What our customers say</h2></div>
+          <div class="carousel-btns" data-carousel-btns="reviews">
+            <button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
+            <button type="button" class="round-btn" data-dir="1" aria-label="Next reviews"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+        <div class="reviews swipe" id="reviews" tabindex="0" aria-label="Google reviews, scroll sideways for more">
+          <div class="rsum">
+            <p class="overline">Reviews</p>
+            <p class="rsum__score">4.8 from 126 Google reviews</p>
+            <span class="stars stars--lg" aria-label="4.8 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <p class="p-xs muted">Pulled live from the store's Google Business Profile.</p>
+            <a class="btn btn--secondary btn--sm btn--icon-right" href="#" target="_blank" rel="noopener">Read them on Google<svg class="i20"><use href="#i-out"/></svg></a>
+          </div>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"They brought the samples to us, measured the same afternoon and the carpet looks beautiful. Easy from start to finish."</p><p class="p-xs muted">Sarah K. · Carpet · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Hybrid floors through the whole beach house. Great advice on what copes with sand and the install team were spotless."</p><p class="p-xs muted">Mark T. · Hard flooring · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Block-out blinds for the kids' rooms, fitted within two weeks. Friendly local team who actually call you back."</p><p class="p-xs muted">Jess P. · Blinds · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Sheer curtains for the living room. The colour matching was spot on and they hung them perfectly."</p><p class="p-xs muted">Linda R. · Curtains · Google</p></article>
+          <article class="review"><span class="stars" aria-label="4 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><p class="review__quote">"Good range of rugs in the showroom and they let us take two home to try. Happy with the one we kept."</p><p class="p-xs muted">Ben W. · Rugs · Google</p></article>
+        </div>
+        <div class="dots" id="reviews-dots" aria-hidden="true"></div>
+      </section>
+
+      <section class="sect wrap" aria-labelledby="start-t">
+        <div class="sect-hd"><h2 class="h2" id="start-t">Where would you like to start?</h2></div>
+        <div class="starts">
+          <a class="start" href="#/about"><p class="overline">About us</p><p class="start__t">Meet the team<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14">Our story, the people behind the store and how to find the showroom.</p></a>
+          <a class="start" href="#/areas"><p class="overline">Areas we service</p><p class="start__t">Find your suburb<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14">12 suburbs across Port Stephens, from Nelson Bay to Karuah.</p></a>
+          <button type="button" class="start start--hi" data-action="book"><p class="overline">Get a free quote</p><p class="start__t">Book a visit<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14">Send a few details and we'll arrange a free measure and quote.</p></button>
+        </div>
+      </section>
+
+      <section class="sect sect--soft" aria-labelledby="follow-t">
+        <div class="wrap">
+          <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub">Follow Carpet Court Nelson Bay for new installs, offers and ideas for your home.</p></div>
+          <ul class="posts" role="list">
+            <li><a class="post" href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram"><img src="assets/img/post-0.jpg" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>
+            <li><a class="post" href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram"><img src="assets/img/post-1.jpg" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>
+            <li><a class="post" href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram"><img src="assets/img/post-2.jpg" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>
+            <li><a class="post" href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram"><img src="assets/img/post-3.jpg" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>
+            <li><a class="post" href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram"><img src="assets/img/post-4.jpg" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>
+            <li><a class="post" href="#" target="_blank" rel="noopener" aria-label="Open this post on Instagram"><img src="assets/img/post-5.jpg" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>
+          </ul>
+          <div class="socials">
+            <div class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><div><p class="h4">Facebook</p><p class="p-xs muted-30">Facebook page handle</p></div></div><p class="p-14 muted">Store news, offers and local community updates.</p><a class="btn btn--secondary btn--block" href="#" target="_blank" rel="noopener">Follow on Facebook</a></div>
+            <div class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><div><p class="h4">Instagram</p><p class="p-xs muted-30">@instagram.handle</p></div></div><p class="p-14 muted">Before-and-after installs and styling ideas.</p><a class="btn btn--secondary btn--block" href="#" target="_blank" rel="noopener">Follow on Instagram</a></div>
+            <div class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><div><p class="h4">LinkedIn</p><p class="p-xs muted-30">LinkedIn page name</p></div></div><p class="p-14 muted">Commercial projects, careers and business news.</p><a class="btn btn--secondary btn--block" href="#" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pages from the next tickets -->
+    <div class="view" data-view="soon" hidden>
+      <section class="sect wrap soon">
+        <p class="overline">Coming next</p>
+        <h1 class="h2" id="soon-t">This page is on its way</h1>
+        <p class="muted">About us, Areas we service and Our work are designed in the next micro site tickets.</p>
+        <a class="btn btn--secondary" href="#/">Back to Home</a>
+      </section>
+    </div>
   </main>
+
+  <!-- Micro site footer: showroom details, socials and the micro site pages. No Carpet Court site footer. -->
+  <footer class="ms-ftr">
+    <div class="ms-ftr__top wrap">
+      <div>
+        <h2 class="ms-ftr__title">Visit our Nelson Bay showroom</h2>
+        <p class="ms-ftr__details">Showroom street address · Opening hours · <a href="tel:0200000000">(02) XXXX XXXX</a></p>
+      </div>
+      <div class="ms-ftr__btns">
+        <a class="btn btn--secondary" href="https://maps.google.com/?q=Carpet+Court+Nelson+Bay" target="_blank" rel="noopener">Get directions</a>
+        <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
+      </div>
+    </div>
+    <div class="ms-ftr__bottom">
+      <div class="wrap ms-ftr__row">
+        <p class="ms-ftr__copy">© Carpet Court Nelson Bay · Part of Carpet Court Australia</p>
+        <div class="ms-ftr__socials">
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i20"><use href="#i-facebook"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i20"><use href="#i-instagram"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i20"><use href="#i-linkedin"/></svg></a>
+        </div>
+        <nav class="ms-ftr__links" aria-label="Micro site pages">
+          <a href="#/">Home</a><a href="#/about">About us</a><a href="#/areas">Areas we service</a><a href="#/work">Our work</a><button type="button" data-action="book">Get a quote</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking popup placeholder (designed in the booking popup ticket) -->
+  <div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-t" hidden>
+    <div class="modal__box">
+      <button type="button" class="modal__close" data-action="close-book" aria-label="Close"><svg class="i24"><use href="#i-x"/></svg></button>
+      <p class="overline">Get a free quote</p>
+      <h2 class="h2" id="book-t">Book a free measure &amp; quote</h2>
+      <p class="muted">The booking form (pick a day, pick a time, your details) opens here. It's designed in the booking popup ticket.</p>
+      <button type="button" class="btn btn--primary btn--block" data-action="close-book">OK</button>
+    </div>
+  </div>
+
+  <a class="back-link" href="../">All pages</a>
+  <script src="app.js?v=1"></script>
 </body>
 </html>
