@@ -489,7 +489,7 @@ Design file (published and applied 3 Dec 2026):
 | Calendar arrows | Previous month points left, next month points right (the previous arrow pointed right in October). Grey when disabled. |
 | Hero image (desktop) | 494×349 → 560×396. |
 | Award and service cards | Title 12 → 16px, subtitle 12 → 14px, padding 14/16. |
-| Video modal | Close and exit-full-screen buttons are 36px circles with 20px icons (mobile exit icon 18px). The tap area stays 44px. |
+| Video modal | Close and exit-full-screen buttons are 36px circles. The icons are 13px glyphs, which reads like a 20px icon (the SVGs have no padding). The tap area stays 44px. |
 | Locator map pins | Other stores are grey (grey pin, grey border; blue border on hover). The selected store stays the big blue pin, so it's clear which one you're looking at. |
 
 Figma (3 Dec 2026): Style Guide updated and published (Store Map Pin default = grey, Award Card / Service Item 16/14 text, Video Modal 36px buttons). In the Design file, 182 instances were updated, the 4 entry store pages have the badge + pill chip row with no "All stores", and the visible desktop store heroes use a 560x396 image.

@@ -862,9 +862,9 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .award { padding: 14px 16px; }
 /* Video modal: smaller close / exit-full-screen buttons (hit area stays 44px) */
 .vmodal__close, .vmodal__exit { width: 36px; height: 36px; border-radius: 18px; }
-.vmodal__close img, .vmodal__exit img { width: 20px; height: 20px; }
+.vmodal__close img, .vmodal__exit img { width: 13px; height: 13px; } /* the SVGs are tight glyphs (no padding), so 13px reads like a 20px icon */
 .vmodal__close::before, .vmodal__exit::before { content: ""; position: absolute; inset: -4px; }
-@media (max-width: 1023px) { .vmodal__exit { width: 36px; height: 36px; } .vmodal__exit img { width: 18px; height: 18px; } }
+@media (max-width: 1023px) { .vmodal__exit { width: 36px; height: 36px; } .vmodal__exit img { width: 13px; height: 13px; } }
 /* Map: other stores are grey, the selected store stays blue */
 .pin:not(.is-selected) .pin__badge { border-color: var(--grey-3, #adacaf); }
 .pin:not(.is-selected):hover .pin__badge { border-color: var(--blue); }
