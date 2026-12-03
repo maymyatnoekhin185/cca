@@ -443,7 +443,7 @@
   function pinHTML(s, sel) {
     // The layer is 140% of the visible map (inset -20%), so map design % to layer %.
     const pos = `left:${((20 + s.pin.x) / 1.4).toFixed(2)}%;top:${((20 + s.pin.y) / 1.4).toFixed(2)}%`; // replaced by real positions in positionPins()
-    if (!sel) return `<button type="button" class="pin" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pin__badge">${icon("map-pin-blue.svg", 20)}</span></button>`;
+    if (!sel) return `<button type="button" class="pin" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pin__badge">${icon("map-pin-grey.svg", 20)}</span></button>`; // other stores: grey, so the selected (blue) one stands out
     return `<button type="button" class="pin is-selected" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}, selected" aria-pressed="true"><span class="pin__halo"><span class="pin__badge">${icon("d-map-pin.svg", 26)}</span></span><span class="pin__label">${esc(s.short)}</span></button>`;
   }
   function ssbarHTML(s) {
@@ -612,7 +612,7 @@
   }
 
   function heroMyStoreHTML(st) {
-    return `${myStoreHTML(st.id)}<a class="link-btn" href="#/stores">All stores</a>`;
+    return myStoreHTML(st.id); // sits in the chip row next to "Locally owned since 2001" (no "All stores" link)
   }
   function renderDetails(id) {
     const st = detailStore(id);
@@ -626,15 +626,14 @@
           <p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/stores">Find a store</a></p>
           <div class="hero__main">
             <div>
-              <p class="hero__badge">Locally owned since 2001</p>
+              <div class="hero__chips"><p class="hero__badge">Locally owned since 2001</p><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
               <h1 class="hero__name">${esc(st.name)}</h1>
               <p class="hero__desc">Carpet Court is a trusted carpet and flooring store in ${esc(st.short)} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.</p>
               <p class="hero__addr">${icon("d-store-locator1.svg")}${esc(st.fullAddress)}</p>
-              <p class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</p>
               <div class="hero__hours hours-anchor">
                 <span class="hero__rating">★★★★★ ${st.rating} <span>(${st.reviews})</span></span>
                 <span class="hero__today"><span>Today</span><span>9:00 am – 5:00 pm</span></span>
-                <button type="button" class="link-btn" data-action="hours" aria-haspopup="dialog">View full hours</button>
+                <button type="button" class="link-btn" data-action="hours" aria-haspopup="dialog"><span class="only-d">View full hours</span><span class="only-m">Full hours</span></button>
               </div>
             </div>
             <div class="hero__ctas" id="hero-ctas">
@@ -730,7 +729,7 @@
       <div class="bcard">
         <div class="cal">
           <div class="cal__head"><div class="cal__month"><p class="h5" aria-live="polite">${MONTHS[m]} ${y}</p>
-            <button type="button" class="cal__nav cal__nav--prev" data-action="month" data-dir="-1" aria-label="Previous month" ${m <= 8 ? "disabled" : ""}>${icon(m <= 8 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg", 20)}</button>
+            <button type="button" class="cal__nav cal__nav--prev" data-action="month" data-dir="-1" aria-label="Previous month" ${m <= 8 ? "disabled" : ""}><img src="../shared/icons/${m <= 8 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg"}" alt="" width="20" height="20" style="${m <= 8 ? "" : "transform:rotate(180deg)"}" /></button>
             <button type="button" class="cal__nav" data-action="month" data-dir="1" aria-label="Next month" ${m >= 9 ? "disabled" : ""}><img src="../shared/icons/${m >= 9 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg"}" alt="" width="20" height="20" style="${m >= 9 ? "transform:rotate(180deg)" : ""}" /></button></div>
           </div>
           <div class="cal__grid" role="group" aria-label="${MONTHS[m]} ${y}">${["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].map((w) => `<span class="cal__wd" aria-hidden="true">${w}</span>`).join("")}${cells.join("")}</div>

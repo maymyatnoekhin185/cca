@@ -479,3 +479,15 @@ Design file (published and applied 3 Dec 2026):
 - Clear state at a glance: selected chips, cards and pins are blue, and counts are always visible.
 - Every dead end has a way out: Clear filters, Search another suburb, Try again, Change.
 - Keyboard and screen reader: combobox and listbox roles, focus returns after dialogs close, Esc closes, and focus stays inside modal dialogs.
+
+## Store page and map polish (3 Dec 2026, May's review)
+| Item | Change |
+|---|---|
+| "All stores" link in the hero | Removed (desktop and mobile). Breadcrumb "Find a store" and the header still lead back. |
+| "Set as my store" pill | Now sits in a chip row with "Locally owned since 2001" (both 28px pills), so it doesn't stand alone under the address. |
+| Hours link | "View full hours" on desktop, "Full hours" on mobile. |
+| Calendar arrows | Previous month points left, next month points right (the previous arrow pointed right in October). Grey when disabled. |
+| Hero image (desktop) | 494×349 → 560×396. |
+| Award and service cards | Title 12 → 16px, subtitle 12 → 14px, padding 14/16. |
+| Video modal | Close and exit-full-screen buttons are 36px circles with 20px icons (mobile exit icon 18px). The tap area stays 44px. |
+| Locator map pins | Other stores are grey (grey pin, grey border; blue border on hover). The selected store stays the big blue pin, so it's clear which one you're looking at. |

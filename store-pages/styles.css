@@ -311,7 +311,7 @@ main { outline: none; }
 /* ---------- Store Details ---------- */
 .hero { position: relative; background: #f3f3f3; overflow: hidden; }
 .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; opacity: .2; }
-.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 494px; gap: 32px; align-items: end; padding-top: 16px; padding-bottom: 56px; }
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 32px; align-items: end; padding-top: 16px; padding-bottom: 56px; }
 .hero__crumbs { grid-column: 1 / -1; font-weight: 500; font-size: 14px; line-height: 1.2; color: var(--cool-grey); }
 .hero__crumbs a { text-decoration: none; }
 .hero__crumbs a:hover { text-decoration: underline; }
@@ -325,7 +325,7 @@ main { outline: none; }
 .hero__rating span { color: #64748b; font-weight: 400; }
 .hero__today { display: flex; gap: 8px; font-weight: 500; font-size: 12px; }
 .hero__ctas { display: flex; gap: 8px; flex-wrap: wrap; }
-.hero__img { width: 494px; height: 349px; border-radius: 8px; object-fit: cover; align-self: start; margin-top: 60px; }
+.hero__img { width: 560px; height: 396px; border-radius: 8px; object-fit: cover; align-self: start; margin-top: 60px; }
 .hours-anchor { position: relative; }
 
 .subnav { position: sticky; top: 0; z-index: 20; background: var(--soft); border-bottom: 1px solid var(--grey-2); transition: box-shadow .2s; }
@@ -718,7 +718,7 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 
 /* ===== Entry points: header link + "My store" ===== */
 .ssbar__my { line-height: 16px; }
-.hero__mystore { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+.hero__mystore { display: inline-flex; }
 .hdr-mstore { display: none !important; } /* replaced by the mobile menu (3 Dec 2026) */
 
 @media (max-width: 1023px) {
@@ -848,3 +848,23 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .mdnav__sub a { display: flex; align-items: center; min-height: 44px; padding-left: 12px; color: var(--black); text-decoration: none; font-size: 16px; }
   .mdrawer__call { display: block; padding: 18px 16px 28px; text-align: center; color: var(--blue); font-weight: 500; text-decoration: none; background: var(--soft); }
 }
+
+/* ===== Store page polish (3 Dec 2026) ===== */
+.only-m { display: none; }
+@media (max-width: 1023px) { .only-d { display: none; } .only-m { display: inline; } }
+/* Chip row: "Locally owned since 2001" + My store pill, same 28px height */
+.hero__chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.hero__chips .hero__badge { display: inline-flex; align-items: center; height: 28px; padding-top: 0; padding-bottom: 0; }
+/* Award + service cards: bigger text */
+.award .h6, .service .h6 { font-size: 16px; line-height: 22px; }
+.award .p-xs, .service .p-xs { font-size: 14px; line-height: 20px; }
+.service { padding: 14px 16px; gap: 12px; }
+.award { padding: 14px 16px; }
+/* Video modal: smaller close / exit-full-screen buttons (hit area stays 44px) */
+.vmodal__close, .vmodal__exit { width: 36px; height: 36px; border-radius: 18px; }
+.vmodal__close img, .vmodal__exit img { width: 20px; height: 20px; }
+.vmodal__close::before, .vmodal__exit::before { content: ""; position: absolute; inset: -4px; }
+@media (max-width: 1023px) { .vmodal__exit { width: 36px; height: 36px; } .vmodal__exit img { width: 18px; height: 18px; } }
+/* Map: other stores are grey, the selected store stays blue */
+.pin:not(.is-selected) .pin__badge { border-color: var(--grey-3, #adacaf); }
+.pin:not(.is-selected):hover .pin__badge { border-color: var(--blue); }
