@@ -466,6 +466,12 @@ Design file (published and applied 3 Dec 2026):
   - Row 2 (mobile): the same flow and order.
   - The store pages use the pill and "Home / Find a store". "Change store" and the old button are hidden.
   - The old header-picker screens were deleted on 3 Dec 2026 with May's OK.
+- Mobile menu (3 Dec 2026):
+  - The strip under the mobile header is removed from every mobile screen.
+  - Row 2 now shows the burger menu open, in 4 states: no store saved, store saved (name only), My store options, and store removed (toast with Undo).
+  - The menu follows the Style Guide's Sticky Nav (Mobile, Open) layout. It's drawn as frames, because Sticky Nav and its parts (Button, Search Bar, Store Selector, Mobile Menu Dropdown Trigger) don't appear in the library even after publishing.
+  - If Sticky Nav is published later, swap the frames for it.
+- The mobile search area has even spacing (8 / 12) and 44px controls on all 18 mobile locator screens.
 
 
 ## Principles
