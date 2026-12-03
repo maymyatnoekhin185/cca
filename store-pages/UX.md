@@ -448,6 +448,16 @@ Decided 3 Dec 2026: the prototype starts on a home page like staging.carpetcourt
 | Old links | `#/map` opens `#/stores/map`. |
 | Come back later | My store is saved on the device (and would be saved to the account when signed in). |
 
+Live since 3 Dec 2026 (merged to main).
+
+Figma (Style Guide section "Store Selector - header picker + My store", 3 Dec 2026):
+- **My Store Pill** (was My Store Action, same component, so instances update): State = Set / Set hover / My store. The My store state is the soft blue pill (#d8edff fill, #1f5f99 text; no brand variable for this tint yet) with an ✕.
+- **Store Row Card** and **Store Card (desktop)**: the pill sits in the name row. **Store Card (mobile, Selected)**: the pill sits top-left on the photo. The old row under the buttons is gone. **Selected Store Bar** shows the pill under the address.
+- **My Store Strip** (mobile): None reads "Find your local store". New State = Open (caret up).
+- New **My Store Menu** (Desktop 260 / Mobile 359): View store page, Find another store, Remove my store.
+- New **Toast** (Desktop/Mobile × Message/Undo).
+- **My Store Badge** and **Store Picker** are marked "NOT USED" in their descriptions. Delete them only with May's OK.
+
 
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.
