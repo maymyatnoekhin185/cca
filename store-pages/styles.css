@@ -596,19 +596,20 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .searchbox__field { height: 44px; border-color: var(--grey-2); padding-right: 10px; }
   .loc__actions { gap: 8px; }
   .loc__actions .btn--search { flex: 1 1 auto; }
-  .locbtn--icon { width: 40px; min-height: 38px; padding: 0; flex: none; }
+  .locbtn--icon { width: 44px; min-height: 44px; padding: 0; flex: none; } /* same height as Search */
   .locbtn--icon .locbtn__txt { display: none; }
   .loc__mobile-row { display: flex; gap: 8px; }
   .loc__mobile-row > * { flex: 1 1 0; }
+  .loc__mobile-row > .chip { min-height: 44px; } /* Filters matches the search controls */
   .btn--map-desktop, .rh--desktop { display: none !important; }
-  .rh--mobile { display: flex; flex-direction: column; gap: 8px; align-items: stretch; padding: 0; border: 0; }
+  .rh--mobile { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 0; border: 0; margin-top: 12px; }
   .rh--mobile .rh__sort { display: flex; gap: 8px; }
   .chip { padding: 10px 12px; font-weight: 400; font-size: 12px; }
   .chip.is-selected { padding: 9px 11px; }
   .rh__count { margin: 0; }
   .notice { max-width: none; margin: 12px 0; align-items: flex-start; }
   .lochint { margin: 0 0 12px; }
-          .results { gap: 12px; padding-top: 8px; }
+  .results { gap: 12px; padding-top: 12px; }
   .scard { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px; }
   .scard.is-selected { padding: 15px; }
   .scard__media { order: 2; }
