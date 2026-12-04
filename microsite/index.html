@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -93,7 +93,7 @@
             <div><dt>Showroom</dt><dd data-s="address"></dd></div>
             <div><dt>Open</dt><dd data-s="hoursShort"></dd></div>
           </dl>
-          <a class="text-link" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn--primary" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
         </div>
       </section>
 
@@ -201,6 +201,7 @@
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
+          <p class="ms-ftr__status" id="ftr-status"></p>
           <dl class="ms-ftr__hours" id="ftr-hours"></dl>
         </div>
       </div>
@@ -214,6 +215,7 @@
       <button type="button" class="modal__close" data-action="close-book" aria-label="Close"><svg class="i24"><use href="#i-x"/></svg></button>
       <p class="overline" data-s="name"></p>
       <h2 class="h2" id="book-t">Book a free measure &amp; quote</h2>
+      <p class="muted" id="book-for" hidden></p>
       <p class="muted">The booking form (pick a day, pick a time, your details) opens here. It's designed in the booking popup ticket.</p>
       <button type="button" class="btn btn--primary btn--block" data-action="close-book">OK</button>
     </div>
@@ -223,6 +225,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

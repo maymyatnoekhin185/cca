@@ -77,7 +77,8 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 - **Less white space:** sections 72px top and bottom (48 on mobile), headings 32px above their content, two white sections in a row share one gap.
 - **Simpler, more premium sections:** category cards are photo + title + text with no box; the welcome shows the photo half width with Showroom / Open rows; start cards are bigger; the three social cards became three pill links.
 - **Kept as they are:** Reviews Summary and Review Card from the Store pages, CC buttons.
-- **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site.
+- **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site. The blue credits bar runs the full width. Opening hours are grouped (Mon–Fri / Sat / Sun) under an "Open today · until 5pm" (green) or "Closed today · opens …" (red) status; today's row is blue.
+- **Round 2 (May, 4 Dec):** hero text has three distinct looks: overline is a blue tag, title white Bold, intro text white 75%. Welcome has less space (56px), a shorter 3:2 photo, and "Read our story" is a Primary button. Category cards are clickable: the whole card opens the quote popup for that category ("Quote for: Carpet"); hover zooms the photo slightly, turns the title blue and nudges the "Get a quote →" arrow.
 
 ## Decisions
 - **Booking is a form, not the AI chat.** "Get a free quote" opens a popup: pick a day, pick a time, fill in details, then "You're booked in". The alternative path is "Request a visit": a details form, then "Thanks, we've got your request". (Store Details uses the AI chat. The micro site does not.)

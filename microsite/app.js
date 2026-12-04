@@ -67,7 +67,7 @@
     $$("[data-s]").forEach(el => { const v = st[el.dataset.s]; el.textContent = v == null ? "" : v; });
     $("#hero-media").innerHTML = st.heroImg ? `<img class="hero__img" src="${st.heroImg}" alt="" />` : phHTML("ph--dark hero__img");
     $("#welcome-media").innerHTML = st.welcomeImg ? `<img class="welcome__img" src="${st.welcomeImg}" alt="The ${esc(st.short)} showroom" loading="lazy" />` : phHTML("welcome__img");
-    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li class="cat"><img src="${c.img}" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">${c.t}</h3><p class="cat__d">${esc(c.d(st.services))}</p></div></li>`).join("");
+    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li><button type="button" class="cat" data-action="book" data-for="${c.t}"><span class="cat__img"><img src="${c.img}" alt="" loading="lazy" /></span><span class="cat__body"><span class="h3">${c.t}</span><span class="cat__d">${esc(c.d(st.services))}</span><span class="cat__go">Get a quote<svg class="i20"><use href="#i-arrow-right"/></svg></span></span></button></li>`).join("");
     $("#cats").style.setProperty("--n", $("#cats").children.length || 1);
     const extra = st.services.filter(s => !IN_CATS.includes(s));
     $("#cats-more").hidden = !extra.length;
@@ -80,7 +80,12 @@
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
     const today = (new Date().getDay() + 6) % 7;
-    $("#ftr-hours").innerHTML = st.hours.map((h, i) => `<div${i === today ? ' class="is-today"' : ""}><dt>${DAYS[i]}</dt><dd>${h === "Closed" ? "Closed" : esc(shortRange(h))}</dd></div>`).join("");
+    // grouped rows (Mon–Fri / Sat / Sun), the group with today marked, plus an open / closed status
+    const groups = []; for (let i = 0; i < 7;) { let k = i; while (k + 1 < 7 && st.hours[k + 1] === st.hours[i]) k++; groups.push([i, k]); i = k + 1; }
+    $("#ftr-hours").innerHTML = groups.map(([a, b]) => `<div${today >= a && today <= b ? ' class="is-today"' : ""}><dt>${DAYS[a]}${b > a ? "–" + DAYS[b] : ""}</dt><dd>${st.hours[a] === "Closed" ? "Closed" : esc(shortRange(st.hours[a]))}</dd></div>`).join("");
+    const t = st.hours[today], s = $("#ftr-status");
+    s.classList.toggle("is-closed", t === "Closed");
+    s.textContent = t === "Closed" ? (() => { for (let k = 1; k <= 7; k++) { const n = st.hours[(today + k) % 7]; if (n !== "Closed") return `Closed today · opens ${shortTime(n.split(" - ")[0])} ${k === 1 ? "tomorrow" : DAYS[(today + k) % 7]}`; } return "Closed today"; })() : `Open today · until ${shortTime(t.split(" - ")[1] || "")}`;
     const phone = $("#ftr-phone"); phone.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`;
     $("#ftr-directions").href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`;
     $("#reviews").scrollLeft = 0;
@@ -159,7 +164,7 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-action]");
     if (!t) return;
-    if (t.dataset.action === "book") { e.preventDefault(); openBook(); }
+    if (t.dataset.action === "book") { e.preventDefault(); const f = $("#book-for"); f.hidden = !t.dataset.for; f.textContent = t.dataset.for ? `Quote for: ${t.dataset.for}` : ""; openBook(); }
     if (t.dataset.action === "close-book") closeBook();
   });
   document.addEventListener("keydown", e => {
