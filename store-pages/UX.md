@@ -537,3 +537,18 @@ Each store page (`#/store/<id>`) now shows that store's real content from its st
   2. `node tools/extract-store-pages.mjs <folder> details.json`
   3. Download each `gallery` image and resize it to 720px with Windows imaging.
   4. Rebuild `details.js`: about text, services, photos count, FAQs, and areas (first 60).
+
+### Real photos only (May, 4 Dec 2026)
+Rule: no generated or stock images on store pages. Only each store's own staging photos, or a neutral placeholder.
+
+| Place | Now |
+|---|---|
+| Team | 4 placeholder profiles (grey circle, person icon), "Team member" + role. No photos or made-up names. |
+| Videos (Take a look inside, Why us, FAQ, full-screen) | Thumbnails use the store's photos (2nd, 3rd and 4th, cycling if the store has fewer). Dark placeholder if it has none. |
+| Promotions | The 3 cards use the store's photos (5th to 7th, cycling). Placeholder if it has none. |
+| Photo grid (Socials) | The store's own photos, then grey placeholders for the empty spots. Nothing is repeated or invented. |
+| Service areas map | A real Google map of the store's area (zoom 11), replacing the stock beach photo. |
+| Hero / Visit fallback | Placeholder (every store currently has at least one photo). |
+| Wording | Removed the made-up staff names (Todd, Maayan, Kianne, Shaun) from reviews, booking, callback and chat. |
+
+The grey hero background shapes (d-hero-sections.png) are a design background, not a photo, so they stay.
