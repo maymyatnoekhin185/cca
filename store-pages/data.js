@@ -1,5 +1,4 @@
-// Prototype data. Store details, times and ratings are sample content from the Figma designs,
-// with small variations so sorting and filtering have something to show.
+// Prototype data. Stores are real (stores.js, from staging). Ratings, services and booking times are sample content.
 window.CC_DATA = (() => {
   const SERVICES = [
     { id: "measure", label: "In-home measure" },
@@ -19,52 +18,70 @@ window.CC_DATA = (() => {
     { id: "soonest", label: "Soonest available", short: "Soonest" },
   ];
 
-  // slot: minutes from Mon 7 Sept 2026 00:00, used for "Soonest available".
-  const STORES = [
-    { id: "nelson-bay", name: "Nelson Bay Carpet Court", short: "Nelson Bay", km: 3.2, address: "11 Shearwater Drive, Taylors Beach", shortAddress: "11 Shearwater Dr, Taylors Beach", suburb: "Taylors Beach NSW 2316", phone: "02 4981 9266", open: "Open till 5pm", earliest: "Thu 10 Sept, 9:00am", slot: 3 * 1440 + 540, rating: 4.8, reviews: 84, img: "assets/img/store-image.png", state: "NSW", services: ["measure", "install", "blinds", "trade"], sat: true, sun: false, pin: { x: 45, y: 31 } },
-    { id: "salamander-bay", name: "Salamander Bay Carpet Court", short: "Salamander Bay", km: 5.8, address: "2 Town Centre Circuit, Salamander Bay", shortAddress: "2 Town Centre Cct, Salamander Bay", suburb: "Salamander Bay NSW 2317", phone: "02 4984 1022", open: "Open till 5pm", earliest: "Thu 10 Sept, 1:00pm", slot: 3 * 1440 + 780, rating: 4.9, reviews: 112, img: "assets/img/store-image1.png", state: "NSW", services: ["measure", "install", "blinds"], sat: false, sun: false, pin: { x: 73.5, y: 23 } },
-    { id: "raymond-terrace", name: "Raymond Terrace Carpet Court", short: "Raymond Terrace", km: 21.4, address: "45 William Street, Raymond Terrace", shortAddress: "45 William St, Raymond Terrace", suburb: "Raymond Terrace NSW 2324", phone: "02 4987 3310", open: "Open till 5:30pm", earliest: "Fri 11 Sept, 9:30am", slot: 4 * 1440 + 570, calendar: false, rating: 4.7, reviews: 63, img: "assets/img/store-image2.png", state: "NSW", services: ["measure", "install", "trade", "commercial"], sat: true, sun: false, pin: { x: 59.7, y: 60 } },
-    { id: "maitland", name: "Maitland Carpet Court", short: "Maitland", km: 38.0, address: "102 New England Highway, Rutherford", shortAddress: "102 New England Hwy, Rutherford", suburb: "Rutherford NSW 2320", phone: "02 4932 7788", open: "Open till 5pm", earliest: "Fri 11 Sept, 11:00am", slot: 4 * 1440 + 660, rating: 4.6, reviews: 51, img: "assets/img/store-image3.png", state: "NSW", services: ["measure", "install", "blinds", "commercial"], sat: false, sun: false, pin: { x: 77.6, y: 67 } },
-    { id: "charlestown", name: "Charlestown Carpet Court", short: "Charlestown", km: 44.6, address: "8 Pearson Street, Charlestown", shortAddress: "8 Pearson St, Charlestown", suburb: "Charlestown NSW 2290", phone: "02 4943 2211", open: "Closed · opens 9am", earliest: "Mon 14 Sept, 9:00am", slot: 7 * 1440 + 540, rating: 4.8, reviews: 97, img: "assets/img/store-image4.png", state: "NSW", services: ["measure", "blinds"], sat: false, sun: false, pin: { x: 30, y: 78 } },
-    { id: "kotara", name: "Kotara Carpet Court", short: "Kotara", km: 46.1, address: "22 Park Avenue, Kotara", shortAddress: "22 Park Ave, Kotara", suburb: "Kotara NSW 2289", phone: "02 4957 6060", open: "Temporarily closed · reopens 12 Jan", status: "temp", calendar: false, earliest: "Mon 14 Sept, 10:30am", slot: 7 * 1440 + 630, rating: 4.5, reviews: 40, img: "assets/img/store-image5.png", state: "NSW", services: ["measure", "install", "blinds", "trade", "commercial"], sat: true, sun: true, pin: { x: 18, y: 64 } },
-    { id: "belmont", name: "Belmont Carpet Court", short: "Belmont", km: 49.3, address: "380 Pacific Highway, Belmont", shortAddress: "380 Pacific Hwy, Belmont", suburb: "Belmont NSW 2280", phone: "02 4945 1188", open: "Coming soon · opening Feb 2027", status: "soon", calendar: false, earliest: "Tue 15 Sept, 9:00am", slot: 8 * 1440 + 540, rating: 0, reviews: 0, img: "assets/img/store-image6.png", state: "NSW", services: ["measure", "install"], sat: true, sun: false, pin: { x: 38, y: 88 } },
-  ];
-
-  const GEO = {"nelson-bay":[-32.7218,152.1438],"salamander-bay":[-32.7225,152.079],"raymond-terrace":[-32.7618,151.7447],"maitland":[-32.7186,151.5278],"charlestown":[-32.9645,151.6929],"kotara":[-32.9407,151.6939],"belmont":[-33.0381,151.6603]};
-  STORES.forEach((s) => { s.geo = GEO[s.id]; });
-  // Next three free measure times per store (card option E).
-  const SLOTS = {
-    "nelson-bay": [["Thu 10 Sept", "9:00am"], ["Thu 10 Sept", "1:30pm"], ["Fri 11 Sept", "10:30am"]],
-    "salamander-bay": [["Thu 10 Sept", "1:00pm"], ["Fri 11 Sept", "9:00am"], ["Fri 11 Sept", "2:30pm"]],
-    "raymond-terrace": [["Fri 11 Sept", "9:30am"], ["Fri 11 Sept", "3:00pm"], ["Sat 12 Sept", "10:00am"]],
-    "maitland": [["Fri 11 Sept", "11:00am"], ["Mon 14 Sept", "9:00am"], ["Mon 14 Sept", "1:00pm"]],
-    "charlestown": [["Mon 14 Sept", "9:00am"], ["Mon 14 Sept", "11:30am"], ["Tue 15 Sept", "10:00am"]],
-    "kotara": [["Mon 14 Sept", "10:30am"], ["Tue 15 Sept", "9:00am"], ["Tue 15 Sept", "2:00pm"]],
-    "belmont": [["Tue 15 Sept", "9:00am"], ["Tue 15 Sept", "1:00pm"], ["Wed 16 Sept", "9:30am"]],
+  // Real stores from stores.js (staging.carpetcourt.com.au/stores). Name, address, phone, hours, location and photo are real.
+  // Staging has no ratings, services or booking data, so those stay SAMPLE values, generated the same way every time from the store id.
+  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const shortTime = (t) => t.replace(":00", "").replace(/\s?(am|pm)/i, "$1"); // "5:00 pm" -> "5pm", "5:30 pm" -> "5:30pm"
+  const todayIdx = (new Date().getDay() + 6) % 7; // Monday = 0
+  const openLabel = (hours) => {
+    const t = hours[todayIdx];
+    if (t && t !== "Closed") return `Open till ${shortTime(t.split(" - ")[1] || t)}`;
+    for (let k = 1; k <= 7; k++) { const n = hours[(todayIdx + k) % 7]; if (n && n !== "Closed") return `Closed · opens ${shortTime(n.split(" - ")[0])}${k === 1 ? " tomorrow" : " " + DAYS[(todayIdx + k) % 7].slice(0, 3)}`; }
+    return "Closed";
   };
-  STORES.forEach((s) => { s.slots = SLOTS[s.id]; });
-  // Only stores with a booking calendar (and open for business) show "Next free measure" and can be booked online.
-  STORES.forEach((s) => { s.bookable = s.calendar !== false && !s.status; });
+  // Sample booking times live in the prototype's calendar week (Mon 7 Sept 2026).
+  const TIMES = [["9:00am", 540], ["10:30am", 630], ["1:00pm", 780], ["2:30pm", 870]];
+  const slotLabel = (d) => `${DAYS[d % 7].slice(0, 3)} ${7 + d} Sept`;
+  const sampleSlots = (h, hours) => {
+    const out = []; let d = 3 + (h % 5), ti = (h >>> 3) % 4;
+    while (out.length < 3 && d < 30) {
+      if (hours[d % 7] !== "Closed") { out.push([d, TIMES[ti]]); ti++; if (ti >= TIMES.length) { ti = 0; d++; } }
+      else { d++; ti = 0; }
+    }
+    return out;
+  };
+  const STORES = window.CC_STORES.map(([id, name, street, suburb, state, postcode, phone, hours, lat, lng, photo, url]) => {
+    const h = hash(id), slots = sampleSlots(h, hours), first = slots[0];
+    const s = {
+      id, name, short: name.replace(/\s*Carpet Court\s*/i, " ").replace(/\s+/g, " ").trim() || name,
+      address: street ? `${street}, ${suburb}` : suburb, shortAddress: street ? `${street}, ${suburb}` : suburb,
+      suburb: `${suburb} ${state} ${postcode}`.trim(), state, postcode, phone,
+      hours: DAYS.map((d, i) => [d, hours[i] || "Closed"]), open: openLabel(hours),
+      sat: !!hours[5] && hours[5] !== "Closed", sun: !!hours[6] && hours[6] !== "Closed",
+      geo: [lat, lng], km: 0, img: photo ? `assets/img/stores/${id}.jpg` : (window.CC_DETAILS && window.CC_DETAILS[id] && window.CC_DETAILS[id].photos ? `assets/img/gallery/${id}-1.jpg` : null), url: url ? `https://www.carpetcourt.com.au${url}` : "",
+      // SAMPLE (not on staging):
+      rating: Math.round((4.3 + (h % 7) / 10) * 10) / 10, reviews: 15 + ((h >>> 5) % 220),
+      services: ["measure", ...(h % 5 ? ["install"] : []), ...(h & 4 ? ["blinds"] : []), ...(h & 8 ? ["trade"] : []), ...(h & 16 ? ["commercial"] : [])],
+      calendar: !!first && h % 7 !== 0, // a store with no opening hours on staging can only be called
+      earliest: first ? `${slotLabel(first[0])}, ${first[1][0]}` : "", slot: first ? first[0] * 1440 + first[1][1] : 99999,
+      slots: slots.map(([d, t]) => [slotLabel(d), t[0]]),
+    };
+    s.bookable = s.calendar && !s.status;
+    return s;
+  });
 
-  // The Store Details design is for South Melbourne (opened from the header's store selector).
-  const DETAIL_ONLY = { id: "south-melbourne", name: "South Melbourne Carpet Court", short: "South Melbourne", address: "216 York St, South Melbourne VIC 3205", phone: "02 4981 9266" };
+  // Where the prototype pretends the visitor is before they search (Melbourne CBD), so the first list shows real stores nearby.
+  const ORIGIN = { lat: -37.8136, lng: 144.9631, label: "Melbourne" };
 
-  const SUBURBS = [
-    ["Taylors Beach", "NSW 2316"], ["Taylors Arm", "NSW 2447"], ["Taylors Lakes", "VIC 3038"], ["Taylors Hill", "VIC 3037"],
-    ["Nelson Bay", "NSW 2315"], ["Shoal Bay", "NSW 2315"], ["Fingal Bay", "NSW 2315"], ["Corlette", "NSW 2315"],
-    ["Salamander Bay", "NSW 2317"], ["Soldiers Point", "NSW 2317"], ["Anna Bay", "NSW 2316"], ["Medowie", "NSW 2318"],
-    ["Raymond Terrace", "NSW 2324"], ["Karuah", "NSW 2324"], ["Lemon Tree Passage", "NSW 2319"], ["Tanilba Bay", "NSW 2319"],
-    ["Maitland", "NSW 2320"], ["Rutherford", "NSW 2320"], ["Newcastle", "NSW 2300"], ["Charlestown", "NSW 2290"],
-    ["Kotara", "NSW 2289"], ["Belmont", "NSW 2280"], ["Parramatta", "NSW 2150"], ["South Melbourne", "VIC 3205"],
-  ].map(([name, rest]) => ({ name, rest, postcode: rest.split(" ")[1], state: rest.split(" ")[0] }));
+  // The Store Details design is for South Melbourne (now also a real store in STORES).
+  const DETAIL_ONLY = { id: "south-melbourne", name: "South Melbourne Carpet Court", short: "South Melbourne", address: "216 York St, South Melbourne VIC 3205", phone: "(03) 9699 1066" };
+
+  // Searchable places: every store's suburb and postcode (with the store's location), plus the capital cities.
+  const EXTRA = [["Melbourne", "VIC", "3000", -37.8136, 144.9631], ["Sydney", "NSW", "2000", -33.8688, 151.2093], ["Parramatta", "NSW", "2150", -33.815, 151.0011], ["Brisbane", "QLD", "4000", -27.4698, 153.0251], ["Perth", "WA", "6000", -31.9523, 115.8613], ["Adelaide", "SA", "5000", -34.9285, 138.6007], ["Hobart", "TAS", "7000", -42.8821, 147.3272], ["Canberra", "ACT", "2601", -35.2809, 149.13], ["Darwin", "NT", "0800", -12.4634, 130.8456], ["Alice Springs", "NT", "0870", -23.698, 133.8807], ["Broome", "WA", "6725", -17.9614, 122.2359]];
+  const seen = new Set(); const SUBURBS = [];
+  const addPlace = (name, state, postcode, lat, lng) => { const k = `${name}|${postcode}`.toLowerCase(); if (!name || seen.has(k)) return; seen.add(k); SUBURBS.push({ name, rest: `${state} ${postcode}`, postcode, state, geo: [lat, lng] }); };
+  window.CC_STORES.forEach(([, , , suburb, state, postcode, , , lat, lng]) => addPlace(suburb, state, postcode, lat, lng));
+  EXTRA.forEach((p) => addPlace(...p));
+  SUBURBS.sort((a, b) => a.name.localeCompare(b.name));
 
   const RECENT_SEED = [
-    { label: "2315", rest: "Nelson Bay NSW" },
+    { label: "South Melbourne", rest: "VIC 3205" },
     { label: "Parramatta", rest: "NSW 2150" },
   ];
 
   const FAQS = [
-    { q: "How long does an in-home measure take?", a: "Most domestic appointments take 30 to 45 minutes. Todd or Shaun will measure all areas with you, bring samples to the house, and send the quote the same afternoon." },
+    { q: "How long does an in-home measure take?", a: "Most domestic appointments take 30 to 45 minutes. One of the team will measure all areas with you, bring samples to the house, and send the quote the same afternoon." },
     { q: "Do you move furniture and lift the old floor?", a: "Yes. Our fitting team moves standard furniture and lifts and removes the old floor covering, so you don't have to. Pianos, aquariums and heavy safes need a specialist." },
     { q: "What does the installation warranty cover?", a: "Our own fitters' workmanship is covered for the life of the floor in your home, on top of the manufacturer's product warranty. Keep your invoice as proof of purchase." },
     { q: "Can I take samples home?", a: "Of course. Borrow up to five samples for a week, no appointment needed. Seeing them in your own light is the best way to choose." },
@@ -75,5 +92,5 @@ window.CC_DATA = (() => {
     ["Thursday", "9:00am - 5:00pm"], ["Friday", "9:00am - 4:00pm"], ["Saturday", "9:00am - 12:00pm"], ["Sunday", "Closed"],
   ];
 
-  return { SERVICES, STATES, WEEKENDS, SORTS, STORES, DETAIL_ONLY, SUBURBS, RECENT_SEED, FAQS, HOURS };
+  return { SERVICES, STATES, WEEKENDS, SORTS, STORES, ORIGIN, DETAIL_ONLY, SUBURBS, RECENT_SEED, FAQS, HOURS };
 })();

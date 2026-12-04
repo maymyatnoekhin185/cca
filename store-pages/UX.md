@@ -493,3 +493,62 @@ Design file (published and applied 3 Dec 2026):
 | Locator map pins | Other stores are grey (grey pin, grey border; blue border on hover). The selected store stays the big blue pin, so it's clear which one you're looking at. |
 
 Figma (3 Dec 2026): Style Guide updated and published (Store Map Pin default = grey, Award Card / Service Item 16/14 text, Video Modal 36px buttons). In the Design file, 182 instances were updated, the 4 entry store pages have the badge + pill chip row with no "All stores", and the visible desktop store heroes use a 560x396 image.
+
+## Real store data (ticket 1528, 4 Dec 2026)
+- **Source:** all 201 stores come from staging.carpetcourt.com.au/stores, which matches production. Name, street, suburb, state, postcode, phone, weekly hours, map location and store photo are real.
+- **Photos:** 190 stores have their staging photo, resized to 560px JPEG in `assets/img/stores/` (6.6 MB). The 11 stores without a photo on staging show a grey box with a store icon.
+- **Sample only (staging has none of these):** star ratings and review counts, services, "Next free measure" times and which stores take online bookings. They're generated the same way every time from the store id. About 15% of stores show "Call the store to book".
+- **Distances:** distances are real, measured from the searched suburb or postcode.
+  - Before any search, the prototype assumes the visitor is in Melbourne CBD.
+  - "Use my location" assumes the same spot.
+  - The list shows stores within 50 km.
+- **Search:** every store suburb and postcode can be searched, plus the capital cities, Parramatta, Alice Springs and Broome.
+  - With no store within 50 km, the message names the nearest store and its distance.
+  - With an unknown place, it asks to check the spelling.
+- **Map:** it centres and zooms to fit the stores in the list.
+- **Open / closed:** worked out from today's real hours, for example "Open till 5pm" or "Closed · opens 9am tomorrow".
+- **Coming soon / Temporarily closed:** removed from the data, because no real store has those statuses. The styles are still in the CSS and the Style Guide.
+- **To refresh the data:**
+  1. `curl -A "Mozilla/5.0" https://staging.carpetcourt.com.au/stores > stores.html`
+  2. `node tools/extract-stores.mjs stores.html stores.json`
+  3. Download each `img` URL. Staging serves WebP files under .jpg names, so convert them with Windows imaging (WPF BitmapDecoder); System.Drawing can't read WebP. Save as `assets/img/stores/<id>.jpg`, 560px wide, quality 78.
+  4. `node tools/build-stores-js.mjs stores.json assets/img/stores stores.js`
+- The Store Details page (ticket 1792) still uses its sample content. It only takes the name and address from the real store.
+
+## Real store-page content (ticket 1792, 4 Dec 2026)
+Each store page (`#/store/<id>`) now shows that store's real content from its staging page (staging.carpetcourt.com.au/stores/<state>/<store>), stored in `details.js`.
+
+| Section | Now | Still sample |
+|---|---|---|
+| Header | Real intro text, address, today's real hours and a real gallery photo. The 4 stores with no intro get the standard Carpet Court sentence. | "Locally owned since 2001", star rating |
+| Opening hours (popover + Visit) | Real week with today highlighted, and "Open today · closes …" or "Closed today · opens …". | Note about public holidays |
+| Team | The store's own "Meet our team" paragraph, and a real store photo as the video thumbnail. | Team names and photos |
+| Services | The store's real list, e.g. Carpet, Timber, Hybrid, Laminate, Vinyl, Curtains & Blinds, Rugs, Wall Panels, Qantas Points. Names only, as on staging. | |
+| Service areas | Real suburbs. The first 24 are shown, then "+ N more". The section and its tab are hidden for the 5 stores with none. | Area map image |
+| Photo grid (Socials) | Up to 8 real gallery photos. Stores with fewer than 4 photos keep the sample tiles. | |
+| FAQs | The store's real questions and answers (bullet lists kept). The 24 stores without FAQs keep the 4 sample ones. | |
+| Visit + Find us map | Real storefront photo, address, phone and hours. The map uses the store's real coordinates. | |
+| Awards, Promotions, Reviews, Why us, videos | Not changed. Promotions on staging are network banners loaded separately. | All |
+
+- **Gallery photos:** 487 photos (up to 8 per store), resized to 720px in `assets/img/gallery/` (24.7 MB).
+- **Store cards:** the 11 stores with no list photo now use their first gallery photo, so every store card has a photo.
+- **To refresh:**
+  1. Download each store page (the `url` in stores.json, with staging's host).
+  2. `node tools/extract-store-pages.mjs <folder> details.json`
+  3. Download each `gallery` image and resize it to 720px with Windows imaging.
+  4. Rebuild `details.js`: about text, services, photos count, FAQs, and areas (first 60).
+
+### Real photos only (May, 4 Dec 2026)
+Rule: no generated or stock images on store pages. Only each store's own staging photos, or a neutral placeholder.
+
+| Place | Now |
+|---|---|
+| Team | 4 placeholder profiles (grey circle, person icon), "Team member" + role. No photos or made-up names. |
+| Videos (Take a look inside, Why us, FAQ, full-screen) | Thumbnails use the store's photos (2nd, 3rd and 4th, cycling if the store has fewer). Dark placeholder if it has none. |
+| Promotions | The 3 cards use the store's photos (5th to 7th, cycling). Placeholder if it has none. |
+| Photo grid (Socials) | The store's own photos, then grey placeholders for the empty spots. Nothing is repeated or invented. |
+| Service areas map | A real Google map of the store's area (zoom 11), replacing the stock beach photo. |
+| Hero / Visit fallback | Placeholder (every store currently has at least one photo). |
+| Wording | Removed the made-up staff names (Todd, Maayan, Kianne, Shaun) from reviews, booking, callback and chat. |
+
+The grey hero background shapes (d-hero-sections.png) are a design background, not a photo, so they stay.

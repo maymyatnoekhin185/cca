@@ -7,7 +7,7 @@
   <meta name="description" content="Clickable prototype of the Carpet Court Store Locator and Store Details pages." />
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=45" />
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
@@ -62,9 +62,10 @@
 
   <footer class="site-footer">
     <div class="xsell wrap">
-      <a class="xsell__card" href="#"><span class="xsell__img"><img src="assets/img/catalogue2.png" alt="" /></span><span class="xsell__txt"><img src="../shared/icons/visualiser2.svg" alt="" width="24" height="24" />Use the Room Visualiser</span></a>
-      <a class="xsell__card" href="#"><span class="xsell__img xsell__img--insp"><img src="assets/img/catalogue1.png" alt="" /></span><span class="xsell__txt"><img src="../shared/icons/inspiration.svg" alt="" width="24" height="24" />View our Inspiration</span></a>
-      <button class="xsell__card" type="button" data-action="open-chat" data-context="consultation"><span class="xsell__img"><img src="assets/img/catalogue3.png" alt="" /></span><span class="xsell__txt"><img src="../shared/icons/consultation1.svg" alt="" width="24" height="24" />Book a free consultation</span></button>
+      <!-- Same three cards as carpetcourt.com.au (images from the live site, shared by May 4 Dec 2026) -->
+      <a class="xsell__card" href="#"><span class="xsell__img"><img src="assets/img/xsell-visualiser.webp" alt="" /></span><span class="xsell__txt"><img src="../shared/icons/visualiser2.svg" alt="" width="24" height="24" />Use the Room Visualiser</span></a>
+      <button class="xsell__card" type="button" data-action="open-chat" data-context="consultation"><span class="xsell__img"><img src="assets/img/xsell-consultation.webp" alt="" /></span><span class="xsell__txt"><img src="../shared/icons/consultation1.svg" alt="" width="24" height="24" />Book a free consultation</span></button>
+      <a class="xsell__card" href="#/stores"><span class="xsell__img"><img src="assets/img/xsell-store-locator.webp" alt="" /></span><span class="xsell__txt"><img src="../shared/icons/store-locator.svg" alt="" width="24" height="24" />Use the Store Locator</span></a>
     </div>
     <div class="ftr">
       <div class="ftr__inner wrap">
@@ -118,7 +119,7 @@
       <button type="button" data-proto="home">Home page (start here)</button>
       <p class="proto__group">Store Locator</p>
       <button type="button" data-proto="locator">List (default)</button>
-      <button type="button" data-proto="results">Search results (2315)</button>
+      <button type="button" data-proto="results">Search results (3205)</button>
       <button type="button" data-proto="map">Map view</button>
       <button type="button" data-proto="suggest">Typing: suggestions</button>
       <button type="button" data-proto="loading">Searching: loading</button>
@@ -136,7 +137,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=39"></script>
-  <script src="app.js?v=39"></script>
+  <script src="stores.js?v=45"></script>
+  <script src="details.js?v=45"></script>
+  <script src="data.js?v=45"></script>
+  <script src="app.js?v=45"></script>
 </body>
 </html>
