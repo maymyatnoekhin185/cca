@@ -493,3 +493,24 @@ Design file (published and applied 3 Dec 2026):
 | Locator map pins | Other stores are grey (grey pin, grey border; blue border on hover). The selected store stays the big blue pin, so it's clear which one you're looking at. |
 
 Figma (3 Dec 2026): Style Guide updated and published (Store Map Pin default = grey, Award Card / Service Item 16/14 text, Video Modal 36px buttons). In the Design file, 182 instances were updated, the 4 entry store pages have the badge + pill chip row with no "All stores", and the visible desktop store heroes use a 560x396 image.
+
+## Real store data (ticket 1528, 4 Dec 2026)
+- **Source:** all 201 stores come from staging.carpetcourt.com.au/stores, which matches production. Name, street, suburb, state, postcode, phone, weekly hours, map location and store photo are real.
+- **Photos:** 190 stores have their staging photo, resized to 560px JPEG in `assets/img/stores/` (6.6 MB). The 11 stores without a photo on staging show a grey box with a store icon.
+- **Sample only (staging has none of these):** star ratings and review counts, services, "Next free measure" times and which stores take online bookings. They're generated the same way every time from the store id. About 15% of stores show "Call the store to book".
+- **Distances:** distances are real, measured from the searched suburb or postcode.
+  - Before any search, the prototype assumes the visitor is in Melbourne CBD.
+  - "Use my location" assumes the same spot.
+  - The list shows stores within 50 km.
+- **Search:** every store suburb and postcode can be searched, plus the capital cities, Parramatta, Alice Springs and Broome.
+  - With no store within 50 km, the message names the nearest store and its distance.
+  - With an unknown place, it asks to check the spelling.
+- **Map:** it centres and zooms to fit the stores in the list.
+- **Open / closed:** worked out from today's real hours, for example "Open till 5pm" or "Closed · opens 9am tomorrow".
+- **Coming soon / Temporarily closed:** removed from the data, because no real store has those statuses. The styles are still in the CSS and the Style Guide.
+- **To refresh the data:**
+  1. `curl -A "Mozilla/5.0" https://staging.carpetcourt.com.au/stores > stores.html`
+  2. `node tools/extract-stores.mjs stores.html stores.json`
+  3. Download each `img` URL. Staging serves WebP files under .jpg names, so convert them with Windows imaging (WPF BitmapDecoder); System.Drawing can't read WebP. Save as `assets/img/stores/<id>.jpg`, 560px wide, quality 78.
+  4. `node tools/build-stores-js.mjs stores.json assets/img/stores stores.js`
+- The Store Details page (ticket 1792) still uses its sample content. It only takes the name and address from the real store.
