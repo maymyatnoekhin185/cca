@@ -19,15 +19,23 @@
   const L = Object.assign({
     query: "", searchedLabel: "", region: "all", status: "ready", view: "list",
     filters: { services: [], states: [], weekends: [] }, sort: "rated",
-    selectedId: "nelson-bay", loc: "idle", showAll: false,
-  }, load("cc-locator", {}));
+    selectedId: "south-melbourne", loc: "idle", showAll: false, origin: null,
+  }, load("cc-locator-v2", {}));
   if (L.status === "loading") L.status = "ready";
   let failNext = false;
   let openDrop = null; // "services" | "states" | "weekends" | "all" | "sort"
   let draft = null;
   let suggestIdx = -1;
-  let recent = (() => { try { return JSON.parse(localStorage.getItem("cc-recent")) || D.RECENT_SEED; } catch { return D.RECENT_SEED; } })();
-  const saveL = () => store("cc-locator", L);
+  let recent = (() => { try { return JSON.parse(localStorage.getItem("cc-recent-v2")) || D.RECENT_SEED; } catch { return D.RECENT_SEED; } })();
+  const saveL = () => store("cc-locator-v2", L);
+  // Distances: every store's km is measured from L.origin (the searched suburb, or the default spot before a search).
+  const RADIUS = 50;
+  const kmBetween = (a, b) => { const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r; const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLng / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+  const originGeo = () => (L.origin ? [L.origin.lat, L.origin.lng] : [D.ORIGIN.lat, D.ORIGIN.lng]);
+  function setDistances() { const o = originGeo(); D.STORES.forEach((s) => { s.km = Math.round(kmBetween(o, s.geo) * 10) / 10; }); }
+  const nearestStore = () => D.STORES.reduce((m, s) => (!m || s.km < m.km ? s : m), null);
+  setDistances();
+  if (!D.STORES.some((s) => s.id === L.selectedId)) L.selectedId = null;
 
   const DS = { month: 8, year: 2026, day: 8, time: null, playing: false };
 
@@ -124,7 +132,7 @@
   /* ================= Router =================
      #/                 Home page (like staging.carpetcourt.com.au)
      #/stores           Find a store (list)         #/stores/map   map view (desktop only)
-     #/stores?q=2315    Find a store with a search  #/store/<id>   Store page */
+     #/stores?q=3205    Find a store with a search  #/store/<id>   Store page */
   function route() {
     closeOverlays(); hdrMenu = false; openDrawer(false, { focus: false });
     $$(".ftr__col").forEach((d) => (d.open = !isMobile())); // footer link groups fold away on mobile
@@ -198,7 +206,7 @@
   function resultsList() {
     if (L.region === "none") return [];
     const f = L.filters;
-    let list = D.STORES.filter((s) =>
+    let list = D.STORES.filter((s) => s.km <= RADIUS &&
       f.services.every((x) => s.services.includes(x)) &&
       (f.states.length === 0 || f.states.includes(s.state)) &&
       (!f.weekends.includes("sat") || s.sat) && (!f.weekends.includes("sun") || s.sun));
@@ -332,7 +340,7 @@
     const sel = s.id === L.selectedId && (isMobile() || L.view === "map"); // the desktop list has no selected card: a click opens the store page
     const featured = sel || (!L.selectedId && i === 0);
     return `<article class="scard ${sel ? "is-selected" : ""} ${featured ? "is-featured" : ""}" data-action="select-store" data-id="${s.id}" aria-label="${esc(s.name)}">
-      <div class="scard__media"><img class="scard__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />${myStoreHTML(s.id, "mypill--media")}</div>
+      <div class="scard__media">${s.img ? `<img class="scard__img" src="${s.img}" alt="${esc(s.short)} showroom" loading="lazy" />` : `<span class="scard__img scard__img--none" role="img" aria-label="No photo yet">${icon("store-locator.svg", 28)}</span>`}${myStoreHTML(s.id, "mypill--media")}</div>
       <div class="scard__details">
         <div class="scard__name-row"><h2 class="scard__name">${esc(s.name)}</h2><span class="scard__km">${s.km.toFixed(1)} km</span>${myStoreHTML(s.id, "mypill--row")}</div>
         <div class="meta-row"><span class="scard__addr">${esc(s.address)}</span>
@@ -384,7 +392,7 @@
       const byFilter = L.region !== "none";
       el.innerHTML = `<div class="results"><div class="msg" role="status"><div class="msg__icon">${icon("magnifying-28.svg", 28)}</div>
         <p class="msg__title">${byFilter ? "No stores match those filters" : `No stores within 50 km of ${esc(where)}`}</p>
-        <p class="msg__text">${byFilter ? `Try removing a filter or searching a nearby suburb. The nearest store to ${esc(where)} is Raymond Terrace (21.4 km).` : "Try a nearby suburb or postcode. Stores in this prototype are around Port Stephens and Newcastle (for example 2315)."}</p>
+        <p class="msg__text">${(() => { const n = nearestStore(); const known = L.region !== "none" || D.SUBURBS.some((x) => x.name === L.searchedLabel); const tail = known && n ? ` The nearest store to ${esc(where)} is ${esc(n.name)} (${n.km.toFixed(1)} km).` : ""; return byFilter ? `Try removing a filter or searching a nearby suburb.${tail}` : known ? `There's no store within ${RADIUS} km.${tail}` : "Check the spelling, or search by suburb or postcode."; })()}</p>
         <div class="msg__actions">${byFilter ? `<button type="button" class="btn btn--secondary" data-action="clear-filters">Clear filters</button>` : ""}<button type="button" class="btn btn--text" style="color:var(--black)" data-action="search-another">Search another suburb</button></div></div></div>`;
       return;
     }
@@ -398,8 +406,20 @@
   // Store Locator map: a live Google map as the base (same look as Find us / carpetcourt.com.au), not clickable itself.
   // Our pins sit on each store's real town, projected with Web Mercator from the map centre and zoom.
   // Mobile: zoom out one step and centre further south so every pin sits above the selected-store bar.
-  const mapCentre = () => (isMobile() ? { lat: -33.12, lng: 151.84 } : { lat: -32.86, lng: 151.84 });
-  const mapZoom = () => { if (isMobile()) return 8; const l = $("#maplayer"); return l && l.offsetWidth >= 700 ? 10 : 9; };
+  let mapView = { lat: D.ORIGIN.lat, lng: D.ORIGIN.lng, z: 10 };
+  function fitView() {
+    const layer = $("#maplayer"); const list = L.status === "ready" ? resultsList() : [];
+    const pts = list.map((s) => s.geo).concat([originGeo()]);
+    const lats = pts.map((p) => p[0]), lngs = pts.map((p) => p[1]);
+    const c = { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lng: (Math.min(...lngs) + Math.max(...lngs)) / 2 };
+    // the layer is 140% of the visible map; keep pins inside the visible part with room for the selected-store bar
+    const vw = (layer ? layer.offsetWidth : 900) / 1.4 * 0.8, vh = (layer ? layer.offsetHeight : 600) / 1.4 * 0.6;
+    let z = 12;
+    for (; z > 4; z--) { const xs = pts.map((p) => project(p[0], p[1], z)); const w = Math.max(...xs.map((x) => x[0])) - Math.min(...xs.map((x) => x[0])), h = Math.max(...xs.map((x) => x[1])) - Math.min(...xs.map((x) => x[1])); if (w <= vw && h <= vh) break; }
+    mapView = { lat: c.lat, lng: c.lng, z };
+  }
+  const mapCentre = () => ({ lat: mapView.lat, lng: mapView.lng });
+  const mapZoom = () => mapView.z;
   const locatorMapSrc = (z, t) => `https://www.google.com/maps?ll=${mapCentre().lat},${mapCentre().lng}&z=${z}&t=${t}&output=embed`;
   const project = (lat, lng, z) => { const sc = 256 * 2 ** z, sin = Math.sin((lat * Math.PI) / 180); return [((lng + 180) / 360) * sc, (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * sc]; };
   function positionPins() {
@@ -428,7 +448,7 @@
       ${mapState.moved || mapState.areaLoading ? `<button type="button" class="mapbox__area" data-action="search-area" ${mapState.areaLoading ? "aria-busy=true" : ""}>${mapState.areaLoading ? `<img class="spin" src="../shared/icons/circle-notch.svg" alt="" width="18" height="18" />Searching...` : `${icon("arrow-clockwise.svg", 18)}Search this area`}</button>` : ""}
       ${sel ? ssbarHTML(sel) : ""}
     </div>`;
-    fitMap(); positionPins();
+    fitMap(); fitView(); positionPins();
   }
   // Desktop split view: the map fills the visible screen below the header, then sticks while the list scrolls.
   function fitMap() {
@@ -442,7 +462,7 @@
   document.addEventListener("fullscreenchange", () => setTimeout(positionPins, 50));
   function pinHTML(s, sel) {
     // The layer is 140% of the visible map (inset -20%), so map design % to layer %.
-    const pos = `left:${((20 + s.pin.x) / 1.4).toFixed(2)}%;top:${((20 + s.pin.y) / 1.4).toFixed(2)}%`; // replaced by real positions in positionPins()
+    const pos = "left:50%;top:50%"; // replaced by real positions in positionPins()
     if (!sel) return `<button type="button" class="pin" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pin__badge">${icon("map-pin-grey.svg", 20)}</span></button>`; // other stores: grey, so the selected (blue) one stands out
     return `<button type="button" class="pin is-selected" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}, selected" aria-pressed="true"><span class="pin__halo"><span class="pin__badge">${icon("d-map-pin.svg", 26)}</span></span><span class="pin__label">${esc(s.short)}</span></button>`;
   }
@@ -503,17 +523,19 @@
   function resolveQuery(q) {
     const t = q.trim(); const lower = t.toLowerCase();
     const sub = D.SUBURBS.find((s) => s.name.toLowerCase() === lower) || D.SUBURBS.find((s) => s.postcode === t);
-    const pc = sub ? sub.postcode : /^\d{4}$/.test(t) ? t : null;
-    const inArea = pc ? /^2(2[89]|3[0-2])\d$/.test(pc) : false;
-    return { label: sub ? sub.name : t, rest: sub ? sub.rest : pc ? "" : "", region: inArea ? "all" : "none" };
+    if (!sub) return { label: t, rest: "", region: "none", origin: null };
+    const origin = { lat: sub.geo[0], lng: sub.geo[1] };
+    const any = D.STORES.some((s) => kmBetween(sub.geo, s.geo) <= RADIUS);
+    return { label: sub.name, rest: sub.rest, region: any ? "all" : "none", origin };
   }
   function runSearch(q, opts = {}) {
     const r = resolveQuery(q);
     L.query = q.trim(); L.searchedLabel = r.label; L.region = r.region; L.showAll = false;
+    if (r.origin) { L.origin = r.origin; setDistances(); }
     if (!opts.fromLocation) L.loc = "idle";
     if (L.query && !opts.fromLocation && (r.region === "all" || D.SUBURBS.some((s) => s.name === r.label))) {
       recent = [{ label: r.label, rest: r.rest || "" }, ...recent.filter((x) => x.label.toLowerCase() !== r.label.toLowerCase())].slice(0, 3);
-      try { localStorage.setItem("cc-recent", JSON.stringify(recent)); } catch {}
+      try { localStorage.setItem("cc-recent-v2", JSON.stringify(recent)); } catch {}
     }
     fetchStores();
   }
@@ -534,7 +556,7 @@
     L.loc = "locating"; updateLocator();
     const done = (ok) => {
       L.loc = ok ? "success" : "blocked";
-      if (ok) { L.query = ""; L.region = "all"; L.searchedLabel = "your location"; fetchStores(600); }
+      if (ok) { L.query = ""; L.region = "all"; L.searchedLabel = "your location"; L.origin = null; setDistances(); fetchStores(600); }
       else updateLocator();
     };
     if (force) return setTimeout(() => done(force === "success"), 900);
@@ -1007,18 +1029,18 @@
     const b = e.target.closest("[data-proto]"); if (!b) return;
     const k = b.dataset.proto;
     $("#proto-panel").hidden = true; $(".proto__toggle").setAttribute("aria-expanded", "false");
-    const reset = () => { L.query = ""; L.searchedLabel = ""; L.region = "all"; L.status = "ready"; L.loc = "idle"; L.filters = { services: [], states: [], weekends: [] }; L.sort = "rated"; L.selectedId = "nelson-bay"; L.showAll = false; };
+    const reset = () => { L.query = ""; L.searchedLabel = ""; L.region = "all"; L.status = "ready"; L.loc = "idle"; L.filters = { services: [], states: [], weekends: [] }; L.sort = "rated"; L.selectedId = "south-melbourne"; L.showAll = false; L.origin = null; setDistances(); };
     const toLocator = (view = "list") => { const h = view === "map" ? "#/stores/map" : "#/stores"; if (location.hash !== h) { location.hash = h; return true; } route(); return false; };
     const after = (fn) => setTimeout(fn, 60);
     switch (k) {
       case "home": location.hash = "#/"; break;
       case "locator": reset(); toLocator(); break;
-      case "results": reset(); toLocator(); after(() => { $("#loc-q").value = "2315"; runSearch("2315"); }); break;
-      case "map": reset(); L.query = "2315"; L.searchedLabel = "2315"; toLocator("map"); break;
-      case "suggest": reset(); toLocator(); after(() => { const i = $("#loc-q"); i.value = "Taylor"; L.query = "Taylor"; $(".searchbox__clear").hidden = false; i.focus(); renderSuggest(true); }); break;
-      case "loading": reset(); toLocator(); after(() => { $("#loc-q").value = "2315"; L.query = "2315"; L.status = "loading"; updateLocator(); clearTimeout(fetchTimer); }); break;
-      case "noresults": reset(); L.query = "2315"; L.searchedLabel = "2315"; L.filters.states = ["VIC"]; toLocator(); break;
-      case "error": reset(); toLocator(); after(() => { failNext = true; $("#loc-q").value = "2315"; runSearch("2315"); }); break;
+      case "results": reset(); toLocator(); after(() => { $("#loc-q").value = "3205"; runSearch("3205"); }); break;
+      case "map": reset(); toLocator("map"); break;
+      case "suggest": reset(); toLocator(); after(() => { const i = $("#loc-q"); i.value = "South"; L.query = "South"; $(".searchbox__clear").hidden = false; i.focus(); renderSuggest(true); }); break;
+      case "loading": reset(); toLocator(); after(() => { $("#loc-q").value = "3205"; L.query = "3205"; L.status = "loading"; updateLocator(); clearTimeout(fetchTimer); }); break;
+      case "noresults": reset(); toLocator(); after(() => { $("#loc-q").value = "Alice Springs"; runSearch("Alice Springs"); }); break;
+      case "error": reset(); toLocator(); after(() => { failNext = true; $("#loc-q").value = "3205"; runSearch("3205"); }); break;
       case "loc-success": reset(); toLocator(); after(() => useLocation("success")); break;
       case "loc-blocked": reset(); toLocator(); after(() => useLocation("blocked")); break;
       case "filters": reset(); toLocator(); after(() => { if (isMobile()) openFilterSheet(); else openDropdown("services"); }); break;
