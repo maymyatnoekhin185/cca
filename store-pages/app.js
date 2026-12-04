@@ -594,16 +594,24 @@
   /* ================= Store Details ================= */
   function detailStore(id) {
     const s = storeById(id);
-    if (s) return { ...s, fullAddress: `${s.address.split(",")[0]}, ${s.suburb}`, short: s.short };
+    if (s) {
+      const x = (window.CC_DETAILS || {})[id] || {};
+      const photos = Array.from({ length: x.photos || 0 }, (_, i) => `assets/img/gallery/${id}-${i + 1}.jpg`);
+      return { ...s, fullAddress: s.address.includes(",") ? `${s.address.split(",")[0]}, ${s.suburb}` : s.suburb, short: s.short,
+        intro: x.intro || "", teamText: x.team || "", servicesReal: x.services || [], photos, faqs: x.faqs || [], areas: x.areas || [], areasTotal: x.areasTotal || 0 };
+    }
     return { ...D.DETAIL_ONLY, fullAddress: D.DETAIL_ONLY.address, rating: 4.8, reviews: 84 };
   }
   const TABS = [["team", "Team"], ["promotions", "Promotions"], ["services", "Services"], ["why-us", "Why us"], ["reviews", "Reviews"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
 
-  function hoursHTML(withHeader) {
-    const today = 3; // Thursday, as in the design
+  const todayIdx = () => (new Date().getDay() + 6) % 7; // Monday = 0
+  const weekOf = (st) => (st && st.hours) || D.HOURS;
+  function hoursHTML(withHeader, st = detailStore(DS.storeId)) {
+    const today = todayIdx(), week = weekOf(st), t = week[today][1];
+    const status = t === "Closed" ? `Closed today${(() => { for (let k = 1; k <= 7; k++) { const n = week[(today + k) % 7]; if (n[1] !== "Closed") return ` · opens ${n[1].split(" - ")[0]} ${k === 1 ? "tomorrow" : n[0]}`; } return ""; })()}` : `Open today · closes ${t.split(" - ")[1] || ""}`;
     return `<div class="hours">${withHeader ? `<div class="popover__head"><p class="h4" id="hours-title">Opening hours</p><button type="button" class="popover__close" data-action="close-overlay" aria-label="Close opening hours">${icon("close.svg", 20)}</button></div>` : ""}
-      <p class="hours__status"><span class="hours__dot"></span>Open now · closes 5:00pm</p>
-      <div class="hours__days">${D.HOURS.map(([d, h], i) => `<div class="hours__row ${i === today ? "is-today" : ""}"><span>${d}</span><span class="${h === "Closed" ? "closed" : ""}">${h}</span></div>`).join("")}</div>
+      <p class="hours__status ${t === "Closed" ? "is-closed" : ""}"><span class="hours__dot"></span>${esc(status)}</p>
+      <div class="hours__days">${week.map(([d, h], i) => `<div class="hours__row ${i === today ? "is-today" : ""}"><span>${d}</span><span class="${h === "Closed" ? "closed" : ""}">${esc(h)}</span></div>`).join("")}</div>
       <p class="hours__note">Public holiday hours may vary.</p></div>`;
   }
   const sh = (over, title, sub) => `<div class="sh"><p class="overline">${over}</p><h2 class="h2">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
@@ -619,7 +627,7 @@
   const gmapSrc = (q, t) => `https://www.google.com/maps?q=${q}&z=16&t=${t}&output=embed`;
   const fsIcon = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   function mapCardHTML(st, extra = "") {
-    const q = encodeURIComponent(st.name + ", " + st.fullAddress);
+    const q = st.geo ? `${st.geo[0]},${st.geo[1]}` : encodeURIComponent(st.name + ", " + st.fullAddress);
     const reviews = `https://www.google.com/search?q=${encodeURIComponent(st.name + " reviews")}`;
     return `<section class="card mapcard ${extra}" aria-labelledby="map-title-${extra || "d"}">${sh("MAP", `<span id="map-title-${extra || "d"}">Find us</span>`)}
       <div class="gmap" data-q="${q}">
@@ -650,11 +658,11 @@
             <div>
               <div class="hero__chips"><p class="hero__badge">Locally owned since 2001</p><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
               <h1 class="hero__name">${esc(st.name)}</h1>
-              <p class="hero__desc">Carpet Court is a trusted carpet and flooring store in ${esc(st.short)} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.</p>
+              <p class="hero__desc">${esc(st.intro || `Carpet Court is a trusted carpet and flooring store in ${st.short} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.`)}</p>
               <p class="hero__addr">${icon("d-store-locator1.svg")}${esc(st.fullAddress)}</p>
               <div class="hero__hours hours-anchor">
                 <span class="hero__rating">★★★★★ ${st.rating} <span>(${st.reviews})</span></span>
-                <span class="hero__today"><span>Today</span><span>9:00 am – 5:00 pm</span></span>
+                <span class="hero__today"><span>Today</span><span>${esc(weekOf(st)[todayIdx()][1].replace(" - ", " – "))}</span></span>
                 <button type="button" class="link-btn" data-action="hours" aria-haspopup="dialog"><span class="only-d">View full hours</span><span class="only-m">Full hours</span></button>
               </div>
             </div>
@@ -664,19 +672,19 @@
               <a class="btn btn--secondary" href="${dir}" target="_blank" rel="noopener">Get directions</a>
             </div>
           </div>
-          <img class="hero__img" src="assets/img/d-service-area-coverage-map-schematic.png" alt="${esc(st.short)} showroom" />
+          <img class="hero__img" src="${(st.photos && st.photos[0]) || st.img || "assets/img/d-service-area-coverage-map-schematic.png"}" alt="${esc(st.short)} showroom" />
         </div>
       </section>
       <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__inner wrap">
         <span class="subnav__brand">${esc(st.name)}</span>
-        <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
+        <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.filter(([k]) => k !== "areas" || (st.areas && st.areas.length)).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
         <button type="button" class="btn btn--primary subnav__cta" data-action="open-chat" data-context="consultation">Book a free consultation</button>
       </div></nav>
       <div class="details wrap">
         <div class="details__main">
-          <section class="card section" id="team">${sh("MEET THE TEAM", "Get to know the showroom", "Todd, Maayan, Kianne and Shaun — the people who'll measure, quote and lay your floor.")}
+          <section class="card section" id="team">${sh("MEET THE TEAM", "Get to know the showroom", esc(st.teamText || "Todd, Maayan, Kianne and Shaun — the people who'll measure, quote and lay your floor."))}
             <div class="team">${[["d-photo.png", "Todd", "Store owner"], ["d-photo1.png", "Maayan", "Flooring consultant"], ["d-photo2.png", "Kianne", "Interior designer"], ["d-photo3.png", "Shaun", "Installer"]].map(([img, n, r]) => `<div class="member"><img src="assets/img/${img}" alt="${n}" loading="lazy" /><p class="h5">${n}</p><p class="p-xs muted">${r}</p></div>`).join("")}</div>
-            <button type="button" class="vcard-compact" data-action="video-full" data-video="tour" data-caption="Take a look inside - ${esc(st.name)}"><span class="vthumb"><img src="assets/img/d-thumbnail.png" alt="" /><span class="playbtn">${icon("d-play-circle.svg", 20)}</span></span><span class="item-text" style="gap:4px"><span class="h5">Take a look inside</span><span class="p-xs muted">A 90-second walkthrough of the showroom before you visit.</span></span></button>
+            <button type="button" class="vcard-compact" data-action="video-full" data-video="tour" data-caption="Take a look inside - ${esc(st.name)}"><span class="vthumb"><img src="${(st.photos && (st.photos[1] || st.photos[0])) || "assets/img/d-thumbnail.png"}" alt="" /><span class="playbtn">${icon("d-play-circle.svg", 20)}</span></span><span class="item-text" style="gap:4px"><span class="h5">Take a look inside</span><span class="p-xs muted">A 90-second walkthrough of the showroom before you visit.</span></span></button>
           </section>
           <section class="card section" id="awards">${sh("AWARDS", "What we're recognised for")}
             <div class="awards">${[["Winner", "Best Performing New Member 2026"], ["Finalist", "State Member of the Year NSW/ACT 2026"], ["Finalist", "Window Furnishings Growth & Excellence 2026"]].map(([s, a]) => `<div class="award">${icon("d-trophy.svg", 32)}<div class="item-text"><p class="h6">${s}</p><p class="p-xs muted">${esc(a)}</p></div></div>`).join("")}</div>
@@ -685,7 +693,7 @@
             <div class="promos">${[["d-image.png", "Network offer · ends 30 Sept", "Up to 30% off selected carpet"], ["d-image1.png", "Available in store", "Interest-free payment plans"], ["d-image2.png", `${esc(st.short)} only`, "Free underlay with blinds bundle"]].map(([img, l, t]) => `<a class="promo-card" href="#"><img src="assets/img/${img}" alt="" loading="lazy" /><p class="p-xs">${l}</p><p class="h4">${t}</p></a>`).join("")}</div>
           </section>
           <section class="card section" id="services">${sh("SERVICES AVAILABLE", "What we do here")}
-            <div class="services">${[["Free in-home measure", "Across Port Stephens"], ["Installation", "Our own fitting team"], ["Blinds & curtains", "Made to measure"], ["Samples to take home", "No appointment needed"], ["Trade & rental pricing", "Landlords and builders"]].map(([t, c]) => `<div class="service">${icon("d-check-circle.svg")}<div class="item-text"><p class="h6">${esc(t)}</p><p class="p-xs muted">${esc(c)}</p></div></div>`).join("")}</div>
+            <div class="services">${(st.servicesReal && st.servicesReal.length ? st.servicesReal.map((t) => [t, ""]) : [["Free in-home measure", ""], ["Installation", ""], ["Blinds & curtains", ""]]).map(([t, c]) => `<div class="service">${icon("d-check-circle.svg")}<div class="item-text"><p class="h6">${esc(t)}</p>${c ? `<p class="p-xs muted">${esc(c)}</p>` : ""}</div></div>`).join("")}</div>
           </section>
           <section class="card section" id="reviews"><div class="reviews">
             <div class="rsum"><p class="overline">REVIEWS</p><h2 class="h2">${st.rating} from ${st.reviews} Google reviews</h2><span class="stars stars--gap2" aria-label="${st.rating} out of 5 stars">${icon("d-star1.svg", 18).repeat(5)}</span><p class="p-xs muted">Pulled live from the store's Google Business Profile.</p><a class="btn btn--secondary btn--icon-right" href="https://www.google.com/search?q=${encodeURIComponent(st.name + " reviews")}" target="_blank" rel="noopener">Read them on Google ${icon("d-arrow-square-out.svg")}</a></div>
@@ -695,19 +703,19 @@
             <div class="whyus"><div class="whyus__text p-sm"><p>At Carpet Court, we're proud to offer the best in flooring and window furnishings. With years of experience, we provide expert advice and personalised service to help you find the perfect carpets, rugs, timber, vinyl and laminate flooring that match your style and budget.</p><p>Our wide range of curtains and blinds pairs beautifully with the flooring options, helping you create a cohesive and welcoming space. We're committed to quality and customer satisfaction, using only top-grade materials and trusted brands to ensure durability and elegance.</p></div>
             ${featureVideo("whyus", "2 minutes with Todd")}</div>
           </section>
-          <section class="card section" id="areas">${sh("SERVICE AREAS", "Where we come to you", "Free measure and quote across Port Stephens and surrounds.")}
-            <div class="areas"><img class="areas__map" src="assets/img/d-image-service-area-map.png" alt="Service area map" loading="lazy" /><div class="areas__tags">${["Nelson Bay", "Salamander Bay", "Soldiers Point", "Anna Bay", "Corlette", "Fingal Bay", "Shoal Bay", "Medowie", "Lemon Tree Passage", "Tanilba Bay", "Taylors Beach", "Karuah"].map((t) => `<a class="tag" href="#">${t}</a>`).join("")}</div></div>
-          </section>
-          <section class="card section" id="socials"><div class="social-head">${sh("SOCIALS", "Word is getting around Port Stephens")}<a class="btn btn--secondary" href="https://www.instagram.com/" target="_blank" rel="noopener">View on Instagram</a></div>
-            <div class="social-grid">${["d-social-tile.png", "d-social-tile1.png", "d-social-tile2.png", "d-social-tile3.png", "d-social-tile4.png", "d-social-tile5.png", "d-social-tile6.png", "d-service-area-coverage-map-schematic.png"].map((f) => `<a href="#" aria-label="Instagram post"><img src="assets/img/${f}" alt="" loading="lazy" /></a>`).join("")}</div>
+          ${st.areas && st.areas.length ? `<section class="card section" id="areas">${sh("SERVICE AREAS", "Where we come to you", `Free measure and quote across ${esc(st.short)} and surrounds.`)}
+            <div class="areas"><img class="areas__map" src="assets/img/d-image-service-area-map.png" alt="Service area map" loading="lazy" /><div class="areas__tags">${st.areas.slice(0, 24).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}${st.areasTotal > 24 ? `<span class="tag tag--more">+ ${st.areasTotal - 24} more</span>` : ""}</div></div>
+          </section>` : ""}
+          <section class="card section" id="socials"><div class="social-head">${sh("SOCIALS", `Word is getting around ${esc(st.short)}`)}<a class="btn btn--secondary" href="https://www.instagram.com/" target="_blank" rel="noopener">View on Instagram</a></div>
+            <div class="social-grid">${(st.photos && st.photos.length >= 4 ? st.photos.slice(0, 8) : ["d-social-tile.png", "d-social-tile1.png", "d-social-tile2.png", "d-social-tile3.png", "d-social-tile4.png", "d-social-tile5.png", "d-social-tile6.png", "d-service-area-coverage-map-schematic.png"].map((f) => `assets/img/${f}`)).map((f) => `<a href="#" aria-label="Instagram post"><img src="${f}" alt="" loading="lazy" /></a>`).join("")}</div>
           </section>
           <section class="card section" id="faqs">${sh("FAQS", "Questions we get asked here")}
-            <div class="faqs"><div class="faqs__list">${D.FAQS.map((f, i) => `<div class="faq" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="false" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" hidden>${esc(f.a)}</p></div>`).join("")}</div>
+            <div class="faqs"><div class="faqs__list">${(st.faqs && st.faqs.length ? st.faqs.map(([q, a]) => ({ q, a })) : D.FAQS).map((f, i) => `<div class="faq" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="false" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" hidden>${esc(f.a)}</p></div>`).join("")}</div>
             ${featureVideo("faq", "1-minute video", 340)}</div>
           </section>
           <section class="card section" id="visit">${sh("VISIT US", "Pop in - the kettle's on")}
-            <div class="visit"><img class="visit__img" src="assets/img/d-image-storefront.png" alt="${esc(st.name)} storefront" loading="lazy" />
-              <div class="visit__info"><p class="p-sm">${esc(st.fullAddress)}</p>${hoursHTML(false)}
+            <div class="visit"><img class="visit__img" src="${st.img || (st.photos && st.photos[0]) || "assets/img/d-image-storefront.png"}" alt="${esc(st.name)} storefront" loading="lazy" />
+              <div class="visit__info"><p class="p-sm">${esc(st.fullAddress)}</p>${hoursHTML(false, st)}
                 <div class="visit__actions"><a class="btn btn--primary" href="${dir}" target="_blank" rel="noopener">Get directions</a><a class="btn btn--secondary" href="tel:${st.phone.replace(/\s/g, "")}">Call ${esc(st.phone)}</a></div></div></div>
           </section>
           ${mapCardHTML(st, "mapcard--mobile")}
@@ -774,7 +782,7 @@
     [heroObs, subObs].forEach((o) => o && o.disconnect());
     const tabs = $$("#tabs .tab");
     const setActive = (id) => tabs.forEach((t) => { const on = t.dataset.target === id; t.classList.toggle("is-active", on); if (on) { t.setAttribute("aria-current", "true"); const bar = $("#tabs"); if (bar) bar.scrollTo({ left: t.offsetLeft - 16, behavior: "smooth" }); } else t.removeAttribute("aria-current"); });
-    const ids = [...(isMobile() ? ["book"] : []), ...TABS.map((t) => t[0])];
+    const ids = [...(isMobile() ? ["book"] : []), ...TABS.map((t) => t[0])].filter((id) => document.getElementById(id));
     let current = null, raf = 0;
     const spy = () => {
       raf = 0;

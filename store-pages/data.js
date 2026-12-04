@@ -49,7 +49,7 @@ window.CC_DATA = (() => {
       suburb: `${suburb} ${state} ${postcode}`.trim(), state, postcode, phone,
       hours: DAYS.map((d, i) => [d, hours[i] || "Closed"]), open: openLabel(hours),
       sat: !!hours[5] && hours[5] !== "Closed", sun: !!hours[6] && hours[6] !== "Closed",
-      geo: [lat, lng], km: 0, img: photo ? `assets/img/stores/${id}.jpg` : null, url: url ? `https://www.carpetcourt.com.au${url}` : "",
+      geo: [lat, lng], km: 0, img: photo ? `assets/img/stores/${id}.jpg` : (window.CC_DETAILS && window.CC_DETAILS[id] && window.CC_DETAILS[id].photos ? `assets/img/gallery/${id}-1.jpg` : null), url: url ? `https://www.carpetcourt.com.au${url}` : "",
       // SAMPLE (not on staging):
       rating: Math.round((4.3 + (h % 7) / 10) * 10) / 10, reviews: 15 + ((h >>> 5) % 220),
       services: ["measure", ...(h % 5 ? ["install"] : []), ...(h & 4 ? ["blinds"] : []), ...(h & 8 ? ["trade"] : []), ...(h & 16 ? ["commercial"] : [])],

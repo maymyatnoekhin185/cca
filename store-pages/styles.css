@@ -873,3 +873,9 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 /* Real stores without a photo on carpetcourt.com.au */
 .scard__img--none { display: flex; align-items: center; justify-content: center; background: var(--soft); }
 .scard__img--none img { width: 28px; height: 28px; opacity: .5; }
+
+/* Store pages with real staging content (ticket 1792) */
+.faq__a { white-space: pre-line; }
+.areas__tags span.tag { text-decoration: none; }
+.tag--more { background: var(--grey-1); color: var(--text-60); }
+.hours__status.is-closed .hours__dot { background: var(--red, #de4343); }
