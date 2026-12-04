@@ -552,3 +552,15 @@ Rule: no generated or stock images on store pages. Only each store's own staging
 | Wording | Removed the made-up staff names (Todd, Maayan, Kianne, Shaun) from reviews, booking, callback and chat. |
 
 The grey hero background shapes (d-hero-sections.png) are a design background, not a photo, so they stay.
+
+### Figma synced with the real data (4 Dec 2026)
+- **Locator screens (all 4 locator sections):**
+  - Cards show the real Melbourne list with real photos, ratings, services and earliest times: Eltham, Craigieburn, Moorabbin, South Melbourne, Abbotsford, then Brighton and Preston on mobile.
+  - Two example cards show the extra states (May chose neutral names): "Example Carpet Court" (Temporarily closed) and "New Example Carpet Court" (Coming soon), with grey photo boxes.
+  - Search screens use 3000 (Melbourne) and "23 stores within 50 km".
+  - The desktop map is a real Google map of Melbourne with pins at the real stores. The example cards have no pins.
+- **Store Details screens (South Melbourne):**
+  - Real team intro, 9 real services, 11 real areas + "+ 24 more", 2 real FAQs, real hours and phone (03) 9699 1066.
+  - All photos are South Melbourne's own staging photos.
+  - The team are placeholder profiles, and the area map is a real Google map.
+  - The made-up staff names are gone.
