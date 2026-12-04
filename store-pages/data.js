@@ -81,7 +81,7 @@ window.CC_DATA = (() => {
   ];
 
   const FAQS = [
-    { q: "How long does an in-home measure take?", a: "Most domestic appointments take 30 to 45 minutes. Todd or Shaun will measure all areas with you, bring samples to the house, and send the quote the same afternoon." },
+    { q: "How long does an in-home measure take?", a: "Most domestic appointments take 30 to 45 minutes. One of the team will measure all areas with you, bring samples to the house, and send the quote the same afternoon." },
     { q: "Do you move furniture and lift the old floor?", a: "Yes. Our fitting team moves standard furniture and lifts and removes the old floor covering, so you don't have to. Pianos, aquariums and heavy safes need a specialist." },
     { q: "What does the installation warranty cover?", a: "Our own fitters' workmanship is covered for the life of the floor in your home, on top of the manufacturer's product warranty. Keep your invoice as proof of purchase." },
     { q: "Can I take samples home?", a: "Of course. Borrow up to five samples for a week, no appointment needed. Seeing them in your own light is the best way to choose." },

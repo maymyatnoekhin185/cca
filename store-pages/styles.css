@@ -879,3 +879,14 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .areas__tags span.tag { text-decoration: none; }
 .tag--more { background: var(--grey-1); color: var(--text-60); }
 .hours__status.is-closed .hours__dot { background: var(--red, #de4343); }
+
+/* Neutral placeholders: no generated or stock photos on store pages (4 Dec 2026) */
+.ph { display: flex; align-items: center; justify-content: center; background: var(--soft); color: #adacaf; }
+.ph--fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph--dark { position: absolute; inset: 0; background: #3a3a3c; color: #8c8b8e; }
+.ph--avatar { width: 160px; height: 160px; border-radius: 80px; flex: none; }
+@media (max-width: 1023px) { .ph--avatar { width: 120px; height: 120px; } }
+.social-grid__ph { position: relative; display: block; aspect-ratio: 1; border-radius: 4px; overflow: hidden; }
+.promo-card > .ph--fill { z-index: 0; }
+iframe.areas__map { border: 0; display: block; }
+span.hero__img.ph, span.visit__img.ph { display: flex; }
