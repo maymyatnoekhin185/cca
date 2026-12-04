@@ -89,14 +89,17 @@ svg { flex: none; }
 
 /* Welcome */
 .welcome { display: grid; grid-template-columns: 427px minmax(0, 1fr); gap: 48px; align-items: center; }
-.welcome__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; background: var(--grey-1); }
+.welcome__media { display: block; min-width: 0; }
+.welcome__visit { font-size: 14px; line-height: 20px; }
+.welcome__img { display: flex; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; background: var(--grey-1); }
 .welcome__txt { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
 .welcome__txt .sect-hd { margin-bottom: 0; }
 .welcome__txt > p { color: var(--text-60); }
 .welcome__sig { display: flex; flex-direction: column; gap: 2px; }
 
 /* Category cards */
-.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.cats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; }
+.cats__more { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--text-60); }
 .cat { background: #fff; border: 1px solid var(--grey-1); border-radius: 8px; overflow: hidden; }
 .cat img { width: 100%; height: 200px; object-fit: cover; background: var(--grey-1); }
 .cat__body { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
@@ -140,6 +143,11 @@ svg { flex: none; }
 .social .p-14 { flex: 1; }
 .social__top { display: flex; align-items: center; gap: 12px; }
 .social__ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--blue); }
+
+/* Neutral photo placeholder (real photos only: no stock or generated images) */
+.ph { display: flex; align-items: center; justify-content: center; background: var(--grey-1); color: var(--text-30); }
+.ph--dark { background: #4a403e; color: rgba(255,255,255,.5); }
+.ph.post { aspect-ratio: 1; border-radius: 8px; }
 
 /* Coming soon */
 .soon { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 50vh; }
@@ -240,3 +248,6 @@ svg { flex: none; }
   .ms-ftr__links { order: -1; gap: 12px 16px; }
   .back-link { left: 8px; bottom: 8px; opacity: .85; }
 }
+
+/* Unknown store: no store pages to link to */
+.is-nostore .ms-nav, .is-nostore .ms-hdr__cta, .is-nostore .ms-menu-btn, .is-nostore .ms-ftr { display: none; }

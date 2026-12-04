@@ -1,23 +1,114 @@
-/* Carpet Court micro site prototype: routing, mobile menu, reviews carousel, booking placeholder. */
+/* Carpet Court micro site prototype: one micro site per store, filled from the store's real staging data
+   (../store-pages/stores.js + details.js, ratings.js). Routing, mobile menu, reviews carousel, booking placeholder. */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const mobile = window.matchMedia("(max-width: 1023px)");
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  /* ---------- Routing (#/, #/about, #/areas, #/work) ---------- */
+  /* ---------- Store data ---------- */
+  const DEFAULT_STORE = "south-melbourne"; // example store until the entry points are designed
+  const SP = "../store-pages/assets/img/";
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const shortTime = (t) => t.replace(":00", "").replace(/\s?(am|pm)/i, "$1"); // "5:00 pm" -> "5pm"
+  const shortRange = (h) => h === "Closed" ? "closed" : h.split(" - ").map(shortTime).join("–");
+  function hoursShort(week) { // "Mon–Fri 9am–5pm · Sat 10am–3pm · Sun closed"
+    const out = [];
+    for (let i = 0; i < 7;) { let j = i; while (j + 1 < 7 && week[j + 1] === week[i]) j++; out.push(`${DAYS[i]}${j > i ? "–" + DAYS[j] : ""} ${shortRange(week[i])}`); i = j + 1; }
+    return out.join(" · ");
+  }
+  const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
+  const CATS = [ // the four Carpet Court categories, shown when the store offers them (images: carpetcourt.com.au home page)
+    { t: "Carpet", img: "assets/img/cat-carpet.webp", has: (s) => s.includes("Carpet"), d: () => "Soft, warm and quiet underfoot for bedrooms and living areas." },
+    { t: "Hard flooring", img: "assets/img/cat-flooring.webp", has: (s) => HARD.some(h => s.includes(h)), d: (s) => { const h = HARD.filter(x => s.includes(x)); return `${list(h.map((x, i) => i ? x.toLowerCase() : x))} for every room.`; } },
+    { t: "Blinds & curtains", img: "assets/img/cat-curtains.webp", has: (s) => s.includes("Curtains & Blinds"), d: () => "Rollers, sheers and block-out to control light and privacy." },
+    { t: "Rugs", img: "assets/img/cat-rugs.webp", has: (s) => s.includes("Rugs"), d: () => "The finishing touch for any room." },
+  ];
+  const HARD = ["Timber", "Hybrid", "Laminate", "Vinyl"];
+  const IN_CATS = ["Carpet", "Curtains & Blinds", "Rugs", ...HARD];
+
+  function storeData(id) {
+    const row = (window.CC_STORES || []).find(r => r[0] === id);
+    if (!row) return null;
+    const [, name, street, suburb, state, postcode, phone, hours, lat, lng, hasPhoto] = row;
+    const x = (window.CC_DETAILS || {})[id] || {};
+    const photos = Array.from({ length: x.photos || 0 }, (_, i) => `${SP}gallery/${id}-${i + 1}.jpg`);
+    const storefront = hasPhoto ? `${SP}stores/${id}.jpg` : null;
+    const hero = photos[2] || photos[1] || photos[0] || storefront;
+    const short = name.replace(/\s*Carpet Court\s*/i, " ").replace(/\s+/g, " ").trim() || name;
+    const services = x.services || [];
+    const rating = (window.CC_RATINGS || {})[id];
+    const areas = x.areas || [], areasTotal = x.areasTotal || 0;
+    return {
+      id, name, short, suburb, phone, hours, lat, lng, services, rating,
+      address: `${street ? street + ", " : ""}${suburb} ${state} ${postcode}`,
+      hoursShort: hoursShort(hours),
+      welcome: `Welcome to ${name}`,
+      heroTitle: `Beautiful floors and windows for ${suburb} homes`,
+      intro: x.intro || `${name} offers carpet, hard flooring, curtains, blinds and rugs, with a free measure and quote at your place.`,
+      welcomeTitle: street ? `Come and see us at ${street}` : `Come and see us in ${suburb}`,
+      team: x.team || x.intro || `Drop into the ${short} showroom or book a free visit and we'll bring the samples to you.`,
+      areasLine: areasTotal ? `${areasTotal} suburbs, including ${list(areas.slice(0, 2))}.` : "Check whether we come to your suburb.",
+      ratingText: rating ? `${rating[0].toFixed(1)} from ${rating[1]} Google reviews` : "See what our customers say on Google", // 8 stores have no rating on staging
+      footTitle: `Visit our ${short} showroom`,
+      copyright: `© ${name} · Part of Carpet Court Australia`,
+      heroImg: hero, welcomeImg: storefront || photos[1] || photos[0] || null,
+      // the photos after the hero first, then the earlier ones (gallery photo 1 or 2 is often the storefront)
+      posts: [...photos.slice(photos.indexOf(hero) + 1), ...photos.slice(0, Math.max(0, photos.indexOf(hero)))].slice(0, 6),
+    };
+  }
+
+  const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
+  let current = null;
+  function renderStore(st) {
+    if (current === st.id) return;
+    current = st.id;
+    $$("[data-s]").forEach(el => { const v = st[el.dataset.s]; el.textContent = v == null ? "" : v; });
+    $("#hero-media").innerHTML = st.heroImg ? `<img class="hero__img" src="${st.heroImg}" alt="" />` : phHTML("ph--dark hero__img");
+    $("#welcome-media").innerHTML = st.welcomeImg ? `<img class="welcome__img" src="${st.welcomeImg}" alt="The ${esc(st.short)} showroom" loading="lazy" />` : phHTML("welcome__img");
+    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li class="cat"><img src="${c.img}" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">${c.t}</h3><p class="p-14 muted">${esc(c.d(st.services))}</p></div></li>`).join("");
+    $("#cats").style.setProperty("--n", $("#cats").children.length || 1);
+    const extra = st.services.filter(s => !IN_CATS.includes(s));
+    $("#cats-more").hidden = !extra.length;
+    $("#cats-more").textContent = extra.length ? `Also at this store: ${extra.join(" · ")}` : "";
+    const r = st.rating ? Math.round(st.rating[0]) : 0;
+    $("#rsum-stars").innerHTML = st.rating ? Array.from({ length: 5 }, (_, i) => `<svg${i < r ? "" : ' class="off"'}><use href="#i-star"/></svg>`).join("") : "";
+    $("#rsum-stars").setAttribute("aria-label", st.rating ? `${st.rating[0]} out of 5 stars` : "");
+    $("#google-link").href = `https://www.google.com/search?q=${encodeURIComponent(st.name + " reviews")}`;
+    $("#posts").innerHTML = Array.from({ length: 6 }, (_, i) => st.posts[i]
+      ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
+      : `<li>${phHTML("post")}</li>`).join("");
+    const phone = $("#ftr-phone"); phone.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`;
+    $("#ftr-directions").href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`;
+    $("#reviews").scrollLeft = 0;
+  }
+
+  /* ---------- Routing (#/<store-id>/, #/<store-id>/about, /areas, /work) ---------- */
   const PAGES = { "": "home", about: "about", areas: "areas", work: "work" };
   const TITLES = { home: "Home", about: "About us", areas: "Areas we service", work: "Our work" };
   function route() {
-    const key = (location.hash.replace(/^#\/?/, "").split("?")[0] || "");
+    const [id, key = ""] = location.hash.replace(/^#\/?/, "").split("?")[0].split("/");
+    if (!id) { location.replace(`#/${DEFAULT_STORE}/`); return; }
+    const st = storeData(id);
+    closeMenu(false);
+    document.body.classList.toggle("is-nostore", !st);
+    if (!st) {
+      current = null;
+      $$("[data-s]").forEach(el => { el.textContent = ""; });
+      $$(".view").forEach(v => { v.hidden = v.dataset.view !== "nostore"; });
+      $("#nostore-id").textContent = `There's no store called "${id}". Check the address, or open the example store.`;
+      document.title = "Store not found: Carpet Court";
+      return;
+    }
+    renderStore(st);
     const page = PAGES[key] || "home";
-    const view = page === "home" ? "home" : "soon";
-    $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
+    $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
+    $$(".view").forEach(v => { v.hidden = v.dataset.view !== (page === "home" ? "home" : "soon"); });
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    document.title = `${TITLES[page]}: Carpet Court Nelson Bay`;
-    closeMenu(false);
+    document.title = `${TITLES[page]}: ${st.name}`;
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
     updateCarousel();
