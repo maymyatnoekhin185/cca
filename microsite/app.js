@@ -52,7 +52,7 @@
       areasLine: areasTotal ? `${areasTotal} suburbs, including ${list(areas.slice(0, 2))}.` : "Check whether we come to your suburb.",
       ratingText: rating ? `${rating[0].toFixed(1)} from ${rating[1]} Google reviews` : "See what our customers say on Google", // 8 stores have no rating on staging
       footTitle: `Visit our ${short} showroom`,
-      copyright: `© ${name} · Part of Carpet Court Australia`,
+      copyright: `© ${new Date().getFullYear()} ${name} · Part of Carpet Court Australia`,
       heroImg: hero, welcomeImg: storefront || photos[1] || photos[0] || null,
       // the photos after the hero first, then the earlier ones (gallery photo 1 or 2 is often the storefront)
       posts: [...photos.slice(photos.indexOf(hero) + 1), ...photos.slice(0, Math.max(0, photos.indexOf(hero)))].slice(0, 6),
@@ -67,11 +67,11 @@
     $$("[data-s]").forEach(el => { const v = st[el.dataset.s]; el.textContent = v == null ? "" : v; });
     $("#hero-media").innerHTML = st.heroImg ? `<img class="hero__img" src="${st.heroImg}" alt="" />` : phHTML("ph--dark hero__img");
     $("#welcome-media").innerHTML = st.welcomeImg ? `<img class="welcome__img" src="${st.welcomeImg}" alt="The ${esc(st.short)} showroom" loading="lazy" />` : phHTML("welcome__img");
-    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li class="cat"><img src="${c.img}" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">${c.t}</h3><p class="p-14 muted">${esc(c.d(st.services))}</p></div></li>`).join("");
+    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li class="cat"><img src="${c.img}" alt="" loading="lazy" /><div class="cat__body"><h3 class="h3">${c.t}</h3><p class="cat__d">${esc(c.d(st.services))}</p></div></li>`).join("");
     $("#cats").style.setProperty("--n", $("#cats").children.length || 1);
     const extra = st.services.filter(s => !IN_CATS.includes(s));
     $("#cats-more").hidden = !extra.length;
-    $("#cats-more").textContent = extra.length ? `Also at this store: ${extra.join(" · ")}` : "";
+    $("#cats-more").innerHTML = extra.length ? `<b>Also at this store:</b> ${esc(extra.join(" · "))}` : "";
     const r = st.rating ? Math.round(st.rating[0]) : 0;
     $("#rsum-stars").innerHTML = st.rating ? Array.from({ length: 5 }, (_, i) => `<svg${i < r ? "" : ' class="off"'}><use href="#i-star"/></svg>`).join("") : "";
     $("#rsum-stars").setAttribute("aria-label", st.rating ? `${st.rating[0]} out of 5 stars` : "");
@@ -79,6 +79,8 @@
     $("#posts").innerHTML = Array.from({ length: 6 }, (_, i) => st.posts[i]
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
+    const today = (new Date().getDay() + 6) % 7;
+    $("#ftr-hours").innerHTML = st.hours.map((h, i) => `<div${i === today ? ' class="is-today"' : ""}><dt>${DAYS[i]}</dt><dd>${h === "Closed" ? "Closed" : esc(shortRange(h))}</dd></div>`).join("");
     const phone = $("#ftr-phone"); phone.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`;
     $("#ftr-directions").href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`;
     $("#reviews").scrollLeft = 0;

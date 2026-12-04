@@ -28,8 +28,8 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 5. **What we do**: a card for each Carpet Court category the store offers (Carpet, Hard flooring, Blinds & curtains, Rugs), then "Also at this store: …" for its other services. Not clickable on Home. Mobile: swipe sideways.
 6. **Google reviews**: summary card (score, stars, "Read them on Google", opens in a new tab) and review cards. Desktop: arrows + dots. Mobile: swipe. Quotes cut at 4 lines.
 7. **Where would you like to start?**: About us, Areas we service, and Book a visit (blue, opens the booking popup). Whole card is clickable.
-8. **Follow us**: six of the store's own photos (open the post in a new tab; hover shows the Instagram icon) and three social cards (Follow buttons open the profile in a new tab).
-9. **Footer**: visit the showroom (address, hours, phone), Get directions (Google Maps, new tab), Get a free quote; copyright, socials, page links.
+8. **Follow us**: title on the left, Facebook / Instagram / LinkedIn pill links on the right (new tab), then six of the store's own photos.
+9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
 
 ## Scenarios
 | Scenario | Behaviour |
@@ -66,11 +66,24 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 - **Ratings:** `microsite/ratings.js`, from the `aggregateRating` on each staging store page. To refresh, fetch every store's page (`url` in stores.js) and read `ratingValue` and `reviewCount`. Store Details still uses generated sample ratings.
 - **Figma:** the Home screens in the Design file ("✅ Micro Site" page, section "Microsite - CC Design System") show South Melbourne with its real photos and data. The photos sit in the "South Melbourne photos (staging) + Carpet Court category images" frame beside the section. Figma doesn't show WebP images, so the category images were uploaded as JPEG.
 
+## Home redesign (May's feedback, 4 Dec 2026)
+- **Clear hierarchy, bigger type** (Brother 1816, CC colours). Desktop / mobile:
+  - Display (hero title) 64/72 Bold / 36/44 Bold, white
+  - Section title 40/48 Medium / 28/36 Medium, Primary Black
+  - Card title 22–28 Medium · Lead 20/32 / 18/28 · Body 18/28 / 16/26 in Text 60 · Small 16/24
+  - Overline 14/20 Bold, 1.5px tracking, uppercase, Primary Blue (white on the hero)
+- **Hero readability:** a Primary Black gradient behind the text (92% at the text, fading to 10% over the photo). Mobile: darker towards the bottom where the text sits. Second button is the white Secondary button, not the grey Transparent one.
+- **Side padding like carpetcourt.com.au:** content 1408 wide at 1440 (Figma: 1680 frame, 136 side padding, as on the Store pages).
+- **Less white space:** sections 72px top and bottom (48 on mobile), headings 32px above their content, two white sections in a row share one gap.
+- **Simpler, more premium sections:** category cards are photo + title + text with no box; the welcome shows the photo half width with Showroom / Open rows; start cards are bigger; the three social cards became three pill links.
+- **Kept as they are:** Reviews Summary and Review Card from the Store pages, CC buttons.
+- **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site.
+
 ## Decisions
 - **Booking is a form, not the AI chat.** "Get a free quote" opens a popup: pick a day, pick a time, fill in details, then "You're booked in". The alternative path is "Request a visit": a details form, then "Thanks, we've got your request". (Store Details uses the AI chat. The micro site does not.)
 - **Micro site header and footer are its own** (Microsite Header, Microsite Footer in the CC Style Guide), not the Carpet Court site ones.
 - **Reuses store-pages components** where they fit: Reviews Summary, Review Card, Social Tile, section headers, Button.
-- **Dark colour is Primary Black** (#382E2C) from the CC Style Guide, for the hero overlay and the footer. The wireframe's navy is not in the CC palette.
+- **Dark colour is Primary Black** (#382E2C) from the CC Style Guide, for the hero overlay. The wireframe's navy is not in the CC palette.
 - **Every store gets a micro site** (May, 4 Dec 2026). South Melbourne is the example because it is one of the stores with the most real photos (8) and full content (intro, team text, services, FAQs, 35 suburbs).
 
 ## Open questions

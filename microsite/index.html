@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -69,17 +69,17 @@
           <p class="hero__lead" data-s="intro"></p>
           <div class="hero__btns">
             <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
-            <a class="btn btn--glass" data-href="areas">Check we service your suburb</a>
+            <a class="btn btn--secondary" data-href="areas">Check we service your suburb</a>
           </div>
         </div>
       </section>
 
-      <ul class="trust wrap" aria-label="Why book with us">
+      <div class="trust-band"><ul class="trust wrap" aria-label="Why book with us">
         <li><svg class="i16"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
         <li><svg class="i16"><use href="#i-check"/></svg>Samples brought to your door</li>
         <li><svg class="i16"><use href="#i-check"/></svg>Installed by our local team</li>
         <li><svg class="i16"><use href="#i-check"/></svg>Part of Australia's largest flooring and blinds retailer</li>
-      </ul>
+      </ul></div>
 
       <section class="sect welcome wrap" aria-labelledby="welcome-t">
         <span class="welcome__media" id="welcome-media"></span>
@@ -88,9 +88,12 @@
             <p class="overline">A welcome from the team</p>
             <h2 class="h2" id="welcome-t" data-s="welcomeTitle"></h2>
           </div>
-          <p data-s="team"></p>
-          <p class="welcome__visit"><span data-s="address"></span><br /><span data-s="hoursShort"></span></p>
-          <a class="text-link" data-href="about">Read our story<svg class="i16"><use href="#i-arrow-right"/></svg></a>
+          <p class="body" data-s="team"></p>
+          <dl class="welcome__visit">
+            <div><dt>Showroom</dt><dd data-s="address"></dd></div>
+            <div><dt>Open</dt><dd data-s="hoursShort"></dd></div>
+          </dl>
+          <a class="text-link" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
         </div>
       </section>
 
@@ -139,14 +142,16 @@
 
       <section class="sect sect--soft" aria-labelledby="follow-t">
         <div class="wrap">
-          <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">Take a look inside our showroom</h2><p class="sect-hd__sub">Follow Carpet Court for new ranges, offers and ideas for your home.</p></div>
-          <ul class="posts" id="posts" role="list"></ul>
-          <!-- Real links from the staging store page: they go to the national Carpet Court accounts. -->
-          <div class="socials">
-            <div class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><div><p class="h4">Facebook</p><p class="p-xs muted-30">facebook.com/CarpetCourt</p></div></div><p class="p-14 muted">News, offers and inspiration from Carpet Court.</p><a class="btn btn--secondary btn--block" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener">Follow on Facebook</a></div>
-            <div class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><div><p class="h4">Instagram</p><p class="p-xs muted-30">@carpetcourtau</p></div></div><p class="p-14 muted">Room ideas, new ranges and styling tips.</p><a class="btn btn--secondary btn--block" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener">Follow on Instagram</a></div>
-            <div class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><div><p class="h4">LinkedIn</p><p class="p-xs muted-30">Carpet Court Australia</p></div></div><p class="p-14 muted">Commercial projects, careers and business news.</p><a class="btn btn--secondary btn--block" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+          <div class="sect-hd sect-hd--row">
+            <div><p class="overline">Follow us</p><h2 class="h2" id="follow-t">Take a look inside our showroom</h2><p class="sect-hd__sub">Follow Carpet Court for new ranges, offers and ideas for your home.</p></div>
+            <!-- Real links from the staging store page: they go to the national Carpet Court accounts. -->
+            <div class="social-links">
+              <a class="social-link" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-facebook"/></svg>Facebook</a>
+              <a class="social-link" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-instagram"/></svg>Instagram</a>
+              <a class="social-link" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            </div>
           </div>
+          <ul class="posts" id="posts" role="list"></ul>
         </div>
       </section>
     </div>
@@ -173,29 +178,33 @@
   </main>
 
   <!-- Micro site footer: showroom details, socials and the micro site pages. No Carpet Court site footer. -->
+  <!-- Footer in the carpetcourt.com.au style: light page, white card with rounded top, blue column headings, blue credits bar. -->
   <footer class="ms-ftr">
-    <div class="ms-ftr__top wrap">
-      <div>
-        <h2 class="ms-ftr__title" data-s="footTitle"></h2>
-        <p class="ms-ftr__details"><span data-s="address"></span> · <span data-s="hoursShort"></span> · <a id="ftr-phone" data-s="phone"></a></p>
-      </div>
-      <div class="ms-ftr__btns">
-        <a class="btn btn--secondary" id="ftr-directions" target="_blank" rel="noopener">Get directions</a>
-        <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
-      </div>
-    </div>
-    <div class="ms-ftr__bottom">
-      <div class="wrap ms-ftr__row">
-        <p class="ms-ftr__copy" data-s="copyright"></p>
-        <div class="ms-ftr__socials">
-          <a href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i20"><use href="#i-facebook"/></svg></a>
-          <a href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i20"><use href="#i-instagram"/></svg></a>
-          <a href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i20"><use href="#i-linkedin"/></svg></a>
+    <div class="ms-ftr__card">
+      <div class="wrap ms-ftr__inner">
+        <div class="ms-ftr__store">
+          <h2 class="ms-ftr__title" data-s="footTitle"></h2>
+          <p class="ms-ftr__details"><span data-s="address"></span><br /><a id="ftr-phone" data-s="phone"></a></p>
+          <div class="ms-ftr__btns">
+            <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
+            <a class="btn btn--secondary" id="ftr-directions" target="_blank" rel="noopener">Get directions</a>
+          </div>
+          <div class="ms-ftr__socials">
+            <a href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener" aria-label="Carpet Court on Facebook"><svg class="i24"><use href="#i-facebook"/></svg></a>
+            <a href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Carpet Court on Instagram"><svg class="i24"><use href="#i-instagram"/></svg></a>
+            <a href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener" aria-label="Carpet Court on LinkedIn"><svg class="i24"><use href="#i-linkedin"/></svg></a>
+          </div>
         </div>
-        <nav class="ms-ftr__links" aria-label="Micro site pages">
-          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><button type="button" data-action="book">Get a quote</button>
+        <nav class="ms-ftr__col" aria-label="Micro site pages">
+          <p class="ms-ftr__h">Our store</p>
+          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><button type="button" data-action="book">Get a free quote</button>
         </nav>
+        <div class="ms-ftr__col">
+          <p class="ms-ftr__h">Opening hours</p>
+          <dl class="ms-ftr__hours" id="ftr-hours"></dl>
+        </div>
       </div>
+      <p class="ms-ftr__credits" data-s="copyright"></p>
     </div>
   </footer>
 
@@ -214,6 +223,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
