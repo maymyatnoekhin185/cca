@@ -514,3 +514,26 @@ Figma (3 Dec 2026): Style Guide updated and published (Store Map Pin default = g
   3. Download each `img` URL. Staging serves WebP files under .jpg names, so convert them with Windows imaging (WPF BitmapDecoder); System.Drawing can't read WebP. Save as `assets/img/stores/<id>.jpg`, 560px wide, quality 78.
   4. `node tools/build-stores-js.mjs stores.json assets/img/stores stores.js`
 - The Store Details page (ticket 1792) still uses its sample content. It only takes the name and address from the real store.
+
+## Real store-page content (ticket 1792, 4 Dec 2026)
+Each store page (`#/store/<id>`) now shows that store's real content from its staging page (staging.carpetcourt.com.au/stores/<state>/<store>), stored in `details.js`.
+
+| Section | Now | Still sample |
+|---|---|---|
+| Header | Real intro text, address, today's real hours and a real gallery photo. The 4 stores with no intro get the standard Carpet Court sentence. | "Locally owned since 2001", star rating |
+| Opening hours (popover + Visit) | Real week with today highlighted, and "Open today · closes …" or "Closed today · opens …". | Note about public holidays |
+| Team | The store's own "Meet our team" paragraph, and a real store photo as the video thumbnail. | Team names and photos |
+| Services | The store's real list, e.g. Carpet, Timber, Hybrid, Laminate, Vinyl, Curtains & Blinds, Rugs, Wall Panels, Qantas Points. Names only, as on staging. | |
+| Service areas | Real suburbs. The first 24 are shown, then "+ N more". The section and its tab are hidden for the 5 stores with none. | Area map image |
+| Photo grid (Socials) | Up to 8 real gallery photos. Stores with fewer than 4 photos keep the sample tiles. | |
+| FAQs | The store's real questions and answers (bullet lists kept). The 24 stores without FAQs keep the 4 sample ones. | |
+| Visit + Find us map | Real storefront photo, address, phone and hours. The map uses the store's real coordinates. | |
+| Awards, Promotions, Reviews, Why us, videos | Not changed. Promotions on staging are network banners loaded separately. | All |
+
+- **Gallery photos:** 487 photos (up to 8 per store), resized to 720px in `assets/img/gallery/` (24.7 MB).
+- **Store cards:** the 11 stores with no list photo now use their first gallery photo, so every store card has a photo.
+- **To refresh:**
+  1. Download each store page (the `url` in stores.json, with staging's host).
+  2. `node tools/extract-store-pages.mjs <folder> details.json`
+  3. Download each `gallery` image and resize it to 720px with Windows imaging.
+  4. Rebuild `details.js`: about text, services, photos count, FAQs, and areas (first 60).
