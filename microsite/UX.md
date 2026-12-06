@@ -80,6 +80,8 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 - **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site. The blue credits bar runs the full width. Opening hours are grouped (Mon–Fri / Sat / Sun) under an "Open today · until 5pm" (green) or "Closed today · opens …" (red) status; today's row is blue.
 - **Round 2 (May, 4 Dec):** hero text has three distinct looks: overline is a blue tag, title white Bold, intro text white 75%. Welcome has less space (56px), a shorter 3:2 photo, and "Read our story" is a Primary button. Category cards are clickable: the whole card opens the quote popup for that category ("Quote for: Carpet"); hover zooms the photo slightly, turns the title blue and nudges the "Get a quote →" arrow.
 
+- **Figma (7 Dec):** Style Guide has "Microsite/…" text styles and the redesigned components (Microsite Hero, Microsite Section Header, Social Link, Category Card with Hover, Start Card, Trust Strip, Header, and the carpetcourt.com.au-style Microsite Footer). The South Melbourne Home screens in the Design file were rebuilt from them (desktop 1680, mobile 360).
+
 ## Decisions
 - **Booking is a form, not the AI chat.** "Get a free quote" opens a popup: pick a day, pick a time, fill in details, then "You're booked in". The alternative path is "Request a visit": a details form, then "Thanks, we've got your request". (Store Details uses the AI chat. The micro site does not.)
 - **Micro site header and footer are its own** (Microsite Header, Microsite Footer in the CC Style Guide), not the Carpet Court site ones.
