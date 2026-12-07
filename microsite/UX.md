@@ -31,6 +31,25 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 8. **Follow us**: title on the left, Facebook / Instagram / LinkedIn pill links on the right (new tab), then six of the store's own photos.
 9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
 
+## About us: blocks (top to bottom), #2246
+Same type, colours, spacing, header and footer as Home.
+1. **Page hero** (smaller than Home's): Primary Black, breadcrumb Home / About us, "Your local flooring and window furnishing team", one line about the showroom and the team, "Get a free measure & quote" and "Get directions" (Google Maps, new tab). The store's photo on the right (a different one from Home's hero). Mobile: text first, photo under it, full-width buttons.
+2. **Our story**: the store's intro and team text from staging, plus one line built from its real ranges and service area ("Our showroom at 216 York St has carpet, timber, … and our team visits homes in 35 suburbs, from Melbourne to St Kilda West."). Photo mosaic on the right: storefront tall, two showroom photos stacked; grey placeholders when a store has fewer photos.
+3. **Numbers** (grey band): real data only. Google rating with review count, suburbs serviced, ranges in the showroom, days a week open. A number the store doesn't have is left out (e.g. no rating), and the row adjusts. Mobile: 2 × 2.
+4. **How we work + Visit the showroom**: three numbered steps (free measure & quote, choose in your own light, installed by our local team). Beside it, a grey card with the street, full address, open/closed status, grouped hours with today in blue, phone (tap to call) and Get directions. Mobile: the card comes after the steps.
+5. **Google reviews**: the same block as Home.
+6. **What's next?**: Areas we service and Book a visit (blue) cards.
+7. **Follow us** and the footer, as on Home.
+
+| Scenario | Behaviour |
+|---|---|
+| Arrives from "Read our story" or the menu | Lands at the top; "About us" is highlighted in the header. |
+| Wants to visit now | Directions and today's status are in the hero and the Visit card, phone is tap-to-call on mobile. |
+| Store has fewer photos or no Google rating | Grey placeholders in the mosaic; the rating number is left out. Nothing made up. |
+| Back to Home | Breadcrumb, header logo or nav; Home's reviews and follow sections are unchanged. |
+
+**Not in this version (needs the store's input):** "Meet the team" with names, roles and photos, "years in the area" and "homes fitted" (in the wireframe). Staging has no such data, so they are left out rather than shown with made-up people or numbers. The block can be added when stores supply it.
+
 ## Scenarios
 | Scenario | Behaviour |
 |---|---|
@@ -46,7 +65,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 
 ## Prototype notes
 - **One micro site per store:** `microsite/#/<store-id>/` (for example `#/south-melbourne/`, `#/abbotsford/about`). No store in the address opens South Melbourne. An unknown id shows "We couldn't find that store" with a link to South Melbourne, and hides the store's nav, quote button and footer. How customers reach a micro site (entry points) comes later.
-- About us, Areas we service and Our work show "This page is on its way" until their tickets are done.
+- Areas we service and Our work show "This page is on its way" until their tickets are done.
 - "Get a free quote" opens a placeholder popup until the booking popup ticket (#2249).
 
 ## Real data (4 Dec 2026)

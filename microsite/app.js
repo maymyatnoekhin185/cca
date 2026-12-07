@@ -40,7 +40,24 @@
     const services = x.services || [];
     const rating = (window.CC_RATINGS || {})[id];
     const areas = x.areas || [], areasTotal = x.areasTotal || 0;
+    // About us: a different photo from Home's hero; the story mosaic = storefront + two more of the store's photos
+    const aboutHero = photos[4] || photos[3] || photos[0] || storefront;
+    const others = photos.filter(p => p !== aboutHero && p !== hero);
+    const ranges = services.filter(v => v !== "Qantas Points");
+    const lc = (v) => v.toLowerCase();
+    const daysOpen = hours.filter(h => h !== "Closed").length;
     return {
+      street: street || suburb,
+      aboutLead: `A showroom full of samples in ${suburb}, and a team who come to your home to measure, quote and install.`,
+      storyRange: ranges.length ? `Our showroom${street ? " at " + street : ""} has ${list(ranges.map(lc))} to see and touch${areasTotal ? `, and our team visits homes in ${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}` : ""}.` : "",
+      aboutHeroImg: aboutHero,
+      mosaic: [storefront || others[1] || null, others[0] || null, others[2] || others[3] || null],
+      stats: [
+        rating && { n: rating[0].toFixed(1), star: true, l: `Google rating from ${rating[1]} reviews` },
+        areasTotal && { n: areasTotal, l: "Suburbs we come to" },
+        ranges.length && { n: ranges.length, l: "Ranges to see in the showroom" },
+        daysOpen && { n: daysOpen, l: "Days a week the showroom is open" },
+      ].filter(Boolean),
       id, name, short, suburb, phone, hours, lat, lng, services, rating,
       address: `${street ? street + ", " : ""}${suburb} ${state} ${postcode}`,
       hoursShort: hoursShort(hours),
@@ -79,15 +96,22 @@
     $("#posts").innerHTML = Array.from({ length: 6 }, (_, i) => st.posts[i]
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
+    // About us
+    $("#about-hero-media").innerHTML = st.aboutHeroImg ? `<img class="phero__img" src="${st.aboutHeroImg}" alt="Inside the ${esc(st.short)} showroom" />` : phHTML("phero__img");
+    $("#story-mosaic").innerHTML = st.mosaic.map((m, i) => m ? `<img class="mosaic__${i}" src="${m}" alt="" loading="lazy" />` : phHTML(`mosaic__${i}`)).join("");
+    $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><p class="stat__n">${esc(x.n)}${x.star ? '<svg class="stat__star"><use href="#i-star"/></svg>' : ""}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
+    $("#about-stats").style.setProperty("--n", st.stats.length || 1);
+    $("#about-stats").parentElement.hidden = !st.stats.length;
     const today = (new Date().getDay() + 6) % 7;
     // grouped rows (Mon–Fri / Sat / Sun), the group with today marked, plus an open / closed status
     const groups = []; for (let i = 0; i < 7;) { let k = i; while (k + 1 < 7 && st.hours[k + 1] === st.hours[i]) k++; groups.push([i, k]); i = k + 1; }
-    $("#ftr-hours").innerHTML = groups.map(([a, b]) => `<div${today >= a && today <= b ? ' class="is-today"' : ""}><dt>${DAYS[a]}${b > a ? "–" + DAYS[b] : ""}</dt><dd>${st.hours[a] === "Closed" ? "Closed" : esc(shortRange(st.hours[a]))}</dd></div>`).join("");
-    const t = st.hours[today], s = $("#ftr-status");
-    s.classList.toggle("is-closed", t === "Closed");
-    s.textContent = t === "Closed" ? (() => { for (let k = 1; k <= 7; k++) { const n = st.hours[(today + k) % 7]; if (n !== "Closed") return `Closed today · opens ${shortTime(n.split(" - ")[0])} ${k === 1 ? "tomorrow" : DAYS[(today + k) % 7]}`; } return "Closed today"; })() : `Open today · until ${shortTime(t.split(" - ")[1] || "")}`;
-    const phone = $("#ftr-phone"); phone.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`;
-    $("#ftr-directions").href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`;
+    const hoursHTML = groups.map(([a, b]) => `<div${today >= a && today <= b ? ' class="is-today"' : ""}><dt>${DAYS[a]}${b > a ? "–" + DAYS[b] : ""}</dt><dd>${st.hours[a] === "Closed" ? "Closed" : esc(shortRange(st.hours[a]))}</dd></div>`).join("");
+    $$("[data-hours]").forEach(el => { el.innerHTML = hoursHTML; });
+    const t = st.hours[today];
+    const status = t === "Closed" ? (() => { for (let k = 1; k <= 7; k++) { const n = st.hours[(today + k) % 7]; if (n !== "Closed") return `Closed today · opens ${shortTime(n.split(" - ")[0])} ${k === 1 ? "tomorrow" : DAYS[(today + k) % 7]}`; } return "Closed today"; })() : `Open today · until ${shortTime(t.split(" - ")[1] || "")}`;
+    $$("[data-status]").forEach(el => { el.classList.toggle("is-closed", t === "Closed"); el.textContent = status; });
+    $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
+    ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
     $("#reviews").scrollLeft = 0;
   }
 
@@ -111,7 +135,10 @@
     renderStore(st);
     const page = PAGES[key] || "home";
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
-    $$(".view").forEach(v => { v.hidden = v.dataset.view !== (page === "home" ? "home" : "soon"); });
+    const view = page === "home" || page === "about" ? page : "soon";
+    $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
+    // Reviews and Follow us are shared by Home and About us: move them into the open page's slot
+    $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });

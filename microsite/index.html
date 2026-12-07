@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -105,7 +105,8 @@
         </div>
       </section>
 
-      <section class="sect wrap" aria-labelledby="rev-t">
+      <template data-slot="reviews"></template>
+      <section class="sect wrap" aria-labelledby="rev-t" data-shared="reviews">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Google reviews</p><h2 class="h2" id="rev-t">What our customers say</h2></div>
           <div class="carousel-btns" data-carousel-btns="reviews">
@@ -140,7 +141,8 @@
         </div>
       </section>
 
-      <section class="sect sect--soft" aria-labelledby="follow-t">
+      <template data-slot="follow"></template>
+      <section class="sect sect--soft" aria-labelledby="follow-t" data-shared="follow">
         <div class="wrap">
           <div class="sect-hd sect-hd--row">
             <div><p class="overline">Follow us</p><h2 class="h2" id="follow-t">Take a look inside our showroom</h2><p class="sect-hd__sub">Follow Carpet Court for new ranges, offers and ideas for your home.</p></div>
@@ -156,12 +158,84 @@
       </section>
     </div>
 
+    <!-- ===== ABOUT US (#2246), same style as Home, filled from the store's real data ===== -->
+    <div class="view" data-view="about" hidden>
+      <section class="phero" aria-labelledby="about-t">
+        <div class="phero__inner wrap">
+          <div class="phero__txt">
+            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
+            <h1 class="phero__title" id="about-t">Your local flooring and window furnishing team</h1>
+            <p class="phero__lead" data-s="aboutLead"></p>
+            <div class="hero__btns">
+              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+              <a class="btn btn--secondary" id="about-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          <span class="phero__media" id="about-hero-media"></span>
+        </div>
+      </section>
+
+      <section class="sect story wrap" aria-labelledby="story-t">
+        <div class="story__txt">
+          <div class="sect-hd">
+            <p class="overline">Our story</p>
+            <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
+          </div>
+          <p class="body" data-s="intro"></p>
+          <p class="body" data-s="team"></p>
+          <p class="body" data-s="storyRange"></p>
+        </div>
+        <div class="mosaic" id="story-mosaic"></div>
+      </section>
+
+      <section class="stats-band" aria-label="The store in numbers">
+        <ul class="stats wrap" id="about-stats" role="list"></ul>
+      </section>
+
+      <section class="sect wrap" aria-labelledby="how-t">
+        <div class="how">
+          <div class="how__steps">
+            <div class="sect-hd">
+              <p class="overline">How we work</p>
+              <h2 class="h2" id="how-t">From first visit to the final fit</h2>
+            </div>
+            <ol class="steps" role="list">
+              <li class="step"><span class="step__n">1</span><div><p class="h3">Free measure &amp; quote</p><p class="step__d">Book a time and we come to your home with samples, measure up and give you a written quote.</p></div></li>
+              <li class="step"><span class="step__n">2</span><div><p class="h3">Choose in your own light</p><p class="step__d">Compare colours and finishes in your rooms, or visit the showroom to see and touch the full range.</p></div></li>
+              <li class="step"><span class="step__n">3</span><div><p class="h3">Installed by our local team</p><p class="step__d">Our installers fit your new floors, blinds or curtains and leave the room ready to use.</p></div></li>
+            </ol>
+          </div>
+          <aside class="visit" aria-labelledby="visit-t">
+            <p class="overline">Visit the showroom</p>
+            <h3 class="visit__t" id="visit-t" data-s="street"></h3>
+            <p class="visit__addr" data-s="address"></p>
+            <p class="ms-ftr__status" data-status></p>
+            <dl class="ms-ftr__hours" data-hours></dl>
+            <p class="visit__phone">Phone <a data-tel data-s="phone"></a></p>
+            <a class="btn btn--secondary btn--block" id="visit-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
+          </aside>
+        </div>
+      </section>
+
+      <template data-slot="reviews"></template>
+
+      <section class="sect wrap" aria-labelledby="next-t">
+        <div class="sect-hd"><h2 class="h2" id="next-t">What's next?</h2></div>
+        <div class="starts starts--2">
+          <a class="start" data-href="areas"><p class="overline">Areas we service</p><p class="start__t">Find your suburb<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14" data-s="areasLine"></p></a>
+          <button type="button" class="start start--hi" data-action="book"><p class="overline">Get a free quote</p><p class="start__t">Book a visit<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14">Send a few details and we'll arrange a free measure and quote.</p></button>
+        </div>
+      </section>
+
+      <template data-slot="follow"></template>
+    </div>
+
     <!-- Pages from the next tickets -->
     <div class="view" data-view="soon" hidden>
       <section class="sect wrap soon">
         <p class="overline">Coming next</p>
         <h1 class="h2">This page is on its way</h1>
-        <p class="muted">About us, Areas we service and Our work are designed in the next micro site tickets.</p>
+        <p class="muted">Areas we service and Our work are designed in the next micro site tickets.</p>
         <a class="btn btn--secondary" data-href="home">Back to Home</a>
       </section>
     </div>
@@ -184,7 +258,7 @@
       <div class="wrap ms-ftr__inner">
         <div class="ms-ftr__store">
           <h2 class="ms-ftr__title" data-s="footTitle"></h2>
-          <p class="ms-ftr__details"><span data-s="address"></span><br /><a id="ftr-phone" data-s="phone"></a></p>
+          <p class="ms-ftr__details"><span data-s="address"></span><br /><a id="ftr-phone" data-tel data-s="phone"></a></p>
           <div class="ms-ftr__btns">
             <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
             <a class="btn btn--secondary" id="ftr-directions" target="_blank" rel="noopener">Get directions</a>
@@ -201,8 +275,8 @@
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
-          <p class="ms-ftr__status" id="ftr-status"></p>
-          <dl class="ms-ftr__hours" id="ftr-hours"></dl>
+          <p class="ms-ftr__status" id="ftr-status" data-status></p>
+          <dl class="ms-ftr__hours" id="ftr-hours" data-hours></dl>
         </div>
       </div>
       <p class="ms-ftr__credits" data-s="copyright"></p>
@@ -225,6 +299,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

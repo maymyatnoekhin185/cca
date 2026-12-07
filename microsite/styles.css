@@ -168,6 +168,56 @@ svg { flex: none; }
 .ph--dark { background: #4a403e; color: rgba(255,255,255,.5); }
 .ph.post { aspect-ratio: 1; border-radius: 12px; }
 
+/* ===== About us (#2246) ===== */
+/* Page hero: smaller than Home's, text on Primary Black, the store's photo on the right */
+.phero { background: var(--black); color: #fff; }
+.phero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+.phero__txt { display: flex; flex-direction: column; align-items: flex-start; }
+.crumbs { display: flex; gap: 8px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.75); }
+.crumbs a { color: #fff; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: rgba(255,255,255,.75); }
+.phero__title { margin-top: 20px; font-weight: 700; font-size: 56px; line-height: 64px; letter-spacing: -.4px; }
+.phero__lead { margin-top: 20px; max-width: 560px; font-size: 20px; line-height: 32px; color: rgba(255,255,255,.75); }
+.phero__media { display: block; min-width: 0; }
+.phero__img { display: flex; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.phero .ph { color: rgba(255,255,255,.5); background: #4a403e; }
+
+/* Our story: text + photo mosaic (one tall, two stacked) */
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.story__txt { display: flex; flex-direction: column; gap: 16px; }
+.story__txt .sect-hd { margin-bottom: 8px; }
+.mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; aspect-ratio: 5 / 4; }
+.mosaic > * { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); background: var(--grey-1); min-height: 0; }
+.mosaic__0 { grid-row: 1 / 3; }
+
+/* Numbers: real store data only (Google rating, suburbs, ranges, days open) */
+.stats-band { background: var(--soft); }
+.stats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; padding-top: 48px; padding-bottom: 48px; }
+.stat { display: flex; flex-direction: column; gap: 4px; padding-left: 24px; border-left: 2px solid var(--blue); }
+.stat__n { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 48px; line-height: 56px; color: var(--blue); }
+.stat__star { width: 32px; height: 32px; color: var(--star); }
+.stat__l { font-size: 16px; line-height: 24px; color: var(--text-60); }
+
+/* How we work + Visit the showroom */
+.how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: start; }
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 48px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--grey-1); }
+.step:first-child { border-top: 0; padding-top: 0; }
+.step__n { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 20px; }
+.step .h3 { margin-bottom: 6px; }
+.step__d { font-size: 18px; line-height: 28px; color: var(--text-60); }
+.visit { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; border-radius: var(--radius); background: var(--soft); }
+.visit__t { font-weight: 500; font-size: 28px; line-height: 36px; }
+.visit__addr { font-size: 16px; line-height: 24px; color: var(--text-60); }
+.visit .ms-ftr__hours { max-width: none; }
+.visit .ms-ftr__hours div { border-color: var(--grey-2); }
+.visit__phone { font-size: 16px; line-height: 24px; }
+.visit__phone a { color: var(--blue); font-weight: 500; text-decoration: none; margin-left: 4px; }
+.visit .btn { margin-top: 8px; }
+.starts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sect:not(.sect--soft) + template + .sect:not(.sect--soft) { padding-top: 0; } /* shared sections sit after a slot marker */
+
 /* Coming soon */
 .soon { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 50vh; }
 
@@ -220,6 +270,10 @@ svg { flex: none; }
   .reviews { grid-auto-columns: calc((100% - 48px) / 3); }
   .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .start { padding: 32px; }
+  .phero__title { font-size: 46px; line-height: 54px; }
+  .phero__inner, .story { gap: 40px; }
+  .how { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .stat__n { font-size: 40px; line-height: 48px; }
 }
 
 /* ===== Mobile ===== */
@@ -283,6 +337,30 @@ svg { flex: none; }
   .starts { grid-template-columns: 1fr; gap: 12px; }
   .start { min-height: 0; padding: 28px 24px; }
   .start__t { font-size: 22px; line-height: 28px; }
+
+  /* About us */
+  .phero__inner { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; padding-bottom: 40px; }
+  .phero__title { margin-top: 16px; font-size: 36px; line-height: 44px; letter-spacing: -.2px; }
+  .phero__lead { margin-top: 16px; font-size: 18px; line-height: 28px; }
+  .phero__txt { order: 1; }
+  .phero__media { order: 2; }
+  .phero__img { aspect-ratio: 3 / 2; }
+  .phero .hero__btns { flex-direction: column; align-self: stretch; }
+  .phero .hero__btns .btn { width: 100%; }
+  .story { grid-template-columns: 1fr; gap: 28px; }
+  .mosaic { gap: 8px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-top: 32px; padding-bottom: 32px; }
+  .stat { padding-left: 16px; }
+  .stat__n { font-size: 32px; line-height: 40px; gap: 6px; }
+  .stat__star { width: 24px; height: 24px; }
+  .stat__l { font-size: 14px; line-height: 20px; }
+  .how { grid-template-columns: 1fr; gap: 32px; }
+  .step { grid-template-columns: 40px 1fr; gap: 16px; padding: 20px 0; }
+  .step__n { width: 40px; height: 40px; font-size: 18px; }
+  .step__d { font-size: 16px; line-height: 26px; }
+  .visit { padding: 24px; }
+  .visit__t { font-size: 22px; line-height: 28px; }
+  .starts--2 { grid-template-columns: 1fr; }
 
   .social-links { gap: 8px; }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
