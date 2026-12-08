@@ -26,8 +26,8 @@ svg { flex: none; }
    Display 64/72 Bold · Section title 40/48 Medium · Card title 22/28 Medium · Lead 20/32 · Body 18/28 · Small 16/24 · Overline 14/20 Bold, 1.5px tracking, blue */
 .overline { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); }
 .overline--light { color: #fff; }
-/* Hero overline: plain small caps text, the third level after the title and the intro */
-.hero .overline--light { color: rgba(255,255,255,.75); }
+/* Hero overline: plain small caps text in Primary Blue, the third level after the title and the intro */
+.hero .overline--light { color: var(--blue); }
 .h2 { font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.2px; }
 .h3 { font-weight: 500; font-size: 22px; line-height: 28px; }
 .h4 { font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: .08px; }
