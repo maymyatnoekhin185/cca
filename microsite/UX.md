@@ -24,7 +24,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 1. **Header** (sticky): logo · store name · Home / About us / Areas we service / Our work · Get a free quote. Mobile: menu button opens a full-width menu under the bar.
 2. **Hero**: welcome line, headline, one-line intro, "Get a free measure & quote" (booking popup) and "Check we service your suburb" (Areas page).
 3. **Trust strip**: four promises with check marks.
-4. **Welcome from the team**: storefront photo, "Come and see us at <street>", the store's own team paragraph, address and hours, "Read our story" (About us).
+4. **Welcome from the team** (as in the wireframe): portrait of the store owner (neutral placeholder until the store sends one), the quote "Thanks for stopping by. We'd love to help with your home.", the store's team paragraph, "Drop into the showroom at <street> …", a signature (Store owner, <store name>) and "Read our story" (About us). Address and hours are in the footer and on About us.
 5. **What we do**: a card for each Carpet Court category the store offers (Carpet, Hard flooring, Blinds & curtains, Rugs), then "Also at this store: …" for its other services. Not clickable on Home. Mobile: swipe sideways.
 6. **Google reviews**: summary card (score, stars, "Read them on Google", opens in a new tab) and review cards. Desktop: arrows + dots. Mobile: swipe. Quotes cut at 4 lines.
 7. **Where would you like to start?**: About us, Areas we service, and Book a visit (blue, opens the booking popup). Whole card is clickable.
@@ -51,6 +51,8 @@ Same type, colours, spacing, header and footer as Home.
 **Figma (8 Dec):** Style Guide has the About us components: Microsite Page Hero (light, like Store Details), Microsite Stat (card), Microsite Team Card (with the Store pages Team Member Card) and Microsite Visit Card (desktop + mobile), and text styles Microsite/Desktop/Page Title (56/64 Bold), Microsite/Desktop/Stat (48/56 Bold), Microsite/Mobile/Stat (32/40 Bold) and Microsite/Caption (14/20). Reviews, Start Card, Social Link and Footer are reused from Home.
 
 **Needs the store's input:** team names and photos (placeholders until then), "years in the area" and "homes fitted" (in the wireframe; left out rather than made up).
+
+**Home round 3 (May, 8 Dec):** the hero overline is plain small caps text in white 75%, no blue tag (it's the third thing to read, after the title and the intro). The welcome follows the wireframe: owner portrait placeholder, quote headline, owner's message and signature; no address and hours rows.
 
 **About us round 2 (May, 8 Dec):** hero is light like Store Details; numbers are cards; "How we work" replaced by "Meet the team" (as in the wireframe); opening hours no longer turn today's row blue (it looked clickable), on Home and About us.
 
@@ -79,7 +81,7 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 |---|---|---|
 | Header, footer | Store name, address, phone, weekly hours (grouped, e.g. "Mon–Fri 9am–5pm"), directions to the real location | |
 | Hero | The store's intro text from staging; one of its gallery photos (the 3rd, else the 2nd, else the 1st, else the storefront) | Headline wording |
-| Welcome | Storefront photo, street, the store's "team" paragraph, address and hours | Owner name and photo are gone (no real data) |
+| Welcome | The store's "team" paragraph and street | Owner photo and name (placeholder "Store owner" until stores supply them) |
 | What we do | Categories from the store's real services. Images are the Carpet Court category images from the staging home page (same for every store) | Card descriptions |
 | Reviews | **Google rating and review count** from each store's staging page (193 of 201 stores; the other 8 say "See what our customers say on Google") | Review text: staging has none, so the cards say "Sample review" |
 | Start cards | Number of suburbs serviced and the first two | |
@@ -101,7 +103,7 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 - **Simpler, more premium sections:** category cards are photo + title + text with no box; the welcome shows the photo half width with Showroom / Open rows; start cards are bigger; the three social cards became three pill links.
 - **Kept as they are:** Reviews Summary and Review Card from the Store pages, CC buttons.
 - **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site. The blue credits bar runs the full width. Opening hours are grouped (Mon–Fri / Sat / Sun) under an "Open today · until 5pm" (green) or "Closed today · opens …" (red) status. All rows are the same colour (8 Dec: a blue today row looked like a link).
-- **Round 2 (May, 4 Dec):** hero text has three distinct looks: overline is a blue tag, title white Bold, intro text white 75%. Welcome has less space (56px), a shorter 3:2 photo, and "Read our story" is a Primary button. Category cards are clickable: the whole card opens the quote popup for that category ("Quote for: Carpet"); hover zooms the photo slightly, turns the title blue and nudges the "Get a quote →" arrow.
+- **Round 2 (May, 4 Dec):** hero text has three distinct looks: overline (a blue tag then; plain text from 8 Dec), title white Bold, intro text white 75%. Welcome has less space (56px), a shorter 3:2 photo, and "Read our story" is a Primary button. Category cards are clickable: the whole card opens the quote popup for that category ("Quote for: Carpet"); hover zooms the photo slightly, turns the title blue and nudges the "Get a quote →" arrow.
 
 - **Figma (7 Dec):** Style Guide has "Microsite/…" text styles and the redesigned components (Microsite Hero, Microsite Section Header, Social Link, Category Card with Hover, Start Card, Trust Strip, Header, and the carpetcourt.com.au-style Microsite Footer). The South Melbourne Home screens in the Design file were rebuilt from them (desktop 1680, mobile 360).
 

@@ -64,13 +64,14 @@
       welcome: `Welcome to ${name}`,
       heroTitle: `Beautiful floors and windows for ${suburb} homes`,
       intro: x.intro || `${name} offers carpet, hard flooring, curtains, blinds and rugs, with a free measure and quote at your place.`,
-      welcomeTitle: street ? `Come and see us at ${street}` : `Come and see us in ${suburb}`,
+      welcomeTitle: "“Thanks for stopping by. We'd love to help with your home.”",
+      welcomeVisit: `Drop into the showroom${street ? " at " + street : ` in ${suburb}`} or book a free visit and we'll bring the samples to you.`,
       team: x.team || x.intro || `Drop into the ${short} showroom or book a free visit and we'll bring the samples to you.`,
       areasLine: areasTotal ? `${areasTotal} suburbs, including ${list(areas.slice(0, 2))}.` : "Check whether we come to your suburb.",
       ratingText: rating ? `${rating[0].toFixed(1)} from ${rating[1]} Google reviews` : "See what our customers say on Google", // 8 stores have no rating on staging
       footTitle: `Visit our ${short} showroom`,
       copyright: `© ${new Date().getFullYear()} ${name} · Part of Carpet Court Australia`,
-      heroImg: hero, welcomeImg: storefront || photos[1] || photos[0] || null,
+      heroImg: hero, ownerImg: null, // no owner photos on staging yet: placeholder
       // the photos after the hero first, then the earlier ones (gallery photo 1 or 2 is often the storefront)
       posts: [...photos.slice(photos.indexOf(hero) + 1), ...photos.slice(0, Math.max(0, photos.indexOf(hero)))].slice(0, 6),
     };
@@ -83,7 +84,7 @@
     current = st.id;
     $$("[data-s]").forEach(el => { const v = st[el.dataset.s]; el.textContent = v == null ? "" : v; });
     $("#hero-media").innerHTML = st.heroImg ? `<img class="hero__img" src="${st.heroImg}" alt="" />` : phHTML("ph--dark hero__img");
-    $("#welcome-media").innerHTML = st.welcomeImg ? `<img class="welcome__img" src="${st.welcomeImg}" alt="The ${esc(st.short)} showroom" loading="lazy" />` : phHTML("welcome__img");
+    $("#welcome-media").innerHTML = st.ownerImg ? `<img class="welcome__img" src="${st.ownerImg}" alt="The owner of ${esc(st.name)}" loading="lazy" />` : `<span class="ph welcome__img" role="img" aria-label="Store owner photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span>`;
     $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li><button type="button" class="cat" data-action="book" data-for="${c.t}"><span class="cat__img"><img src="${c.img}" alt="" loading="lazy" /></span><span class="cat__body"><span class="h3">${c.t}</span><span class="cat__d">${esc(c.d(st.services))}</span><span class="cat__go">Get a quote<svg class="i20"><use href="#i-arrow-right"/></svg></span></span></button></li>`).join("");
     $("#cats").style.setProperty("--n", $("#cats").children.length || 1);
     const extra = st.services.filter(s => !IN_CATS.includes(s));

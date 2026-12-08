@@ -26,8 +26,8 @@ svg { flex: none; }
    Display 64/72 Bold · Section title 40/48 Medium · Card title 22/28 Medium · Lead 20/32 · Body 18/28 · Small 16/24 · Overline 14/20 Bold, 1.5px tracking, blue */
 .overline { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); }
 .overline--light { color: #fff; }
-/* Hero overline: a blue tag, so it reads as a label, not as text */
-.hero .overline--light { display: inline-flex; width: auto; padding: 6px 14px; border-radius: 100px; background: var(--blue); }
+/* Hero overline: plain small caps text, the third level after the title and the intro */
+.hero .overline--light { color: rgba(255,255,255,.75); }
 .h2 { font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.2px; }
 .h3 { font-weight: 500; font-size: 22px; line-height: 28px; }
 .h4 { font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: .08px; }
@@ -94,17 +94,19 @@ svg { flex: none; }
 .sect-hd--row > div:first-child { display: flex; flex-direction: column; gap: 8px; }
 
 /* Welcome */
-.welcome { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+.welcome { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.welcome__txt { max-width: 760px; }
 .sect.welcome { padding-top: 56px; padding-bottom: 56px; }
 .welcome__media { display: block; min-width: 0; }
-.welcome__img { display: flex; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--grey-1); }
+/* Portrait of the store owner (wireframe); neutral placeholder until the store sends one */
+.welcome__img { display: flex; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--grey-1); }
 .welcome__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .welcome__txt .btn { margin-top: 4px; }
 .welcome__txt .sect-hd { margin-bottom: 0; }
-.welcome__visit { display: flex; flex-direction: column; gap: 8px; width: 100%; padding-top: 20px; border-top: 1px solid var(--grey-2); }
-.welcome__visit div { display: grid; grid-template-columns: 112px 1fr; gap: 16px; font-size: 16px; line-height: 24px; }
-.welcome__visit dt { font-weight: 500; }
-.welcome__visit dd { color: var(--text-60); }
+.welcome__txt .body { margin-top: -4px; }
+.welcome__sign { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.welcome__name { font-weight: 500; font-size: 18px; line-height: 24px; }
+.welcome__role { font-size: 16px; line-height: 24px; color: var(--text-60); }
 
 /* Category cards (Category Card: photo, then title and text, no box) */
 .cats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; }
@@ -267,7 +269,7 @@ svg { flex: none; }
   .ms-nav { gap: 20px; }
   .hero__title { font-size: 52px; line-height: 60px; }
   .trust { flex-wrap: wrap; justify-content: flex-start; gap: 12px 32px; }
-  .welcome { gap: 40px; }
+  .welcome { gap: 40px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .cats { gap: 24px; }
   .reviews { grid-auto-columns: calc((100% - 48px) / 3); }
   .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -308,7 +310,6 @@ svg { flex: none; }
   .hero__inner { padding-top: 48px; padding-bottom: 40px; }
   /* Mobile: text runs over the whole photo, so the shade is darker at the bottom where the text sits */
   .hero::after { background: linear-gradient(180deg, rgba(56,46,44,.7) 0%, rgba(56,46,44,.85) 45%, rgba(56,46,44,.94) 100%); }
-  .hero .overline--light { border-radius: 12px; padding: 5px 10px; }
   .hero__title { margin-top: 16px; font-size: 36px; line-height: 44px; letter-spacing: -.2px; }
   .hero__lead { margin-top: 16px; font-size: 18px; line-height: 28px; }
   .hero__btns { flex-direction: column; gap: 12px; margin-top: 32px; }
@@ -323,9 +324,8 @@ svg { flex: none; }
   .sect-hd__sub { font-size: 16px; line-height: 26px; }
 
   .welcome { grid-template-columns: 1fr; gap: 24px; }
-  .welcome__img { aspect-ratio: 3 / 2; }
+  .welcome__img { aspect-ratio: 1 / 1; }
   .sect.welcome { padding-top: 40px; padding-bottom: 40px; }
-  .welcome__visit div { grid-template-columns: 88px 1fr; }
   .text-link { font-size: 16px; }
 
   /* Horizontal swipe rows: bleed to the screen edge */

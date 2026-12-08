@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -90,10 +90,9 @@
             <h2 class="h2" id="welcome-t" data-s="welcomeTitle"></h2>
           </div>
           <p class="body" data-s="team"></p>
-          <dl class="welcome__visit">
-            <div><dt>Showroom</dt><dd data-s="address"></dd></div>
-            <div><dt>Open</dt><dd data-s="hoursShort"></dd></div>
-          </dl>
+          <p class="body" data-s="welcomeVisit"></p>
+          <!-- Owner's name and photo come from the store; placeholders until then -->
+          <div class="welcome__sign"><p class="welcome__name">Store owner</p><p class="welcome__role" data-s="name"></p></div>
           <a class="btn btn--primary" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
         </div>
       </section>
@@ -304,6 +303,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
