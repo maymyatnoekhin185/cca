@@ -48,7 +48,7 @@ Same type, colours, spacing, header and footer as Home.
 | Store has fewer photos or no Google rating | Grey placeholders in the mosaic; the rating number is left out. Nothing made up. |
 | Back to Home | Breadcrumb, header logo or nav; Home's reviews and follow sections are unchanged. |
 
-**Figma (8 Dec):** Style Guide has the About us components: Microsite Page Hero, Microsite Stat, Microsite Step and Microsite Visit Card (desktop + mobile), and text styles Microsite/Desktop/Page Title (56/64 Bold), Microsite/Desktop/Stat (48/56 Bold), Microsite/Mobile/Stat (32/40 Bold), Microsite/Caption (14/20) and Microsite/Step Number (20/24 Bold). Reviews, Start Card, Social Link and Footer are reused from Home.
+**Figma (8 Dec):** Style Guide has the About us components: Microsite Page Hero (light, like Store Details), Microsite Stat (card), Microsite Team Card (with the Store pages Team Member Card) and Microsite Visit Card (desktop + mobile), and text styles Microsite/Desktop/Page Title (56/64 Bold), Microsite/Desktop/Stat (48/56 Bold), Microsite/Mobile/Stat (32/40 Bold) and Microsite/Caption (14/20). Reviews, Start Card, Social Link and Footer are reused from Home.
 
 **Needs the store's input:** team names and photos (placeholders until then), "years in the area" and "homes fitted" (in the wireframe; left out rather than made up).
 
