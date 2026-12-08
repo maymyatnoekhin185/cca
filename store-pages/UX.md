@@ -566,3 +566,10 @@ The grey hero background shapes (d-hero-sections.png) are a design background, n
 - Desktop is unchanged: it keeps the full map view.
 
 Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on map" with a pin icon. It needs publishing, then the Design-file cards get updated. New Design-file section "Mobile - See on map (Option 1 / Option 2)" holds 3 screens: the list with the new link; Option 1, a full-screen map inside the site with the store card and Get directions / View store page; and Option 2, the Google Maps page it opens.
+
+### Option 1 updated (8 Dec 2026): same map as desktop
+- "See on map" opens a **full-screen map of all the stores in the list**. It uses the same design as the desktop map view: grey pins for other stores, a big blue pin with a label for the chosen store, Map / Satellite and full screen.
+- The tapped store is selected. Its bar at the bottom shows name, km, address, Set as my store, View store page, and Book now (or Call store). The ✕ on the bar deselects.
+- **Tap another pin:** the selected store and its bar change, the same as on desktop. Drag to move the map.
+- **Close (✕ top left, or Esc):** you're back on the list, and the store chosen on the map is now the open card, scrolled into view and focused. If it was below "Show more", the full list opens.
+- The top bar reads "Map" plus the count, e.g. "23 stores within 50 km".
