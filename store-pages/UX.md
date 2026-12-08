@@ -564,3 +564,5 @@ The grey hero background shapes (d-hero-sections.png) are a design background, n
 | **2. Open Google Maps** | The link opens Google Maps at the store (the Maps app on a phone) in a new tab. Directions are one tap away there. |
 
 - Desktop is unchanged: it keeps the full map view.
+
+Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on map" with a pin icon. It needs publishing, then the Design-file cards get updated. New Design-file section "Mobile - See on map (Option 1 / Option 2)" holds 3 screens: the list with the new link; Option 1, a full-screen map inside the site with the store card and Get directions / View store page; and Option 2, the Google Maps page it opens.
