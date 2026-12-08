@@ -552,3 +552,15 @@ Rule: no generated or stock images on store pages. Only each store's own staging
 | Wording | Removed the made-up staff names (Todd, Maayan, Kianne, Shaun) from reviews, booking, callback and chat. |
 
 The grey hero background shapes (d-hero-sections.png) are a design background, not a photo, so they stay.
+
+## Mobile "See on map" (8 Dec 2026, Vic's Figma comment)
+- **Why:** Vic: removing the map entirely isn't the answer; at minimum offer a "see it on a map" view that can link to Google Maps (seeing where a store is, which is different to getting directions).
+- **What changed:** mobile store cards (open and compact) now say **"See on map"** with a pin icon, instead of "Get directions" / "Directions".
+- **Two options to compare.** Switch between them in the Prototype menu, under Mobile "See on map".
+
+| Option | What happens |
+|---|---|
+| **1. Map inside the site (default)** | A full-screen map opens over the page, with the store's pin (Google embed, zoom 15).<br>Top bar: ✕ and the store name.<br>Bottom card: name, km, address and open status, plus **Get directions** (Google Maps directions) and **View store page**.<br>It closes with ✕ or Esc, and focus goes back to the link. The page behind doesn't scroll, and the visitor stays on CCA. |
+| **2. Open Google Maps** | The link opens Google Maps at the store (the Maps app on a phone) in a new tab. Directions are one tap away there. |
+
+- Desktop is unchanged: it keeps the full map view.

@@ -890,3 +890,20 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .promo-card > .ph--fill { z-index: 0; }
 iframe.areas__map { border: 0; display: block; }
 span.hero__img.ph, span.visit__img.ph { display: flex; }
+
+/* ===== Mobile "See on map" (8 Dec 2026) ===== */
+.scard__dir { align-items: center; gap: 4px; background: none; border: 0; font-family: inherit; cursor: pointer; }
+@media (max-width: 1023px) { .scard__dir { display: inline-flex; } .scard__dir img { width: 16px; height: 16px; } }
+.proto__panel button[aria-pressed="true"] { background: var(--blue-tint); color: #1f5f99; }
+.fmap { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; background: #fff; }
+.fmap__bar { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--grey-1, #f5f5f5); flex: none; }
+.fmap__close { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 22px; background: none; border: 0; cursor: pointer; }
+.fmap__close:hover { background: var(--soft); }
+.fmap__title { font-weight: 500; font-size: 16px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fmap__frame { flex: 1 1 auto; width: 100%; border: 0; display: block; }
+.fmap__card { flex: none; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(0,0,0,.12); background: #fff; display: flex; flex-direction: column; gap: 4px; }
+.fmap__name { font-weight: 500; font-size: 18px; line-height: 24px; }
+.fmap__km { font-weight: 400; font-size: 12px; color: var(--text-60); margin-left: 4px; }
+.fmap__addr { font-size: 14px; line-height: 20px; color: var(--text-60); }
+.fmap__actions { display: flex; gap: 8px; margin-top: 10px; }
+.fmap__actions .btn { flex: 1 1 0; }

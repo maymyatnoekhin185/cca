@@ -332,9 +332,31 @@
   const statusClass = (s) => s.status === "soon" ? "status--soon" : s.status === "temp" ? "status--temp" : /^Closed/.test(s.open) ? "status--closed" : "";
   const statusHTML = (s) => `<span class="status ${statusClass(s)}"><span class="status__dot" aria-hidden="true"></span>${esc(s.open)}</span>`;
   const ratingHTML = (s) => s.status === "soon" ? `<span class="vnew">New store</span>` : `<span class="vrating">${icon("star.svg", 14)}<b>${s.rating}</b><span>(${s.reviews})</span></span>`;
-  // Google Maps directions to the store (mobile option A instead of an in-page map, 2026-12-02).
+  // Mobile "See on map" (feedback 8 Dec 2026: people want to SEE the store on a map, not only get directions).
+  //   Option 1: a full-screen map inside the CCA site, with "Get directions" to Google Maps from there.
+  //   Option 2: opens Google Maps at the store (the app on a phone), where directions are one tap away.
   const dirURL = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name + ", " + s.address)}`;
-  const dirLink = (s, label) => `<a class="scard__dir" href="${dirURL(s)}" target="_blank" rel="noopener">${label}</a>`;
+  const placeURL = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ", " + s.address.split(", ")[0] + ", " + (s.suburb || ""))}`;
+  const mapOpt = () => { try { return localStorage.getItem("cc-mapopt") === "2" ? "2" : "1"; } catch { return "1"; } };
+  const dirLink = (s) => mapOpt() === "2"
+    ? `<a class="scard__dir" href="${placeURL(s)}" target="_blank" rel="noopener">${icon("map-pin-blue.svg", 16)}See on map</a>`
+    : `<button type="button" class="scard__dir" data-action="see-map" data-id="${s.id}" aria-haspopup="dialog">${icon("map-pin-blue.svg", 16)}See on map</button>`;
+  function openStoreMap(id, opener) {
+    const s = storeById(id); if (!s) return;
+    closeOverlays({ restore: false }); lastFocus = opener || document.activeElement; overlayKind = "sheet";
+    const q = s.geo ? `${s.geo[0]},${s.geo[1]}` : encodeURIComponent(s.name + ", " + s.address);
+    overlayRoot.innerHTML = `<div class="fmap" role="dialog" aria-modal="true" aria-labelledby="fmap-title">
+      <div class="fmap__bar"><button type="button" class="fmap__close" data-action="close-overlay" aria-label="Close map">${icon("close.svg", 24)}</button><p class="fmap__title" id="fmap-title">${esc(s.name)}</p></div>
+      <iframe class="fmap__frame" title="Map of ${esc(s.name)}" src="https://www.google.com/maps?q=${q}&z=15&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="fmap__card">
+        <p class="fmap__name">${esc(s.name)} <span class="fmap__km">${s.km.toFixed(1)} km</span></p>
+        <p class="fmap__addr">${esc(s.address)}${s.suburb ? ", " + esc(s.suburb.replace(s.address.split(", ").pop() + " ", "")) : ""}</p>
+        <p class="fmap__meta">${statusHTML(s)}</p>
+        <div class="fmap__actions"><a class="btn btn--primary" href="${dirURL(s)}" target="_blank" rel="noopener">Get directions</a><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a></div>
+      </div></div>`;
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $(".fmap__close", overlayRoot)?.focus(), 30);
+  }
 
   function cardHTML(s, i) {
     const sel = s.id === L.selectedId && (isMobile() || L.view === "map"); // the desktop list has no selected card: a click opens the store page
@@ -352,7 +374,7 @@
     </article>`;
   }
   function rowBookingHTML(s, featured) {
-    const dir = isMobile() ? dirLink(s, featured ? "Get directions" : "Directions") : "";
+    const dir = isMobile() ? dirLink(s) : "";
     if (s.bookable) return `<div class="scard__booking">
         <p class="scard__next-label">Earliest measure</p>
         <p class="scard__next">${esc(s.earliest)}</p>
@@ -948,6 +970,7 @@
       case "hhero": goSlide(slide + Number(a.dataset.dir)); break;
       case "hhero-go": goSlide(Number(a.dataset.i)); break;
       case "open-chat": e.preventDefault(); openChat(a.dataset.context, a); break;
+      case "see-map": e.preventDefault(); openStoreMap(a.dataset.id, a); break;
       case "close-overlay": {
         const exitId = a.dataset.exit, stopId = a.dataset.stop;
         closeOverlays();
@@ -1038,6 +1061,8 @@
   mq.addEventListener("change", () => { closeOverlays({ restore: false }); openDrawer(false, { focus: false }); route(); });
 
   /* ================= Prototype state jumper ================= */
+  const markMapOpt = () => $$('[data-proto^="mapopt-"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.proto === "mapopt-" + mapOpt())));
+  markMapOpt();
   $("#proto-panel").addEventListener("click", (e) => {
     const b = e.target.closest("[data-proto]"); if (!b) return;
     const k = b.dataset.proto;
@@ -1047,6 +1072,7 @@
     const after = (fn) => setTimeout(fn, 60);
     switch (k) {
       case "home": location.hash = "#/"; break;
+      case "mapopt-1": case "mapopt-2": { try { localStorage.setItem("cc-mapopt", k.slice(-1)); } catch {} markMapOpt(); if ($("#results")) renderResults(); toast(k === "mapopt-1" ? "See on map: Option 1, map inside the site" : "See on map: Option 2, opens Google Maps"); break; }
       case "locator": reset(); toLocator(); break;
       case "results": reset(); toLocator(); after(() => { $("#loc-q").value = "3205"; runSearch("3205"); }); break;
       case "map": reset(); toLocator("map"); break;
