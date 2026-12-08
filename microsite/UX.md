@@ -33,10 +33,10 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
-1. **Page hero** (smaller than Home's): Primary Black, breadcrumb Home / About us, "Your local flooring and window furnishing team", one line about the showroom and the team, "Get a free measure & quote" and "Get directions" (Google Maps, new tab). The store's photo on the right (a different one from Home's hero). Mobile: text first, photo under it, full-width buttons.
+1. **Page hero** (smaller than Home's): light grey with the soft shape behind, like the Store Details hero (not dark). Breadcrumb Home / About us, "Your local flooring and window furnishing team", one line about the showroom and the team, "Get a free measure & quote" and "Get directions" (Google Maps, new tab). The store's photo on the right (a different one from Home's hero). Mobile: text first, photo under it, full-width buttons.
 2. **Our story**: the store's intro and team text from staging, plus one line built from its real ranges and service area ("Our showroom at 216 York St has carpet, timber, … and our team visits homes in 35 suburbs, from Melbourne to St Kilda West."). Photo mosaic on the right: storefront tall, two showroom photos stacked; grey placeholders when a store has fewer photos.
-3. **Numbers** (grey band): real data only. Google rating with review count, suburbs serviced, ranges in the showroom, days a week open. A number the store doesn't have is left out (e.g. no rating), and the row adjusts. Mobile: 2 × 2.
-4. **How we work + Visit the showroom**: three numbered steps (free measure & quote, choose in your own light, installed by our local team). Beside it, a grey card with the street, full address, open/closed status, grouped hours with today in blue, phone (tap to call) and Get directions. Mobile: the card comes after the steps.
+3. **Numbers** (grey cards under the story, as in the wireframe): real data only. Google rating with review count, suburbs serviced, ranges in the showroom, days a week open. A number the store doesn't have is left out (e.g. no rating), and the row adjusts. Mobile: 2 × 2.
+4. **Meet the team + Visit the showroom** (as in the wireframe): a bordered card with four team members (round photo, name, role). Staging has no names or photos, so they show a neutral placeholder, "Team member" and a role, the same as Store Details, until the store sends theirs. Beside it, a grey card with the street, full address, open/closed status, grouped hours, phone (tap to call) and Get directions. Mobile: the card comes after the steps.
 5. **Google reviews**: the same block as Home.
 6. **What's next?**: Areas we service and Book a visit (blue) cards.
 7. **Follow us** and the footer, as on Home.
@@ -50,7 +50,9 @@ Same type, colours, spacing, header and footer as Home.
 
 **Figma (8 Dec):** Style Guide has the About us components: Microsite Page Hero, Microsite Stat, Microsite Step and Microsite Visit Card (desktop + mobile), and text styles Microsite/Desktop/Page Title (56/64 Bold), Microsite/Desktop/Stat (48/56 Bold), Microsite/Mobile/Stat (32/40 Bold), Microsite/Caption (14/20) and Microsite/Step Number (20/24 Bold). Reviews, Start Card, Social Link and Footer are reused from Home.
 
-**Not in this version (needs the store's input):** "Meet the team" with names, roles and photos, "years in the area" and "homes fitted" (in the wireframe). Staging has no such data, so they are left out rather than shown with made-up people or numbers. The block can be added when stores supply it.
+**Needs the store's input:** team names and photos (placeholders until then), "years in the area" and "homes fitted" (in the wireframe; left out rather than made up).
+
+**About us round 2 (May, 8 Dec):** hero is light like Store Details; numbers are cards; "How we work" replaced by "Meet the team" (as in the wireframe); opening hours no longer turn today's row blue (it looked clickable), on Home and About us.
 
 ## Scenarios
 | Scenario | Behaviour |
@@ -98,7 +100,7 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 - **Less white space:** sections 72px top and bottom (48 on mobile), headings 32px above their content, two white sections in a row share one gap.
 - **Simpler, more premium sections:** category cards are photo + title + text with no box; the welcome shows the photo half width with Showroom / Open rows; start cards are bigger; the three social cards became three pill links.
 - **Kept as they are:** Reviews Summary and Review Card from the Store pages, CC buttons.
-- **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site. The blue credits bar runs the full width. Opening hours are grouped (Mon–Fri / Sat / Sun) under an "Open today · until 5pm" (green) or "Closed today · opens …" (red) status; today's row is blue.
+- **Footer:** no dark footer; it follows the carpetcourt.com.au footer, because this is a Carpet Court store's site. The blue credits bar runs the full width. Opening hours are grouped (Mon–Fri / Sat / Sun) under an "Open today · until 5pm" (green) or "Closed today · opens …" (red) status. All rows are the same colour (8 Dec: a blue today row looked like a link).
 - **Round 2 (May, 4 Dec):** hero text has three distinct looks: overline is a blue tag, title white Bold, intro text white 75%. Welcome has less space (56px), a shorter 3:2 photo, and "Read our story" is a Primary button. Category cards are clickable: the whole card opens the quote popup for that category ("Quote for: Carpet"); hover zooms the photo slightly, turns the title blue and nudges the "Get a quote →" arrow.
 
 - **Figma (7 Dec):** Style Guide has "Microsite/…" text styles and the redesigned components (Microsite Hero, Microsite Section Header, Social Link, Category Card with Hover, Start Card, Trust Strip, Header, and the carpetcourt.com.au-style Microsite Footer). The South Melbourne Home screens in the Design file were rebuilt from them (desktop 1680, mobile 360).
