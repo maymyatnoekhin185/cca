@@ -574,8 +574,10 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 - **Close (✕ top left, or Esc):** you're back on the list, and the store chosen on the map is now the open card, scrolled into view and focused. If it was below "Show more", the full list opens.
 - The top bar reads "Map" plus the count, e.g. "23 stores within 50 km".
 
-### Directions link in the selected store bar (9 Dec 2026)
-- The selected store bar (desktop map view and mobile Option 1, same component) now has **Directions** with a navigation-arrow icon, on its own line under "km · address".
+### Directions from the selected store bar (9 Dec 2026)
+- The selected store bar (desktop map view and mobile Option 1, same component) now makes the **address itself the link**: "18.7 km · 2/23 Susan Street, Eltham ↗", in blue and underlined, with an open-in-new icon.
 - Tapping it opens Google Maps in a new tab with the route to that store already set (`maps/dir/?api=1&destination=<store name, street, suburb>`).
-- **Why a text link, not a button:** View store page and Book now stay the two main actions; Directions sits next to the address, where people look when they want to get there. Turn-by-turn navigation is handed to Google Maps.
+- **Set as my store is removed from the bar.** The store card already has it, so the bar stays simple: name, km and address, then View store page and Book now.
+- The address wraps instead of being cut off when the bar is narrow.
 - It follows the selection: tap another pin and the link points at that store.
+- Tried and dropped: a separate "Directions" line (too busy), Directions next to Set as my store, and an icon-only button next to ✕.
