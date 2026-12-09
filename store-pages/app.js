@@ -335,12 +335,8 @@
   // Mobile "See on map" (feedback 8 Dec 2026: people want to SEE the store on a map, not only get directions).
   //   Option 1: a full-screen map inside the CCA site, with "Get directions" to Google Maps from there.
   //   Option 2: opens Google Maps at the store (the app on a phone), where directions are one tap away.
-  const dirURL = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name + ", " + s.address)}`;
-  const placeURL = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ", " + s.address.split(", ")[0] + ", " + (s.suburb || ""))}`;
-  const mapOpt = () => { try { return localStorage.getItem("cc-mapopt") === "2" ? "2" : "1"; } catch { return "1"; } };
-  const dirLink = (s) => mapOpt() === "2"
-    ? `<a class="scard__dir" href="${placeURL(s)}" target="_blank" rel="noopener">${icon("map-pin-blue.svg", 16)}See on map</a>`
-    : `<button type="button" class="scard__dir" data-action="see-map" data-id="${s.id}" aria-haspopup="dialog">${icon("map-pin-blue.svg", 16)}See on map</button>`;
+  const dirURL = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name + ", " + s.address.split(", ")[0] + ", " + (s.suburb || ""))}`;
+  const dirLink = (s) => `<button type="button" class="scard__dir" data-action="see-map" data-id="${s.id}" aria-haspopup="dialog">${icon("map-pin-blue.svg", 16)}See on map</button>`;
   function openStoreMap(id, opener) {
     if (!storeById(id)) return;
     closeOverlays({ restore: false }); lastFocus = opener || document.activeElement; overlayKind = "fmap";
@@ -499,7 +495,7 @@
   }
   function ssbarHTML(s) {
     return `<div class="ssbar" role="region" aria-label="Selected store">
-      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta">${s.km.toFixed(1)} km · ${esc(s.shortAddress)}</p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}<p class="ssbar__my">${myStoreHTML(s.id)}</p></div></div>
+      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta ssbar__addr">${s.km.toFixed(1)} km · <a class="ssbar__dir" href="${dirURL(s)}" target="_blank" rel="noopener" aria-label="${esc(s.shortAddress)}. Get directions in Google Maps"><span class="ssbar__addrtext">${esc(s.shortAddress)}</span>${icon("arrow-square-out-blue.svg", 14)}</a></p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}</div></div>
       <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${s.bookable ? `<button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button>` : !s.status ? `<a class="btn btn--primary btn--icon-left" href="${"tel:" + s.phone.replace(/s/g, "")}">${icon("phone-white.svg", 20)}Call store</a>` : ""}</div>
       <button type="button" class="ssbar__close" data-action="close-ssbar" aria-label="Close selected store">${icon("close.svg", 24)}</button></div>`;
   }
@@ -1078,8 +1074,6 @@
   mq.addEventListener("change", () => { closeOverlays({ restore: false }); openDrawer(false, { focus: false }); route(); });
 
   /* ================= Prototype state jumper ================= */
-  const markMapOpt = () => $$('[data-proto^="mapopt-"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.proto === "mapopt-" + mapOpt())));
-  markMapOpt();
   $("#proto-panel").addEventListener("click", (e) => {
     const b = e.target.closest("[data-proto]"); if (!b) return;
     const k = b.dataset.proto;
@@ -1089,7 +1083,6 @@
     const after = (fn) => setTimeout(fn, 60);
     switch (k) {
       case "home": location.hash = "#/"; break;
-      case "mapopt-1": case "mapopt-2": { try { localStorage.setItem("cc-mapopt", k.slice(-1)); } catch {} markMapOpt(); if ($("#results")) renderResults(); toast(k === "mapopt-1" ? "See on map: Option 1, map with all stores inside the site" : "See on map: Option 2, opens Google Maps"); break; }
       case "locator": reset(); toLocator(); break;
       case "results": reset(); toLocator(); after(() => { $("#loc-q").value = "3205"; runSearch("3205"); }); break;
       case "map": reset(); toLocator("map"); break;

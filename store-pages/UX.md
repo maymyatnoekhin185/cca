@@ -573,3 +573,16 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 - **Tap another pin:** the selected store and its bar change, the same as on desktop. Drag to move the map.
 - **Close (✕ top left, or Esc):** you're back on the list, and the store chosen on the map is now the open card, scrolled into view and focused. If it was below "Show more", the full list opens.
 - The top bar reads "Map" plus the count, e.g. "23 stores within 50 km".
+
+### Directions from the selected store bar (9 Dec 2026)
+- The selected store bar (desktop map view and mobile Option 1, same component) now makes the **address itself the link**: "18.7 km · 2/23 Susan Street, Eltham ↗", in blue and underlined, with an open-in-new icon.
+- Tapping it opens Google Maps in a new tab with the route to that store already set (`maps/dir/?api=1&destination=<store name, street, suburb>`).
+- **Set as my store is removed from the bar.** The store card already has it, so the bar stays simple: name, km and address, then View store page and Book now.
+- The address wraps instead of being cut off when the bar is narrow.
+- **Desktop bar is now stacked** (name and address on top, View store page and Book now below, ✕ top right), max 440px wide, bottom-left of the map. The old one-row layout squeezed the name and address into several lines at 1024–1440px.
+- It follows the selection: tap another pin and the link points at that store.
+- Tried and dropped: a separate "Directions" line (too busy), Directions next to Set as my store, and an icon-only button next to ✕.
+
+### Decision (9 Dec 2026): Option 1
+- Going with **Option 1, the in-site map**. It keeps Book now and View store page one tap away, lets people compare nearby stores on one map, matches desktop, and still gives directions through the address link.
+- Option 2 (open Google Maps) and the Prototype menu toggle are removed. "See on map" always opens the in-site map.
