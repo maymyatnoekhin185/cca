@@ -303,6 +303,11 @@ main { outline: none; }
 .ssbar__text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .ssbar__name { font-weight: 500; font-size: 16px; line-height: 20px; }
 .ssbar__meta { font-size: 12px; line-height: 16px; color: var(--text-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ssbar__addr { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow: visible; }
+.ssbar__addrtext { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.ssbar__dir { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.ssbar__dir img { width: 14px; height: 14px; }
+@media (hover: hover) { .ssbar__dir:hover { color: var(--blue-dark, #2f6fab); } }
 .ssbar__actions { display: flex; gap: 8px; flex: none; }
 .ssbar__close { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 .ssbar__close:hover { background: var(--soft); }
