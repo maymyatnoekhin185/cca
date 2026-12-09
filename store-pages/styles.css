@@ -288,8 +288,10 @@ main { outline: none; }
 .mapbox__area { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border-radius: 50px; box-shadow: var(--shadow-md); font-weight: 500; font-size: 12px; }
 .mapbox__area img { width: 18px; height: 18px; }
 .pin { position: absolute; transform: translate(-50%, -50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.pin__badge { width: 36px; height: 36px; border-radius: 999px; background: #fff; border: 2px solid var(--blue); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 7px rgba(0,0,0,.25), var(--shadow-sm); transition: transform .15s; }
-.pin__badge img { width: 20px; height: 20px; }
+.pin__badge { position: relative; width: 28px; height: 28px; border-radius: 999px; background: #fff; border: 1px solid var(--grey-2); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .15s; }
+/* Small pins keep a bigger invisible tap area (about 40px desktop, 36px mobile). */
+.pin:not(.is-selected) .pin__badge::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.pin__badge img { width: 16px; height: 16px; }
 .pin:hover .pin__badge { transform: scale(1.08); }
 .pin.is-selected { z-index: 3; transform: translate(-50%, -32px); }
 .pin.is-selected .pin__halo { width: 64px; height: 64px; border-radius: 50%; background: rgba(62,135,203,.2); display: flex; align-items: center; justify-content: center; }
@@ -656,12 +658,13 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .ssbar__actions .btn { flex: 1 1 0; min-height: 44px; font-size: 14px; }
   .ssbar__close { position: absolute; right: 8px; top: 10px; }
   .ssbar__text { padding-right: 32px; }
-  .pin__badge { width: 24px; height: 24px; }
-  .pin__badge img { width: 14px; height: 14px; }
+  .pin__badge { width: 20px; height: 20px; }
+  .pin__badge img { width: 12px; height: 12px; }
+  .pin:not(.is-selected) .pin__badge::after { inset: -8px; }
   .pin.is-selected { transform: translate(-50%, -25px); }
   .pin.is-selected .pin__halo { width: 50px; height: 50px; }
   .pin.is-selected .pin__badge { width: 38px; height: 38px; }
-  .pin.is-selected .pin__badge img { width: 20px; height: 20px; }
+  .pin.is-selected .pin__badge img { width: 16px; height: 16px; }
   .pin__label { font-size: 12px; line-height: 12px; padding: 5px 6px; }
   .mapbox__zoom { display: none; }
 
@@ -880,7 +883,7 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .vmodal__close::before, .vmodal__exit::before { content: ""; position: absolute; inset: -4px; }
 @media (max-width: 1023px) { .vmodal__exit { width: 36px; height: 36px; } .vmodal__exit img { width: 13px; height: 13px; } }
 /* Map: other stores are grey, the selected store stays blue */
-.pin:not(.is-selected) .pin__badge { border-color: var(--grey-3, #adacaf); }
+.pin:not(.is-selected) .pin__badge { border-color: var(--grey-2, #d6d6d6); }
 .pin:not(.is-selected):hover .pin__badge { border-color: var(--blue); }
 
 /* Real stores without a photo on carpetcourt.com.au */
