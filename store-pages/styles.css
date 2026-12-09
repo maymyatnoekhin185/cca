@@ -304,7 +304,7 @@ main { outline: none; }
 .ssbar__name { font-weight: 500; font-size: 16px; line-height: 20px; }
 .ssbar__meta { font-size: 12px; line-height: 16px; color: var(--text-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ssbar__addr { white-space: normal; overflow: visible; }
-.ssbar__dir { color: var(--blue); }
+.ssbar__dir { color: var(--blue); text-decoration: none; }
 .ssbar__addrtext { text-decoration: underline; text-underline-offset: 3px; }
 .ssbar__dir img { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -3px; }
 @media (hover: hover) { .ssbar__dir:hover { color: var(--blue-dark, #2f6fab); } }
@@ -312,6 +312,12 @@ main { outline: none; }
 .ssbar__close { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 .ssbar__close:hover { background: var(--soft); }
 .ssbar__close img { width: 24px; height: 24px; }
+@media (min-width: 1024px) {
+  .ssbar { flex-direction: column; align-items: stretch; gap: 12px; right: auto; width: calc(100% - 32px); max-width: 440px; }
+  .ssbar__actions .btn { flex: 1 1 0; }
+  .ssbar__close { position: absolute; right: 8px; top: 8px; }
+  .ssbar__text { padding-right: 32px; }
+}
 
 /* ---------- Store Details ---------- */
 .hero { position: relative; background: #f3f3f3; overflow: hidden; }
