@@ -579,7 +579,7 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 - Tapping it opens Google Maps in a new tab with the route to that store already set (`maps/dir/?api=1&destination=<store name, street, suburb>`).
 - **Set as my store is removed from the bar.** The store card already has it, so the bar stays simple: name, km and address, then View store page and Book now.
 - The address wraps instead of being cut off when the bar is narrow.
-- **Desktop bar is now stacked** (name and address on top, View store page and Book now below, ✕ top right), max 440px wide, bottom-left of the map. The old one-row layout squeezed the name and address into several lines at 1024–1440px.
+- **Desktop bar stays side by side** (pin badge, name and address, View store page and Book now, ✕), as before; only Set as my store is gone and the address is the link. The user asked to keep this layout (9 Dec 2026) after trying a stacked 440px bar. Fallback: when the map panel is under 560px wide (around a 1024px laptop) the bar stacks, because side by side leaves the name and address about 40px wide there. At 1440px the name and address may wrap to two lines each.
 - It follows the selection: tap another pin and the link points at that store.
 - Tried and dropped: a separate "Directions" line (too busy), Directions next to Set as my store, and an icon-only button next to ✕.
 

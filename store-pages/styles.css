@@ -312,11 +312,15 @@ main { outline: none; }
 .ssbar__close { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 .ssbar__close:hover { background: var(--soft); }
 .ssbar__close img { width: 24px; height: 24px; }
+/* Desktop: side by side. Only when the map panel is too narrow for that (under 560px, e.g. a 1024px laptop) the bar stacks so the name and address stay readable. */
+.mapbox { container-type: inline-size; }
 @media (min-width: 1024px) {
-  .ssbar { flex-direction: column; align-items: stretch; gap: 12px; right: auto; width: calc(100% - 32px); max-width: 440px; }
-  .ssbar__actions .btn { flex: 1 1 0; }
-  .ssbar__close { position: absolute; right: 8px; top: 8px; }
-  .ssbar__text { padding-right: 32px; }
+  @container (max-width: 559px) {
+    .ssbar { flex-direction: column; align-items: stretch; gap: 12px; }
+    .ssbar__actions .btn { flex: 1 1 0; }
+    .ssbar__close { position: absolute; right: 8px; top: 8px; }
+    .ssbar__text { padding-right: 32px; }
+  }
 }
 
 /* ---------- Store Details ---------- */
