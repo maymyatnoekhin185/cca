@@ -336,11 +336,7 @@
   //   Option 1: a full-screen map inside the CCA site, with "Get directions" to Google Maps from there.
   //   Option 2: opens Google Maps at the store (the app on a phone), where directions are one tap away.
   const dirURL = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name + ", " + s.address.split(", ")[0] + ", " + (s.suburb || ""))}`;
-  const placeURL = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ", " + s.address.split(", ")[0] + ", " + (s.suburb || ""))}`;
-  const mapOpt = () => { try { return localStorage.getItem("cc-mapopt") === "2" ? "2" : "1"; } catch { return "1"; } };
-  const dirLink = (s) => mapOpt() === "2"
-    ? `<a class="scard__dir" href="${placeURL(s)}" target="_blank" rel="noopener">${icon("map-pin-blue.svg", 16)}See on map</a>`
-    : `<button type="button" class="scard__dir" data-action="see-map" data-id="${s.id}" aria-haspopup="dialog">${icon("map-pin-blue.svg", 16)}See on map</button>`;
+  const dirLink = (s) => `<button type="button" class="scard__dir" data-action="see-map" data-id="${s.id}" aria-haspopup="dialog">${icon("map-pin-blue.svg", 16)}See on map</button>`;
   function openStoreMap(id, opener) {
     if (!storeById(id)) return;
     closeOverlays({ restore: false }); lastFocus = opener || document.activeElement; overlayKind = "fmap";
@@ -1078,8 +1074,6 @@
   mq.addEventListener("change", () => { closeOverlays({ restore: false }); openDrawer(false, { focus: false }); route(); });
 
   /* ================= Prototype state jumper ================= */
-  const markMapOpt = () => $$('[data-proto^="mapopt-"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.proto === "mapopt-" + mapOpt())));
-  markMapOpt();
   $("#proto-panel").addEventListener("click", (e) => {
     const b = e.target.closest("[data-proto]"); if (!b) return;
     const k = b.dataset.proto;
@@ -1089,7 +1083,6 @@
     const after = (fn) => setTimeout(fn, 60);
     switch (k) {
       case "home": location.hash = "#/"; break;
-      case "mapopt-1": case "mapopt-2": { try { localStorage.setItem("cc-mapopt", k.slice(-1)); } catch {} markMapOpt(); if ($("#results")) renderResults(); toast(k === "mapopt-1" ? "See on map: Option 1, map with all stores inside the site" : "See on map: Option 2, opens Google Maps"); break; }
       case "locator": reset(); toLocator(); break;
       case "results": reset(); toLocator(); after(() => { $("#loc-q").value = "3205"; runSearch("3205"); }); break;
       case "map": reset(); toLocator("map"); break;
