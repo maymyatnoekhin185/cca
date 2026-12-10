@@ -54,6 +54,8 @@ Same type, colours, spacing, header and footer as Home.
 
 **Home round 3 (May, 8 Dec):** the hero overline is plain small caps text in Primary Blue, no tag (it's the third thing to read, after the title and the intro). The welcome follows the wireframe: owner portrait placeholder, quote headline, owner's message and signature; no address and hours rows. Figma: the Microsite Hero overline is plain text in the Style Guide; the Welcome in both Home screens is rebuilt this way.
 
+**Figma (10 Dec):** the Style Guide About us components are published. The Design file has the South Melbourne About us screens (desktop 1680, mobile 360) in the micro site section, beside Home, built from those components and the real staging photos. The Home screens now use the latest published components (blue overline, black Mon–Fri row).
+
 **About us round 2 (May, 8 Dec):** hero is light like Store Details; numbers are cards; "How we work" replaced by "Meet the team" (as in the wireframe); opening hours no longer turn today's row blue (it looked clickable), on Home and About us.
 
 ## Scenarios
