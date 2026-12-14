@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -353,14 +353,67 @@
       <template data-slot="follow"></template>
     </div>
 
-    <!-- Pages from the next tickets -->
-    <div class="view" data-view="soon" hidden>
-      <section class="sect wrap soon">
-        <p class="overline">Coming next</p>
-        <h1 class="h2">This page is on its way</h1>
-        <p class="muted">Our work is designed in the next micro site ticket.</p>
-        <a class="btn btn--secondary" data-href="home">Back to Home</a>
+    <!-- ===== OUR WORK (#2248): staging has no project photos yet, so samples with grey placeholders until stores send theirs ===== -->
+    <div class="view" data-view="work" hidden>
+      <section class="phero phero--text" aria-labelledby="work-t">
+        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+        <div class="phero__inner wrap">
+          <div class="phero__txt">
+            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
+            <h1 class="phero__title" id="work-t">Before and after: homes we've transformed</h1>
+            <p class="phero__lead" data-s="workLead"></p>
+          </div>
+        </div>
       </section>
+
+      <div class="catbar">
+        <div class="wrap catbar__inner">
+          <span class="catbar__l" id="catbar-l">Category</span>
+          <div class="filters" role="group" aria-labelledby="catbar-l" id="work-filters"></div>
+        </div>
+      </div>
+
+      <section class="sect sect--soft" aria-labelledby="proj-t">
+        <div class="wrap feature">
+          <div class="feature__media">
+            <div class="compare" id="compare" style="--pos: 50%">
+              <span class="ph compare__img compare__after" role="img" aria-label="After photo coming soon"><svg class="i48"><use href="#i-photo"/></svg><span class="compare__cap">After photo</span></span>
+              <span class="ph compare__img compare__before" role="img" aria-label="Before photo coming soon"><svg class="i48"><use href="#i-photo"/></svg><span class="compare__cap">Before photo</span></span>
+              <span class="compare__tag compare__tag--before">Before</span>
+              <span class="compare__tag compare__tag--after">After</span>
+              <span class="compare__line" aria-hidden="true"><span class="compare__knob"><svg class="i16"><use href="#i-arrow-left"/></svg><svg class="i16"><use href="#i-arrow-right"/></svg></span></span>
+              <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: drag left for more of the after photo, right for more of the before" />
+            </div>
+            <div class="compare__btns" role="group" aria-label="Compare view">
+              <button type="button" class="filter" data-pos="100" aria-pressed="false">Show before</button>
+              <button type="button" class="filter" data-pos="50" aria-pressed="true">Side by side</button>
+              <button type="button" class="filter" data-pos="0" aria-pressed="false">Show after</button>
+            </div>
+          </div>
+          <div class="feature__info" aria-live="polite">
+            <p class="tag tag--blue" id="proj-tag"></p>
+            <h2 class="h2" id="proj-t"></h2>
+            <p class="body" id="proj-story"></p>
+            <dl class="facts" id="proj-facts"></dl>
+            <button type="button" class="btn btn--primary" id="proj-book" data-action="book">Get a quote for something similar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="sect wrap" aria-labelledby="all-t">
+        <div class="sect-hd sect-hd--row"><h2 class="h2" id="all-t">All projects</h2><p class="muted" id="proj-count" aria-live="polite"></p></div>
+        <ul class="projects" id="projects" role="list"></ul>
+        <p class="p-14 muted-30 sample-note">Project titles, suburbs and details are samples. They're replaced with the store's real completed jobs and photos.</p>
+      </section>
+
+      <section class="sect wrap" aria-label="Get a free quote">
+        <div class="cta-band">
+          <div><h2 class="cta-band__t">Ready for your own before and after?</h2><p class="cta-band__s">Book a free measure and quote and we'll bring the samples to your home.</p></div>
+          <button type="button" class="btn btn--white" data-action="book">Get a free quote</button>
+        </div>
+      </section>
+
+      <template data-slot="follow"></template>
     </div>
 
     <!-- Unknown store id in the address -->
@@ -422,6 +475,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
