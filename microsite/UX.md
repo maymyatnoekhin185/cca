@@ -100,6 +100,15 @@ Opens from every "Get a free quote" / "Book a visit" button. Desktop: a centred 
 
 **Needs the store's input:** consultant name and photo, how long a visit takes (the wireframe's "XX minutes" is left out), real availability, partner details and photos, project photos and details.
 
+**Figma (14 Dec):** the Style Guide ("💠 Microsite - New Components", section "Microsite components (#2245–#2249)") has the components for these three, desktop and mobile:
+- Shared: Microsite Chip (Default / Selected, optional count), Microsite Form Field (label + CC Text Input or Select Field + error), Microsite Fact, Microsite Slot Summary.
+- Areas we service: Microsite Area Card, Microsite Partner Card, Microsite Featured Partner, Microsite Nomination Form.
+- Our work: Microsite Before After Slider, Microsite Project Card (Default / Showing), Microsite Quote Band.
+- Booking popup: Microsite Booking Side Panel, Microsite Booking Calendar (built from Microsite Calendar Day), Microsite Time Slot, Microsite Booking Done.
+- New text styles: Microsite/Label (14/20 Medium), Microsite/Desktop/Popup Title (32/38 Bold), Microsite/Mobile/Popup Title (22/28 Bold).
+- The light blue (#D8EDFF, brand tint) on chips, calendar days and the slot summary has no Style Guide variable yet.
+- The prototype now uses the same sizes: partner and project titles 22 (20 mobile), nomination and quote band titles 28 (22 mobile), the quote band button is the white Secondary button.
+
 ## Scenarios
 | Scenario | Behaviour |
 |---|---|
