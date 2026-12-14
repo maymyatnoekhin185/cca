@@ -59,55 +59,53 @@ Same type, colours, spacing, header and footer as Home.
 **About us round 2 (May, 8 Dec):** hero is light like Store Details; numbers are cards; "How we work" replaced by "Meet the team" (as in the wireframe); opening hours no longer turn today's row blue (it looked clickable), on Home and About us.
 
 ## Areas we service: blocks (top to bottom), #2247
-1. **Page hero** (light, like About us): breadcrumb, "We come to homes all around <suburb>", "Free in-home measure and quote in 35 suburbs, from Melbourne to St Kilda West", "Get a free measure & quote" and "Find your suburb" (jumps to the finder and puts the cursor in the search). The storefront photo on the right.
-2. **Find your suburb** (grey band): a search box and every suburb from staging as chips, A–Z (staging has no regions or postcodes, so no made-up groups). Typing filters the chips ("2 of 35 suburbs match"); Enter picks the first. Beside it, the picked suburb's card: Google map of the suburb, what the store brings (from its real ranges), the three promises, "Get a quote in <suburb>" (opens the booking popup with that suburb). It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No match: "We don't list <x> yet" and "Ask us anyway" (request a visit, with the typed suburb filled in).
-3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity), a featured partner and partner cards (photo, category, what the store does, the suburb as a chip that shows it in the finder). Staging has none, so these are the wireframe's examples marked "Sample", in the store's real suburbs, with grey photo placeholders and no "since" years. Then "Know a local group that needs support?" (group, suburb, email) with inline errors and a thank-you; nothing is sent.
+1. **Page hero** (light, like About us): breadcrumb (CC Breadcrumbs Module), "We come to homes all around <suburb>", "Free in-home measure and quote in 35 suburbs, from Melbourne to St Kilda West", "Get a free measure & quote" and "Find your suburb" (jumps to the finder and puts the cursor in the search). The storefront photo on the right.
+2. **Find your suburb** (grey band): a search box and every suburb from staging as chips, A–Z (staging has no regions or postcodes, so no made-up groups). Typing filters the chips ("2 of 35 suburbs match"); Enter picks the first. Beside it, the picked suburb's card: Google map of the suburb and three Store Pages Service Items (free measure in that suburb, the ranges the store brings, installed by the local team), then "Get a quote in <suburb>" (opens the booking popup). It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No match: "We don't list <x> yet" and "Ask us anyway" (opens Request a callback).
+3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity) and partner cards (CC Article Card: photo, "Category · Suburb · Sample", name, what the store does, "Show <suburb> on the map", which shows it in the finder). Staging has none, so these are the wireframe's examples marked "Sample", in the store's real suburbs, with grey photo placeholders and no "since" years. Then "Know a local group that needs support?" (group, suburb, email) with inline errors and a thank-you; nothing is sent.
 4. **What's next?**: Book a visit (blue) and About us.
 5. **Follow us** and the footer.
 
 | Scenario | Behaviour |
 |---|---|
 | Is my suburb covered? | Type a few letters; the list narrows straight away. Pick it to see the card. |
-| Not on the list | "We don't list <x> yet" + "Ask us anyway": the request form opens with "Other suburb: <x>". |
+| Not on the list | "We don't list <x> yet" + "Ask us anyway": the booking popup opens on Request a callback. |
 | Phone | The card follows the chips; picking a suburb scrolls to it. Partner cards swipe sideways, filters scroll sideways. |
 | Store with no areas on staging (5 stores) | No search or card, just "Ask us whether we come to you" and the request button. |
 
 ## Our work: blocks (top to bottom), #2248
 1. **Page hero** (light, text only): "Before and after: homes we've transformed", "Projects from homes around <suburb>. Pick a category, then drag the slider to compare before and after."
 2. **Category bar** (sticks under the header): All and one chip per range the store sells, with counts.
-3. **Featured project** (grey band): the before/after slider (drag anywhere on the image, or arrow keys on it; "Show before", "Side by side", "Show after"), and the project's category, title, story, Suburb / Rooms / Range facts and "Get a quote for something similar" (booking popup with that range picked).
-4. **All projects**: cards with before and after thumbnails, "Category · Suburb", title, rooms, "Compare with slider" (loads it into the slider and scrolls up). The one in the slider says "Showing above". Category and project are kept in the address.
-5. **Quote band** (blue): "Ready for your own before and after?" + Get a free quote.
+3. **Featured project** (grey band): the before/after slider (drag anywhere on the image, or arrow keys on it; "Show before", "Side by side", "Show after" as Filter Chips), and the project's category, title, story, "Suburb · Rooms" and "Get a quote for something similar".
+4. **All projects**: CC Article Cards with before and after in the image, "Category · Suburb · Sample", title, rooms, "Compare with slider" (loads it into the slider and scrolls up). The one in the slider says "Showing above". Category and project are kept in the address.
+5. **What's next?**: Book a visit (blue Start Card) and Areas we service, as on About us and Areas.
 6. **Follow us** and the footer.
 
 **Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs, marked "Sample", with grey before/after placeholders. No product names or completion dates (not made up).
 
 ## Booking popup, #2249
-Opens from every "Get a free quote" / "Book a visit" button. Desktop: a centred popup, a side panel (Free in-home measure & quote, "We bring the showroom to you.", consultant placeholder, We come to you, No cost no obligation) and the steps. Mobile: full screen, the side panel becomes a short header.
-1. **Pick a day**: month calendar; days the store opens (from its real hours), tomorrow to 5 weeks ahead. Closed days are greyed out.
-2. **Pick a time**: Morning / Afternoon slots inside that day's opening hours (sample availability). "Can't find a time that suits? Request a visit instead."
-3. **Your details**: the chosen day and time with "Change", what to measure (chips from the store's ranges; prefilled from the card or project that opened it), name, mobile, email, street, suburb (the store's suburbs + "Other suburb"), notes (optional), offers checkbox. Errors show under each field when you confirm, and the cursor goes to the first one.
-4. **You're booked in**: day and time, "Your consultant will visit you in <suburb> …", Done / Change booking.
-- **Request a visit** (other path): same details + best time to call, then "Thanks, we've got your request", Done / Edit my request.
+**Same as Store Details:** the Style Guide's Store Pages Booking Modal + Booking Panel, so booking looks and works the same on every Carpet Court page (14 Dec, May: reuse, don't duplicate). Opens from every "Get a free quote" / "Book a visit" button. Desktop: centred popup, 520 wide. Mobile: sheet from the bottom.
+1. **Pick a time that suits** (BOOK ONLINE): month calendar (Date Cell), days the store opens from tomorrow to 5 weeks ahead; the day's times (Time Slot; taken ones greyed); Continue; "Rather we called you?" + Request a callback.
+2. **Your details**: back to times, the picked day and time (with Change), full name, mobile number, Confirm booking. Mobile error: "Enter a 10-digit Australian mobile, e.g. 0412 345 678".
+3. **You're booked in**: the day and time, "We've texted a confirmation to <mobile>", Add to calendar (Google Calendar, new tab), Get directions.
+- **Request a callback** (CALL ME BACK): full name, mobile, best time (Morning / Afternoon / Any time), Request callback, then "Thanks, we'll call you soon".
 
 | Scenario | Behaviour |
 |---|---|
-| Closes it half way (X, Esc, tap outside) or reloads | Everything typed and picked is kept for that store until the browser tab closes; it reopens on the same step. |
-| Opened from a category, project or suburb | That range or suburb is already picked. |
-| After "You're booked in" | Done closes it; the next open starts a new booking. |
+| Closes it half way (X, Esc, tap outside) or reloads | The step, day, time, name and mobile are kept for that store until the browser tab closes. |
+| Opened from a category card | The summary says "Free in-home measure (carpet) · <store>". |
+| After "You're booked in" or "Thanks, we'll call you soon" | The next open starts a new booking. |
 | Keyboard / screen reader | Focus moves to each step's heading, stays inside the popup, and goes back to the button that opened it. |
-| Nothing is sent | It's a prototype: no booking or request leaves the browser. |
+| Nothing is sent | It's a prototype: no booking or callback leaves the browser. |
 
-**Needs the store's input:** consultant name and photo, how long a visit takes (the wireframe's "XX minutes" is left out), real availability, partner details and photos, project photos and details.
+**Changed from the wireframe for consistency:** the wireframe's side panel (We bring the showroom to you, consultant), the "what to measure" chips and the email / address / notes fields are not in the Store Pages booking, so they're left out; two fields, as on Store Details.
 
-**Figma (14 Dec):** the Style Guide ("💠 Microsite - New Components", section "Microsite components (#2245–#2249)") has the components for these three, desktop and mobile:
-- Shared: Microsite Chip (Default / Selected, optional count), Microsite Form Field (label + CC Text Input or Select Field + error), Microsite Fact, Microsite Slot Summary.
-- Areas we service: Microsite Area Card, Microsite Partner Card, Microsite Featured Partner, Microsite Nomination Form.
-- Our work: Microsite Before After Slider, Microsite Project Card (Default / Showing), Microsite Quote Band.
-- Booking popup: Microsite Booking Side Panel, Microsite Booking Calendar (built from Microsite Calendar Day), Microsite Time Slot, Microsite Booking Done.
-- New text styles: Microsite/Label (14/20 Medium), Microsite/Desktop/Popup Title (32/38 Bold), Microsite/Mobile/Popup Title (22/28 Bold).
-- The light blue (#D8EDFF, brand tint) on chips, calendar days and the slot summary has no Style Guide variable yet.
-- The prototype now uses the same sizes: partner and project titles 22 (20 mobile), nomination and quote band titles 28 (22 mobile), the quote band button is the white Secondary button.
+**Needs the store's input:** real availability, partner details and photos, project photos and details.
+
+**Figma (14 Dec, after May's review):** reuse first. The micro site uses what the Style Guide already has, and only adds what's missing:
+- Reused: Button, Breadcrumbs Module, Text Input, Article Card NEW (partners, projects), Store Pages Filter Chip (suburbs, filters, categories, slider views), Location Search Bar, Service Item, Opening Hours List + Store Status (Visit card, footer), Booking Modal + Booking Panel (Date Cell, Time Slot), Team Member Card, Review Card, Reviews Summary, Social Tile.
+- New for the micro site (nothing like them exists): Microsite Area Card (map + Service Items + button) and Microsite Before After Slider.
+- Removed before publishing: the micro site's own chip, form field, fact, slot summary, time slot, calendar day, partner card, featured partner, nomination form, project card, quote band and booking components, and their 3 text styles.
+- Home / About components updated the same way: Page Hero uses the Breadcrumbs Module; Visit Card and Footer use the Opening Hours List.
 
 ## Scenarios
 | Scenario | Behaviour |
