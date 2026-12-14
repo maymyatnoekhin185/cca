@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -24,7 +24,13 @@
     <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5v6M12 16.5v-6M12 13.25a2.75 2.75 0 0 1 5.5 0v3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="7.6" r="1.1" fill="currentColor"/></symbol>
     <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .8l1.55 3.32 3.6.42-2.66 2.47.7 3.57L6 8.8l-3.19 1.78.7-3.57L.85 4.54l3.6-.42z" fill="currentColor"/></symbol>
     <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
-    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5L20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-photo"viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </svg>
 
   <a class="skip-link" href="#app">Skip to content</a>
@@ -234,12 +240,125 @@
       <template data-slot="follow"></template>
     </div>
 
+    <!-- ===== AREAS WE SERVICE (#2247): the store's real service areas from staging ===== -->
+    <div class="view" data-view="areas" hidden>
+      <section class="phero" aria-labelledby="areas-t">
+        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+        <div class="phero__inner wrap">
+          <div class="phero__txt">
+            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Areas we service</span></nav>
+            <h1 class="phero__title" id="areas-t" data-s="areasTitle"></h1>
+            <p class="phero__lead" data-s="areasLead"></p>
+            <div class="hero__btns">
+              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+              <a class="btn btn--secondary" href="#finder" data-action="to-finder">Find your suburb</a>
+            </div>
+          </div>
+          <span class="phero__media" id="areas-hero-media"></span>
+        </div>
+      </section>
+
+      <section class="sect sect--soft" id="finder" aria-labelledby="finder-t">
+        <div class="wrap">
+          <div class="sect-hd">
+            <p class="overline">Service areas</p>
+            <h2 class="h2" id="finder-t">Find your suburb</h2>
+            <p class="sect-hd__sub" data-s="finderSub"></p>
+          </div>
+          <div class="finder">
+            <div class="finder__pick">
+              <label class="field__l" for="suburb-q">Search your suburb</label>
+              <div class="search">
+                <svg class="i20"><use href="#i-search"/></svg>
+                <input id="suburb-q" type="search" placeholder="Start typing, e.g. Albert Park" autocomplete="off" aria-describedby="suburb-count" />
+              </div>
+              <p class="finder__count" id="suburb-count" aria-live="polite"></p>
+              <ul class="chips" id="suburbs" role="list"></ul>
+              <div class="finder__none" id="suburb-none" hidden>
+                <p class="h4" id="suburb-none-t"></p>
+                <p class="body">We often travel further. Send us your details and the team will let you know.</p>
+                <button type="button" class="btn btn--primary" data-action="request">Ask us anyway</button>
+              </div>
+            </div>
+            <aside class="area-card" id="area-card" aria-live="polite" tabindex="-1">
+              <div class="area-card__map" id="area-map"></div>
+              <div class="area-card__body">
+                <div class="area-card__hd"><h3 class="area-card__t" id="area-name"></h3><span class="area-card__st" data-s="state"></span></div>
+                <p class="body" id="area-text"></p>
+                <ul class="ticks" role="list">
+                  <li><svg class="i20"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
+                  <li><svg class="i20"><use href="#i-check"/></svg>Samples brought to your door</li>
+                  <li><svg class="i20"><use href="#i-check"/></svg>Installed by our local team</li>
+                </ul>
+                <button type="button" class="btn btn--primary btn--block" id="area-book" data-action="book"></button>
+              </div>
+            </aside>
+          </div>
+          <p class="finder__more">Not on the list? <button type="button" class="link" data-action="request">Ask us anyway</button>, we often travel further.</p>
+        </div>
+      </section>
+
+      <!-- Local partnerships: staging has none, so the cards are marked samples (as in the wireframe) until the store sends its real ones -->
+      <section class="sect wrap" aria-labelledby="community-t">
+        <div class="sect-hd sect-hd--row">
+          <div><p class="overline">Local partnerships</p><h2 class="h2" id="community-t">Proud to back our local community</h2><p class="sect-hd__sub" data-s="communitySub"></p></div>
+          <div class="filters" role="group" aria-label="Filter partnerships" id="community-filters">
+            <button type="button" class="filter" aria-pressed="true" data-f="all">All</button>
+            <button type="button" class="filter" aria-pressed="false" data-f="Sport">Sport</button>
+            <button type="button" class="filter" aria-pressed="false" data-f="Schools">Schools</button>
+            <button type="button" class="filter" aria-pressed="false" data-f="Events">Events</button>
+            <button type="button" class="filter" aria-pressed="false" data-f="Charity">Charity</button>
+          </div>
+        </div>
+        <article class="featured" id="featured-partner">
+          <span class="ph featured__ph" role="img" aria-label="Partner photo coming soon"><svg class="i48"><use href="#i-photo"/></svg></span>
+          <div class="featured__body">
+            <p class="tag tag--blue">Major partner · Sample</p>
+            <h3 class="featured__t">Local football club sponsorship</h3>
+            <p class="body">The partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club.</p>
+            <button type="button" class="text-link" data-action="pick-suburb" id="featured-suburb"></button>
+          </div>
+        </article>
+        <ul class="partners" id="partners" role="list"></ul>
+        <p class="partners__empty muted" id="partners-empty" hidden>No partnerships in this group yet.</p>
+
+        <form class="nominate" id="nominate" novalidate>
+          <div class="nominate__txt">
+            <h3 class="nominate__t">Know a local group that needs support?</h3>
+            <p class="body">We review sponsorship requests from community groups in the suburbs we service throughout the year.</p>
+          </div>
+          <div class="nominate__fields" id="nominate-fields">
+            <label class="field"><span class="field__l">Club or group name</span><input name="group" required autocomplete="organization" /><span class="field__err">Enter the club or group name</span></label>
+            <label class="field"><span class="field__l">Suburb</span><select name="suburb" id="nominate-suburb" required></select><span class="field__err">Choose a suburb</span></label>
+            <label class="field"><span class="field__l">Contact email</span><input name="email" type="email" required autocomplete="email" /><span class="field__err">Enter an email like name@example.com</span></label>
+            <button type="submit" class="btn btn--primary">Send nomination</button>
+          </div>
+          <div class="nominate__done" id="nominate-done" hidden tabindex="-1">
+            <p class="h4"><svg class="i20"><use href="#i-check"/></svg>Thanks, we've got your nomination</p>
+            <p class="body">The team reviews requests throughout the year and will be in touch by email.</p>
+            <button type="button" class="link" id="nominate-again">Nominate another group</button>
+          </div>
+        </form>
+        <p class="p-14 muted-30 sample-note">Partner names and details are samples. They're replaced with the store's real community partnerships.</p>
+      </section>
+
+      <section class="sect wrap" aria-labelledby="areas-next-t">
+        <div class="sect-hd"><h2 class="h2" id="areas-next-t">What's next?</h2></div>
+        <div class="starts starts--2">
+          <button type="button" class="start start--hi" data-action="book"><p class="overline">Get a free quote</p><p class="start__t">Book a visit<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14">Tell us about your project and we'll bring the samples to you.</p></button>
+          <a class="start" data-href="about"><p class="overline">About us</p><p class="start__t">Meet the team<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14" data-s="areasAboutLine"></p></a>
+        </div>
+      </section>
+
+      <template data-slot="follow"></template>
+    </div>
+
     <!-- Pages from the next tickets -->
     <div class="view" data-view="soon" hidden>
       <section class="sect wrap soon">
         <p class="overline">Coming next</p>
         <h1 class="h2">This page is on its way</h1>
-        <p class="muted">Areas we service and Our work are designed in the next micro site tickets.</p>
+        <p class="muted">Our work is designed in the next micro site ticket.</p>
         <a class="btn btn--secondary" data-href="home">Back to Home</a>
       </section>
     </div>
@@ -303,6 +422,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

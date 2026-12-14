@@ -46,7 +46,17 @@
     const ranges = services.filter(v => v !== "Qantas Points");
     const lc = (v) => v.toLowerCase();
     const daysOpen = hours.filter(h => h !== "Closed").length;
+    // Areas we service: the store's real list from staging, A–Z; what it brings to every suburb, from its real ranges
+    const offer = [services.includes("Carpet") && "carpet", HARD.some(h => services.includes(h)) && "hard flooring", ...(services.includes("Curtains & Blinds") ? ["blinds", "curtains"] : []), services.includes("Rugs") && "rugs"].filter(Boolean);
     return {
+      state, areas: [...areas].sort((a, b) => a.localeCompare(b)), areasTotal,
+      offerLine: offer.length ? `samples of ${list(offer)}` : "samples",
+      areasTitle: `We come to homes all around ${suburb}`,
+      areasLead: areasTotal ? `Free in-home measure and quote in ${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}. Find yours below.` : `Free in-home measure and quote at your place. Ask us whether we come to your suburb.`,
+      finderSub: areasTotal ? "Free measure and quote in every suburb below. Search or pick yours to see what we offer there." : "We haven't listed our service areas here yet. Ask us and the team will let you know.",
+      communitySub: `From footy jerseys to school fetes, we support the groups that bring ${suburb} and the suburbs around it together.`,
+      areasAboutLine: `Meet the ${short} team and visit the showroom.`,
+      areasHeroImg: storefront || photos[5] || photos[0] || null,
       street: street || suburb,
       aboutLead: `A showroom full of samples in ${suburb}, and a team who come to your home to measure, quote and install.`,
       storyRange: ranges.length ? `Our showroom${street ? " at " + street : ""} has ${list(ranges.map(lc))} to see and touch${areasTotal ? `, and our team visits homes in ${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}` : ""}.` : "",
@@ -114,13 +124,97 @@
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
     ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
     $("#reviews").scrollLeft = 0;
+    renderAreas(st);
   }
+
+  /* ---------- Areas we service (#2247) ---------- */
+  // Sample partnerships (the wireframe's examples), placed in the store's real suburbs, until stores send their own
+  const PARTNERS = [
+    { c: "Sport", t: "Local football club", d: "Jersey sponsor and ground signage for junior and senior teams." },
+    { c: "Sport", t: "Junior netball club", d: "Player of the match awards every Saturday of the season." },
+    { c: "Schools", t: "Primary school fete", d: "Raffle prizes and a library reading nook refit." },
+    { c: "Events", t: "Community markets", d: "Monthly market stall and a kids' activity tent." },
+    { c: "Sport", t: "Cricket club", d: "Training gear and the end-of-season awards night." },
+    { c: "Events", t: "Local festival", d: "Festival partner with a styled lounge area." },
+    { c: "Charity", t: "Local charity", d: "Team volunteer days and donated flooring for a community space." },
+  ];
+  let areaSel = null, areaStore = null, partnerFilter = "all";
+  function renderAreas(st) {
+    areaStore = st;
+    $("#areas-hero-media").innerHTML = st.areasHeroImg ? `<img class="phero__img" src="${st.areasHeroImg}" alt="The ${esc(st.short)} showroom" />` : phHTML("phero__img");
+    const has = st.areas.length > 0;
+    $(".finder").classList.toggle("is-empty", !has);
+    $("#suburb-q").value = "";
+    $("#suburbs").innerHTML = st.areas.map(a => `<li><button type="button" class="chip" aria-pressed="false" data-suburb="${esc(a)}">${esc(a)}</button></li>`).join("");
+    $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
+    const pick = (i) => st.areas.length ? st.areas[(i * 5 + 3) % st.areas.length] : st.suburb;
+    $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="partner" data-c="${p.c}"><span class="ph partner__ph" role="img" aria-label="Partner photo coming soon"><svg class="i32"><use href="#i-photo"/></svg><span class="tag">${p.c}</span></span><div class="partner__body"><h3 class="h4 partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><div class="partner__ft"><button type="button" class="pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}"><svg class="i16"><use href="#i-pin"/></svg>${esc(pick(i))}</button><span class="p-14 muted-30">Sample</span></div></div></li>`).join("");
+    const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
+    const f = $("#featured-suburb"); f.hidden = !home; if (home) { f.dataset.suburb = home; f.innerHTML = `See ${esc(home)} on the service map<svg class="i20"><use href="#i-arrow-up"/></svg>`; }
+    setPartnerFilter("all");
+    filterSuburbs();
+    selectSuburb(home || null, false);
+  }
+  function selectSuburb(name, scroll) {
+    const st = areaStore; if (!st) return;
+    if (name && !st.areas.includes(name)) name = null;
+    areaSel = name;
+    $$("#suburbs .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.suburb === name)));
+    const card = $("#area-card"); card.hidden = !name;
+    if (!name) return;
+    $("#area-name").textContent = name;
+    $("#area-text").textContent = `We visit homes across ${name} with ${st.offerLine}, and measure and quote for free.`;
+    const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; b.dataset.suburb = name;
+    const src = `https://maps.google.com/maps?q=${encodeURIComponent(`${name} ${st.state} Australia`)}&z=13&output=embed`;
+    const map = $("#area-map");
+    if (map.dataset.src !== src) { map.dataset.src = src; map.innerHTML = `<iframe src="${src}" title="Map of ${esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`; }
+    // Keep the suburb in the address so a refresh or a shared link opens the same suburb
+    const base = location.hash.split("?")[0];
+    if (base.endsWith("/areas")) history.replaceState(null, "", `${base}?suburb=${encodeURIComponent(name)}`);
+    if (scroll) card.scrollIntoView({ behavior: "smooth", block: mobile.matches ? "start" : "nearest" });
+  }
+  function filterSuburbs() {
+    const st = areaStore; if (!st) return;
+    const q = $("#suburb-q").value.trim().toLowerCase();
+    let shown = 0;
+    $$("#suburbs li").forEach(li => { const ok = !q || li.textContent.toLowerCase().includes(q); li.hidden = !ok; if (ok) shown++; });
+    const none = st.areas.length && q && !shown;
+    $("#suburb-none").hidden = !(none || !st.areas.length);
+    $("#suburb-none-t").textContent = !st.areas.length ? "Ask us whether we come to you" : `We don't list "${$("#suburb-q").value.trim()}" yet`;
+    $("#suburb-count").textContent = !st.areas.length ? "" : q ? `${shown} of ${st.areas.length} suburbs match` : `${st.areas.length} suburbs`;
+  }
+  function setPartnerFilter(f) {
+    partnerFilter = f;
+    $$("#community-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    let n = 0; $$("#partners .partner").forEach(p => { const ok = f === "all" || p.dataset.c === f; p.hidden = !ok; if (ok) n++; });
+    $("#partners-empty").hidden = n > 0;
+  }
+  $("#suburb-q").addEventListener("input", filterSuburbs);
+  $("#suburb-q").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const first = $$("#suburbs li").find(li => !li.hidden);
+    if (first) selectSuburb(first.textContent, true);
+  });
+  $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
+  $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });
+  const nom = $("#nominate");
+  nom.addEventListener("submit", e => {
+    e.preventDefault();
+    let firstBad = null;
+    $$("input, select", nom).forEach(el => { const bad = !el.checkValidity(); el.closest(".field").classList.toggle("is-bad", bad); el.setAttribute("aria-invalid", String(bad)); if (bad && !firstBad) firstBad = el; });
+    if (firstBad) { firstBad.focus(); return; }
+    $("#nominate-fields").hidden = true; $("#nominate-done").hidden = false; $("#nominate-done").focus();
+  });
+  nom.addEventListener("input", e => { const fl = e.target.closest(".field"); if (fl && fl.classList.contains("is-bad") && e.target.checkValidity()) { fl.classList.remove("is-bad"); e.target.setAttribute("aria-invalid", "false"); } });
+  $("#nominate-again").addEventListener("click", () => { nom.reset(); $("#nominate-done").hidden = true; $("#nominate-fields").hidden = false; $("input", nom).focus(); });
 
   /* ---------- Routing (#/<store-id>/, #/<store-id>/about, /areas, /work) ---------- */
   const PAGES = { "": "home", about: "about", areas: "areas", work: "work" };
   const TITLES = { home: "Home", about: "About us", areas: "Areas we service", work: "Our work" };
   function route() {
-    const [id, key = ""] = location.hash.replace(/^#\/?/, "").split("?")[0].split("/");
+    const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
+    const [id, key = ""] = path.split("/");
     if (!id) { location.replace(`#/${DEFAULT_STORE}/`); return; }
     const st = storeData(id);
     closeMenu(false);
@@ -136,7 +230,7 @@
     renderStore(st);
     const page = PAGES[key] || "home";
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
-    const view = page === "home" || page === "about" ? page : "soon";
+    const view = ["home", "about", "areas"].includes(page) ? page : "soon";
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
     // Reviews and Follow us are shared by Home and About us: move them into the open page's slot
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
@@ -144,6 +238,7 @@
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = `${TITLES[page]}: ${st.name}`;
+    if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); if (s && s !== areaSel) selectSuburb(s, false); }
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
     updateCarousel();
@@ -192,8 +287,11 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-action]");
     if (!t) return;
-    if (t.dataset.action === "book") { e.preventDefault(); const f = $("#book-for"); f.hidden = !t.dataset.for; f.textContent = t.dataset.for ? `Quote for: ${t.dataset.for}` : ""; openBook(); }
+    if (t.dataset.action === "book") { e.preventDefault(); const f = $("#book-for"); const what = t.dataset.for ? `Quote for: ${t.dataset.for}` : t.dataset.suburb ? `Quote in: ${t.dataset.suburb}` : ""; f.hidden = !what; f.textContent = what; openBook(); }
     if (t.dataset.action === "close-book") closeBook();
+    if (t.dataset.action === "request") { e.preventDefault(); const f = $("#book-for"); f.hidden = false; f.textContent = "Request a visit" + ($("#suburb-q").value.trim() ? `: ${$("#suburb-q").value.trim()}` : ""); openBook(); }
+    if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
+    if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#suburb-q").focus({ preventScroll: true }), 400); }
   });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
