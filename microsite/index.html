@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -30,7 +30,10 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="i-photo"viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-caret-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-caret-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </svg>
 
   <a class="skip-link" href="#app">Skip to content</a>
@@ -219,8 +222,7 @@
             <p class="overline">Visit the showroom</p>
             <h3 class="visit__t" id="visit-t" data-s="street"></h3>
             <p class="visit__addr" data-s="address"></p>
-            <p class="ms-ftr__status" data-status></p>
-            <dl class="ms-ftr__hours" data-hours></dl>
+            <div class="hours" data-hours></div>
             <p class="visit__phone">Phone <a data-tel data-s="phone"></a></p>
             <a class="btn btn--secondary btn--block" id="visit-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
           </aside>
@@ -284,12 +286,7 @@
               <div class="area-card__map" id="area-map"></div>
               <div class="area-card__body">
                 <div class="area-card__hd"><h3 class="area-card__t" id="area-name"></h3><span class="area-card__st" data-s="state"></span></div>
-                <p class="body" id="area-text"></p>
-                <ul class="ticks" role="list">
-                  <li><svg class="i20"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
-                  <li><svg class="i20"><use href="#i-check"/></svg>Samples brought to your door</li>
-                  <li><svg class="i20"><use href="#i-check"/></svg>Installed by our local team</li>
-                </ul>
+                <ul class="services" id="area-services" role="list"></ul>
                 <button type="button" class="btn btn--primary btn--block" id="area-book" data-action="book"></button>
               </div>
             </aside>
@@ -310,15 +307,6 @@
             <button type="button" class="filter" aria-pressed="false" data-f="Charity">Charity</button>
           </div>
         </div>
-        <article class="featured" id="featured-partner">
-          <span class="ph featured__ph" role="img" aria-label="Partner photo coming soon"><svg class="i48"><use href="#i-photo"/></svg></span>
-          <div class="featured__body">
-            <p class="tag tag--blue">Major partner · Sample</p>
-            <h3 class="featured__t">Local football club sponsorship</h3>
-            <p class="body">The partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club.</p>
-            <button type="button" class="text-link" data-action="pick-suburb" id="featured-suburb"></button>
-          </div>
-        </article>
         <ul class="partners" id="partners" role="list"></ul>
         <p class="partners__empty muted" id="partners-empty" hidden>No partnerships in this group yet.</p>
 
@@ -394,7 +382,7 @@
             <p class="tag tag--blue" id="proj-tag"></p>
             <h2 class="h2" id="proj-t"></h2>
             <p class="body" id="proj-story"></p>
-            <dl class="facts" id="proj-facts"></dl>
+            <p class="feature__meta" id="proj-meta"></p>
             <button type="button" class="btn btn--primary" id="proj-book" data-action="book">Get a quote for something similar</button>
           </div>
         </div>
@@ -406,10 +394,11 @@
         <p class="p-14 muted-30 sample-note">Project titles, suburbs and details are samples. They're replaced with the store's real completed jobs and photos.</p>
       </section>
 
-      <section class="sect wrap" aria-label="Get a free quote">
-        <div class="cta-band">
-          <div><h2 class="cta-band__t">Ready for your own before and after?</h2><p class="cta-band__s">Book a free measure and quote and we'll bring the samples to your home.</p></div>
-          <button type="button" class="btn btn--secondary" data-action="book">Get a free quote</button>
+      <section class="sect wrap" aria-labelledby="work-next-t">
+        <div class="sect-hd"><h2 class="h2" id="work-next-t">What's next?</h2></div>
+        <div class="starts starts--2">
+          <button type="button" class="start start--hi" data-action="book"><p class="overline">Get a free quote</p><p class="start__t">Book a visit<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14">Ready for your own before and after? We'll bring the samples to your home.</p></button>
+          <a class="start" data-href="areas"><p class="overline">Areas we service</p><p class="start__t">Find your suburb<svg class="i20"><use href="#i-arrow-right"/></svg></p><p class="p-14" data-s="areasLine"></p></a>
         </div>
       </section>
 
@@ -451,116 +440,21 @@
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
-          <p class="ms-ftr__status" id="ftr-status" data-status></p>
-          <dl class="ms-ftr__hours" id="ftr-hours" data-hours></dl>
+          <div class="hours" id="ftr-hours" data-hours></div>
         </div>
       </div>
       <p class="ms-ftr__credits" data-s="copyright"></p>
     </div>
   </footer>
 
-  <!-- Booking popup (#2249): pick a day, pick a time, your details, booked in. Or request a visit. Answers are kept if it's closed. -->
+  <!-- Booking popup (#2249): the Store Pages Booking Modal + Booking Panel (pick a time, your details, booked in; or request a callback). Answers are kept if it's closed. -->
   <div class="modal" id="book-modal" hidden>
-    <div class="book" role="dialog" aria-modal="true" aria-labelledby="book-title">
-      <button type="button" class="modal__close" data-action="close-book" aria-label="Close"><svg class="i24"><use href="#i-x"/></svg></button>
-      <aside class="book__side">
-        <p class="book__pill"><svg class="i16"><use href="#i-house"/></svg>Free in-home measure &amp; quote</p>
-        <p class="book__title" id="book-title">We bring the showroom to you.</p>
-        <p class="book__sub">See it, feel it, love it, all from the comfort of your home.</p>
-        <div class="book__extra">
-          <!-- Consultant name and photo come from the store; neutral placeholder until then -->
-          <div class="book__who"><span class="ph book__ph" role="img" aria-label="Consultant photo coming soon"><svg class="i32"><use href="#i-person"/></svg></span><div><p class="book__who-n">Your consultant</p><p class="book__who-r" data-s="consultantRole"></p></div></div>
-          <ul class="book__facts" role="list">
-            <li><span class="book__ico"><svg class="i20"><use href="#i-house"/></svg></span><div><b>We come to you</b><span>Measure and view samples at home</span></div></li>
-            <li><span class="book__ico"><svg class="i20"><use href="#i-check"/></svg></span><div><b>No cost, no obligation</b><span>Your quote is emailed to review in your own time</span></div></li>
-          </ul>
-        </div>
-      </aside>
-
-      <div class="book__main">
-        <!-- Steps 1 and 2: day and time -->
-        <section class="book__step" data-step="slot">
-          <div class="book__cal">
-            <p class="book__k">Step 1 of 3 · <span>Pick a day</span></p>
-            <h2 class="book__h" tabindex="-1">When suits you?</h2>
-            <p class="book__p">Choose a day and we'll show you the times available.</p>
-            <div class="cal">
-              <div class="cal__hd"><p class="cal__m" id="cal-month" aria-live="polite"></p><div class="cal__nav"><button type="button" class="cal__btn" id="cal-prev" aria-label="Previous month"><svg class="i20"><use href="#i-arrow-left"/></svg></button><button type="button" class="cal__btn" id="cal-next" aria-label="Next month"><svg class="i20"><use href="#i-arrow-right"/></svg></button></div></div>
-              <div class="cal__dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-              <div class="cal__grid" id="cal-grid"></div>
-            </div>
-            <p class="book__tz"><svg class="i16"><use href="#i-clock"/></svg><span data-s="tzLine"></span></p>
-          </div>
-          <div class="book__times" id="book-times">
-            <p class="book__k">Step 2 of 3 · <span>Pick a time</span></p>
-            <p class="book__day" id="times-day">Pick a day first</p>
-            <p class="book__p" id="times-n">The times for that day show here.</p>
-            <div id="times-list"></div>
-            <p class="book__alt">Can't find a time that suits? <button type="button" class="link" data-book-go="request">Request a visit instead</button></p>
-          </div>
-        </section>
-
-        <!-- Step 3: details -->
-        <section class="book__step" data-step="details" hidden>
-          <p class="book__k">Step 3 of 3 · <span>Your details</span></p>
-          <h2 class="book__h" tabindex="-1">Nearly there</h2>
-          <p class="book__slot"><svg class="i20"><use href="#i-calendar"/></svg><b data-slot-text></b><button type="button" class="link" data-book-go="slot">Change</button></p>
-          <form class="book__form" id="book-form" novalidate>
-            <div class="book__fields">
-              <div class="field field--full"><span class="field__l" id="bf-prod-l">What would you like measured? <small>(choose any)</small></span><div class="chips" role="group" aria-labelledby="bf-prod-l" data-products></div></div>
-              <label class="field"><span class="field__l">Full name</span><input name="name" type="text" required autocomplete="name" placeholder="Your name" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Mobile</span><input name="mobile" type="tel" required autocomplete="tel" inputmode="tel" placeholder="04XX XXX XXX" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Street address</span><input name="street" type="text" required autocomplete="address-line1" placeholder="Street address" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Suburb</span><select name="suburb" required data-suburbs></select><span class="field__err"></span></label>
-              <label class="field" data-other hidden><span class="field__l">Your suburb</span><input name="other" type="text" autocomplete="address-level2" placeholder="Suburb name" /><span class="field__err"></span></label>
-              <label class="field field--full"><span class="field__l">Anything we should know? <small>(optional)</small></span><textarea name="notes" placeholder="Number of rooms, stairs, access notes"></textarea></label>
-              <label class="check field--full"><input type="checkbox" name="news" /><span>Keep me updated with offers and news from Carpet Court</span></label>
-            </div>
-            <div class="book__actions"><button type="submit" class="btn btn--primary">Confirm my measure &amp; quote</button><button type="button" class="btn btn--ghost" data-book-go="slot">Back</button></div>
-          </form>
-        </section>
-
-        <!-- Done: booked -->
-        <section class="book__step book__done" data-step="booked" hidden>
-          <span class="book__tick"><svg class="i32"><use href="#i-check"/></svg></span>
-          <h2 class="book__h" tabindex="-1">You're booked in</h2>
-          <p class="book__slot"><svg class="i20"><use href="#i-calendar"/></svg><b data-slot-text></b></p>
-          <p class="book__p" id="booked-text"></p>
-          <div class="book__actions"><button type="button" class="btn btn--primary" data-action="close-book">Done</button><button type="button" class="btn btn--secondary" data-book-go="slot">Change booking</button></div>
-        </section>
-
-        <!-- Other path: request a visit -->
-        <section class="book__step" data-step="request" hidden>
-          <p class="book__k"><span>Request a visit</span></p>
-          <h2 class="book__h" tabindex="-1">Tell us about your project</h2>
-          <p class="book__p" data-s="requestSub"></p>
-          <form class="book__form" id="req-form" novalidate>
-            <div class="book__fields">
-              <div class="field field--full"><span class="field__l" id="rf-prod-l">What would you like measured? <small>(choose any)</small></span><div class="chips" role="group" aria-labelledby="rf-prod-l" data-products></div></div>
-              <label class="field"><span class="field__l">Full name</span><input name="name" type="text" required autocomplete="name" placeholder="Your name" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Mobile</span><input name="mobile" type="tel" required autocomplete="tel" inputmode="tel" placeholder="04XX XXX XXX" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Street address</span><input name="street" type="text" required autocomplete="address-line1" placeholder="Street address" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Suburb</span><select name="suburb" required data-suburbs></select><span class="field__err"></span></label>
-              <label class="field" data-other hidden><span class="field__l">Your suburb</span><input name="other" type="text" autocomplete="address-level2" placeholder="Suburb name" /><span class="field__err"></span></label>
-              <label class="field"><span class="field__l">Best time to call <small>(optional)</small></span><select name="when"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
-              <label class="field field--full"><span class="field__l">Anything we should know? <small>(optional)</small></span><textarea name="notes" placeholder="Number of rooms, timing, stairs, access notes"></textarea></label>
-              <label class="check field--full"><input type="checkbox" name="news" /><span>Keep me updated with offers and news from Carpet Court</span></label>
-            </div>
-            <div class="book__actions"><button type="submit" class="btn btn--primary">Request my free measure &amp; quote</button><button type="button" class="btn btn--ghost" data-book-go="slot">Pick a time instead</button></div>
-            <p class="p-14 muted">Free and no obligation.</p>
-          </form>
-        </section>
-
-        <!-- Done: request sent -->
-        <section class="book__step book__done" data-step="requested" hidden>
-          <span class="book__tick"><svg class="i32"><use href="#i-check"/></svg></span>
-          <h2 class="book__h" tabindex="-1">Thanks, we've got your request</h2>
-          <p class="book__p" id="requested-text"></p>
-          <div class="book__actions"><button type="button" class="btn btn--primary" data-action="close-book">Done</button><button type="button" class="btn btn--secondary" data-book-go="request">Edit my request</button></div>
-        </section>
+    <div class="bmodal" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+      <div class="bmodal__hd">
+        <div class="bmodal__store"><p class="bmodal__name" data-s="name"></p><p class="bmodal__meta" data-s="address"></p></div>
+        <button type="button" class="bmodal__close" data-action="close-book" aria-label="Close"><svg class="i24"><use href="#i-x"/></svg></button>
       </div>
+      <div class="bpanel" id="bpanel"></div>
     </div>
   </div>
 
@@ -568,6 +462,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

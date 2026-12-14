@@ -91,6 +91,20 @@
     };
   }
 
+  // Opening Hours List (Store Pages component): today's status, every day (today highlighted), note
+  const DAY_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const hm = (t) => t.replace(/\s+(am|pm)/i, "$1"); // "9:00 am" -> "9:00am"
+  const toMin = (t) => { const m = t.match(/(\d+):(\d+)\s*(am|pm)/i); return m ? (Number(m[1]) % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + Number(m[2]) : null; };
+  function openStatus(hours) {
+    const now = new Date(), d = (now.getDay() + 6) % 7, mNow = now.getHours() * 60 + now.getMinutes(), h = hours[d];
+    if (h !== "Closed") { const [o, c] = h.split(" - "); if (mNow < toMin(o)) return [false, `Closed now · opens ${hm(o)} today`]; if (mNow < toMin(c)) return [true, `Open now · closes ${hm(c)}`]; }
+    for (let k = 1; k <= 7; k++) { const n = hours[(d + k) % 7]; if (n !== "Closed") return [false, `Closed now · opens ${hm(n.split(" - ")[0])} ${k === 1 ? "tomorrow" : DAY_FULL[(d + k) % 7]}`]; }
+    return [false, "Closed"];
+  }
+  function hoursListHTML(st) {
+    const today = (new Date().getDay() + 6) % 7, [open, status] = openStatus(st.hours);
+    return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
+  }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
   let current = null;
   function renderStore(st) {
@@ -117,14 +131,7 @@
     $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><p class="stat__n">${esc(x.n)}${x.star ? '<svg class="stat__star"><use href="#i-star"/></svg>' : ""}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
     $("#about-stats").style.setProperty("--n", st.stats.length || 1);
     $("#about-stats").parentElement.hidden = !st.stats.length;
-    const today = (new Date().getDay() + 6) % 7;
-    // grouped rows (Mon–Fri / Sat / Sun), the group with today marked, plus an open / closed status
-    const groups = []; for (let i = 0; i < 7;) { let k = i; while (k + 1 < 7 && st.hours[k + 1] === st.hours[i]) k++; groups.push([i, k]); i = k + 1; }
-    const hoursHTML = groups.map(([a, b]) => `<div${today >= a && today <= b ? ' class="is-today"' : ""}><dt>${DAYS[a]}${b > a ? "–" + DAYS[b] : ""}</dt><dd>${st.hours[a] === "Closed" ? "Closed" : esc(shortRange(st.hours[a]))}</dd></div>`).join("");
-    $$("[data-hours]").forEach(el => { el.innerHTML = hoursHTML; });
-    const t = st.hours[today];
-    const status = t === "Closed" ? (() => { for (let k = 1; k <= 7; k++) { const n = st.hours[(today + k) % 7]; if (n !== "Closed") return `Closed today · opens ${shortTime(n.split(" - ")[0])} ${k === 1 ? "tomorrow" : DAYS[(today + k) % 7]}`; } return "Closed today"; })() : `Open today · until ${shortTime(t.split(" - ")[1] || "")}`;
-    $$("[data-status]").forEach(el => { el.classList.toggle("is-closed", t === "Closed"); el.textContent = status; });
+    $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
     ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
     $("#reviews").scrollLeft = 0;
@@ -156,7 +163,7 @@
     const cats = WORK_CATS.filter(c => workList.some(p => p.cat === c));
     $("#work-filters").innerHTML = [["all", "All", workList.length], ...cats.map(c => [c, c, workList.filter(p => p.cat === c).length])]
       .map(([k, l, n]) => `<button type="button" class="filter" data-cat="${k}" aria-pressed="false">${l}<span class="filter__n">${n}</span></button>`).join("");
-    $("#projects").innerHTML = workList.map(p => `<li class="proj" data-id="${p.id}" data-cat="${p.cat}"><div class="proj__imgs"><span class="ph"><svg class="i32"><use href="#i-photo"/></svg><span class="compare__tag compare__tag--before">Before</span></span><span class="ph"><svg class="i32"><use href="#i-photo"/></svg><span class="compare__tag compare__tag--after">After</span></span></div><div class="proj__body"><p class="overline">${p.cat} · ${esc(p.suburb)}</p><h3 class="h4 proj__t">${p.t}</h3><p class="proj__r">${p.rooms}</p><div class="proj__ft"><button type="button" class="proj__go" data-action="show-project" data-id="${p.id}">Compare with slider<svg class="i20"><use href="#i-arrow-up"/></svg></button><span class="proj__on">Showing above</span><span class="p-14 muted-30">Sample</span></div></div></li>`).join("");
+    $("#projects").innerHTML = workList.map(p => `<li class="acard proj" data-id="${p.id}" data-cat="${p.cat}"><div class="acard__img proj__imgs"><span class="ph"><svg class="i32"><use href="#i-photo"/></svg><span class="compare__tag compare__tag--before">Before</span></span><span class="ph"><svg class="i32"><use href="#i-photo"/></svg><span class="compare__tag compare__tag--after">After</span></span></div><div class="acard__body"><p class="acard__cat">${p.cat} · ${esc(p.suburb)} · Sample</p><h3 class="acard__t">${p.t}</h3><p class="acard__d">${p.rooms}</p><button type="button" class="acard__go proj__go" data-action="show-project" data-id="${p.id}">Compare with slider<svg class="i20"><use href="#i-arrow-up"/></svg></button><p class="acard__go proj__on">Showing above</p></div></li>`).join("");
     workCat = "all"; workSel = null;
     setWorkCat("all", null);
   }
@@ -181,7 +188,7 @@
     $("#proj-tag").textContent = `Featured · ${p.cat} · Sample`;
     $("#proj-t").textContent = p.t;
     $("#proj-story").textContent = p.story;
-    $("#proj-facts").innerHTML = [["Suburb", p.suburb], ["Rooms", p.rooms], ["Range", p.cat]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $("#proj-meta").textContent = `${p.suburb} · ${p.rooms}`;
     $("#proj-book").dataset.for = p.cat;
     $(".compare__before").setAttribute("aria-label", `Before photo of the ${p.t.toLowerCase()}, coming soon`);
     $(".compare__after").setAttribute("aria-label", `After photo of the ${p.t.toLowerCase()}, coming soon`);
@@ -222,9 +229,8 @@
     $("#suburbs").innerHTML = st.areas.map(a => `<li><button type="button" class="chip" aria-pressed="false" data-suburb="${esc(a)}">${esc(a)}</button></li>`).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => st.areas.length ? st.areas[(i * 5 + 3) % st.areas.length] : st.suburb;
-    $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="partner" data-c="${p.c}"><span class="ph partner__ph" role="img" aria-label="Partner photo coming soon"><svg class="i32"><use href="#i-photo"/></svg><span class="tag">${p.c}</span></span><div class="partner__body"><h3 class="h4 partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><div class="partner__ft"><button type="button" class="pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}"><svg class="i16"><use href="#i-pin"/></svg>${esc(pick(i))}</button><span class="p-14 muted-30">Sample</span></div></div></li>`).join("");
+    $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="acard partner" data-c="${p.c}"><span class="ph acard__img" role="img" aria-label="Partner photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span><div class="acard__body"><p class="acard__cat">${p.c} · ${esc(pick(i))} · Sample</p><h3 class="acard__t">${p.t}</h3><p class="acard__d">${p.d}</p><button type="button" class="acard__go" data-action="pick-suburb" data-suburb="${esc(pick(i))}">Show ${esc(pick(i))} on the map<svg class="i20"><use href="#i-arrow-right"/></svg></button></div></li>`).join("");
     const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
-    const f = $("#featured-suburb"); f.hidden = !home; if (home) { f.dataset.suburb = home; f.innerHTML = `See ${esc(home)} on the service map<svg class="i20"><use href="#i-arrow-up"/></svg>`; }
     setPartnerFilter("all");
     filterSuburbs();
     selectSuburb(home || null, false);
@@ -237,7 +243,8 @@
     const card = $("#area-card"); card.hidden = !name;
     if (!name) return;
     $("#area-name").textContent = name;
-    $("#area-text").textContent = `We visit homes across ${name} with ${st.offerLine}, and measure and quote for free.`;
+    const svc = [["Free in-home measure & quote", `In ${name}`], ["Samples brought to your door", st.offerLine.replace(/^samples of /, "").replace(/^./, c => c.toUpperCase())], ["Installed by our local team", `From the ${st.short} showroom`]];
+    $("#area-services").innerHTML = svc.map(([t, c]) => `<li class="service"><svg class="i24"><use href="#i-check-circle"/></svg><div><p class="service__t">${t}</p><p class="service__c">${esc(c)}</p></div></li>`).join("");
     const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; b.dataset.suburb = name;
     const src = `https://maps.google.com/maps?q=${encodeURIComponent(`${name} ${st.state} Australia`)}&z=13&output=embed`;
     const map = $("#area-map");
@@ -338,156 +345,121 @@
   scrim.addEventListener("click", () => closeMenu(true));
   mobile.addEventListener("change", e => { if (!e.matches) closeMenu(false); });
 
-  /* ---------- Booking popup (#2249) ---------- */
-  // Pick a day, pick a time, your details, booked in. Or request a visit. Answers are kept (per store, for the
-  // browser session) if the popup is closed, so nothing typed is lost. Availability is a sample built from the store's real opening hours.
-  const modal = $("#book-modal"), book = $(".book", modal);
+  /* ---------- Booking popup (#2249): the Store Pages Booking Modal + Booking Panel ---------- */
+  // Steps as in the Style Guide Booking Panel: Pick a time that suits -> Your details -> You're booked in, or
+  // Request a callback -> Thanks, we'll call you soon. Answers are kept per store for the browser session.
+  // Days come from the store's real opening hours; which slots are taken is sample data.
+  const modal = $("#book-modal"), panel = $("#bpanel");
   let lastFocus = null, bk = null, bkStore = null;
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const FOR_MAP = { "Hard flooring": ["Timber", "Hybrid", "Laminate", "Vinyl"], "Blinds & curtains": ["Blinds", "Curtains"] };
+  const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
+  const WD3 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const dow = (d) => (d.getDay() + 6) % 7;
-  const mins = (t) => { const m = t.trim().match(/(\d+):(\d+)\s*(am|pm)/i); if (!m) return null; let h = Number(m[1]) % 12; if (/pm/i.test(m[3])) h += 12; return h * 60 + Number(m[2]); };
-  const fmt = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")} ${m < 720 ? "am" : "pm"}`;
-  const dayText = (s) => { const d = fromIso(s); return `${DAY_NAMES[dow(d)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
-  const slotText = () => bk.day && bk.time != null ? `${dayText(bk.day)} · ${fmt(bk.time)}` : "";
-  function timesFor(d) { // sample free slots inside the store's hours for that weekday
-    const h = bkStore.hours[dow(d)];
-    if (!h || h === "Closed") return [];
-    const [o, c] = h.split(" - ").map(mins);
-    return [540, 630, 780, 900, 960].filter((m, i) => m >= o && m <= c - 60 && (d.getDate() + i) % 5 !== 0);
+  const fmtT = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")}${m < 720 ? "am" : "pm"}`;
+  const dLabel = (s) => { const d = fromIso(s); return `${WD3[dow(d)]} ${d.getDate()} ${MON3[d.getMonth()]}`; };
+  function slotsFor(d) { // the Booking Panel's four times, inside the store's hours that day; some taken (sample)
+    const h = bkStore.hours[dow(d)]; if (!h || h === "Closed") return [];
+    const [o, c] = h.split(" - ").map(toMin);
+    return [540, 630, 780, 870].filter(m => m >= o && m <= c - 60).map((m, i) => ({ m, off: (d.getDate() + i) % 4 === 0 }));
   }
-  function window_() { const a = new Date(); a.setHours(0, 0, 0, 0); a.setDate(a.getDate() + 1); const b = new Date(a); b.setDate(b.getDate() + 34); return [a, b]; }
-  const freeDay = (d) => { const [a, b] = window_(); return d >= a && d <= b && timesFor(d).length > 0; };
-  const fresh = () => ({ v: 1, step: "slot", month: null, day: null, time: null, products: [], form: {} });
+  function bkRange() { const a = new Date(); a.setHours(0, 0, 0, 0); a.setDate(a.getDate() + 1); const b = new Date(a); b.setDate(b.getDate() + 34); return [a, b]; }
+  const freeDay = (d) => { const [a, b] = bkRange(); return d >= a && d <= b && slotsFor(d).some(s => !s.off); };
+  const fresh = () => ({ v: 2, step: "times", month: null, day: null, time: null, name: "", mobile: "", when: "Any time", for: "" });
   const bkKey = () => "cc-booking-" + (bkStore && bkStore.id);
-  function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: keep in memory only */ } }
-  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 1) bk = fresh(); }
-
-  function renderBooking(st) {
-    bkStore = st;
-    $("#book-modal").dataset.store = st.id;
-    const sells = (p) => p === "Blinds" || p === "Curtains" ? st.services.includes("Curtains & Blinds") : st.services.includes(p);
-    const prods = WORK_CATS.filter(sells);
-    $$("[data-products]", modal).forEach(g => { g.innerHTML = prods.map(p => `<button type="button" class="chip" data-product="${p}" aria-pressed="false">${p}</button>`).join(""); g.closest(".field").hidden = !prods.length; });
-    const opts = `<option value="">Choose your suburb</option>${st.areas.map(x => `<option>${esc(x)}</option>`).join("")}<option value="__other">Other suburb</option>`;
-    $$("[data-suburbs]", modal).forEach(s => { s.innerHTML = opts; });
-    bkLoad();
-  }
-  function syncForms() {
-    $$(".book__form", modal).forEach(f => {
-      $$("input, select, textarea", f).forEach(el => { const v = bk.form[el.name]; if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? (el.tagName === "SELECT" && el.name === "when" ? "Any time" : "") : v; });
-      $("[data-other]", f).hidden = bk.form.suburb !== "__other";
-    });
-    $$("[data-product]", modal).forEach(b => b.setAttribute("aria-pressed", String(bk.products.includes(b.dataset.product))));
-    $$("[data-slot-text]", modal).forEach(el => { el.textContent = slotText(); });
-  }
-  function renderCal() {
-    const [a, b] = window_();
-    if (!bk.month) { const first = new Date(a); while (first <= b && !freeDay(first)) first.setDate(first.getDate() + 1); bk.month = iso(first).slice(0, 7); }
+  function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: memory only */ } }
+  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 2) bk = fresh(); }
+  function renderBooking(st) { bkStore = st; bkLoad(); }
+  const icon = (id, cls = "i20") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+  const what = () => `Free in-home measure${bk.for ? ` (${esc(bk.for.toLowerCase())})` : ""} · ${esc(bkStore.name)}`;
+  const summary = (change) => `<div class="bsum">${icon("i-calendar")}<div class="bsum__txt"><p class="bsum__t">${dLabel(bk.day)}, ${fmtT(bk.time)}</p><p class="bsum__s">${what()}</p></div>${change ? `<button type="button" class="bsum__change" data-bk="times">Change</button>` : ""}</div>`;
+  const head = (over, title, sub) => `<div class="sh"><p class="sh__over">${over}</p><h2 class="sh__t" id="bm-title" tabindex="-1">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
+  const field = (name, label, ph, type = "text", extra = "") => `<label class="bfield"><span class="bfield__l">${label}</span><input name="${name}" type="${type}" placeholder="${ph}" value="${esc(bk[name] || "")}" ${extra} /><span class="bfield__err" id="err-${name}"></span></label>`;
+  function calHTML() {
+    const [a, b] = bkRange();
+    if (!bk.month) { const f = new Date(a); while (f <= b && !freeDay(f)) f.setDate(f.getDate() + 1); bk.month = iso(f).slice(0, 7); }
     const [y, m] = bk.month.split("-").map(Number);
-    const start = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
-    $("#cal-month").textContent = `${MONTHS[m - 1]} ${y}`;
-    $("#cal-prev").disabled = y * 12 + m <= a.getFullYear() * 12 + a.getMonth() + 1;
-    $("#cal-next").disabled = y * 12 + m >= b.getFullYear() * 12 + b.getMonth() + 1;
-    let html = "<span></span>".repeat(dow(start));
-    for (let d = 1; d <= days; d++) {
-      const dt = new Date(y, m - 1, d), free = freeDay(dt), n = free ? timesFor(dt).length : 0, id = iso(dt);
-      html += `<button type="button" class="cal__d" data-day="${id}" ${free ? "" : "disabled"} aria-pressed="${bk.day === id}" aria-label="${dayText(id)}, ${free ? `${n} time${n === 1 ? "" : "s"} available` : "not available"}">${d}</button>`;
+    const prev = y * 12 + m <= a.getFullYear() * 12 + a.getMonth() + 1, next = y * 12 + m >= b.getFullYear() * 12 + b.getMonth() + 1;
+    const first = dow(new Date(y, m - 1, 1)), days = new Date(y, m, 0).getDate();
+    let cells = `<span class="day" aria-hidden="true"></span>`.repeat(first);
+    for (let d = 1; d <= days; d++) { const dt = new Date(y, m - 1, d), id = iso(dt), sel = bk.day === id;
+      cells += freeDay(dt) ? `<button type="button" class="day day--avail${sel ? " is-selected" : ""}" data-day="${id}" aria-pressed="${sel}" aria-label="${dLabel(id)}${sel ? ", selected" : ""}">${d}</button>` : `<span class="day" aria-label="${dLabel(id)}, unavailable">${d}</span>`; }
+    return `<div class="cal"><div class="cal__month"><p class="cal__name" aria-live="polite">${MONTHS[m - 1]} ${y}</p>
+      <button type="button" class="cal__nav" data-month="-1" aria-label="Previous month" ${prev ? "disabled" : ""}>${icon("i-caret-left")}</button>
+      <button type="button" class="cal__nav" data-month="1" aria-label="Next month" ${next ? "disabled" : ""}>${icon("i-caret-right")}</button></div>
+      <div class="cal__grid" role="group" aria-label="${MONTHS[m - 1]} ${y}">${WD3.map(w => `<span class="cal__wd" aria-hidden="true">${w.toUpperCase()}</span>`).join("")}${cells}</div></div>`;
+  }
+  function stepHTML() {
+    const s = bk.step;
+    if (s === "times") {
+      const slots = bk.day ? slotsFor(fromIso(bk.day)) : [], left = slots.filter(x => !x.off).length;
+      return head("Book online", "Pick a time that suits", "Live availability from the store's diary") + `<div class="bcard">${calHTML()}
+        ${bk.day ? `<div class="btimes"><p class="times-label"><b>${dLabel(bk.day)}</b><span class="left">· ${left} time${left === 1 ? "" : "s"} left</span></p><div class="times" role="group" aria-label="Times on ${dLabel(bk.day)}">${slots.map(x => `<button type="button" class="slot${bk.time === x.m ? " is-selected" : ""}" data-time="${x.m}" ${x.off ? `disabled aria-label="${fmtT(x.m)}, taken"` : `aria-pressed="${bk.time === x.m}"`}>${fmtT(x.m)}${bk.time === x.m ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>` : `<p class="note">Pick a day to see times.</p>`}
+        <div class="baction"><button type="button" class="btn btn--primary btn--block" data-bk="details" ${bk.time != null ? "" : 'disabled aria-disabled="true"'}>Continue</button><p class="note">${bk.time != null ? "Two fields after this. No account needed." : "Pick a time to continue. Two fields after that, no account needed."}</p></div></div>
+        <hr class="divider" /><p class="note">Rather we called you? The store will ring back the same day.</p><button type="button" class="btn btn--secondary btn--block" data-bk="callback">Request a callback</button>`;
     }
-    $("#cal-grid").innerHTML = html;
+    if (s === "details") return `<button type="button" class="bback" data-bk="times">${icon("i-caret-left", "i16")}Back to times</button>` + head("Book online", "Your details", "We'll text you a confirmation and a reminder the day before.") + summary(true) +
+      `<form class="bform" id="bk-form" novalidate>${field("name", "Full name", "Your full name", "text", 'autocomplete="name"')}${field("mobile", "Mobile number", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}<button type="submit" class="btn btn--primary btn--block">Confirm booking</button><p class="note">By booking you agree to our Privacy Policy. No account needed.</p></form>`;
+    if (s === "booked") {
+      const d = fromIso(bk.day), start = new Date(d); start.setMinutes(bk.time); const end = new Date(start.getTime() + 60 * 60000);
+      const z = (t) => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Free measure & quote: " + bkStore.name)}&dates=${z(start)}/${z(end)}&location=${encodeURIComponent(bkStore.address)}`;
+      return `<div class="bdone">${icon("i-check-circle", "i40")}<h2 class="sh__t" id="bm-title" tabindex="-1">You're booked in</h2><p class="sh__sub">The store will see you on ${dLabel(bk.day)} at ${fmtT(bk.time)}. We've texted a confirmation to ${esc(bk.mobile)}.</p></div>${summary(false)}
+        <a class="btn btn--secondary btn--block" href="${gcal}" target="_blank" rel="noopener">Add to calendar</a><a class="btext" href="https://www.google.com/maps/search/?api=1&query=${bkStore.lat},${bkStore.lng}" target="_blank" rel="noopener">Get directions</a>`;
+    }
+    if (s === "callback") return `<button type="button" class="bback" data-bk="times">${icon("i-caret-left", "i16")}Back to booking</button>` + head("Call me back", "Request a callback", `The store will ring you back the same day (${esc(bkStore.hoursShort.replace(/ · Sun closed/, ""))}).`) +
+      `<form class="bform" id="cb-form" novalidate>${field("name", "Full name", "Your full name", "text", 'autocomplete="name"')}${field("mobile", "Mobile number", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}
+        <div class="bfield"><span class="bfield__l" id="when-l">Best time to call</span><div class="when" role="group" aria-labelledby="when-l">${["Morning", "Afternoon", "Any time"].map(w => `<button type="button" class="slot${bk.when === w ? " is-selected" : ""}" data-when="${w}" aria-pressed="${bk.when === w}">${w}${bk.when === w ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>
+        <button type="submit" class="btn btn--primary btn--block">Request callback</button></form>`;
+    if (s === "sent") return `<div class="bdone">${icon("i-check-circle", "i40")}<h2 class="sh__t" id="bm-title" tabindex="-1">Thanks, we'll call you soon</h2><p class="sh__sub">${esc(bkStore.name)} will call ${esc(bk.mobile)} ${bk.when === "Morning" ? "in the morning" : bk.when === "Afternoon" ? "in the afternoon" : "the same day"}.</p><button type="button" class="btext" data-bk="times">Back to booking</button></div>`;
+    return "";
   }
-  function renderTimes() {
-    const list = $("#times-list");
-    if (!bk.day || !freeDay(fromIso(bk.day))) { bk.day = null; $("#times-day").textContent = "Pick a day first"; $("#times-n").textContent = "The times for that day show here."; list.innerHTML = ""; return; }
-    const t = timesFor(fromIso(bk.day));
-    $("#times-day").textContent = dayText(bk.day);
-    $("#times-n").textContent = `${t.length} time${t.length === 1 ? "" : "s"} available`;
-    const grp = (label, arr) => arr.length ? `<p class="book__g">${label}</p><div class="slots">${arr.map(m => `<button type="button" class="slot" data-time="${m}" aria-pressed="${bk.time === m}">${fmt(m)}</button>`).join("")}</div>` : "";
-    list.innerHTML = grp("Morning", t.filter(m => m < 720)) + grp("Afternoon", t.filter(m => m >= 720));
-  }
-  function go(step, focus = true) {
-    if (step === "details" && (!bk.day || bk.time == null)) step = "slot";
+  function go(step, focusSel) {
+    if (step === "details" && (!bk.day || bk.time == null)) step = "times";
     bk.step = step; bkSave();
-    $$(".book__step", modal).forEach(s => { s.hidden = s.dataset.step !== step; });
-    book.dataset.step = step;
-    if (step === "slot") { renderCal(); renderTimes(); }
-    syncForms();
-    $(".book__main", modal).scrollTop = 0; book.scrollTop = 0;
-    if (focus) $(`.book__step[data-step="${step}"] .book__h`, modal).focus({ preventScroll: true });
+    panel.innerHTML = stepHTML(); panel.dataset.step = step;
+    const f = focusSel ? $(focusSel, panel) : $("#bm-title", panel);
+    if (f) f.focus({ preventScroll: !!focusSel });
+    if (!focusSel) $(".bmodal", modal).scrollTop = 0;
   }
   function openBook(o = {}) {
     if (!bkStore) return;
     closeMenu(false);
     lastFocus = document.activeElement;
-    if (bk.step === "booked" || bk.step === "requested") bk = fresh(); // a finished booking: start a new one
-    (FOR_MAP[o.for] || (o.for ? [o.for] : [])).forEach(p => { if (WORK_CATS.includes(p) && !bk.products.includes(p)) bk.products.push(p); });
-    if (o.suburb) { if (bkStore.areas.includes(o.suburb)) bk.form.suburb = o.suburb; else { bk.form.suburb = "__other"; bk.form.other = o.suburb; } }
+    if (bk.step === "booked" || bk.step === "sent") bk = fresh(); // a finished booking: start a new one
+    if (o.for) bk.for = o.for;
     modal.hidden = false; document.body.style.overflow = "hidden";
-    go(o.path === "request" ? "request" : bk.step);
+    go(o.path === "callback" ? "callback" : bk.step);
   }
   function closeBook() {
     if (modal.hidden) return;
-    if (bk.step === "booked" || bk.step === "requested") { bk = fresh(); bkSave(); }
+    if (bk.step === "booked" || bk.step === "sent") { bk = fresh(); bkSave(); }
     modal.hidden = true; document.body.style.overflow = "";
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
   modal.addEventListener("click", e => {
     if (e.target === modal) { closeBook(); return; }
     const t = e.target;
-    const day = t.closest("[data-day]"); if (day && !day.disabled) { bk.day = day.dataset.day; bk.time = null; bkSave(); renderCal(); renderTimes(); $(`[data-day="${bk.day}"]`, modal).focus(); if (mobile.matches) $("#book-times").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-    const time = t.closest("[data-time]"); if (time) { bk.time = Number(time.dataset.time); go("details"); return; }
-    const mv = t.closest("#cal-prev, #cal-next"); if (mv) { const [y, m] = bk.month.split("-").map(Number); const d = new Date(y, m - 1 + (mv.id === "cal-next" ? 1 : -1), 1); bk.month = iso(d).slice(0, 7); bkSave(); renderCal(); return; }
-    const prod = t.closest("[data-product]"); if (prod) { const p = prod.dataset.product; bk.products = bk.products.includes(p) ? bk.products.filter(x => x !== p) : [...bk.products, p]; bkSave(); syncForms(); return; }
-    const nav = t.closest("[data-book-go]"); if (nav) { go(nav.dataset.bookGo); }
+    const day = t.closest("[data-day]"); if (day) { bk.day = day.dataset.day; bk.time = null; go("times", `[data-day="${bk.day}"]`); return; }
+    const time = t.closest("[data-time]"); if (time && !time.disabled) { bk.time = Number(time.dataset.time); go("times", `[data-time="${bk.time}"]`); return; }
+    const mv = t.closest("[data-month]"); if (mv && !mv.disabled) { const [y, m] = bk.month.split("-").map(Number); bk.month = iso(new Date(y, m - 1 + Number(mv.dataset.month), 1)).slice(0, 7); go("times", `[data-month="${mv.dataset.month}"]`); return; }
+    const when = t.closest("[data-when]"); if (when) { bk.when = when.dataset.when; go("callback", `[data-when="${bk.when}"]`); return; }
+    const nav = t.closest("[data-bk]"); if (nav) go(nav.dataset.bk);
   });
-  modal.addEventListener("input", e => {
-    const el = e.target; if (!el.name || !el.closest(".book__form")) return;
-    bk.form[el.name] = el.type === "checkbox" ? el.checked : el.value; bkSave();
-    if (el.name === "suburb") $$("[data-other]", modal).forEach(o => { o.hidden = el.value !== "__other"; });
-    const fl = el.closest(".field"); if (fl && fl.classList.contains("is-bad") && !fieldError(el)) { fl.classList.remove("is-bad"); el.setAttribute("aria-invalid", "false"); }
-  });
-  function fieldError(el) {
-    const v = el.value.trim();
-    if (el.closest("[hidden]")) return "";
-    switch (el.name) {
-      case "name": return v ? "" : "Enter your full name";
-      case "mobile": return !v ? "Enter your mobile number" : /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a mobile number like 0412 345 678";
-      case "email": return !v ? "Enter your email" : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Enter an email like name@example.com";
-      case "street": return v ? "" : "Enter your street address";
-      case "suburb": return v ? "" : "Choose your suburb";
-      case "other": return v ? "" : "Enter your suburb";
-      default: return "";
-    }
-  }
-  function validate(form) {
+  modal.addEventListener("input", e => { const el = e.target; if (el.name === "name" || el.name === "mobile") { bk[el.name] = el.value; bkSave(); if (el.getAttribute("aria-invalid") === "true" && !bErr(el)) showErr(el, ""); } });
+  const bErr = (el) => { const v = el.value.trim(); if (el.name === "name") return v ? "" : "Enter your full name"; return /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a 10-digit Australian mobile, e.g. 0412 345 678"; };
+  function showErr(el, msg) { el.setAttribute("aria-invalid", String(!!msg)); el.closest(".bfield").classList.toggle("is-bad", !!msg); const er = $(`#err-${el.name}`, panel); er.textContent = msg; if (msg) el.setAttribute("aria-describedby", er.id); else el.removeAttribute("aria-describedby"); }
+  modal.addEventListener("submit", e => {
+    e.preventDefault();
     let first = null;
-    $$("input[name], select[name]", form).forEach(el => {
-      const msg = fieldError(el), fl = el.closest(".field"); if (!fl) return;
-      fl.classList.toggle("is-bad", !!msg); el.setAttribute("aria-invalid", String(!!msg));
-      const err = $(".field__err", fl); if (err) { err.textContent = msg; if (!err.id) err.id = "err-" + Math.random().toString(36).slice(2, 8); el.setAttribute("aria-describedby", err.id); }
-      if (msg && !first) first = el;
-    });
-    if (first) first.focus();
-    return !first;
-  }
-  const suburbName = () => bk.form.suburb === "__other" ? (bk.form.other || "your suburb") : (bk.form.suburb || "your suburb");
-  $("#book-form").addEventListener("submit", e => {
-    e.preventDefault(); if (!validate(e.target)) return;
-    $("#booked-text").textContent = `Your consultant will visit you in ${suburbName()} with samples. We'll send a confirmation by SMS and email, plus a reminder the day before.`;
-    go("booked");
-  });
-  $("#req-form").addEventListener("submit", e => {
-    e.preventDefault(); if (!validate(e.target)) return;
-    const w = bk.form.when && bk.form.when !== "Any time" ? ` in the ${bk.form.when.toLowerCase()}` : "";
-    $("#requested-text").textContent = `The ${bkStore.short} team will call you${w} to arrange a time to visit you in ${suburbName()} with samples. We'll also send a confirmation by email.`;
-    go("requested");
+    $$("input[name]", e.target).forEach(el => { const msg = bErr(el); showErr(el, msg); if (msg && !first) first = el; });
+    if (first) { first.focus(); return; }
+    go(e.target.id === "bk-form" ? "booked" : "sent");
   });
   modal.addEventListener("keydown", e => {
     if (e.key !== "Tab") return;
-    const f = $$("button, a[href], input, select, textarea", modal).filter(el => !el.disabled && el.offsetParent !== null); const first = f[0], last = f[f.length - 1];
+    const f = $$("button, a[href], input", modal).filter(el => !el.disabled && el.offsetParent !== null); const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
@@ -498,7 +470,7 @@
     if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb }); }
     if (t.dataset.action === "close-book") closeBook();
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); }
-    if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "request", suburb: $("#suburb-q").value.trim() || undefined }); }
+    if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "callback" }); }
     if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
     if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#suburb-q").focus({ preventScroll: true }), 400); }
   });
