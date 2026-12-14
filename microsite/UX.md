@@ -58,6 +58,48 @@ Same type, colours, spacing, header and footer as Home.
 
 **About us round 2 (May, 8 Dec):** hero is light like Store Details; numbers are cards; "How we work" replaced by "Meet the team" (as in the wireframe); opening hours no longer turn today's row blue (it looked clickable), on Home and About us.
 
+## Areas we service: blocks (top to bottom), #2247
+1. **Page hero** (light, like About us): breadcrumb, "We come to homes all around <suburb>", "Free in-home measure and quote in 35 suburbs, from Melbourne to St Kilda West", "Get a free measure & quote" and "Find your suburb" (jumps to the finder and puts the cursor in the search). The storefront photo on the right.
+2. **Find your suburb** (grey band): a search box and every suburb from staging as chips, A–Z (staging has no regions or postcodes, so no made-up groups). Typing filters the chips ("2 of 35 suburbs match"); Enter picks the first. Beside it, the picked suburb's card: Google map of the suburb, what the store brings (from its real ranges), the three promises, "Get a quote in <suburb>" (opens the booking popup with that suburb). It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No match: "We don't list <x> yet" and "Ask us anyway" (request a visit, with the typed suburb filled in).
+3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity), a featured partner and partner cards (photo, category, what the store does, the suburb as a chip that shows it in the finder). Staging has none, so these are the wireframe's examples marked "Sample", in the store's real suburbs, with grey photo placeholders and no "since" years. Then "Know a local group that needs support?" (group, suburb, email) with inline errors and a thank-you; nothing is sent.
+4. **What's next?**: Book a visit (blue) and About us.
+5. **Follow us** and the footer.
+
+| Scenario | Behaviour |
+|---|---|
+| Is my suburb covered? | Type a few letters; the list narrows straight away. Pick it to see the card. |
+| Not on the list | "We don't list <x> yet" + "Ask us anyway": the request form opens with "Other suburb: <x>". |
+| Phone | The card follows the chips; picking a suburb scrolls to it. Partner cards swipe sideways, filters scroll sideways. |
+| Store with no areas on staging (5 stores) | No search or card, just "Ask us whether we come to you" and the request button. |
+
+## Our work: blocks (top to bottom), #2248
+1. **Page hero** (light, text only): "Before and after: homes we've transformed", "Projects from homes around <suburb>. Pick a category, then drag the slider to compare before and after."
+2. **Category bar** (sticks under the header): All and one chip per range the store sells, with counts.
+3. **Featured project** (grey band): the before/after slider (drag anywhere on the image, or arrow keys on it; "Show before", "Side by side", "Show after"), and the project's category, title, story, Suburb / Rooms / Range facts and "Get a quote for something similar" (booking popup with that range picked).
+4. **All projects**: cards with before and after thumbnails, "Category · Suburb", title, rooms, "Compare with slider" (loads it into the slider and scrolls up). The one in the slider says "Showing above". Category and project are kept in the address.
+5. **Quote band** (blue): "Ready for your own before and after?" + Get a free quote.
+6. **Follow us** and the footer.
+
+**Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs, marked "Sample", with grey before/after placeholders. No product names or completion dates (not made up).
+
+## Booking popup, #2249
+Opens from every "Get a free quote" / "Book a visit" button. Desktop: a centred popup, a side panel (Free in-home measure & quote, "We bring the showroom to you.", consultant placeholder, We come to you, No cost no obligation) and the steps. Mobile: full screen, the side panel becomes a short header.
+1. **Pick a day**: month calendar; days the store opens (from its real hours), tomorrow to 5 weeks ahead. Closed days are greyed out.
+2. **Pick a time**: Morning / Afternoon slots inside that day's opening hours (sample availability). "Can't find a time that suits? Request a visit instead."
+3. **Your details**: the chosen day and time with "Change", what to measure (chips from the store's ranges; prefilled from the card or project that opened it), name, mobile, email, street, suburb (the store's suburbs + "Other suburb"), notes (optional), offers checkbox. Errors show under each field when you confirm, and the cursor goes to the first one.
+4. **You're booked in**: day and time, "Your consultant will visit you in <suburb> …", Done / Change booking.
+- **Request a visit** (other path): same details + best time to call, then "Thanks, we've got your request", Done / Edit my request.
+
+| Scenario | Behaviour |
+|---|---|
+| Closes it half way (X, Esc, tap outside) or reloads | Everything typed and picked is kept for that store until the browser tab closes; it reopens on the same step. |
+| Opened from a category, project or suburb | That range or suburb is already picked. |
+| After "You're booked in" | Done closes it; the next open starts a new booking. |
+| Keyboard / screen reader | Focus moves to each step's heading, stays inside the popup, and goes back to the button that opened it. |
+| Nothing is sent | It's a prototype: no booking or request leaves the browser. |
+
+**Needs the store's input:** consultant name and photo, how long a visit takes (the wireframe's "XX minutes" is left out), real availability, partner details and photos, project photos and details.
+
 ## Scenarios
 | Scenario | Behaviour |
 |---|---|
@@ -66,15 +108,14 @@ Same type, colours, spacing, header and footer as Home.
 | Phone, one hand | Main buttons are full width; rows of cards swipe sideways; menu and quote reachable from the sticky header. |
 | Open the menu, then change your mind | X, tapping outside or Esc closes it. Choosing a page closes it. The page behind doesn't scroll while it's open. |
 | Social or Google links | Open in a new tab so the micro site stays open. |
-| Interrupted (switch away, come back) | Nothing typed is lost (the booking popup keeps its answers, see #2249). |
+| Interrupted (switch away, come back) | Nothing typed is lost: the booking popup keeps its answers and step (see #2249). |
 | Slow load | Images load lazily below the hero; grey placeholders hold their space so nothing jumps. |
 | Reduced motion | Smooth scrolling and hover movement are turned off. |
 | Mistake and undo | Every popup and menu closes with X, Esc or tapping outside, and focus goes back to where you were. |
 
 ## Prototype notes
 - **One micro site per store:** `microsite/#/<store-id>/` (for example `#/south-melbourne/`, `#/abbotsford/about`). No store in the address opens South Melbourne. An unknown id shows "We couldn't find that store" with a link to South Melbourne, and hides the store's nav, quote button and footer. How customers reach a micro site (entry points) comes later.
-- Areas we service and Our work show "This page is on its way" until their tickets are done.
-- "Get a free quote" opens a placeholder popup until the booking popup ticket (#2249).
+- All five parts are in the prototype: Home, About us, Areas we service, Our work and the booking popup (14 Dec).
 
 ## Real data (4 Dec 2026)
 Shared with Store Details: `../store-pages/stores.js`, `details.js` and the store photos in `store-pages/assets/img/`.
