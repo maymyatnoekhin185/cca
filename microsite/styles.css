@@ -606,6 +606,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .bpanel { padding: 16px 16px 32px; }
   .sh__t { font-size: 20px; line-height: 28px; }
   .cal__grid { grid-template-columns: repeat(7, 36px); }
+  .when { grid-template-columns: 1fr; }
+  .when .slot { height: 44px; }
 }
 
 /* Unknown store: no store pages to link to */

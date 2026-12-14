@@ -107,6 +107,8 @@ Same type, colours, spacing, header and footer as Home.
 - Removed before publishing: the micro site's own chip, form field, fact, slot summary, time slot, calendar day, partner card, featured partner, nomination form, project card, quote band and booking components, and their 3 text styles.
 - Home / About components updated the same way: Page Hero uses the Breadcrumbs Module; Visit Card and Footer use the Opening Hours List.
 
+**Figma screens (14 Dec):** the Design file's micro site section now has South Melbourne Areas we service and Our work (desktop 1680, mobile 360), and the booking popup over Home for each step (Pick a time that suits, Your details, You're booked in, Request a callback, Thanks, we'll call you soon; desktop and mobile), all from the published components. Home and About us use the latest components (Breadcrumbs Module, Opening Hours List). The Store Pages Booking Panel's sample text ("Todd's diary") reads "the store's diary" until stores have named consultants.
+
 ## Scenarios
 | Scenario | Behaviour |
 |---|---|
