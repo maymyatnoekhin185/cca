@@ -56,6 +56,9 @@
       finderSub: areasTotal ? "Free measure and quote in every suburb below. Search or pick yours to see what we offer there." : "We haven't listed our service areas here yet. Ask us and the team will let you know.",
       communitySub: `From footy jerseys to school fetes, we support the groups that bring ${suburb} and the suburbs around it together.`,
       areasAboutLine: `Meet the ${short} team and visit the showroom.`,
+      consultantRole: `Flooring consultant, ${short}`,
+      tzLine: `All times are local ${state} time`,
+      requestSub: `Send your details and the ${short} team will call you to arrange a time that suits.`,
       workLead: `Projects from homes around ${suburb}. Pick a category, then drag the slider to compare before and after.`,
       areasHeroImg: storefront || photos[5] || photos[0] || null,
       street: street || suburb,
@@ -127,6 +130,7 @@
     $("#reviews").scrollLeft = 0;
     renderAreas(st);
     renderWork(st);
+    renderBooking(st);
   }
 
   /* ---------- Our work (#2248) ---------- */
@@ -334,23 +338,156 @@
   scrim.addEventListener("click", () => closeMenu(true));
   mobile.addEventListener("change", e => { if (!e.matches) closeMenu(false); });
 
-  /* ---------- Booking placeholder ---------- */
-  const modal = $("#book-modal");
-  let lastFocus = null;
-  function openBook() {
+  /* ---------- Booking popup (#2249) ---------- */
+  // Pick a day, pick a time, your details, booked in. Or request a visit. Answers are kept (per store, for the
+  // browser session) if the popup is closed, so nothing typed is lost. Availability is a sample built from the store's real opening hours.
+  const modal = $("#book-modal"), book = $(".book", modal);
+  let lastFocus = null, bk = null, bkStore = null;
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const FOR_MAP = { "Hard flooring": ["Timber", "Hybrid", "Laminate", "Vinyl"], "Blinds & curtains": ["Blinds", "Curtains"] };
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const dow = (d) => (d.getDay() + 6) % 7;
+  const mins = (t) => { const m = t.trim().match(/(\d+):(\d+)\s*(am|pm)/i); if (!m) return null; let h = Number(m[1]) % 12; if (/pm/i.test(m[3])) h += 12; return h * 60 + Number(m[2]); };
+  const fmt = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")} ${m < 720 ? "am" : "pm"}`;
+  const dayText = (s) => { const d = fromIso(s); return `${DAY_NAMES[dow(d)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const slotText = () => bk.day && bk.time != null ? `${dayText(bk.day)} · ${fmt(bk.time)}` : "";
+  function timesFor(d) { // sample free slots inside the store's hours for that weekday
+    const h = bkStore.hours[dow(d)];
+    if (!h || h === "Closed") return [];
+    const [o, c] = h.split(" - ").map(mins);
+    return [540, 630, 780, 900, 960].filter((m, i) => m >= o && m <= c - 60 && (d.getDate() + i) % 5 !== 0);
+  }
+  function window_() { const a = new Date(); a.setHours(0, 0, 0, 0); a.setDate(a.getDate() + 1); const b = new Date(a); b.setDate(b.getDate() + 34); return [a, b]; }
+  const freeDay = (d) => { const [a, b] = window_(); return d >= a && d <= b && timesFor(d).length > 0; };
+  const fresh = () => ({ v: 1, step: "slot", month: null, day: null, time: null, products: [], form: {} });
+  const bkKey = () => "cc-booking-" + (bkStore && bkStore.id);
+  function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: keep in memory only */ } }
+  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 1) bk = fresh(); }
+
+  function renderBooking(st) {
+    bkStore = st;
+    $("#book-modal").dataset.store = st.id;
+    const sells = (p) => p === "Blinds" || p === "Curtains" ? st.services.includes("Curtains & Blinds") : st.services.includes(p);
+    const prods = WORK_CATS.filter(sells);
+    $$("[data-products]", modal).forEach(g => { g.innerHTML = prods.map(p => `<button type="button" class="chip" data-product="${p}" aria-pressed="false">${p}</button>`).join(""); g.closest(".field").hidden = !prods.length; });
+    const opts = `<option value="">Choose your suburb</option>${st.areas.map(x => `<option>${esc(x)}</option>`).join("")}<option value="__other">Other suburb</option>`;
+    $$("[data-suburbs]", modal).forEach(s => { s.innerHTML = opts; });
+    bkLoad();
+  }
+  function syncForms() {
+    $$(".book__form", modal).forEach(f => {
+      $$("input, select, textarea", f).forEach(el => { const v = bk.form[el.name]; if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? (el.tagName === "SELECT" && el.name === "when" ? "Any time" : "") : v; });
+      $("[data-other]", f).hidden = bk.form.suburb !== "__other";
+    });
+    $$("[data-product]", modal).forEach(b => b.setAttribute("aria-pressed", String(bk.products.includes(b.dataset.product))));
+    $$("[data-slot-text]", modal).forEach(el => { el.textContent = slotText(); });
+  }
+  function renderCal() {
+    const [a, b] = window_();
+    if (!bk.month) { const first = new Date(a); while (first <= b && !freeDay(first)) first.setDate(first.getDate() + 1); bk.month = iso(first).slice(0, 7); }
+    const [y, m] = bk.month.split("-").map(Number);
+    const start = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+    $("#cal-month").textContent = `${MONTHS[m - 1]} ${y}`;
+    $("#cal-prev").disabled = y * 12 + m <= a.getFullYear() * 12 + a.getMonth() + 1;
+    $("#cal-next").disabled = y * 12 + m >= b.getFullYear() * 12 + b.getMonth() + 1;
+    let html = "<span></span>".repeat(dow(start));
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(y, m - 1, d), free = freeDay(dt), n = free ? timesFor(dt).length : 0, id = iso(dt);
+      html += `<button type="button" class="cal__d" data-day="${id}" ${free ? "" : "disabled"} aria-pressed="${bk.day === id}" aria-label="${dayText(id)}, ${free ? `${n} time${n === 1 ? "" : "s"} available` : "not available"}">${d}</button>`;
+    }
+    $("#cal-grid").innerHTML = html;
+  }
+  function renderTimes() {
+    const list = $("#times-list");
+    if (!bk.day || !freeDay(fromIso(bk.day))) { bk.day = null; $("#times-day").textContent = "Pick a day first"; $("#times-n").textContent = "The times for that day show here."; list.innerHTML = ""; return; }
+    const t = timesFor(fromIso(bk.day));
+    $("#times-day").textContent = dayText(bk.day);
+    $("#times-n").textContent = `${t.length} time${t.length === 1 ? "" : "s"} available`;
+    const grp = (label, arr) => arr.length ? `<p class="book__g">${label}</p><div class="slots">${arr.map(m => `<button type="button" class="slot" data-time="${m}" aria-pressed="${bk.time === m}">${fmt(m)}</button>`).join("")}</div>` : "";
+    list.innerHTML = grp("Morning", t.filter(m => m < 720)) + grp("Afternoon", t.filter(m => m >= 720));
+  }
+  function go(step, focus = true) {
+    if (step === "details" && (!bk.day || bk.time == null)) step = "slot";
+    bk.step = step; bkSave();
+    $$(".book__step", modal).forEach(s => { s.hidden = s.dataset.step !== step; });
+    book.dataset.step = step;
+    if (step === "slot") { renderCal(); renderTimes(); }
+    syncForms();
+    $(".book__main", modal).scrollTop = 0; book.scrollTop = 0;
+    if (focus) $(`.book__step[data-step="${step}"] .book__h`, modal).focus({ preventScroll: true });
+  }
+  function openBook(o = {}) {
+    if (!bkStore) return;
     closeMenu(false);
     lastFocus = document.activeElement;
+    if (bk.step === "booked" || bk.step === "requested") bk = fresh(); // a finished booking: start a new one
+    (FOR_MAP[o.for] || (o.for ? [o.for] : [])).forEach(p => { if (WORK_CATS.includes(p) && !bk.products.includes(p)) bk.products.push(p); });
+    if (o.suburb) { if (bkStore.areas.includes(o.suburb)) bk.form.suburb = o.suburb; else { bk.form.suburb = "__other"; bk.form.other = o.suburb; } }
     modal.hidden = false; document.body.style.overflow = "hidden";
-    $(".modal__close", modal).focus();
+    go(o.path === "request" ? "request" : bk.step);
   }
   function closeBook() {
+    if (modal.hidden) return;
+    if (bk.step === "booked" || bk.step === "requested") { bk = fresh(); bkSave(); }
     modal.hidden = true; document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   }
-  modal.addEventListener("click", e => { if (e.target === modal) closeBook(); });
+  modal.addEventListener("click", e => {
+    if (e.target === modal) { closeBook(); return; }
+    const t = e.target;
+    const day = t.closest("[data-day]"); if (day && !day.disabled) { bk.day = day.dataset.day; bk.time = null; bkSave(); renderCal(); renderTimes(); $(`[data-day="${bk.day}"]`, modal).focus(); if (mobile.matches) $("#book-times").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const time = t.closest("[data-time]"); if (time) { bk.time = Number(time.dataset.time); go("details"); return; }
+    const mv = t.closest("#cal-prev, #cal-next"); if (mv) { const [y, m] = bk.month.split("-").map(Number); const d = new Date(y, m - 1 + (mv.id === "cal-next" ? 1 : -1), 1); bk.month = iso(d).slice(0, 7); bkSave(); renderCal(); return; }
+    const prod = t.closest("[data-product]"); if (prod) { const p = prod.dataset.product; bk.products = bk.products.includes(p) ? bk.products.filter(x => x !== p) : [...bk.products, p]; bkSave(); syncForms(); return; }
+    const nav = t.closest("[data-book-go]"); if (nav) { go(nav.dataset.bookGo); }
+  });
+  modal.addEventListener("input", e => {
+    const el = e.target; if (!el.name || !el.closest(".book__form")) return;
+    bk.form[el.name] = el.type === "checkbox" ? el.checked : el.value; bkSave();
+    if (el.name === "suburb") $$("[data-other]", modal).forEach(o => { o.hidden = el.value !== "__other"; });
+    const fl = el.closest(".field"); if (fl && fl.classList.contains("is-bad") && !fieldError(el)) { fl.classList.remove("is-bad"); el.setAttribute("aria-invalid", "false"); }
+  });
+  function fieldError(el) {
+    const v = el.value.trim();
+    if (el.closest("[hidden]")) return "";
+    switch (el.name) {
+      case "name": return v ? "" : "Enter your full name";
+      case "mobile": return !v ? "Enter your mobile number" : /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a mobile number like 0412 345 678";
+      case "email": return !v ? "Enter your email" : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Enter an email like name@example.com";
+      case "street": return v ? "" : "Enter your street address";
+      case "suburb": return v ? "" : "Choose your suburb";
+      case "other": return v ? "" : "Enter your suburb";
+      default: return "";
+    }
+  }
+  function validate(form) {
+    let first = null;
+    $$("input[name], select[name]", form).forEach(el => {
+      const msg = fieldError(el), fl = el.closest(".field"); if (!fl) return;
+      fl.classList.toggle("is-bad", !!msg); el.setAttribute("aria-invalid", String(!!msg));
+      const err = $(".field__err", fl); if (err) { err.textContent = msg; if (!err.id) err.id = "err-" + Math.random().toString(36).slice(2, 8); el.setAttribute("aria-describedby", err.id); }
+      if (msg && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  const suburbName = () => bk.form.suburb === "__other" ? (bk.form.other || "your suburb") : (bk.form.suburb || "your suburb");
+  $("#book-form").addEventListener("submit", e => {
+    e.preventDefault(); if (!validate(e.target)) return;
+    $("#booked-text").textContent = `Your consultant will visit you in ${suburbName()} with samples. We'll send a confirmation by SMS and email, plus a reminder the day before.`;
+    go("booked");
+  });
+  $("#req-form").addEventListener("submit", e => {
+    e.preventDefault(); if (!validate(e.target)) return;
+    const w = bk.form.when && bk.form.when !== "Any time" ? ` in the ${bk.form.when.toLowerCase()}` : "";
+    $("#requested-text").textContent = `The ${bkStore.short} team will call you${w} to arrange a time to visit you in ${suburbName()} with samples. We'll also send a confirmation by email.`;
+    go("requested");
+  });
   modal.addEventListener("keydown", e => {
     if (e.key !== "Tab") return;
-    const f = $$("button, a[href]", modal); const first = f[0], last = f[f.length - 1];
+    const f = $$("button, a[href], input, select, textarea", modal).filter(el => !el.disabled && el.offsetParent !== null); const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
@@ -358,10 +495,10 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-action]");
     if (!t) return;
-    if (t.dataset.action === "book") { e.preventDefault(); const f = $("#book-for"); const what = t.dataset.for ? `Quote for: ${t.dataset.for}` : t.dataset.suburb ? `Quote in: ${t.dataset.suburb}` : ""; f.hidden = !what; f.textContent = what; openBook(); }
+    if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb }); }
     if (t.dataset.action === "close-book") closeBook();
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); }
-    if (t.dataset.action === "request") { e.preventDefault(); const f = $("#book-for"); f.hidden = false; f.textContent = "Request a visit" + ($("#suburb-q").value.trim() ? `: ${$("#suburb-q").value.trim()}` : ""); openBook(); }
+    if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "request", suburb: $("#suburb-q").value.trim() || undefined }); }
     if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
     if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#suburb-q").focus({ preventScroll: true }), 400); }
   });
