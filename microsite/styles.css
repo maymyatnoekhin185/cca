@@ -659,25 +659,18 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 /* What we do: body text at the CC body size so it reads easily */
 .cat__d { max-width: 320px; font-size: 16px; line-height: 24px; letter-spacing: 0; }
 
-/* Follow us: title and three social cards on the left, the store's photos on the right */
-.follow__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
-.follow__side .sect-hd { margin-bottom: 32px; }
-.socials { display: flex; flex-direction: column; gap: 16px; }
-.social { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); text-decoration: none; transition: box-shadow .15s; }
-.social:hover { box-shadow: var(--shadow-md); }
-.social:hover .social__cta { text-decoration: underline; }
+/* Follow us (as the wireframe): title, the store's photos, then three social cards with a Follow button */
+.socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.social { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); }
+.social__top { display: flex; align-items: center; gap: 12px; }
 .social__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--blue-tint); color: var(--blue); }
-.social__txt { display: flex; flex-direction: column; min-width: 0; }
 .social__name { font-weight: 500; font-size: 18px; line-height: 24px; color: var(--black); }
 .social__handle { font-size: 14px; line-height: 20px; color: var(--text-30); }
-.social__line { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--text-60); }
-.social__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--blue); }
-.follow .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.social__line { flex: 1; font-size: 16px; line-height: 24px; color: var(--text-60); }
 
 @media (max-width: 1199px) {
   .trust li { gap: 12px; padding: 24px 20px; font-size: 16px; line-height: 22px; }
   .trust__ic { width: 48px; height: 48px; }
-  .follow__grid { gap: 40px; }
 }
 @media (max-width: 1023px) {
   .hero__txt { padding-bottom: 64px; }
@@ -691,10 +684,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .trust__ic .i24 { width: 22px; height: 22px; }
   .welcome__media { max-width: 360px; }
   .cat__d { font-size: 15px; line-height: 22px; }
-  .follow__grid { grid-template-columns: 1fr; gap: 32px; }
-  .follow__side .sect-hd { margin-bottom: 24px; }
-  .socials { gap: 12px; }
-  .social { padding: 16px; }
+  .socials { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  .social { gap: 12px; padding: 20px 16px; }
   .social__ic { width: 44px; height: 44px; }
-  .follow .posts { gap: 8px; }
 }

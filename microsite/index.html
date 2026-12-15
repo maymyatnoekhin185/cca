@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -163,17 +163,15 @@
 
       <template data-slot="follow"></template>
       <section class="sect sect--soft follow" aria-labelledby="follow-t" data-shared="follow">
-        <div class="wrap follow__grid">
-          <div class="follow__side">
-            <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
-            <!-- Wireframe lines per platform. Real links from the staging store page: they go to the national Carpet Court accounts. -->
-            <ul class="socials" role="list">
-              <li><a class="social" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><span class="social__txt"><span class="social__name">Facebook</span><span class="social__handle">facebook.com/CarpetCourt</span><span class="social__line">Store news, offers and local community updates.</span><span class="social__cta">Follow on Facebook<svg class="i20"><use href="#i-out"/></svg></span></span></a></li>
-              <li><a class="social" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><span class="social__txt"><span class="social__name">Instagram</span><span class="social__handle">@carpetcourtau</span><span class="social__line">Before-and-after installs and styling ideas.</span><span class="social__cta">Follow on Instagram<svg class="i20"><use href="#i-out"/></svg></span></span></a></li>
-              <li><a class="social" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><span class="social__txt"><span class="social__name">LinkedIn</span><span class="social__handle">Carpet Court Australia</span><span class="social__line">Commercial projects, careers and business news.</span><span class="social__cta">Follow on LinkedIn<svg class="i20"><use href="#i-out"/></svg></span></span></a></li>
-            </ul>
-          </div>
+        <div class="wrap">
+          <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
           <ul class="posts" id="posts" role="list"></ul>
+          <!-- As the wireframe: three social cards under the photos. Real links from the staging store page: they go to the national Carpet Court accounts. -->
+          <ul class="socials" role="list">
+              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><div><p class="social__name">Facebook</p><p class="social__handle">facebook.com/CarpetCourt</p></div></div><p class="social__line">Store news, offers and local community updates.</p><a class="btn btn--secondary btn--block" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener">Follow on Facebook</a></li>
+              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><div><p class="social__name">Instagram</p><p class="social__handle">@carpetcourtau</p></div></div><p class="social__line">Before-and-after installs and styling ideas.</p><a class="btn btn--secondary btn--block" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener">Follow on Instagram</a></li>
+              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><div><p class="social__name">LinkedIn</p><p class="social__handle">Carpet Court Australia</p></div></div><p class="social__line">Commercial projects, careers and business news.</p><a class="btn btn--secondary btn--block" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener">Follow on LinkedIn</a></li>
+          </ul>
         </div>
       </section>
     </div>

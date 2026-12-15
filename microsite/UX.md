@@ -28,7 +28,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 5. **What we do**: a card for each Carpet Court category the store offers (Carpet, Hard flooring, Blinds & curtains, Rugs), then "Also at this store: …" for its other services. Not clickable on Home. Mobile: swipe sideways.
 6. **Google reviews**: summary card (score, stars, "Read them on Google", opens in a new tab) and review cards. Desktop: arrows + dots. Mobile: swipe. Quotes cut at 4 lines.
 7. **Where would you like to start?**: About us, Areas we service, and Book a visit (blue, opens the booking popup). Whole card is clickable.
-8. **Follow us**: title, line and three social cards on the left (Facebook, Instagram, LinkedIn: handle, the wireframe line, "Follow on …", whole card opens the profile in a new tab), six of the store's own photos on the right. Mobile: title, cards, then the photos in 3 columns.
+8. **Follow us** (as the wireframe): title and line, six of the store's own photos, then three social cards (Facebook, Instagram, LinkedIn: icon, name, handle, the wireframe line and a Secondary "Follow on …" button that opens the profile in a new tab). Mobile: the cards stack.
 9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
 
 ## Home uplift (May, 15 Dec)
@@ -46,7 +46,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
   - Trust badges: the four promises in one white card lifted over the bottom of the hero (rounded 16, soft shadow), each with a blue-tint icon circle; 2 × 2 on mobile. They read as badges now, not a quiet line.
   - Welcome: the arch is gone. The owner photo uses the CC rounded frame (16) with a soft shadow, as the category tiles. Signature without the blue rule. "Read our story" stays a text link.
   - What we do: tile lines at 16/24 (15/22 mobile), easier to read than the tile's 12px.
-  - Follow us: the wireframe's three social cards are back (its lines and "Follow on …"), in a new layout beside the photos. Handles are the real national accounts.
+  - Follow us: laid out as the wireframe (May): photos, then three social cards with "Follow on …" Secondary buttons. Handles are the real national accounts.
 
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
