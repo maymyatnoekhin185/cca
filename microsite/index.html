@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -178,10 +178,11 @@
 
     <!-- ===== ABOUT US (#2246), same style as Home, filled from the store's real data ===== -->
     <div class="view" data-view="about" hidden>
-      <section class="phero" aria-labelledby="about-t">
-        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
-        <div class="phero__inner wrap">
-          <div class="phero__txt">
+      <!-- About hero: the showroom photo across the page, the text on a white card that overlaps its bottom (Home uses a split hero) -->
+      <section class="ahero" aria-labelledby="about-t">
+        <span class="ahero__media" id="about-hero-media"></span>
+        <div class="wrap ahero__wrap">
+          <div class="ahero__card">
             <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
             <h1 class="phero__title" id="about-t">Your local flooring and window furnishing team</h1>
             <p class="phero__lead" data-s="aboutLead"></p>
@@ -190,51 +191,51 @@
               <a class="btn btn--secondary" id="about-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
             </div>
           </div>
-          <span class="phero__media" id="about-hero-media"></span>
         </div>
       </section>
 
+      <!-- Our story: title left, the story right, then a strip of the store's photos and the store in numbers -->
       <section class="sect story wrap" aria-labelledby="story-t">
+        <div class="story__hd sect-hd">
+          <p class="overline">Our story</p>
+          <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
+        </div>
         <div class="story__txt">
-          <div class="sect-hd">
-            <p class="overline">Our story</p>
-            <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
-          </div>
-          <p class="body" data-s="intro"></p>
+          <p class="story__lead" data-s="intro"></p>
           <p class="body" data-s="team"></p>
           <p class="body" data-s="storyRange"></p>
         </div>
-        <div class="mosaic" id="story-mosaic"></div>
+        <div class="story__photos" id="story-mosaic"></div>
+        <ul class="stats" id="about-stats" role="list" aria-label="The store in numbers"></ul>
       </section>
 
-      <section class="stats-band" aria-label="The store in numbers">
-        <ul class="stats wrap" id="about-stats" role="list"></ul>
+      <!-- Meet the team: title beside four portrait cards. Staging has no names or photos yet, so neutral placeholders until the store sends them -->
+      <section class="sect wrap team-sect" aria-labelledby="team-t">
+        <div class="sect-hd">
+          <p class="overline">Meet the team</p>
+          <h2 class="h2" id="team-t">Get to know the showroom</h2>
+          <p class="sect-hd__sub">The people who'll measure, quote and install in your home.</p>
+        </div>
+        <ul class="team" role="list">
+          <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Store owner</p></li>
+          <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Flooring consultant</p></li>
+          <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Window furnishings</p></li>
+          <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Installer</p></li>
+        </ul>
       </section>
 
-      <section class="sect wrap" aria-labelledby="team-t">
-        <div class="how">
-          <!-- Meet the team: staging has no names or photos yet, so neutral placeholders (same as Store Details) until the store sends them -->
-          <div class="team-card">
-            <div class="sect-hd">
-              <p class="overline">Meet the team</p>
-              <h2 class="h2" id="team-t">Get to know the showroom</h2>
-              <p class="sect-hd__sub">The people who'll measure, quote and install in your home.</p>
-            </div>
-            <ul class="team" role="list">
-              <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Store owner</p></li>
-              <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Flooring consultant</p></li>
-              <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Window furnishings</p></li>
-              <li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">Installer</p></li>
-            </ul>
-          </div>
-          <aside class="visit" aria-labelledby="visit-t">
+      <!-- Visit the showroom: one blue band with the address, opening hours and a map -->
+      <section class="wrap visit-sect" aria-labelledby="visit-t">
+        <div class="visit">
+          <div class="visit__info">
             <p class="overline">Visit the showroom</p>
             <h3 class="visit__t" id="visit-t" data-s="street"></h3>
             <p class="visit__addr" data-s="address"></p>
-            <div class="hours" data-hours></div>
             <p class="visit__phone">Phone <a data-tel data-s="phone"></a></p>
-            <a class="btn btn--secondary btn--block" id="visit-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
-          </aside>
+            <a class="btn btn--white" id="visit-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="visit__hours"><p class="visit__h">Opening hours</p><div class="hours" data-hours></div></div>
+          <div class="visit__map" id="visit-map"></div>
         </div>
       </section>
 
@@ -471,6 +472,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

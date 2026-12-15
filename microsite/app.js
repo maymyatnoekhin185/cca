@@ -67,10 +67,10 @@
       aboutHeroImg: aboutHero,
       mosaic: [storefront || others[1] || null, others[0] || null, others[2] || others[3] || null],
       stats: [
-        rating && { n: rating[0].toFixed(1), star: true, l: `Google rating from ${rating[1]} reviews` },
-        areasTotal && { n: areasTotal, l: "Suburbs we come to" },
-        ranges.length && { n: ranges.length, l: "Ranges to see in the showroom" },
-        daysOpen && { n: daysOpen, l: "Days a week the showroom is open" },
+        rating && { n: rating[0].toFixed(1), ic: "star", l: `Google rating from ${rating[1]} reviews` },
+        areasTotal && { n: areasTotal, ic: "pin", l: "Suburbs we come to" },
+        ranges.length && { n: ranges.length, ic: "swatch", l: "Ranges to see in the showroom" },
+        daysOpen && { n: daysOpen, ic: "clock", l: "Days a week the showroom is open" },
       ].filter(Boolean),
       id, name, short, suburb, phone, hours, lat, lng, services, rating,
       address: `${street ? street + ", " : ""}${suburb} ${state} ${postcode}`,
@@ -134,9 +134,20 @@
     // About us
     $("#about-hero-media").innerHTML = st.aboutHeroImg ? `<img class="phero__img" src="${st.aboutHeroImg}" alt="Inside the ${esc(st.short)} showroom" />` : phHTML("phero__img");
     $("#story-mosaic").innerHTML = st.mosaic.map((m, i) => m ? `<img class="mosaic__${i}" src="${m}" alt="" loading="lazy" />` : phHTML(`mosaic__${i}`)).join("");
-    $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><p class="stat__n">${esc(x.n)}${x.star ? '<svg class="stat__star"><use href="#i-star"/></svg>' : ""}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
+    $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><span class="stat__ic"><svg class="i24"><use href="#i-${x.ic}"/></svg></span><p class="stat__n">${esc(x.n)}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
     $("#about-stats").style.setProperty("--n", st.stats.length || 1);
-    $("#about-stats").parentElement.hidden = !st.stats.length;
+    $("#about-stats").hidden = !st.stats.length;
+    // Visit band map: the store's own pin
+    $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    // Start / What's next cards: a store photo on the page links, a calendar on Book a visit
+    $$(".starts .start").forEach(c => {
+      const book = c.classList.contains("start--hi");
+      const src = book ? st.heroImg : c.dataset.href === "about" ? st.aboutHeroImg : st.areasHeroImg;
+      let m = c.querySelector(".start__img");
+      if (!m) { m = document.createElement("span"); m.className = "start__img"; c.prepend(m); }
+      m.innerHTML = (src ? `<img src="${src}" alt="" loading="lazy" />` : "") + (book ? '<span class="start__ic" aria-hidden="true"><svg class="i32"><use href="#i-calendar"/></svg></span>' : "");
+      m.hidden = !src && !book;
+    });
     $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
     ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });

@@ -51,13 +51,16 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
-1. **Page hero** (smaller than Home's): light grey with the soft shape behind, like the Store Details hero (not dark). Breadcrumb Home / About us, "Your local flooring and window furnishing team", one line about the showroom and the team, "Get a free measure & quote" and "Get directions" (Google Maps, new tab). The store's photo on the right (a different one from Home's hero). Mobile: text first, photo under it, full-width buttons.
-2. **Our story**: the store's intro and team text from staging, plus one line built from its real ranges and service area ("Our showroom at 216 York St has carpet, timber, … and our team visits homes in 35 suburbs, from Melbourne to St Kilda West."). Photo mosaic on the right: storefront tall, two showroom photos stacked; grey placeholders when a store has fewer photos.
-3. **Numbers** (grey cards under the story, as in the wireframe): real data only. Google rating with review count, suburbs serviced, ranges in the showroom, days a week open. A number the store doesn't have is left out (e.g. no rating), and the row adjusts. Mobile: 2 × 2.
-4. **Meet the team + Visit the showroom** (as in the wireframe): a bordered card with four team members (round photo, name, role). Staging has no names or photos, so they show a neutral placeholder, "Team member" and a role, the same as Store Details, until the store sends theirs. Beside it, a grey card with the street, full address, open/closed status, grouped hours, phone (tap to call) and Get directions. Mobile: the card comes after the steps.
-5. **Google reviews**: the same block as Home.
-6. **What's next?**: Areas we service and Book a visit (blue) cards.
-7. **Follow us** and the footer, as on Home.
+1. **Page hero** (its own layout, not Home's split; May, 15 Dec): the showroom photo across the page (560px), and a white card (rounded 16, soft shadow) overlapping its bottom-left with the breadcrumb, "Your local flooring and window furnishing team", the line about the showroom and the team, "Get a free measure & quote" and "Get directions". Mobile: photo 4:3, the card overlaps it by 48px, full-width buttons.
+2. **Our story**: title on the left; on the right the store's intro (larger, 22px), the team text and the line built from its real ranges and service area. Then a strip of three store photos (storefront wide, two showroom photos); on mobile the storefront on top and two squares under it.
+3. **The store in numbers**: one blue-tint panel under the photos, four facts with an icon in a white circle (star, pin, swatches, clock), a big number and its label, thin dividers. Real data only; a missing number is left out. Mobile: 2 × 2.
+4. **Meet the team**: title on the left, four portrait cards on the right (CC rounded photo frames 4:5, name, role), placeholders until the store sends theirs. No box around it, so no empty space under the members. Mobile: title, then 2 × 2.
+5. **Visit the showroom** (blue band, May): street, full address, phone (tap to call) and Get directions (white button) | Opening hours with the open/closed status as a white pill, today in Bold | Google map of the store. Mobile: stacked.
+6. **Google reviews**: the same block as Home.
+7. **What's next?**: Areas we service and Book a visit (blue) Start Cards.
+8. **Follow us** and the footer, as on Home.
+
+**Start Cards, all pages (May, 15 Dec):** Home "Where would you like to start?" and What's next on About us, Areas and Our work use one design: a store photo on top (hover zooms it, as the category tiles), then overline, title with arrow and line. Book a visit stays blue, with a calendar badge on its photo.
 
 | Scenario | Behaviour |
 |---|---|

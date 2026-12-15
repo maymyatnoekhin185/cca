@@ -692,3 +692,116 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .social { gap: 12px; padding: 20px 16px; }
   .social__ic { width: 44px; height: 44px; }
 }
+
+/* ===== About us round 2 (15 Dec, May): its own look, not the Home layouts ===== */
+/* Hero: showroom photo across the page; white card overlaps its bottom-left */
+.ahero { position: relative; }
+.ahero__media { display: block; height: 560px; background: var(--grey-1); }
+.ahero__media img, .ahero__media .ph { display: flex; width: 100%; height: 100%; object-fit: cover; }
+.ahero__wrap { position: relative; margin-top: -200px; }
+.ahero__card { max-width: 760px; padding: 40px 48px 48px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-lg); }
+.ahero__card .phero__title { margin-top: 16px; font-size: 52px; line-height: 60px; }
+
+/* Our story: title | story, then photos and numbers across */
+.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.sect.story { padding-top: 80px; }
+.story__hd { margin: 0; }
+.story__txt { display: flex; flex-direction: column; gap: 16px; }
+.story__lead { font-size: 22px; line-height: 34px; color: var(--black); }
+.story__photos { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; height: 380px; margin-top: 24px; aspect-ratio: auto; }
+.story__photos > * { grid-row: auto; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--radius); background: var(--grey-1); }
+/* The store in numbers: one blue-tint panel, icon + big number + label, thin dividers */
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0; padding: 8px 0; border-radius: var(--radius); background: var(--blue-tint); }
+.stat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; padding: 24px 32px; border-radius: 0; background: none; }
+.stat + .stat { border-left: 1px solid rgba(62, 135, 203, .25); }
+.stat__ic { grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--blue); }
+.stat__n { font-weight: 700; font-size: 44px; line-height: 48px; color: var(--black); }
+.stat__l { font-size: 16px; line-height: 22px; color: var(--text-60); }
+
+/* Meet the team: title beside four portrait cards (CC rounded photo frames) */
+.team-sect { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: end; }
+.team-sect .sect-hd { margin: 0; align-self: center; }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.member { align-items: flex-start; gap: 2px; text-align: left; }
+.member__ph { width: 100%; height: auto; aspect-ratio: 4 / 5; margin-bottom: 14px; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+
+/* Visit the showroom: blue band, address | hours | map */
+.visit-sect { padding-bottom: 72px; }
+.visit { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 48px; align-items: stretch; padding: 40px; border-radius: var(--radius); background: var(--blue); color: #fff; }
+.visit__info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.visit .overline { color: #fff; }
+.visit__t { font-weight: 500; font-size: 32px; line-height: 40px; color: #fff; }
+.visit__addr, .visit__phone { font-size: 18px; line-height: 28px; color: #fff; }
+.visit__phone a { margin-left: 4px; color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.visit__info .btn { margin-top: auto; }
+.btn--white { background: #fff; color: var(--black); box-shadow: var(--shadow-sm); }
+.btn--white svg { color: var(--blue); }
+.btn--white:hover { background: var(--blue-tint); }
+.visit__hours { display: flex; flex-direction: column; gap: 12px; padding-left: 48px; border-left: 1px solid rgba(255, 255, 255, .35); }
+.visit__h { font-weight: 500; font-size: 18px; line-height: 24px; }
+.visit .hours__status { align-self: flex-start; padding: 4px 12px; border-radius: 100px; background: #fff; }
+.visit .hours__row { padding: 5px 0; font-size: 16px; line-height: 22px; color: #fff; }
+.visit .hours__row.is-today { background: none; font-weight: 700; }
+.visit .hours__row .closed { color: #fff; opacity: .75; }
+.visit .hours__note { font-size: 14px; color: #fff; opacity: .85; }
+.visit__map { min-height: 280px; overflow: hidden; border-radius: 12px; background: rgba(255, 255, 255, .15); }
+.visit__map iframe { display: block; width: 100%; height: 100%; min-height: 280px; border: 0; }
+
+/* Start cards (Home "Where would you like to start?", What's next on About, Areas, Our work): photo on top, hover as the category tiles; Book stays blue */
+.start { padding: 0 0 28px; gap: 6px; background: #fff; box-shadow: var(--shadow-lg); overflow: hidden; }
+.start > p { padding: 0 28px; }
+.start__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 18px; background: var(--grey-1); }
+.start__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease-in-out; }
+@media (hover: hover) { .start:hover .start__img img { transform: scale(1.1); } }
+.start:hover { box-shadow: 0 2px 16px rgba(0, 0, 0, .14); }
+.start--hi { background: var(--blue); }
+.start__img { position: relative; }
+.start--hi .start__img { background: rgba(255, 255, 255, .2); }
+.start__ic { position: absolute; left: 20px; bottom: 16px; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: var(--shadow-md); }
+
+@media (max-width: 1199px) {
+  .ahero__card .phero__title { font-size: 44px; line-height: 52px; }
+  .story { gap: 28px 40px; }
+  .story__photos { height: 320px; }
+  .stat { padding: 20px; gap: 4px 12px; }
+  .stat__ic { width: 48px; height: 48px; }
+  .stat__n { font-size: 36px; line-height: 40px; }
+  .team-sect { grid-template-columns: 1fr; gap: 32px; }
+  .visit { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .visit__map { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) {
+  .ahero__media { height: auto; aspect-ratio: 4 / 3; }
+  .ahero__wrap { margin-top: -48px; }
+  .ahero__card { padding: 24px 20px 28px; }
+  .ahero__card .phero__title { margin-top: 12px; font-size: 34px; line-height: 42px; }
+  .ahero__card .hero__btns .btn { width: 100%; }
+  .story { grid-template-columns: 1fr; gap: 20px; }
+  .sect.story { padding-top: 48px; padding-bottom: 48px; }
+  .story__lead { font-size: 19px; line-height: 30px; }
+  .story__photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; gap: 8px; margin-top: 8px; }
+  .story__photos > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .story__photos > :not(:first-child) { aspect-ratio: 1; }
+  .stats { grid-template-columns: 1fr 1fr; padding: 0; }
+  .stat { grid-template-columns: 1fr; padding: 20px 16px; gap: 8px; }
+  .stat + .stat { border-left: 0; }
+  .stat:nth-child(2n) { border-left: 1px solid rgba(62, 135, 203, .25); }
+  .stat:nth-child(n+3) { border-top: 1px solid rgba(62, 135, 203, .25); }
+  .stat__ic { grid-row: auto; width: 44px; height: 44px; }
+  .stat__n { font-size: 32px; line-height: 36px; }
+  .stat__l { font-size: 14px; line-height: 20px; }
+  .team-sect { gap: 24px; }
+  .team { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .member__ph { width: 100%; height: auto; margin-bottom: 10px; }
+  .visit-sect { padding-bottom: 48px; }
+  .visit { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
+  .visit__t { font-size: 26px; line-height: 34px; }
+  .visit__addr, .visit__phone { font-size: 16px; line-height: 24px; }
+  .visit__info .btn { margin-top: 4px; width: 100%; }
+  .visit__hours { padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .35); }
+  .visit__map, .visit__map iframe { min-height: 220px; }
+  .start { padding: 0 0 24px; }
+  .start > p { padding: 0 20px; }
+  .start__img { margin-bottom: 14px; }
+  .start__ic { left: 16px; bottom: 12px; width: 48px; height: 48px; }
+}
