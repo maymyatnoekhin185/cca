@@ -581,12 +581,12 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .cat { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .cat__img { display: block; width: 100%; overflow: hidden; border-radius: 16px; margin-bottom: 12px; box-shadow: var(--shadow-md); }
 .cat__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--grey-1); }
-.cat__t { font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: .5px; text-transform: uppercase; }
-.cat__d { max-width: 300px; font-size: 16px; line-height: 24px; color: var(--text-60); }
+.cat__t { font-weight: 500; font-size: 18px; line-height: 1.2; letter-spacing: .09px; text-transform: uppercase; }
+.cat__d { max-width: 300px; font-size: 12px; line-height: 1.45; letter-spacing: -.12px; color: var(--black); }
 
 /* Footer hours: plain list (no box, no grey today bar); today in Medium */
 .hours--plain .hours__days { gap: 2px; }
-.hours--plain .hours__row { padding: 4px 0; border-radius: 0; font-size: 16px; line-height: 24px; }
+.hours--plain .hours__row { padding: 4px 0; border-radius: 0; }
 .hours--plain .hours__row.is-today { background: none; }
 .hours--plain .hours__note { margin-top: 4px; }
 
@@ -604,7 +604,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .ms-hdr__bar { display: flex; gap: 4px; padding-right: 8px; }
   .ms-brand { margin-right: auto; gap: 4px; }
   .ms-brand__logo { width: 140px; }
-  .ms-brand__store { font-size: 15px; line-height: 18px; }
+  .ms-brand__store { font-size: 16px; line-height: 20px; }
   .ms-nav, .ms-hdr__actions { display: none; }
   .ms-icon-btn { display: inline-flex; }
   .ms-hdr__call-m svg { color: var(--blue); }
@@ -640,6 +640,5 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .cats { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 260px; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
   .cats::-webkit-scrollbar { display: none; }
   .cat { scroll-snap-align: start; }
-  .cat__t { font-size: 20px; line-height: 26px; }
   .reviews.swipe { padding-bottom: 4px; }
 }

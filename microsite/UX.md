@@ -40,6 +40,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 - **What we do**: CC Category Tile style: photo (rounded, soft shadow), uppercase title, one centred line. No "Get a quote" and no "Also at this store". Not clickable.
 - **Follow us**: wireframe title and line. Recommendation: keep the three pill links rather than the wireframe's three social cards, because staging links go to the national Carpet Court accounts (no store handles to show), and the pills match the CC footer's social icons. The photos stay.
 - **Footer hours**: plain list (no box, no grey today bar), today in Medium; status line and "Public holiday hours may vary." kept.
+- **Figma (15 Dec):** Style Guide updated in place: Microsite Header (logo + store name stacked, centred 18px Nav Links, Call + Get a free quote CC Buttons; mobile call + menu), Microsite Hero (split, light), Trust Strip (icons, quiet line), Microsite Footer (Opening Hours List shown plain). The Microsite Category Card is retired: What we do uses the CC Category Tile Small (Module Cards) with its "View products" link hidden (no product pages on the micro site); the prototype tiles use its sizes (18px uppercase title, 12px line). The welcome stays a Design file block (no matching Style Guide component).
 
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
