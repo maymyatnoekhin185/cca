@@ -661,7 +661,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .cat__img { box-shadow: 0 1px 10px rgba(0, 0, 0, .1); }
 .cat__img img { transition: transform .3s ease-in-out; }
 @media (hover: hover) { .cat:hover .cat__img img { transform: scale(1.1); } }
-.cat__d { max-width: 320px; font-size: 16px; line-height: 24px; letter-spacing: 0; }
+.cat__d { max-width: 320px; font-size: 16px; line-height: 24px; letter-spacing: 0; color: var(--text-60); }
 
 /* Follow us (as the wireframe): title, the store's photos, then three social cards with a Follow button */
 .socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }

@@ -45,7 +45,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
   - Hero title: the store's place ("South Melbourne") in Primary Blue.
   - Trust badges: the four promises in one white card lifted over the bottom of the hero (rounded 16, soft shadow), each with a blue-tint icon circle; 2 × 2 on mobile. They read as badges now, not a quiet line.
   - Welcome: the arch is gone. The owner photo uses the CC rounded frame (16) with a soft shadow, as the category tiles. Signature without the blue rule. "Read our story" stays a text link.
-  - What we do: tile lines at 16/24 (15/22 mobile), easier to read than the tile's 12px.
+  - What we do: tile lines at 16/24 (15/22 mobile), easier to read than the tile's 12px. In the secondary text colour (Text 60), as the other body text.
   - What we do hover, as carpetcourt.com.au: the photo zooms to 110% inside its rounded frame (0.3s), shadow 0 1px 10px. Only on devices with a mouse. The tiles still have no click (no product pages on the micro site).
   - Follow us: laid out as the wireframe (May): photos, then three social cards with "Follow on …" Secondary buttons. Handles are the real national accounts.
 
