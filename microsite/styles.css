@@ -26,9 +26,6 @@ svg { flex: none; }
 /* Type: Brother 1816, micro site scale (CC Style Guide "Microsite/…" text styles)
    Display 64/72 Bold · Section title 40/48 Medium · Card title 22/28 Medium · Lead 20/32 · Body 18/28 · Small 16/24 · Overline 14/20 Bold, 1.5px tracking, blue */
 .overline { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); }
-.overline--light { color: #fff; }
-/* Hero overline: plain small caps text in Primary Blue, the third level after the title and the intro */
-.hero .overline--light { color: var(--blue); }
 .h2 { font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -.2px; }
 .h3 { font-weight: 500; font-size: 22px; line-height: 28px; }
 .h4 { font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: .08px; }
@@ -53,37 +50,12 @@ svg { flex: none; }
 .round-btn:disabled { color: var(--grey-2); cursor: default; }
 
 /* ===== Header ===== */
-.ms-hdr { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--grey-1); }
-.ms-hdr__bar { display: flex; align-items: center; gap: 40px; height: var(--hdr-h); }
-.ms-brand { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; margin-right: auto; }
-.ms-brand__logo { width: 160px; height: auto; }
-.ms-brand__div { width: 1px; height: 28px; background: var(--grey-2); }
-.ms-brand__store { font-weight: 500; font-size: 18px; line-height: 24px; color: var(--black); }
-.ms-nav { display: flex; gap: 32px; }
-.ms-nav a { position: relative; padding: 8px 0; font-weight: 500; font-size: 16px; line-height: 20px; text-decoration: none; }
-.ms-nav a:hover { color: var(--blue); }
-.ms-nav a[aria-current="page"] { color: var(--blue); }
-.ms-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--blue); }
-.ms-menu-btn { display: none; }
 .ms-menu { display: none; }
 .ms-scrim { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.4); }
 
 /* ===== Hero ===== */
-.hero { position: relative; color: #fff; overflow: hidden; background: var(--black); min-height: 600px; display: flex; align-items: center; }
-.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Readability: dark Primary Black gradient behind the text side, fading out over the photo */
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(56,46,44,.92) 0%, rgba(56,46,44,.82) 38%, rgba(56,46,44,.35) 68%, rgba(56,46,44,.1) 100%); }
-.hero__inner { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 80px; }
-.hero__inner > * { max-width: 760px; }
-.hero__title { margin-top: 20px; font-weight: 700; font-size: 64px; line-height: 72px; letter-spacing: -.5px; }
-.hero__lead { margin-top: 24px; max-width: 600px; font-size: 20px; line-height: 32px; color: rgba(255,255,255,.75); }
-.hero__btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 
 /* ===== Trust strip ===== */
-.trust-band { border-bottom: 1px solid var(--grey-1); }
-.trust { display: flex; justify-content: space-between; gap: 24px; padding-top: 20px; padding-bottom: 20px; }
-.trust li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; line-height: 24px; }
-.trust svg { color: var(--blue); width: 20px; height: 20px; }
 
 /* ===== Sections ===== */
 .sect { padding-top: 72px; padding-bottom: 72px; }
@@ -95,35 +67,7 @@ svg { flex: none; }
 .sect-hd--row > div:first-child { display: flex; flex-direction: column; gap: 8px; }
 
 /* Welcome */
-.welcome { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 64px; align-items: center; }
-.welcome__txt { max-width: 760px; }
-.sect.welcome { padding-top: 56px; padding-bottom: 56px; }
-.welcome__media { display: block; min-width: 0; }
-/* Portrait of the store owner (wireframe); neutral placeholder until the store sends one */
-.welcome__img { display: flex; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--grey-1); }
-.welcome__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-.welcome__txt .btn { margin-top: 4px; }
-.welcome__txt .sect-hd { margin-bottom: 0; }
-.welcome__txt .body { margin-top: -4px; }
-.welcome__sign { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
-.welcome__name { font-weight: 500; font-size: 18px; line-height: 24px; }
-.welcome__role { font-size: 16px; line-height: 24px; color: var(--text-60); }
 
-/* Category cards (Category Card: photo, then title and text, no box) */
-.cats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; }
-.cats__more { margin-top: 24px; font-size: 16px; line-height: 24px; color: var(--text-60); }
-.cats__more b { font-weight: 500; color: var(--black); }
-.cat { display: flex; flex-direction: column; gap: 16px; width: 100%; height: 100%; text-decoration: none; color: inherit; cursor: pointer; }
-.cat__img { overflow: hidden; border-radius: var(--radius); }
-.cat img { transition: transform .35s ease; }
-.cat:hover img, .cat:focus-visible img { transform: scale(1.05); }
-.cat__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--blue); font-weight: 500; font-size: 16px; line-height: 24px; }
-.cat__go svg { transition: transform .15s; }
-.cat:hover .cat__go svg, .cat:focus-visible .cat__go svg { transform: translateX(4px); }
-.cat:hover .h3 { color: var(--blue); }
-.cat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--grey-1); }
-.cat__body { display: flex; flex-direction: column; gap: 8px; }
-.cat__d { font-size: 16px; line-height: 24px; color: var(--text-60); }
 
 /* Reviews (Reviews Summary + Review Card from Store pages, unchanged) */
 .reviews { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
@@ -445,12 +389,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 
 /* ===== Tablet ===== */
 @media (max-width: 1199px) {
-  .ms-hdr__bar { gap: 24px; }
-  .ms-nav { gap: 20px; }
-  .hero__title { font-size: 52px; line-height: 60px; }
-  .trust { flex-wrap: wrap; justify-content: flex-start; gap: 12px 32px; }
-  .welcome { gap: 40px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .cats { gap: 24px; }
   .reviews { grid-auto-columns: calc((100% - 48px) / 3); }
   .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .start { padding: 32px; }
@@ -468,16 +406,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 /* ===== Mobile ===== */
 @media (max-width: 1023px) {
   :root { --hdr-h: 64px; --radius: 12px; }
-  .ms-hdr__bar { gap: 8px; padding-right: 8px; }
-  .ms-brand { gap: 12px; }
-  .ms-brand__logo { width: 112px; }
-  .ms-brand__div { height: 20px; }
-  .ms-brand__store { font-size: 16px; line-height: 20px; }
-  .ms-nav, .ms-hdr__cta { display: none; }
-  .ms-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; }
-  .ms-menu-btn__close { display: none; }
-  .ms-hdr.is-open .ms-menu-btn__open { display: none; }
-  .ms-hdr.is-open .ms-menu-btn__close { display: block; }
   .ms-menu { display: flex; flex-direction: column; padding: 8px 16px 24px; background: #fff; box-shadow: var(--shadow-lg); }
   .ms-menu[hidden] { display: none; }
   .ms-menu a { padding: 16px 0; border-bottom: 1px solid var(--grey-1); font-weight: 500; font-size: 20px; line-height: 28px; text-decoration: none; }
@@ -489,34 +417,16 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .h3 { font-size: 20px; line-height: 26px; }
   .body { font-size: 16px; line-height: 26px; }
 
-  .hero { min-height: 0; display: block; }
-  .hero__inner { padding-top: 48px; padding-bottom: 40px; }
-  /* Mobile: text runs over the whole photo, so the shade is darker at the bottom where the text sits */
-  .hero::after { background: linear-gradient(180deg, rgba(56,46,44,.7) 0%, rgba(56,46,44,.85) 45%, rgba(56,46,44,.94) 100%); }
-  .hero__title { margin-top: 16px; font-size: 36px; line-height: 44px; letter-spacing: -.2px; }
-  .hero__lead { margin-top: 16px; font-size: 18px; line-height: 28px; }
-  .hero__btns { flex-direction: column; gap: 12px; margin-top: 32px; }
-  .hero__btns .btn { width: 100%; }
 
-  .trust { display: grid; grid-template-columns: 1fr; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
-  .trust li { font-size: 16px; }
 
   .sect { padding-top: 48px; padding-bottom: 48px; }
   .sect-hd { margin-bottom: 24px; gap: 6px; }
   .sect-hd--row { flex-direction: column; align-items: flex-start; gap: 20px; }
   .sect-hd__sub { font-size: 16px; line-height: 26px; }
 
-  .welcome { grid-template-columns: 1fr; gap: 24px; }
-  .welcome__img { aspect-ratio: 1 / 1; }
-  .sect.welcome { padding-top: 40px; padding-bottom: 40px; }
   .text-link { font-size: 16px; }
 
-  /* Horizontal swipe rows: bleed to the screen edge */
   .swipe { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }
-  .cats { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 280px; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .cats::-webkit-scrollbar { display: none; }
-  .cat { scroll-snap-align: start; gap: 16px; }
-  .cats__more { margin-top: 24px; }
 
   .carousel-btns { display: none; }
   .reviews { grid-auto-columns: 280px; gap: 16px; }
@@ -612,3 +522,124 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 
 /* Unknown store: no store pages to link to */
 .is-nostore .ms-nav, .is-nostore .ms-hdr__cta, .is-nostore .ms-menu-btn, .is-nostore .ms-ftr { display: none; }
+
+
+/* ===== Home uplift (15 Dec, May): CC main site look, wireframe wording ===== */
+/* Header: Carpet Court logo with the store name under it (long names fit), pages centred, Call + Get a free quote (CC Buttons) */
+:root { --hdr-h: 96px; }
+.ms-hdr { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--grey-1); }
+.ms-hdr__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 32px; height: var(--hdr-h); }
+.ms-brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; justify-self: start; text-decoration: none; min-width: 0; }
+.ms-brand__logo { width: 200px; height: auto; }
+.ms-brand__store { font-weight: 500; font-size: 18px; line-height: 22px; color: var(--black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ms-nav { display: flex; gap: 36px; }
+.ms-nav a { position: relative; padding: 10px 0; font-size: 18px; line-height: 24px; text-decoration: none; color: var(--black); }
+.ms-nav a:hover, .ms-nav a[aria-current="page"] { color: var(--blue); }
+.ms-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--blue); }
+.ms-hdr__actions { display: flex; align-items: center; gap: 12px; justify-self: end; }
+.ms-hdr__call { gap: 8px; }
+.ms-hdr__call svg { color: var(--blue); }
+.ms-icon-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--black); }
+.ms-icon-btn:hover { background: var(--soft); }
+.ms-menu { display: none; }
+
+/* Hero: split. Text on the CC light grey with the soft shape (as the Store Details hero); the store's photo to the edge */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 600px; background: #f3f3f3; }
+.hero__txt { position: relative; overflow: hidden; display: flex; align-items: center; padding: 72px 64px 72px max(16px, calc((100vw - var(--wrap)) / 2 + 16px)); }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; opacity: .2; pointer-events: none; }
+.hero__inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; max-width: 620px; }
+.hero__title { margin-top: 16px; font-weight: 700; font-size: 56px; line-height: 64px; letter-spacing: -.4px; color: var(--black); }
+.hero__lead { margin-top: 20px; font-size: 20px; line-height: 32px; color: var(--text-60); }
+.hero__btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.hero__media { position: relative; display: block; min-height: 100%; background: var(--grey-1); }
+.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Trust line: one quiet line, small blue icons */
+.trust-band { background: #fff; border-bottom: 1px solid var(--grey-1); }
+.trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 48px; padding-top: 18px; padding-bottom: 18px; }
+.trust li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; line-height: 22px; }
+.trust svg { color: var(--blue); }
+
+/* Welcome: arch portrait with a soft offset arch, the quote leads, then the message, signature and link */
+.welcome { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; align-items: center; }
+.sect.welcome { padding-top: 96px; padding-bottom: 96px; }
+.welcome__media { position: relative; padding: 0 24px 24px 0; }
+.welcome__media::before { content: ""; position: absolute; left: 24px; top: 24px; right: 0; bottom: 0; border-radius: 999px 999px 24px 24px; background: var(--blue-tint); }
+.welcome__frame { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 24px 24px; background: var(--grey-1); color: var(--text-30); }
+.welcome__frame img { width: 100%; height: 100%; object-fit: cover; }
+.welcome__txt { display: flex; flex-direction: column; align-items: flex-start; }
+.welcome__mark { width: 48px; height: 36px; margin-top: 28px; color: var(--blue); }
+.welcome__quote { margin-top: 20px; font-weight: 500; font-size: 44px; line-height: 54px; letter-spacing: -.3px; color: var(--black); }
+.welcome__msg { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; max-width: 640px; }
+.welcome__sign { display: flex; flex-direction: column; gap: 2px; margin-top: 32px; padding-left: 16px; border-left: 3px solid var(--blue); }
+.welcome__name { font-weight: 500; font-size: 18px; line-height: 24px; }
+.welcome__role { font-size: 16px; line-height: 24px; color: var(--text-60); }
+.welcome .text-link { margin-top: 32px; }
+
+/* What we do: CC Category Tile (photo, uppercase title, one line), on the soft grey band */
+.cats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; }
+.cat { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.cat__img { display: block; width: 100%; overflow: hidden; border-radius: 16px; margin-bottom: 12px; box-shadow: var(--shadow-md); }
+.cat__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--grey-1); }
+.cat__t { font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: .5px; text-transform: uppercase; }
+.cat__d { max-width: 300px; font-size: 16px; line-height: 24px; color: var(--text-60); }
+
+/* Footer hours: plain list (no box, no grey today bar); today in Medium */
+.hours--plain .hours__days { gap: 2px; }
+.hours--plain .hours__row { padding: 4px 0; border-radius: 0; font-size: 16px; line-height: 24px; }
+.hours--plain .hours__row.is-today { background: none; }
+.hours--plain .hours__note { margin-top: 4px; }
+
+@media (max-width: 1199px) {
+  .ms-nav { gap: 24px; }
+  .ms-nav a { font-size: 16px; }
+  .ms-brand__logo { width: 168px; }
+  .ms-hdr__call span { display: none; }
+  .hero__title { font-size: 46px; line-height: 54px; }
+  .welcome { gap: 48px; }
+  .welcome__quote { font-size: 36px; line-height: 44px; }
+}
+@media (max-width: 1023px) {
+  :root { --hdr-h: 72px; }
+  .ms-hdr__bar { display: flex; gap: 4px; padding-right: 8px; }
+  .ms-brand { margin-right: auto; gap: 4px; }
+  .ms-brand__logo { width: 140px; }
+  .ms-brand__store { font-size: 15px; line-height: 18px; }
+  .ms-nav, .ms-hdr__actions { display: none; }
+  .ms-icon-btn { display: inline-flex; }
+  .ms-hdr__call-m svg { color: var(--blue); }
+  .ms-menu-btn__close { display: none; }
+  .ms-hdr.is-open .ms-menu-btn__open { display: none; }
+  .ms-hdr.is-open .ms-menu-btn__close { display: block; }
+  .ms-menu { display: flex; flex-direction: column; padding: 8px 16px 24px; background: #fff; box-shadow: var(--shadow-lg); }
+  .ms-menu[hidden] { display: none; }
+  .ms-menu .btn + .btn { margin-top: 12px; }
+
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero__media { order: -1; aspect-ratio: 3 / 2; min-height: 0; }
+  .hero__txt { padding: 32px 16px 40px; }
+  .hero__title { margin-top: 12px; font-size: 36px; line-height: 44px; letter-spacing: -.2px; }
+  .hero__lead { margin-top: 16px; font-size: 18px; line-height: 28px; }
+  .hero__btns { flex-direction: column; align-self: stretch; gap: 12px; margin-top: 28px; }
+  .hero__btns .btn { width: 100%; }
+
+  .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding-top: 16px; padding-bottom: 16px; }
+  .trust li { align-items: flex-start; font-size: 14px; line-height: 20px; }
+
+  .welcome { grid-template-columns: 1fr; gap: 32px; }
+  .sect.welcome { padding-top: 48px; padding-bottom: 48px; }
+  .welcome__media { max-width: 320px; padding: 0 16px 16px 0; }
+  .welcome__media::before { left: 16px; top: 16px; }
+  .welcome__mark { width: 36px; height: 27px; margin-top: 20px; }
+  .welcome__quote { margin-top: 16px; font-size: 28px; line-height: 36px; letter-spacing: 0; }
+  .welcome__msg { margin-top: 20px; }
+  .welcome__sign { margin-top: 24px; }
+  .welcome .text-link { margin-top: 24px; }
+
+  .swipe { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding-left: 16px; }
+  .cats { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 260px; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { scroll-snap-align: start; }
+  .cat__t { font-size: 20px; line-height: 26px; }
+  .reviews.swipe { padding-bottom: 4px; }
+}

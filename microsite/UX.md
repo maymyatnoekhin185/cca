@@ -31,6 +31,16 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 8. **Follow us**: title on the left, Facebook / Instagram / LinkedIn pill links on the right (new tab), then six of the store's own photos.
 9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
 
+## Home uplift (May, 15 Dec)
+**Rule: the wireframe's wording is the client's.** Layout and design can change; words don't, and one line stays one line. Home now uses the wireframe text again: hero intro, welcome message and "Whether you're updating…", "Owner name / Owner, Carpet Court <suburb>", "Read our story" as a text link, the Hard flooring line, and Follow us "See our latest local projects / Follow Carpet Court <suburb> for new installs, offers and ideas for your home." Store names read "Carpet Court <suburb>" as in the wireframe.
+- **Header** (every page): Carpet Court logo with the store name under it (long names fit), the four pages in the centre at 18px (CC main site nav size), and on the right a Secondary button with the store's phone number and the Primary "Get a free quote" (CC Buttons). 96px high. Mobile: logo + name, a call button and the menu; the menu also has the call button.
+- **Hero**: split like the reference. Text on the CC light grey (#F3F3F3) with the soft shape behind (same as the Store Details and page heroes; not black or grey photo overlay), the store's photo to the right edge. Mobile: photo first, then the text.
+- **Trust line**: one quiet white line under the hero, small blue icons (house, samples, tools, shield) and the four promises; 2 × 2 on mobile.
+- **Welcome**: arch-shaped owner portrait with a light blue offset arch, a blue quote mark, the quote as the biggest text (44/54), then the message, the signature (blue line, name, role) and "Read our story →". Order of focus: quote → message → owner → link.
+- **What we do**: CC Category Tile style: photo (rounded, soft shadow), uppercase title, one centred line. No "Get a quote" and no "Also at this store". Not clickable.
+- **Follow us**: wireframe title and line. Recommendation: keep the three pill links rather than the wireframe's three social cards, because staging links go to the national Carpet Court accounts (no store handles to show), and the pills match the CC footer's social icons. The photos stay.
+- **Footer hours**: plain list (no box, no grey today bar), today in Medium; status line and "Public holiday hours may vary." kept.
+
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
 1. **Page hero** (smaller than Home's): light grey with the soft shape behind, like the Store Details hero (not dark). Breadcrumb Home / About us, "Your local flooring and window furnishing team", one line about the showroom and the team, "Get a free measure & quote" and "Get directions" (Google Maps, new tab). The store's photo on the right (a different one from Home's hero). Mobile: text first, photo under it, full-width buttons.

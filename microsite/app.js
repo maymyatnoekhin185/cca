@@ -21,7 +21,7 @@
   const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
   const CATS = [ // the four Carpet Court categories, shown when the store offers them (images: carpetcourt.com.au home page)
     { t: "Carpet", img: "assets/img/cat-carpet.webp", has: (s) => s.includes("Carpet"), d: () => "Soft, warm and quiet underfoot for bedrooms and living areas." },
-    { t: "Hard flooring", img: "assets/img/cat-flooring.webp", has: (s) => HARD.some(h => s.includes(h)), d: (s) => { const h = HARD.filter(x => s.includes(x)); return `${list(h.map((x, i) => i ? x.toLowerCase() : x))} for every room.`; } },
+    { t: "Hard flooring", img: "assets/img/cat-flooring.webp", has: (s) => HARD.some(h => s.includes(h)), d: () => "Hybrid, timber, laminate and vinyl for busy, sandy homes." },
     { t: "Blinds & curtains", img: "assets/img/cat-curtains.webp", has: (s) => s.includes("Curtains & Blinds"), d: () => "Rollers, sheers and block-out to control light and privacy." },
     { t: "Rugs", img: "assets/img/cat-rugs.webp", has: (s) => s.includes("Rugs"), d: () => "The finishing touch for any room." },
   ];
@@ -75,11 +75,16 @@
       id, name, short, suburb, phone, hours, lat, lng, services, rating,
       address: `${street ? street + ", " : ""}${suburb} ${state} ${postcode}`,
       hoursShort: hoursShort(hours),
-      welcome: `Welcome to ${name}`,
+      ccName: `Carpet Court ${short}`,
+      welcome: `Welcome to Carpet Court ${short}`,
+      heroLead: "Carpet, hard flooring, blinds, curtains and rugs from your local team, with a free measure and quote at your place.",
+      welcomeMsg: "Welcome message from the store owner goes here: a short, personal hello that says who runs the store, how long they've been part of the community and what customers can expect when they work with the team.",
+      ownerRole: `Owner, Carpet Court ${short}`,
+      followSub: `Follow Carpet Court ${short} for new installs, offers and ideas for your home.`,
       heroTitle: `Beautiful floors and windows for ${suburb} homes`,
       intro: x.intro || `${name} offers carpet, hard flooring, curtains, blinds and rugs, with a free measure and quote at your place.`,
       welcomeTitle: "“Thanks for stopping by. We'd love to help with your home.”",
-      welcomeVisit: `Drop into the showroom${street ? " at " + street : ` in ${suburb}`} or book a free visit and we'll bring the samples to you.`,
+      welcomeVisit: "Whether you're updating a beach house, a rental or the family home, drop into the showroom or book a free visit and we'll bring the samples to you.",
       team: x.team || x.intro || `Drop into the ${short} showroom or book a free visit and we'll bring the samples to you.`,
       areasLine: areasTotal ? `${areasTotal} suburbs, including ${list(areas.slice(0, 2))}.` : "Check whether we come to your suburb.",
       ratingText: rating ? `${rating[0].toFixed(1)} from ${rating[1]} Google reviews` : "See what our customers say on Google", // 8 stores have no rating on staging
@@ -112,12 +117,10 @@
     current = st.id;
     $$("[data-s]").forEach(el => { const v = st[el.dataset.s]; el.textContent = v == null ? "" : v; });
     $("#hero-media").innerHTML = st.heroImg ? `<img class="hero__img" src="${st.heroImg}" alt="" />` : phHTML("ph--dark hero__img");
-    $("#welcome-media").innerHTML = st.ownerImg ? `<img class="welcome__img" src="${st.ownerImg}" alt="The owner of ${esc(st.name)}" loading="lazy" />` : `<span class="ph welcome__img" role="img" aria-label="Store owner photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span>`;
-    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li><button type="button" class="cat" data-action="book" data-for="${c.t}"><span class="cat__img"><img src="${c.img}" alt="" loading="lazy" /></span><span class="cat__body"><span class="h3">${c.t}</span><span class="cat__d">${esc(c.d(st.services))}</span><span class="cat__go">Get a quote<svg class="i20"><use href="#i-arrow-right"/></svg></span></span></button></li>`).join("");
+    const wm = $("#welcome-media"); wm.setAttribute("role", "img"); wm.setAttribute("aria-label", st.ownerImg ? `The owner of ${st.ccName}` : "Store owner photo coming soon");
+    wm.innerHTML = st.ownerImg ? `<img src="${st.ownerImg}" alt="" loading="lazy" />` : `<svg class="i48"><use href="#i-person"/></svg>`;
+    $("#cats").innerHTML = CATS.filter(c => c.has(st.services)).map(c => `<li class="cat"><span class="cat__img"><img src="${c.img}" alt="" loading="lazy" /></span><h3 class="cat__t">${c.t}</h3><p class="cat__d">${esc(c.d(st.services))}</p></li>`).join("");
     $("#cats").style.setProperty("--n", $("#cats").children.length || 1);
-    const extra = st.services.filter(s => !IN_CATS.includes(s));
-    $("#cats-more").hidden = !extra.length;
-    $("#cats-more").innerHTML = extra.length ? `<b>Also at this store:</b> ${esc(extra.join(" · "))}` : "";
     const r = st.rating ? Math.round(st.rating[0]) : 0;
     $("#rsum-stars").innerHTML = st.rating ? Array.from({ length: 5 }, (_, i) => `<svg${i < r ? "" : ' class="off"'}><use href="#i-star"/></svg>`).join("") : "";
     $("#rsum-stars").setAttribute("aria-label", st.rating ? `${st.rating[0]} out of 5 stars` : "");

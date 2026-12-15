@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -33,6 +33,10 @@
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-caret-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-caret-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.2 3.5l2 4.4-2.3 1.6a11 11 0 0 0 6.6 6.6l1.6-2.3 4.4 2v3.4a1.8 1.8 0 0 1-2 1.8A16.8 16.8 0 0 1 2.7 5.5a1.8 1.8 0 0 1 1.8-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-swatch" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 4.2a5 5 0 0 0-6 6.4L3.8 15.3a2 2 0 0 0 2.9 2.9l4.7-4.7a5 5 0 0 0 6.4-6l-3 3-2.8-.6-.6-2.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -42,8 +46,7 @@
   <header class="ms-hdr" id="ms-hdr">
     <div class="ms-hdr__bar wrap">
       <a class="ms-brand" data-href="home" href="#/">
-        <img class="ms-brand__logo" src="../shared/icons/group.svg" alt="Carpet Court" width="140" height="14" />
-        <span class="ms-brand__div" aria-hidden="true"></span>
+        <img class="ms-brand__logo" src="../shared/icons/group.svg" alt="Carpet Court" width="200" height="20" />
         <span class="ms-brand__store" data-s="short"></span>
       </a>
       <nav class="ms-nav" aria-label="Micro site">
@@ -52,8 +55,12 @@
         <a data-href="areas" data-nav="areas">Areas we service</a>
         <a data-href="work" data-nav="work">Our work</a>
       </nav>
-      <button type="button" class="btn btn--primary ms-hdr__cta" data-action="book">Get a free quote</button>
-      <button type="button" class="ms-menu-btn" id="ms-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ms-menu">
+      <div class="ms-hdr__actions">
+        <a class="btn btn--secondary ms-hdr__call" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
+        <button type="button" class="btn btn--primary ms-hdr__cta" data-action="book">Get a free quote</button>
+      </div>
+      <a class="ms-icon-btn ms-hdr__call-m" data-tel aria-label="Call the store"><svg class="i24"><use href="#i-phone"/></svg></a>
+      <button type="button" class="ms-icon-btn ms-menu-btn" id="ms-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ms-menu">
         <svg class="i24 ms-menu-btn__open"><use href="#i-list"/></svg>
         <svg class="i24 ms-menu-btn__close"><use href="#i-x"/></svg>
       </button>
@@ -64,6 +71,7 @@
       <a data-href="areas" data-nav="areas">Areas we service</a>
       <a data-href="work" data-nav="work">Our work</a>
       <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free quote</button>
+      <a class="btn btn--secondary btn--block" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
     </nav>
   </header>
   <div class="ms-scrim" id="ms-scrim" hidden></div>
@@ -72,37 +80,41 @@
     <!-- ===== HOME (filled from the store's real data by app.js) ===== -->
     <div class="view" data-view="home" hidden>
       <section class="hero">
-        <span class="hero__media" id="hero-media"></span>
-        <div class="hero__inner wrap">
-          <p class="overline overline--light" data-s="welcome"></p>
-          <h1 class="hero__title" data-s="heroTitle"></h1>
-          <p class="hero__lead" data-s="intro"></p>
-          <div class="hero__btns">
-            <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
-            <a class="btn btn--secondary" data-href="areas">Check we service your suburb</a>
+        <div class="hero__txt">
+          <img class="hero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+          <div class="hero__inner">
+            <p class="overline" data-s="welcome"></p>
+            <h1 class="hero__title" data-s="heroTitle"></h1>
+            <p class="hero__lead" data-s="heroLead"></p>
+            <div class="hero__btns">
+              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+              <a class="btn btn--secondary" data-href="areas">Check we service your suburb</a>
+            </div>
           </div>
         </div>
+        <span class="hero__media" id="hero-media"></span>
       </section>
 
       <div class="trust-band"><ul class="trust wrap" aria-label="Why book with us">
-        <li><svg class="i16"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
-        <li><svg class="i16"><use href="#i-check"/></svg>Samples brought to your door</li>
-        <li><svg class="i16"><use href="#i-check"/></svg>Installed by our local team</li>
-        <li><svg class="i16"><use href="#i-check"/></svg>Part of Australia's largest flooring and blinds retailer</li>
+        <li><svg class="i20"><use href="#i-house"/></svg>Free in-home measure &amp; quote</li>
+        <li><svg class="i20"><use href="#i-swatch"/></svg>Samples brought to your door</li>
+        <li><svg class="i20"><use href="#i-wrench"/></svg>Installed by our local team</li>
+        <li><svg class="i20"><use href="#i-shield"/></svg>Part of Australia's largest flooring and blinds retailer</li>
       </ul></div>
 
       <section class="sect welcome wrap" aria-labelledby="welcome-t">
-        <span class="welcome__media" id="welcome-media"></span>
+        <div class="welcome__media"><span class="welcome__frame" id="welcome-media"></span></div>
         <div class="welcome__txt">
-          <div class="sect-hd">
-            <p class="overline">A welcome from the team</p>
-            <h2 class="h2" id="welcome-t" data-s="welcomeTitle"></h2>
+          <p class="overline">A welcome from the team</p>
+          <svg class="welcome__mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.5 6.5 2 19 0l2 6c-6.5 1.8-9.5 5.6-9.8 11H20v19H0zm28 0V22C28 9.5 34.5 2 47 0l1 6c-6.5 1.8-9.5 5.6-9.8 11H48v19H28z" fill="currentColor"/></svg>
+          <h2 class="welcome__quote" id="welcome-t" data-s="welcomeTitle"></h2>
+          <div class="welcome__msg">
+            <p class="body" data-s="welcomeMsg"></p>
+            <p class="body" data-s="welcomeVisit"></p>
           </div>
-          <p class="body" data-s="team"></p>
-          <p class="body" data-s="welcomeVisit"></p>
           <!-- Owner's name and photo come from the store; placeholders until then -->
-          <div class="welcome__sign"><p class="welcome__name">Store owner</p><p class="welcome__role" data-s="name"></p></div>
-          <a class="btn btn--primary" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
+          <div class="welcome__sign"><p class="welcome__name">Owner name</p><p class="welcome__role" data-s="ownerRole"></p></div>
+          <a class="text-link" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
         </div>
       </section>
 
@@ -110,7 +122,6 @@
         <div class="wrap">
           <div class="sect-hd"><p class="overline">What we do</p><h2 class="h2" id="what-t">Everything for your floors and windows</h2></div>
           <ul class="cats swipe" id="cats" role="list"></ul>
-          <p class="cats__more" id="cats-more" hidden></p>
         </div>
       </section>
 
@@ -154,7 +165,7 @@
       <section class="sect sect--soft" aria-labelledby="follow-t" data-shared="follow">
         <div class="wrap">
           <div class="sect-hd sect-hd--row">
-            <div><p class="overline">Follow us</p><h2 class="h2" id="follow-t">Take a look inside our showroom</h2><p class="sect-hd__sub">Follow Carpet Court for new ranges, offers and ideas for your home.</p></div>
+            <div><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
             <!-- Real links from the staging store page: they go to the national Carpet Court accounts. -->
             <div class="social-links">
               <a class="social-link" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-facebook"/></svg>Facebook</a>
@@ -440,7 +451,7 @@
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
-          <div class="hours" id="ftr-hours" data-hours></div>
+          <div class="hours hours--plain" id="ftr-hours" data-hours></div>
         </div>
       </div>
       <p class="ms-ftr__credits" data-s="copyright"></p>
@@ -462,6 +473,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
