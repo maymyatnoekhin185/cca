@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -95,11 +95,11 @@
         <span class="hero__media" id="hero-media"></span>
       </section>
 
-      <div class="trust-band"><ul class="trust wrap" aria-label="Why book with us">
-        <li><svg class="i20"><use href="#i-house"/></svg>Free in-home measure &amp; quote</li>
-        <li><svg class="i20"><use href="#i-swatch"/></svg>Samples brought to your door</li>
-        <li><svg class="i20"><use href="#i-wrench"/></svg>Installed by our local team</li>
-        <li><svg class="i20"><use href="#i-shield"/></svg>Part of Australia's largest flooring and blinds retailer</li>
+      <div class="trust-band wrap"><ul class="trust" aria-label="Why book with us">
+        <li><span class="trust__ic"><svg class="i24"><use href="#i-house"/></svg></span>Free in-home measure &amp; quote</li>
+        <li><span class="trust__ic"><svg class="i24"><use href="#i-swatch"/></svg></span>Samples brought to your door</li>
+        <li><span class="trust__ic"><svg class="i24"><use href="#i-wrench"/></svg></span>Installed by our local team</li>
+        <li><span class="trust__ic"><svg class="i24"><use href="#i-shield"/></svg></span>Part of Australia's largest flooring and blinds retailer</li>
       </ul></div>
 
       <section class="sect welcome wrap" aria-labelledby="welcome-t">
@@ -162,16 +162,16 @@
       </section>
 
       <template data-slot="follow"></template>
-      <section class="sect sect--soft" aria-labelledby="follow-t" data-shared="follow">
-        <div class="wrap">
-          <div class="sect-hd sect-hd--row">
-            <div><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
-            <!-- Real links from the staging store page: they go to the national Carpet Court accounts. -->
-            <div class="social-links">
-              <a class="social-link" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-facebook"/></svg>Facebook</a>
-              <a class="social-link" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-instagram"/></svg>Instagram</a>
-              <a class="social-link" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><svg class="i20"><use href="#i-linkedin"/></svg>LinkedIn</a>
-            </div>
+      <section class="sect sect--soft follow" aria-labelledby="follow-t" data-shared="follow">
+        <div class="wrap follow__grid">
+          <div class="follow__side">
+            <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
+            <!-- Wireframe lines per platform. Real links from the staging store page: they go to the national Carpet Court accounts. -->
+            <ul class="socials" role="list">
+              <li><a class="social" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><span class="social__txt"><span class="social__name">Facebook</span><span class="social__handle">facebook.com/CarpetCourt</span><span class="social__line">Store news, offers and local community updates.</span><span class="social__cta">Follow on Facebook<svg class="i20"><use href="#i-out"/></svg></span></span></a></li>
+              <li><a class="social" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><span class="social__txt"><span class="social__name">Instagram</span><span class="social__handle">@carpetcourtau</span><span class="social__line">Before-and-after installs and styling ideas.</span><span class="social__cta">Follow on Instagram<svg class="i20"><use href="#i-out"/></svg></span></span></a></li>
+              <li><a class="social" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><span class="social__txt"><span class="social__name">LinkedIn</span><span class="social__handle">Carpet Court Australia</span><span class="social__line">Commercial projects, careers and business news.</span><span class="social__cta">Follow on LinkedIn<svg class="i20"><use href="#i-out"/></svg></span></span></a></li>
+            </ul>
           </div>
           <ul class="posts" id="posts" role="list"></ul>
         </div>
@@ -473,6 +473,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

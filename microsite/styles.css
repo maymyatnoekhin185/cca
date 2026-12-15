@@ -99,10 +99,6 @@ svg { flex: none; }
 .start--hi .overline, .start--hi .p-14, .start--hi .start__t svg { color: #fff; }
 
 /* Follow us: social links + the store's photos */
-.social-links { display: flex; gap: 12px; flex-wrap: wrap; }
-.social-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 19px; border: 1px solid var(--cool-grey); border-radius: 100px; background: #fff; color: var(--cool-grey); font-weight: 500; font-size: 16px; line-height: 24px; text-decoration: none; }
-.social-link svg { color: var(--blue); }
-.social-link:hover { border-color: var(--black); color: var(--black); }
 .posts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .post { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--grey-1); }
 .post img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
@@ -488,7 +484,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .sect-hd--row:has(#all-t) { flex-direction: row; align-items: flex-end; }
 
 
-  .social-links { gap: 8px; }
   .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
   .ms-ftr { padding-top: 32px; }
@@ -641,4 +636,65 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .cats::-webkit-scrollbar { display: none; }
   .cat { scroll-snap-align: start; }
   .reviews.swipe { padding-bottom: 4px; }
+}
+
+/* ===== Home round 2 (15 Dec, May): CC photo frame, trust badges, store name in blue, readable tiles, social cards ===== */
+.hero__place { color: var(--blue); }
+
+/* Trust badges: one white card lifted over the bottom of the hero, four badges with a blue-tint icon circle */
+.hero__txt { padding-bottom: 128px; }
+.trust-band { position: relative; z-index: 2; margin-top: -56px; background: none; border: 0; }
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.trust li { display: flex; align-items: center; gap: 16px; padding: 28px 32px; font-weight: 500; font-size: 18px; line-height: 26px; }
+.trust li + li { border-left: 1px solid var(--grey-1); }
+.trust__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--blue-tint); color: var(--blue); }
+.trust svg { color: inherit; }
+
+/* Welcome: owner photo in the CC rounded frame with a soft shadow (as the category tiles); signature without a rule */
+.welcome__media { padding: 0; }
+.welcome__media::before { content: none; }
+.welcome__frame { border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.welcome__sign { padding-left: 0; border-left: 0; }
+
+/* What we do: body text at the CC body size so it reads easily */
+.cat__d { max-width: 320px; font-size: 16px; line-height: 24px; letter-spacing: 0; }
+
+/* Follow us: title and three social cards on the left, the store's photos on the right */
+.follow__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.follow__side .sect-hd { margin-bottom: 32px; }
+.socials { display: flex; flex-direction: column; gap: 16px; }
+.social { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); text-decoration: none; transition: box-shadow .15s; }
+.social:hover { box-shadow: var(--shadow-md); }
+.social:hover .social__cta { text-decoration: underline; }
+.social__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--blue-tint); color: var(--blue); }
+.social__txt { display: flex; flex-direction: column; min-width: 0; }
+.social__name { font-weight: 500; font-size: 18px; line-height: 24px; color: var(--black); }
+.social__handle { font-size: 14px; line-height: 20px; color: var(--text-30); }
+.social__line { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--text-60); }
+.social__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--blue); }
+.follow .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+@media (max-width: 1199px) {
+  .trust li { gap: 12px; padding: 24px 20px; font-size: 16px; line-height: 22px; }
+  .trust__ic { width: 48px; height: 48px; }
+  .follow__grid { gap: 40px; }
+}
+@media (max-width: 1023px) {
+  .hero__txt { padding-bottom: 64px; }
+  .trust-band { margin-top: -28px; }
+  .trust { grid-template-columns: 1fr 1fr; }
+  .trust li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 16px; font-size: 15px; line-height: 21px; }
+  .trust li + li { border-left: 0; }
+  .trust li:nth-child(2n) { border-left: 1px solid var(--grey-1); }
+  .trust li:nth-child(n+3) { border-top: 1px solid var(--grey-1); }
+  .trust__ic { width: 44px; height: 44px; }
+  .trust__ic .i24 { width: 22px; height: 22px; }
+  .welcome__media { max-width: 360px; }
+  .cat__d { font-size: 15px; line-height: 22px; }
+  .follow__grid { grid-template-columns: 1fr; gap: 32px; }
+  .follow__side .sect-hd { margin-bottom: 24px; }
+  .socials { gap: 12px; }
+  .social { padding: 16px; }
+  .social__ic { width: 44px; height: 44px; }
+  .follow .posts { gap: 8px; }
 }

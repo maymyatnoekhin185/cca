@@ -82,6 +82,7 @@
       ownerRole: `Owner, Carpet Court ${short}`,
       followSub: `Follow Carpet Court ${short} for new installs, offers and ideas for your home.`,
       heroTitle: `Beautiful floors and windows for ${suburb} homes`,
+      heroPlace: suburb,
       intro: x.intro || `${name} offers carpet, hard flooring, curtains, blinds and rugs, with a free measure and quote at your place.`,
       welcomeTitle: "“Thanks for stopping by. We'd love to help with your home.”",
       welcomeVisit: "Whether you're updating a beach house, a rental or the family home, drop into the showroom or book a free visit and we'll bring the samples to you.",
@@ -116,6 +117,8 @@
     if (current === st.id) return;
     current = st.id;
     $$("[data-s]").forEach(el => { const v = st[el.dataset.s]; el.textContent = v == null ? "" : v; });
+    // Hero title: the store's place in brand blue
+    $(".hero__title").innerHTML = esc(st.heroTitle).replace(esc(st.heroPlace), m => `<span class="hero__place">${m}</span>`);
     $("#hero-media").innerHTML = st.heroImg ? `<img class="hero__img" src="${st.heroImg}" alt="" />` : phHTML("ph--dark hero__img");
     const wm = $("#welcome-media"); wm.setAttribute("role", "img"); wm.setAttribute("aria-label", st.ownerImg ? `The owner of ${st.ccName}` : "Store owner photo coming soon");
     wm.innerHTML = st.ownerImg ? `<img src="${st.ownerImg}" alt="" loading="lazy" />` : `<svg class="i48"><use href="#i-person"/></svg>`;

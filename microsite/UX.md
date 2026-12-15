@@ -28,7 +28,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 5. **What we do**: a card for each Carpet Court category the store offers (Carpet, Hard flooring, Blinds & curtains, Rugs), then "Also at this store: …" for its other services. Not clickable on Home. Mobile: swipe sideways.
 6. **Google reviews**: summary card (score, stars, "Read them on Google", opens in a new tab) and review cards. Desktop: arrows + dots. Mobile: swipe. Quotes cut at 4 lines.
 7. **Where would you like to start?**: About us, Areas we service, and Book a visit (blue, opens the booking popup). Whole card is clickable.
-8. **Follow us**: title on the left, Facebook / Instagram / LinkedIn pill links on the right (new tab), then six of the store's own photos.
+8. **Follow us**: title, line and three social cards on the left (Facebook, Instagram, LinkedIn: handle, the wireframe line, "Follow on …", whole card opens the profile in a new tab), six of the store's own photos on the right. Mobile: title, cards, then the photos in 3 columns.
 9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
 
 ## Home uplift (May, 15 Dec)
@@ -41,6 +41,12 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 - **Follow us**: wireframe title and line. Recommendation: keep the three pill links rather than the wireframe's three social cards, because staging links go to the national Carpet Court accounts (no store handles to show), and the pills match the CC footer's social icons. The photos stay.
 - **Footer hours**: plain list (no box, no grey today bar), today in Medium; status line and "Public holiday hours may vary." kept.
 - **Figma (15 Dec):** Style Guide updated in place: Microsite Header (logo + store name stacked, centred 18px Nav Links, Call + Get a free quote CC Buttons; mobile call + menu), Microsite Hero (split, light), Trust Strip (icons, quiet line), Microsite Footer (Opening Hours List shown plain). The Microsite Category Card is retired: What we do uses the CC Category Tile Small (Module Cards) with its "View products" link hidden (no product pages on the micro site); the prototype tiles use its sizes (18px uppercase title, 12px line). The welcome stays a Design file block (no matching Style Guide component).
+- **Round 2 (May, 15 Dec):**
+  - Hero title: the store's place ("South Melbourne") in Primary Blue.
+  - Trust badges: the four promises in one white card lifted over the bottom of the hero (rounded 16, soft shadow), each with a blue-tint icon circle; 2 × 2 on mobile. They read as badges now, not a quiet line.
+  - Welcome: the arch is gone. The owner photo uses the CC rounded frame (16) with a soft shadow, as the category tiles. Signature without the blue rule. "Read our story" stays a text link.
+  - What we do: tile lines at 16/24 (15/22 mobile), easier to read than the tile's 12px.
+  - Follow us: the wireframe's three social cards are back (its lines and "Follow on …"), in a new layout beside the photos. Handles are the real national accounts.
 
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
