@@ -529,9 +529,9 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 :root { --hdr-h: 96px; }
 .ms-hdr { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--grey-1); }
 .ms-hdr__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 32px; height: var(--hdr-h); }
-.ms-brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; justify-self: start; text-decoration: none; min-width: 0; }
+.ms-brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 10px; justify-self: start; text-decoration: none; min-width: 0; }
 .ms-brand__logo { width: 200px; height: auto; }
-.ms-brand__store { font-weight: 500; font-size: 18px; line-height: 22px; color: var(--black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ms-brand__store { font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: .2px; color: var(--cool-grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .ms-nav { display: flex; gap: 36px; }
 .ms-nav a { position: relative; padding: 10px 0; font-size: 18px; line-height: 24px; text-decoration: none; color: var(--black); }
 .ms-nav a:hover, .ms-nav a[aria-current="page"] { color: var(--blue); }
@@ -602,9 +602,9 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 @media (max-width: 1023px) {
   :root { --hdr-h: 72px; }
   .ms-hdr__bar { display: flex; gap: 4px; padding-right: 8px; }
-  .ms-brand { margin-right: auto; gap: 4px; }
+  .ms-brand { margin-right: auto; gap: 6px; }
   .ms-brand__logo { width: 140px; }
-  .ms-brand__store { font-size: 16px; line-height: 20px; }
+  .ms-brand__store { font-size: 14px; line-height: 18px; }
   .ms-nav, .ms-hdr__actions { display: none; }
   .ms-icon-btn { display: inline-flex; }
   .ms-hdr__call-m svg { color: var(--blue); }
