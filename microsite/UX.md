@@ -27,7 +27,7 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 4. **Welcome from the team** (as in the wireframe): portrait of the store owner (neutral placeholder until the store sends one), the quote "Thanks for stopping by. We'd love to help with your home.", the store's team paragraph, "Drop into the showroom at <street> …", a signature (Store owner, <store name>) and "Read our story" (About us). Address and hours are in the footer and on About us.
 5. **What we do**: a card for each Carpet Court category the store offers (Carpet, Hard flooring, Blinds & curtains, Rugs), then "Also at this store: …" for its other services. Not clickable on Home. Mobile: swipe sideways.
 6. **Google reviews**: summary card (score, stars, "Read them on Google", opens in a new tab) and review cards. Desktop: arrows + dots. Mobile: swipe. Quotes cut at 4 lines.
-7. **Where would you like to start?**: About us, Areas we service, and Book a visit (blue, opens the booking popup). Whole card is clickable.
+7. **Where would you like to start?**: About us, Areas we service and Book a visit (opens the booking popup), as Next Rows (below). The whole row is clickable.
 8. **Follow us** (as the wireframe): title and line, six of the store's own photos, then three social cards (Facebook, Instagram, LinkedIn: icon, name, handle, the wireframe line and a Secondary "Follow on …" button that opens the profile in a new tab). Mobile: the cards stack.
 9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
 
@@ -52,15 +52,15 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 ## About us: blocks (top to bottom), #2246
 Same type, colours, spacing, header and footer as Home.
 1. **Page hero** (its own layout, not Home's split; May, 15 Dec): the showroom photo across the page (560px), and a white card (rounded 16, soft shadow) overlapping its bottom-left with the breadcrumb, "Your local flooring and window furnishing team", the line about the showroom and the team, "Get a free measure & quote" and "Get directions". Mobile: photo 4:3, the card overlaps it by 48px, full-width buttons.
-2. **Our story**: title on the left; on the right the store's intro (larger, 22px), the team text and the line built from its real ranges and service area. Then a strip of three store photos (storefront wide, two showroom photos); on mobile the storefront on top and two squares under it.
-3. **The store in numbers**: one blue-tint panel under the photos, four facts with an icon in a white circle (star, pin, swatches, clock), a big number and its label, thin dividers. Real data only; a missing number is left out. Mobile: 2 × 2.
-4. **Meet the team**: title on the left, four portrait cards on the right (CC rounded photo frames 4:5, name, role), placeholders until the store sends theirs. No box around it, so no empty space under the members. Mobile: title, then 2 × 2.
+2. **Our story**: title on the left; on the right the store's intro (larger, 22px), the team text and the line built from its real ranges and service area.
+3. **Photos and numbers in one grid** (round 3, May, 16 Dec; replaces the blue panel): wide storefront, number, photo / number, photo, number, number. Number tiles are light grey with a large blue number, its label and a small icon. Real data only; with a number missing, the photo beside it widens so there is no gap. Mobile: 2 columns, the storefront across the top.
+4. **Meet the team**: title on the left, portrait cards on the right (CC rounded photo frames 4:5, name, role), placeholders until the store sends theirs. Up to four people sit in a row (2 × 2 on mobile). **More than four**: the row slides, part of the next person shows, and two arrow buttons sit under the title (mobile: swipe, no arrows). Try it with `?team=7`.
 5. **Visit the showroom** (blue band, May): street, full address, phone (tap to call) and Get directions (white button) | Opening hours with the open/closed status as a white pill, today in Bold | Google map of the store. Mobile: stacked.
 6. **Google reviews**: the same block as Home.
-7. **What's next?**: Areas we service and Book a visit (blue) Start Cards.
-8. **Follow us** and the footer, as on Home.
+7. **What's next?**: Areas we service and Book a visit, as Next Rows.
+8. The footer. Follow us is only on Home (May, 16 Dec).
 
-**Start Cards, all pages (May, 15 Dec):** Home "Where would you like to start?" and What's next on About us, Areas and Our work use one design: a store photo on top (hover zooms it, as the category tiles), then overline, title with arrow and line. Book a visit stays blue, with a calendar badge on its photo.
+**Next Rows, all pages (round 3, May, 16 Dec; replaces the Start Cards):** Home "Where would you like to start?" and What's next on About us, Areas and Our work use one design: a large photo on the left and the choices as large type rows on the right (label, big title, line, round arrow). The photo changes to match the row you point at or tab to. Book a visit always has the blue arrow. Mobile: each row has its own small photo.
 
 | Scenario | Behaviour |
 |---|---|
@@ -81,27 +81,27 @@ Same type, colours, spacing, header and footer as Home.
 
 ## Areas we service: blocks (top to bottom), #2247
 1. **Page hero** (round 2, May, 16 Dec: unlike Home's split and About's photo + card): a full-width CC blue band, everything centred in white. Breadcrumb, "We come to homes all around <suburb>", "Free in-home measure and quote in 35 suburbs, from Melbourne to St Kilda West", "Get a free measure & quote" (white button) and "Find your suburb" (white outline; jumps to the finder and puts the cursor in the search). Underneath, two rows of the store's real suburbs (pin + name pills) moving slowly in opposite directions; hovering or tabbing into a row pauses it. Picking a suburb shows it in the finder. With "reduce motion" on, the rows stand still and wrap so every suburb shows. No rows for a store with no areas.
-2. **Find your suburb** (grey band): a search box and every suburb from staging as chips, A–Z (staging has no regions or postcodes, so no made-up groups). Typing filters the chips ("2 of 35 suburbs match"); Enter picks the first. Beside it, the picked suburb's card: Google map of the suburb and three Store Pages Service Items (free measure in that suburb, the ranges the store brings, installed by the local team), then "Get a quote in <suburb>" (opens the booking popup). It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No match: "We don't list <x> yet" and "Ask us anyway" (opens Request a callback).
-3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity) and partner cards (CC Article Card: photo, "Category · Suburb · Sample", name, what the store does, "Show <suburb> on the map", which shows it in the finder). Staging has none, so these are the wireframe's examples marked "Sample", in the store's real suburbs, with grey photo placeholders and no "since" years. Then "Know a local group that needs support?" (group, suburb, email) with inline errors and a thank-you; nothing is sent.
-4. **What's next?**: Book a visit (blue) and About us.
-5. **Follow us** and the footer.
+2. **Find your suburb** (round 3, May, 16 Dec): the Google map fills the section (680px). On its left, a white panel with the search box and every suburb from staging as an A–Z list that scrolls inside the panel (staging has no regions or postcodes, so no made-up groups). Typing filters the list ("2 of 35 suburbs match"); Enter picks the first. On its right, a card for the picked suburb: three services (free measure in that suburb, the ranges the store brings, installed by the local team) and "Get a quote in <suburb>" (opens the booking popup). The map moves to the picked suburb. It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No match: "We don't list <x> yet" and "Ask us anyway" (opens Request a callback). Mobile: list, then map, then the card overlapping the map.
+3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity) and two layouts to choose from (a prototype-only switch): **Option 1** a photo mosaic with the words on the photo (rows always fill, whatever the filter); **Option 2** sliding cards with the words on a white card that overlaps the photo. The suburb under each one shows it in the finder. Staging has none, so names and details are the wireframe's examples in the store's real suburbs, with sample photos from Unsplash (free licence; photographers listed in app.js); a note under them says so. Then "Know a local group that needs support?": text left, fields 2 × 2 right with Send nomination as the fourth cell; inline errors and a thank-you; nothing is sent.
+4. **What's next?**: Book a visit and About us, as Next Rows.
+5. The footer. Follow us is only on Home.
 
 | Scenario | Behaviour |
 |---|---|
 | Is my suburb covered? | Type a few letters; the list narrows straight away. Pick it to see the card. |
 | Not on the list | "We don't list <x> yet" + "Ask us anyway": the booking popup opens on Request a callback. |
-| Phone | The card follows the chips; picking a suburb scrolls to it. Partner cards swipe sideways, filters scroll sideways. |
+| Phone | Picking a suburb scrolls to its card. Partnerships stack (Option 1) or swipe sideways (Option 2); filters scroll sideways. |
 | Store with no areas on staging (5 stores) | No search or card, just "Ask us whether we come to you" and the request button. |
 
 ## Our work: blocks (top to bottom), #2248
-1. **Page hero** (light, text only): "Before and after: homes we've transformed", "Projects from homes around <suburb>. Pick a category, then drag the slider to compare before and after."
-2. **Category bar** (sticks under the header): All and one chip per range the store sells, with counts.
-3. **Featured project** (grey band): the before/after slider (drag anywhere on the image, or arrow keys on it; "Show before", "Side by side", "Show after" as Filter Chips), and the project's category, title, story, "Suburb · Rooms" and "Get a quote for something similar".
-4. **All projects**: CC Article Cards with before and after in the image, "Category · Suburb · Sample", title, rooms, "Compare with slider" (loads it into the slider and scrolls up). The one in the slider says "Showing above". Category and project are kept in the address.
-5. **What's next?**: Book a visit (blue Start Card) and Areas we service, as on About us and Areas.
-6. **Follow us** and the footer.
+1. **Page hero** (round 3, May, 16 Dec, from her reference): very large two-tone title on the left ("homes we've" in grey), the lead and "Get a free quote" on the right, then one project named in a thin row ("Compare with slider" opens it in the slider) above a full-width photo.
+2. **Category**: round photos, one per range the store sells, plus All (four photos in one). The picked one has a blue ring. No counts (the wireframe's "2 1 1 1" was how many projects each has, and confused people). Doesn't stick. Mobile: swipe sideways.
+3. **Featured project** (grey band): the before/after slider (drag anywhere on the image, or arrow keys on it) and one light grey control: Show before, Side by side, Show after. Show before shows only the before photo and its label; Show after only the after. Labels are light grey with dark text. Beside it: category, title, story, the wireframe's four detail cards (Suburb, Rooms, Product, Completed) and "Get a quote for something similar".
+4. **All projects**: a photo mosaic. Every tile is a small before and after: the split follows the pointer, and a click loads it into the slider and scrolls up. The one in the slider has a blue ring and "Showing above". Rows always fill, whatever the category. Category and project are kept in the address.
+5. **What's next?**: Book a visit and Areas we service, as Next Rows.
+6. The footer. Follow us is only on Home.
 
-**Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs, marked "Sample", with grey before/after placeholders. No product names or completion dates (not made up).
+**Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs; a note under them says so. Photos are samples (carpetcourt.com.au and the Design file). There are no real "before" photos, so Before is the same photo, faded. Product and Completed keep the wireframe's placeholders ("Product name", "Month 20XX"), not made up.
 
 ## Booking popup, #2249
 **Same as Store Details:** the Style Guide's Store Pages Booking Modal + Booking Panel, so booking looks and works the same on every Carpet Court page (14 Dec, May: reuse, don't duplicate). Opens from every "Get a free quote" / "Book a visit" button. Desktop: centred popup, 520 wide. Mobile: sheet from the bottom.

@@ -112,6 +112,44 @@
     return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
+  function setPath(it) {
+    const box = it.closest(".paths"), i = $$(".path", box).indexOf(it);
+    $$(".path", box).forEach(x => x.classList.toggle("is-on", x === it));
+    $$(".paths__media img", box).forEach((m, k) => m.classList.toggle("is-on", k === i));
+  }
+  ["pointerover", "focusin"].forEach(ev => document.addEventListener(ev, e => { const it = e.target.closest && e.target.closest(".path"); if (it) setPath(it); }));
+
+  // Team: up to four sit in a row, more than four slide. No names on staging, so placeholders; ?team=7 shows a bigger team
+  const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
+  function renderTeam(n) {
+    $("#team").classList.toggle("is-slide", n > 4);
+    $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
+  }
+
+  // Sliding rows (team, partnerships): arrows only when there is more to see
+  const sliders = [];
+  function slider(trackSel, btnsSel) {
+    const tr = $(trackSel), box = $(btnsSel), bs = $$("button", box);
+    const update = () => { const max = tr.scrollWidth - tr.clientWidth; box.hidden = max < 4; bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2; };
+    bs.forEach(b => b.addEventListener("click", () => tr.scrollBy({ left: Number(b.dataset.dir) * tr.clientWidth * .8, behavior: "smooth" })));
+    tr.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    sliders.push(update);
+  }
+  slider("#team", "#team-btns"); slider("#partners", "#partner-btns");
+
+  // Photo mosaics (projects, partnerships): rows of wide + narrow, three, narrow + wide, with no gaps for any number of tiles
+  function spans(n) {
+    const out = []; let twos = 0, afterTwo = false;
+    while (n > 0) {
+      if (n === 1) { out.push(3); n = 0; }
+      else if (n === 3 || (afterTwo && n > 4)) { out.push(1, 1, 1); n -= 3; afterTwo = false; }
+      else { out.push(...(twos++ % 2 ? [1, 2] : [2, 1])); n -= 2; afterTwo = true; }
+    }
+    return out;
+  }
+  function layoutMosaic(items) { const on = items.filter(li => !li.hidden), s = spans(on.length); on.forEach((li, i) => li.style.setProperty("--span", s[i])); }
+
   let current = null;
   function renderStore(st) {
     if (current === st.id) return;
@@ -133,20 +171,21 @@
       : `<li>${phHTML("post")}</li>`).join("");
     // About us
     $("#about-hero-media").innerHTML = st.aboutHeroImg ? `<img class="phero__img" src="${st.aboutHeroImg}" alt="Inside the ${esc(st.short)} showroom" />` : phHTML("phero__img");
-    $("#story-mosaic").innerHTML = st.mosaic.map((m, i) => m ? `<img class="mosaic__${i}" src="${m}" alt="" loading="lazy" />` : phHTML(`mosaic__${i}`)).join("");
-    $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><span class="stat__ic"><svg class="i24"><use href="#i-${x.ic}"/></svg></span><p class="stat__n">${esc(x.n)}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
-    $("#about-stats").style.setProperty("--n", st.stats.length || 1);
-    $("#about-stats").hidden = !st.stats.length;
+    // Photos and numbers in one 4-column grid: wide photo, number, photo / number, photo, number, number
+    const pic = (src, cls, o, span) => `<li class="bento__pic${cls}" style="--o:${o};--span:${span}">${src ? `<img src="${src}" alt="" loading="lazy" />` : phHTML()}</li>`;
+    const num = (x, o) => x ? `<li class="bento__num" style="--o:${o}"><span class="bento__ic"><svg class="i24"><use href="#i-${x.ic}"/></svg></span><p class="bento__n">${esc(x.n)}</p><p class="bento__l">${esc(x.l)}</p></li>` : "";
+    const [n0, ...nRest] = st.stats;
+    $("#story-bento").innerHTML = pic(st.mosaic[0], " bento__pic--wide", 0, 2) + num(n0, 1) + pic(st.mosaic[1], "", 3, n0 ? 1 : 2)
+      + num(nRest[0], 2) + pic(st.mosaic[2], "", 4, 4 - nRest.length) + num(nRest[1], 5) + num(nRest[2], 6);
     // Visit band map: the store's own pin
     $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-    // Start / What's next cards: a store photo on the page links, a calendar on Book a visit
-    $$(".starts .start").forEach(c => {
-      const book = c.classList.contains("start--hi");
-      const src = book ? st.heroImg : c.dataset.href === "about" ? st.aboutHeroImg : st.areasHeroImg;
-      let m = c.querySelector(".start__img");
-      if (!m) { m = document.createElement("span"); m.className = "start__img"; c.prepend(m); }
-      m.innerHTML = (src ? `<img src="${src}" alt="" loading="lazy" />` : "") + (book ? '<span class="start__ic" aria-hidden="true"><svg class="i32"><use href="#i-calendar"/></svg></span>' : "");
-      m.hidden = !src && !book;
+    // Start / What's next: each row has its photo; the large one follows the row you point at (phones show a small one per row)
+    const PIC = { about: st.aboutHeroImg, areas: st.areasHeroImg, book: SP + "home/hero-1-consult.webp" };
+    $$(".paths").forEach(box => {
+      const items = $$(".path", box), img = (it) => PIC[it.dataset.pic] ? `<img src="${PIC[it.dataset.pic]}" alt="" loading="lazy" />` : "";
+      $(".paths__media", box).innerHTML = items.map(img).join("");
+      items.forEach(it => { $(".path__thumb", it).innerHTML = img(it); });
+      setPath(items[0]);
     });
     $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
@@ -158,17 +197,18 @@
   }
 
   /* ---------- Our work (#2248) ---------- */
-  // Sample projects (the wireframe's examples), only for ranges the store sells, set in its real suburbs, until stores send real jobs
+  // Sample projects (the wireframe's examples), only for ranges the store sells, set in its real suburbs, until stores send real jobs.
+  // Photos are samples too (carpetcourt.com.au and the Design file). There are no real "before" photos, so Before is the same photo, faded (.is-before)
   const PROJECTS = [
-    { id: "bedroom-carpet", cat: "Carpet", t: "Bedroom carpet refresh", rooms: "3 bedrooms and hallway", story: "The customer wanted something soft and quiet for the kids' rooms. They chose a nylon twist pile in a warm grey, and the rooms feel cosier and calmer now." },
-    { id: "family-carpet", cat: "Carpet", t: "Family room carpet", rooms: "Living room and stairs", story: "A busy family room that needed a hard-wearing carpet. A loop pile in a mid tone hides everyday wear and runs up the stairs in one piece." },
-    { id: "hybrid-open-plan", cat: "Hybrid", t: "Open-plan hybrid upgrade", rooms: "Kitchen, dining and living", story: "One floor through the whole open-plan area, waterproof for the kitchen and quiet underfoot for the living room." },
-    { id: "timber-living", cat: "Timber", t: "Engineered timber living area", rooms: "Living and dining", story: "Natural oak boards to warm up a bright living and dining room, finished with a matching skirting." },
-    { id: "laminate-rental", cat: "Laminate", t: "Rental-ready laminate", rooms: "Living, hallway and bedrooms", story: "A durable, easy-care floor to get an investment property ready for new tenants quickly." },
-    { id: "vinyl-wet", cat: "Vinyl", t: "Laundry and bathroom vinyl", rooms: "Laundry and 2 bathrooms", story: "Water-resistant planks for the wet areas, with a stone look that's easy to keep clean." },
-    { id: "blinds-rollers", cat: "Blinds", t: "Block-out rollers throughout", rooms: "9 windows", story: "Block-out roller blinds for better sleep in the bedrooms and less glare in the living areas." },
-    { id: "curtains-sheer", cat: "Curtains", t: "Sheer and block-out curtains", rooms: "Living room and main bedroom", story: "Layered sheers and block-out curtains for privacy by day and darkness at night." },
-    { id: "rug-living", cat: "Rugs", t: "Living room rug styling", rooms: "Lounge room", story: "A large wool-blend rug to anchor the lounge and soften a hard floor." },
+    { id: "bedroom-carpet", img: SP + "home/hero-4-windows.webp", cat: "Carpet", t: "Bedroom carpet refresh", rooms: "3 bedrooms and hallway", story: "The customer wanted something soft and quiet for the kids' rooms. They chose a nylon twist pile in a warm grey, and the rooms feel cosier and calmer now." },
+    { id: "family-carpet", img: SP + "d-social-tile.png", cat: "Carpet", t: "Family room carpet", rooms: "Living room and stairs", story: "A busy family room that needed a hard-wearing carpet. A loop pile in a mid tone hides everyday wear and runs up the stairs in one piece." },
+    { id: "hybrid-open-plan", img: SP + "d-social-tile4.png", cat: "Hybrid", t: "Open-plan hybrid upgrade", rooms: "Kitchen, dining and living", story: "One floor through the whole open-plan area, waterproof for the kitchen and quiet underfoot for the living room." },
+    { id: "timber-living", img: SP + "d-social-tile1.png", cat: "Timber", t: "Engineered timber living area", rooms: "Living and dining", story: "Natural oak boards to warm up a bright living and dining room, finished with a matching skirting." },
+    { id: "laminate-rental", img: SP + "d-social-tile5.png", cat: "Laminate", t: "Rental-ready laminate", rooms: "Living, hallway and bedrooms", story: "A durable, easy-care floor to get an investment property ready for new tenants quickly." },
+    { id: "vinyl-wet", img: SP + "home/cat-flooring.webp", cat: "Vinyl", t: "Laundry and bathroom vinyl", rooms: "Laundry and 2 bathrooms", story: "Water-resistant planks for the wet areas, with a stone look that's easy to keep clean." },
+    { id: "blinds-rollers", img: SP + "d-image2.png", cat: "Blinds", t: "Block-out rollers throughout", rooms: "9 windows", story: "Block-out roller blinds for better sleep in the bedrooms and less glare in the living areas." },
+    { id: "curtains-sheer", img: SP + "d-image.png", cat: "Curtains", t: "Sheer and block-out curtains", rooms: "Living room and main bedroom", story: "Layered sheers and block-out curtains for privacy by day and darkness at night." },
+    { id: "rug-living", img: SP + "d-image1.png", cat: "Rugs", t: "Living room rug styling", rooms: "Lounge room", story: "A large wool-blend rug to anchor the lounge and soften a hard floor." },
   ];
   const WORK_CATS = ["Carpet", "Hybrid", "Timber", "Laminate", "Vinyl", "Blinds", "Curtains", "Rugs"];
   let workList = [], workCat = "all", workSel = null, workStore = null;
@@ -178,9 +218,17 @@
     const areas = st.areas.length ? st.areas : [st.suburb];
     workList = PROJECTS.filter(p => sells(p.cat)).map((p, i) => ({ ...p, suburb: areas[(i * 7 + 2) % areas.length] }));
     const cats = WORK_CATS.filter(c => workList.some(p => p.cat === c));
-    $("#work-filters").innerHTML = [["all", "All", workList.length], ...cats.map(c => [c, c, workList.filter(p => p.cat === c).length])]
-      .map(([k, l, n]) => `<button type="button" class="filter" data-cat="${k}" aria-pressed="false">${l}<span class="filter__n">${n}</span></button>`).join("");
-    $("#projects").innerHTML = workList.map(p => `<li class="acard proj" data-id="${p.id}" data-cat="${p.cat}"><div class="acard__img proj__imgs"><span class="ph"><svg class="i32"><use href="#i-photo"/></svg><span class="compare__tag compare__tag--before">Before</span></span><span class="ph"><svg class="i32"><use href="#i-photo"/></svg><span class="compare__tag compare__tag--after">After</span></span></div><div class="acard__body"><p class="acard__cat">${p.cat} · ${esc(p.suburb)} · Sample</p><h3 class="acard__t">${p.t}</h3><p class="acard__d">${p.rooms}</p><button type="button" class="acard__go proj__go" data-action="show-project" data-id="${p.id}">Compare with slider<svg class="i20"><use href="#i-arrow-up"/></svg></button><p class="acard__go proj__on">Showing above</p></div></li>`).join("");
+    // Close-ups from the Home categories where there is one, otherwise the category's first project
+    const CLOSE = { Carpet: "carpet", Curtains: "curtains", Rugs: "rugs" };
+    const first = (c) => CLOSE[c] ? `assets/img/cat-${CLOSE[c]}.webp` : workList.find(p => p.cat === c).img;
+    $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="catpick" data-cat="${k}" aria-pressed="false"><span class="catpick__img${k === "all" ? " catpick__img--all" : ""}">${(k === "all" ? cats.slice(0, 4) : [k]).map(c => `<img src="${first(c)}" alt="" />`).join("")}</span><span class="catpick__l">${l}</span></button>`).join("");
+    // Every tile is a small before/after: the split follows the pointer, a click opens it in the large slider
+    $("#projects").innerHTML = workList.map(p => `<li class="ptile" data-id="${p.id}" data-cat="${p.cat}"><button type="button" class="ptile__btn" data-action="show-project" data-id="${p.id}"><span class="ptile__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" /><img class="is-before" src="${p.img}" alt="" loading="lazy" /><span class="ptile__line"></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></span><span class="ptile__txt"><span class="ptile__cat">${p.cat} · ${esc(p.suburb)}</span><span class="ptile__t">${p.t}</span><span class="ptile__d">${p.rooms}</span></span><span class="ptile__go"><span class="ptile__cmp">Compare with slider<svg class="i20"><use href="#i-arrow-up"/></svg></span><span class="ptile__on">Showing above</span></span></button></li>`).join("");
+    const [l1, ...l2] = st.workLead.split(/(?<=\.) /);
+    $("#work-lead").innerHTML = `${esc(l1)} <span>${esc(l2.join(" "))}</span>`;
+    const hp = workList.find(p => p.id === "hybrid-open-plan") || workList[1] || workList[0];
+    $("#whero-bar").hidden = $("#whero-photo").hidden = !hp;
+    if (hp) { $("#whero-cat").textContent = `Featured · ${hp.cat}`; $("#whero-name").textContent = hp.t; $("#whero-go").dataset.id = hp.id; $("#whero-photo").innerHTML = `<img src="${hp.img}" alt="Sample photo: ${esc(hp.t.toLowerCase())}" />`; }
     workCat = "all"; workSel = null;
     setWorkCat("all", null);
   }
@@ -188,9 +236,11 @@
     if (!workStore) return;
     if (cat !== "all" && !workList.some(p => p.cat === cat)) cat = "all";
     workCat = cat;
-    $$("#work-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
-    let n = 0;
-    $$("#projects .proj").forEach(li => { const ok = cat === "all" || li.dataset.cat === cat; li.hidden = !ok; if (ok) n++; });
+    $$("#work-filters .catpick").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+    const tiles = $$("#projects .ptile");
+    tiles.forEach(li => { li.hidden = !(cat === "all" || li.dataset.cat === cat); });
+    layoutMosaic(tiles);
+    const n = tiles.filter(li => !li.hidden).length;
     $("#proj-count").textContent = `${n} project${n === 1 ? "" : "s"}`;
     const inCat = workList.filter(p => cat === "all" || p.cat === cat);
     const pick = inCat.find(p => p.id === projectId) || inCat.find(p => p.id === workSel) || inCat[0];
@@ -200,15 +250,14 @@
     const p = workList.find(x => x.id === id);
     workSel = p ? p.id : null;
     $(".feature").hidden = !p;
-    $$("#projects .proj").forEach(li => li.classList.toggle("is-on", li.dataset.id === workSel));
+    $$("#projects .ptile").forEach(li => li.classList.toggle("is-on", li.dataset.id === workSel));
     if (!p) return;
-    $("#proj-tag").textContent = `Featured · ${p.cat} · Sample`;
+    $("#proj-tag").textContent = `Featured · ${p.cat}`;
     $("#proj-t").textContent = p.t;
     $("#proj-story").textContent = p.story;
-    $("#proj-meta").textContent = `${p.suburb} · ${p.rooms}`;
+    $("#proj-facts").innerHTML = [["Suburb", p.suburb], ["Rooms", p.rooms], ["Product", "Product name"], ["Completed", "Month 20XX"]].map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     $("#proj-book").dataset.for = p.cat;
-    $(".compare__before").setAttribute("aria-label", `Before photo of the ${p.t.toLowerCase()}, coming soon`);
-    $(".compare__after").setAttribute("aria-label", `After photo of the ${p.t.toLowerCase()}, coming soon`);
+    [["before", "Before"], ["after", "After"]].forEach(([k, l]) => { const im = $(`.compare__${k}`); im.src = p.img; im.alt = `${l}: ${p.t.toLowerCase()} (sample photo)`; });
     setPos(50);
     const base = location.hash.split("?")[0];
     if (base.endsWith("/work")) history.replaceState(null, "", `${base}?cat=${encodeURIComponent(workCat)}&project=${p.id}`);
@@ -216,25 +265,34 @@
   }
   // Before/after slider: drag the image, use the arrow keys on the slider, or the three view buttons
   const cmp = $("#compare"), range = $("#compare-range");
-  function setPos(v) {
+  function setPos(v, anim) {
     v = Math.max(0, Math.min(100, Number(v)));
+    cmp.classList.toggle("is-anim", !!anim);
     cmp.style.setProperty("--pos", v + "%"); range.value = v;
-    $$(".compare__btns .filter").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.pos) === v)));
+    // At either end only that photo and its label show
+    cmp.classList.toggle("is-before-only", v >= 98); cmp.classList.toggle("is-after-only", v <= 2);
+    $$(".compare__btns [data-pos]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.pos) === v)));
   }
   range.addEventListener("input", () => setPos(range.value));
-  $(".compare__btns").addEventListener("click", e => { const b = e.target.closest("[data-pos]"); if (b) setPos(b.dataset.pos); });
+  $(".compare__btns").addEventListener("click", e => { const b = e.target.closest("[data-pos]"); if (b) setPos(b.dataset.pos, true); });
+  if (window.matchMedia("(hover: hover)").matches) {
+    $("#projects").addEventListener("pointermove", e => { const t = e.target.closest(".ptile__btn"); if (!t) return; const r = t.getBoundingClientRect(); t.classList.add("is-live"); t.style.setProperty("--pos", Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + "%"); });
+    $("#projects").addEventListener("pointerout", e => { const t = e.target.closest(".ptile__btn"); if (t && !t.contains(e.relatedTarget)) { t.classList.remove("is-live"); t.style.removeProperty("--pos"); } });
+  }
   $("#work-filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) setWorkCat(b.dataset.cat, null); });
 
   /* ---------- Areas we service (#2247) ---------- */
   // Sample partnerships (the wireframe's examples), placed in the store's real suburbs, until stores send their own
+  // Sample photos from Unsplash (free licence), in card order: Kiros Amin, Tlou Manamela, Sebastian Mark, Jason Ng, Srinivas Silwer, Jonathan Borba, Ismael Paramo
+  const unsplash = (id) => `https://images.unsplash.com/photo-${id}?w=1000&q=75&auto=format&fit=crop`;
   const PARTNERS = [
-    { c: "Sport", t: "Local football club", d: "Jersey sponsor and ground signage for junior and senior teams." },
-    { c: "Sport", t: "Junior netball club", d: "Player of the match awards every Saturday of the season." },
-    { c: "Schools", t: "Primary school fete", d: "Raffle prizes and a library reading nook refit." },
-    { c: "Events", t: "Community markets", d: "Monthly market stall and a kids' activity tent." },
-    { c: "Sport", t: "Cricket club", d: "Training gear and the end-of-season awards night." },
-    { c: "Events", t: "Local festival", d: "Festival partner with a styled lounge area." },
-    { c: "Charity", t: "Local charity", d: "Team volunteer days and donated flooring for a community space." },
+    { c: "Sport", t: "Local football club", img: "1777177163385-b4408a941bd3", d: "Jersey sponsor and ground signage for junior and senior teams." },
+    { c: "Sport", t: "Junior netball club", img: "1729963421538-31c333335b3c", d: "Player of the match awards every Saturday of the season." },
+    { c: "Schools", t: "Primary school fete", img: "1631179234473-f48fedffed9a", d: "Raffle prizes and a library reading nook refit." },
+    { c: "Events", t: "Community markets", img: "1757609907613-57c5ad21f12a", d: "Monthly market stall and a kids' activity tent." },
+    { c: "Sport", t: "Cricket club", img: "1770681674108-db6428ea7ab5", d: "Training gear and the end-of-season awards night." },
+    { c: "Events", t: "Local festival", img: "1757927936686-de42a18234bc", d: "Festival partner with a styled lounge area." },
+    { c: "Charity", t: "Local charity", img: "1628717341663-0007b0ee2597", d: "Team volunteer days and donated flooring for a community space." },
   ];
   let areaSel = null, areaStore = null, partnerFilter = "all";
   function renderAreas(st) {
@@ -250,10 +308,10 @@
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
     $("#suburb-q").value = "";
-    $("#suburbs").innerHTML = st.areas.map(a => `<li><button type="button" class="chip" aria-pressed="false" data-suburb="${esc(a)}">${esc(a)}</button></li>`).join("");
+    $("#suburbs").innerHTML = st.areas.map(a => `<li><button type="button" class="sub" aria-pressed="false" data-suburb="${esc(a)}"><svg class="i20"><use href="#i-pin"/></svg><span>${esc(a)}</span><svg class="i20 sub__ok"><use href="#i-check"/></svg></button></li>`).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => st.areas.length ? st.areas[(i * 5 + 3) % st.areas.length] : st.suburb;
-    $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="acard partner" data-c="${p.c}"><span class="ph acard__img" role="img" aria-label="Partner photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span><div class="acard__body"><p class="acard__cat">${p.c} · ${esc(pick(i))} · Sample</p><h3 class="acard__t">${p.t}</h3><p class="acard__d">${p.d}</p><button type="button" class="acard__go" data-action="pick-suburb" data-suburb="${esc(pick(i))}">Show ${esc(pick(i))} on the map<svg class="i20"><use href="#i-arrow-right"/></svg></button></div></li>`).join("");
+    $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="partner" data-c="${p.c}"><img class="partner__img" src="${unsplash(p.img)}" alt="Sample photo: ${p.t.toLowerCase()}" loading="lazy" /><span class="partner__cat">${p.c}</span><div class="partner__body"><h3 class="partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><button type="button" class="partner__pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}" aria-label="Show ${esc(pick(i))} on the map"><svg class="i20"><use href="#i-pin"/></svg>${esc(pick(i))}</button></div></li>`).join("");
     const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
     setPartnerFilter("all");
     filterSuburbs();
@@ -263,12 +321,17 @@
     const st = areaStore; if (!st) return;
     if (name && !st.areas.includes(name)) name = null;
     areaSel = name;
-    $$("#suburbs .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.suburb === name)));
-    const card = $("#area-card"); card.hidden = !name;
+    const list = $("#suburbs");
+    $$(".sub", list).forEach(b => {
+      const on = b.dataset.suburb === name; b.setAttribute("aria-pressed", String(on));
+      // Keep the picked suburb in sight in the list, without moving the page
+      if (on) { const top = b.offsetTop - list.offsetTop; if (top < list.scrollTop || top + b.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 2 + b.offsetHeight / 2; }
+    });
+    const card = $("#area-card"); card.hidden = !name; $("#area-map").hidden = !name;
     if (!name) return;
     $("#area-name").textContent = name;
     const svc = [["Free in-home measure & quote", `In ${name}`], ["Samples brought to your door", st.offerLine.replace(/^samples of /, "").replace(/^./, c => c.toUpperCase())], ["Installed by our local team", `From the ${st.short} showroom`]];
-    $("#area-services").innerHTML = svc.map(([t, c]) => `<li class="service"><svg class="i24"><use href="#i-check-circle"/></svg><div><p class="service__t">${t}</p><p class="service__c">${esc(c)}</p></div></li>`).join("");
+    $("#area-services").innerHTML = svc.map(([t, c]) => `<li><svg class="i24"><use href="#i-check-circle"/></svg><div><p class="service__t">${t}</p><p class="service__c">${esc(c)}</p></div></li>`).join("");
     const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; b.dataset.suburb = name;
     const src = `https://maps.google.com/maps?q=${encodeURIComponent(`${name} ${st.state} Australia`)}&z=13&output=embed`;
     const map = $("#area-map");
@@ -291,8 +354,12 @@
   function setPartnerFilter(f) {
     partnerFilter = f;
     $$("#community-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
-    let n = 0; $$("#partners .partner").forEach(p => { const ok = f === "all" || p.dataset.c === f; p.hidden = !ok; if (ok) n++; });
-    $("#partners-empty").hidden = n > 0;
+    const cards = $$("#partners .partner");
+    cards.forEach(p => { p.hidden = !(f === "all" || p.dataset.c === f); });
+    layoutMosaic(cards);
+    $("#partners").scrollLeft = 0;
+    $("#partners-empty").hidden = cards.some(p => !p.hidden);
+    sliders.forEach(u => u());
   }
   $("#suburb-q").addEventListener("input", filterSuburbs);
   $("#suburb-q").addEventListener("keydown", e => {
@@ -301,7 +368,12 @@
     const first = $$("#suburbs li").find(li => !li.hidden);
     if (first) selectSuburb(first.textContent, true);
   });
-  $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
+  $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
+  $(".opts__pick").addEventListener("click", e => { // prototype only: compare the two partnership layouts
+    const b = e.target.closest("[data-popt]"); if (!b) return;
+    $$(".opts__pick [data-popt]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("#partners").className = `partners partners--${b.dataset.popt}`; $("#partners").scrollLeft = 0; sliders.forEach(u => u());
+  });
   $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });
   const nom = $("#nominate");
   nom.addEventListener("submit", e => {
@@ -337,17 +409,18 @@
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
     const view = page;
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
-    // Reviews and Follow us are shared by Home and About us: move them into the open page's slot
+    // Reviews are shared by Home and About us: move them into the open page's slot (Follow us is only on Home)
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = `${TITLES[page]}: ${st.name}`;
     if (page === "work") { const q = new URLSearchParams(query); setWorkCat(q.get("cat") || workCat, q.get("project")); }
-    if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); if (s && s !== areaSel) selectSuburb(s, false); }
+    if (page === "about") renderTeam(Math.max(1, Math.min(12, Number(new URLSearchParams(query).get("team")) || 4)));
+    if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
-    updateCarousel();
+    updateCarousel(); sliders.forEach(u => u());
   }
   window.addEventListener("hashchange", route);
 
