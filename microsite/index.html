@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -254,20 +254,18 @@
 
     <!-- ===== AREAS WE SERVICE (#2247): the store's real service areas from staging ===== -->
     <div class="view" data-view="areas" hidden>
-      <section class="phero" aria-labelledby="areas-t">
-        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
-        <div class="phero__inner wrap">
-          <div class="phero__txt">
-            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Areas we service</span></nav>
-            <h1 class="phero__title" id="areas-t" data-s="areasTitle"></h1>
-            <p class="phero__lead" data-s="areasLead"></p>
-            <div class="hero__btns">
-              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
-              <a class="btn btn--secondary" href="#finder" data-action="to-finder">Find your suburb</a>
-            </div>
+      <!-- Hero: CC blue band, centred, with the store's real suburbs moving slowly underneath (pick one to jump to the finder) -->
+      <section class="zhero" aria-labelledby="areas-t">
+        <div class="wrap zhero__txt">
+          <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Areas we service</span></nav>
+          <h1 class="phero__title" id="areas-t" data-s="areasTitle"></h1>
+          <p class="phero__lead" data-s="areasLead"></p>
+          <div class="hero__btns">
+            <button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button>
+            <a class="btn btn--line-w" href="#finder" data-action="to-finder">Find your suburb</a>
           </div>
-          <span class="phero__media" id="areas-hero-media"></span>
         </div>
+        <div class="zhero__rows" id="zhero-rows" role="group" aria-label="Suburbs we come to"></div>
       </section>
 
       <section class="sect sect--soft" id="finder" aria-labelledby="finder-t">
@@ -472,6 +470,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

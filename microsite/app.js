@@ -239,7 +239,14 @@
   let areaSel = null, areaStore = null, partnerFilter = "all";
   function renderAreas(st) {
     areaStore = st;
-    $("#areas-hero-media").innerHTML = st.areasHeroImg ? `<img class="phero__img" src="${st.areasHeroImg}" alt="The ${esc(st.short)} showroom" />` : phHTML("phero__img");
+    // Two rows of real suburbs moving in opposite directions; each row is doubled so the loop is seamless (the copy is hidden from screen readers and the keyboard)
+    const rows = [st.areas.filter((_, i) => i % 2 === 0), st.areas.filter((_, i) => i % 2 === 1)].filter(r => r.length);
+    $("#zhero-rows").hidden = !rows.length;
+    $("#zhero-rows").innerHTML = rows.map((r, ri) => {
+      let set = r; while (set.length < 12) set = set.concat(r);
+      const chip = (a, copy) => `<li${copy ? ' aria-hidden="true"' : ""}><button type="button" class="zchip" data-action="pick-suburb" data-suburb="${esc(a)}"${copy ? ' tabindex="-1"' : ""}><svg class="i20"><use href="#i-pin"/></svg>${esc(a)}</button></li>`;
+      return `<div class="zrow${ri ? " zrow--rev" : ""}" style="--dur:${set.length * 4}s"><div class="zrow__track"><ul class="zrow__set" role="list">${set.map((a, i) => chip(a, i >= r.length)).join("")}</ul><ul class="zrow__set" role="list" aria-hidden="true">${set.map(a => chip(a, true)).join("")}</ul></div></div>`;
+    }).join("");
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
     $("#suburb-q").value = "";

@@ -805,3 +805,38 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .start__img { margin-bottom: 14px; }
   .start__ic { left: 16px; bottom: 12px; width: 48px; height: 48px; }
 }
+
+/* ===== Areas we service, round 2 (May, 16 Dec): CC blue hero, centred, with the store's suburbs moving slowly underneath ===== */
+.zhero { position: relative; overflow: hidden; padding-top: 72px; background: radial-gradient(120% 90% at 50% -30%, #5b9bd6 0, rgba(91, 155, 214, 0) 60%), var(--blue); color: #fff; }
+.zhero__txt { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.zhero .crumbs, .zhero .crumbs [aria-current] { color: rgba(255, 255, 255, .85); }
+.zhero .phero__title { max-width: 900px; color: #fff; text-wrap: balance; }
+.zhero .phero__lead { max-width: 680px; color: rgba(255, 255, 255, .92); text-wrap: balance; }
+.zhero .hero__btns { justify-content: center; }
+.btn--line-w { background: transparent; color: #fff; border: 1px solid #fff; padding: 9px 19px; }
+.btn--line-w:hover { background: rgba(255, 255, 255, .14); }
+.zhero__rows { display: grid; gap: 12px; margin-top: 56px; padding-bottom: 56px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.zrow { overflow: hidden; }
+.zrow__track { display: flex; width: max-content; animation: zmarq var(--dur, 60s) linear infinite; }
+.zrow--rev .zrow__track { animation-direction: reverse; }
+.zrow:hover .zrow__track, .zrow:focus-within .zrow__track { animation-play-state: paused; }
+.zrow__set { display: flex; gap: 12px; padding-right: 12px; }
+@keyframes zmarq { to { transform: translateX(-50%); } }
+.zchip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px 9px 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 100px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 500; font-size: 16px; line-height: 24px; white-space: nowrap; transition: background-color .15s, color .15s; }
+.zchip:hover { background: #fff; color: var(--black); }
+.zchip:hover svg { color: var(--blue); }
+.zchip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .zhero__rows { -webkit-mask-image: none; mask-image: none; }
+  .zrow__track { width: auto; animation: none !important; }
+  .zrow__set { flex-wrap: wrap; justify-content: center; padding: 0 24px; }
+  .zrow__set[aria-hidden], .zrow__set li[aria-hidden] { display: none; }
+}
+@media (max-width: 1023px) {
+  .zhero { padding-top: 32px; }
+  .zhero .hero__btns { align-self: stretch; }
+  .zhero__rows { gap: 10px; margin-top: 36px; padding-bottom: 36px; }
+  .zrow__set { gap: 10px; padding-right: 10px; }
+  .zchip { padding: 7px 14px 7px 12px; font-size: 14px; line-height: 21px; }
+  .zchip svg { width: 18px; height: 18px; }
+}
