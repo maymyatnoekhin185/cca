@@ -112,12 +112,11 @@
     return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
-  function setPath(it) {
-    const box = it.closest(".paths"), i = $$(".path", box).indexOf(it);
-    $$(".path", box).forEach(x => x.classList.toggle("is-on", x === it));
-    $$(".paths__media img", box).forEach((m, k) => m.classList.toggle("is-on", k === i));
-  }
-  ["pointerover", "focusin"].forEach(ev => document.addEventListener(ev, e => { const it = e.target.closest && e.target.closest(".path"); if (it) setPath(it); }));
+  // Prototype only: compare the two Start / What's next designs; the choice applies to every page
+  function setPathsOption(o) { $$(".paths").forEach(p => { p.dataset.opt = o; }); $$("[data-nopt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.nopt === o))); }
+  $$(".paths").forEach(p => p.insertAdjacentHTML("beforebegin", '<div class="opts" role="group" aria-label="Prototype only: choose a design"><span class="opts__l">Prototype only</span><button type="button" data-nopt="1">Option 1</button><button type="button" data-nopt="2">Option 2</button></div>'));
+  document.addEventListener("click", e => { const b = e.target.closest("[data-nopt]"); if (b) setPathsOption(b.dataset.nopt); });
+  setPathsOption("1");
 
   // Team: up to four sit in a row, more than four slide. No names on staging, so placeholders; ?team=7 shows a bigger team
   const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
@@ -178,13 +177,12 @@
     $("#about-stats").hidden = !st.stats.length;
     // Visit band map: the store's own pin
     $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-    // Start / What's next: each row has its photo; the large one follows the row you point at (phones show a small one per row)
-    const PIC = { about: st.aboutHeroImg, areas: st.areasHeroImg, book: SP + "home/hero-1-consult.webp" };
-    $$(".paths").forEach(box => {
-      const items = $$(".path", box), img = (it) => PIC[it.dataset.pic] ? `<img src="${PIC[it.dataset.pic]}" alt="" loading="lazy" />` : "";
-      $(".paths__media", box).innerHTML = items.map(img).join("");
-      items.forEach(it => { $(".path__thumb", it).innerHTML = img(it); });
-      setPath(items[0]);
+    // Start / What's next: each link has a small icon (Option 1) and a small photo (Option 2)
+    const PIC = { about: st.aboutHeroImg, areas: st.areasHeroImg, book: SP + "home/hero-1-consult.webp" }, IC = { about: "person", areas: "pin", book: "calendar" };
+    $$(".path").forEach(p => {
+      const src = PIC[p.dataset.pic];
+      $(".path__thumb", p).innerHTML = src ? `<img src="${src}" alt="" loading="lazy" />` : phHTML();
+      $(".path__ic", p).innerHTML = `<svg class="i24"><use href="#i-${IC[p.dataset.pic]}"/></svg>`;
     });
     $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
