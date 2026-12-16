@@ -876,10 +876,11 @@
   }
 
   /* ----- Second navigation, sticky states ----- */
-  // The bar stays under the hero. A tab turns black when it's picked, so coming back up shows where you went.
-  function setTab(tab) {
-    $$("#tabs .tab").forEach((t) => { const on = t === tab; t.classList.toggle("is-active", on); if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
-    $("#tabs").scrollTo({ left: tab.offsetLeft - 16, behavior: "smooth" });
+  // The bar stays under the hero. A tab is black just for the click (feedback), then goes back to normal: no tab stays picked.
+  function flashTab(tab) {
+    $$("#tabs .tab").forEach((t) => t.classList.remove("is-active"));
+    tab.classList.add("is-active");
+    setTimeout(() => tab.classList.remove("is-active"), 500);
   }
   let heroObs;
   function setupSticky() {
@@ -1058,7 +1059,7 @@
       case "map-type": { const g = a.closest(".gmap"); g.querySelector("iframe").src = gmapSrc(g.dataset.q, a.dataset.t); g.querySelectorAll(".gmap__type button").forEach((b) => b.setAttribute("aria-pressed", String(b === a))); g.classList.add("is-live"); break; }
       case "map-full": { const g = a.closest(".gmap"); g.classList.add("is-live"); if (document.fullscreenElement) document.exitFullscreen(); else if (g.requestFullscreen) g.requestFullscreen(); break; }
       case "hours": openHours(a); break;
-      case "scroll-to": e.preventDefault(); if (a.closest("#tabs")) setTab(a); scrollToId(a.dataset.target); break;
+      case "scroll-to": e.preventDefault(); if (a.closest("#tabs")) flashTab(a); scrollToId(a.dataset.target); break;
       case "faq": {
         const item = a.closest(".faq"), open = a.getAttribute("aria-expanded") === "true";
         a.setAttribute("aria-expanded", String(!open)); item.classList.toggle("is-open", !open); $(".faq__a", item).hidden = open; break;
