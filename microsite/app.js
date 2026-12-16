@@ -112,7 +112,7 @@
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
   // Sample team photo for the About us hero (the wireframe's "the showroom team"): Gustavo Alves on Unsplash, free licence. No store has sent one yet
   const TEAM_PHOTO = "https://images.unsplash.com/photo-1526560244950-1a3c1ace48f9?w=2000&q=75&auto=format";
-  // Team: up to four sit in a row; more than four slide a page at a time, and "See all" opens a compact grid. No names or photos on staging, so sample portraits (a person without one gets the grey placeholder); ?team=7 (or the prototype switch) shows a bigger team
+  // Team: up to four sit in a row; more than four: arrows and "See all" under the title, and "See all" goes on in rows of four. No names or photos on staging, so sample portraits (a person without one gets the grey placeholder); ?team=7 (or the prototype switch) sets the size; it opens on 14 while the bigger team is being reviewed
   // Sample portraits from Unsplash (free licence), in order: city_hive, podmatch, wocintechchat, smartins20, raystudiosgh, mikenaboa, ofspace, samuelyongbo, sincerelymedia, vic_online, shraddhavida, dannypostma, litoondev, raystudiosgh
   const FACES = ["1694163343379-7ee728b3bef7", "1746813627978-02ecacd2e572", "1573497161161-c3e73707e25c", "1709912760136-3da61d6f1361", "1666867540898-aaa1993ffabc", "1608229338359-6b4c70e07af7", "1681164314348-1cab4b4eb17f", "1728516687003-58347d3412b3", "1678956446924-a574c39ae7af", "1754926981910-ff527608846c", "1551999695-bc520160d575", "1705645930353-0e335311ef20", "1752853280128-c64fdfc8a099", "1666867936058-de34bfd5b320"];
   const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
@@ -129,7 +129,8 @@
     $("#team").classList.toggle("is-all", all);
     $(".team-sect").classList.toggle("is-all", all);
     $("#team").scrollLeft = 0;
-    b.hidden = n <= 4; b.setAttribute("aria-expanded", String(all));
+    $(".team-sect").classList.toggle("is-more", n > 4);
+    $("#team-ctl").hidden = n <= 4; b.setAttribute("aria-expanded", String(all));
     b.textContent = all ? "Show fewer" : `See all ${n} people`;
   }
   $("#team-all").addEventListener("click", e => {
@@ -139,13 +140,13 @@
   });
   $("#team-opts").addEventListener("click", e => { const b = e.target.closest("[data-team]"); if (b) { renderTeam(Number(b.dataset.team)); sliders.forEach(u => u()); } });
 
-  // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots ›. One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
+  // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots › (the team's sits under its title, with See all). One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
   const sliders = [];
   function slider(trackSel, navSel) {
     const tr = $(trackSel), box = $(navSel), bs = $$("button", box), dots = $(".dots", box);
     const cards = () => Array.from(tr.children).filter(c => !c.hidden);
     const step = () => { const c = cards(); if (c.length < 2) return tr.clientWidth; const one = c[1].offsetLeft - c[0].offsetLeft; return Math.max(1, Math.floor((tr.clientWidth + 24) / one)) * one; };
-    let page = 0;
+    let page = 0, goal = null, rest = 0; // goal: the page a click is on its way to, so quick clicks add up
     const update = () => {
       if (!tr.offsetParent) return;
       const max = tr.scrollWidth - tr.clientWidth;
@@ -156,9 +157,13 @@
       if (dots.children.length !== n) dots.innerHTML = "<span></span>".repeat(n);
       Array.from(dots.children).forEach((x, i) => x.classList.toggle("on", i === on));
     };
-    bs.forEach(b => b.addEventListener("click", () => tr.scrollTo({ left: (page + Number(b.dataset.dir)) * step(), behavior: "smooth" })));
+    bs.forEach(b => b.addEventListener("click", () => {
+      goal = Math.max(0, Math.min(dots.children.length - 1, (goal == null ? page : goal) + Number(b.dataset.dir)));
+      tr.scrollTo({ left: goal * step(), behavior: "smooth" });
+    }));
+    ["wheel", "touchstart", "pointerdown"].forEach(v => tr.addEventListener(v, () => { goal = null; }, { passive: true }));
     let raf = 0;
-    tr.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    tr.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); clearTimeout(rest); rest = setTimeout(() => { goal = null; update(); }, 400); }, { passive: true });
     window.addEventListener("resize", update);
     sliders.push(update);
   }
@@ -430,7 +435,7 @@
     });
     document.title = `${TITLES[page]}: ${st.name}`;
     if (page === "work") { const q = new URLSearchParams(query); setWorkCat(q.get("cat") || workCat, q.get("project")); }
-    if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 4)));
+    if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 14)));
     if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;

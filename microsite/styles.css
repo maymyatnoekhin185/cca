@@ -700,23 +700,23 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .stat__n svg { width: 36px; height: 36px; }
 .stat__l { font-size: 18px; line-height: 26px; color: var(--black); }
 
-/* Meet the team: title beside portrait cards; more than four slide */
-.team-sect { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: center; }
+/* Meet the team: title beside four portrait cards; more than four: arrows and See all under the title */
+.team-sect { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: center; }
 .team-sect .sect-hd { margin: 0; }
-.team-col { min-width: 0; }
-.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.team.is-slide { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 3.6); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px; padding: 8px; }
+.team-sect.is-more { align-items: start; }
+.team-side { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.team-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.team-ctl[hidden] { display: none; }
+.team-ctl .slide-nav { gap: 8px; margin: 0; }
+.team-ctl .dots { display: none; }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; min-width: 0; }
+.team.is-slide { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px; padding: 8px; }
 .team.is-slide::-webkit-scrollbar { display: none; }
 .team.is-slide > li { scroll-snap-align: start; scroll-margin-left: 8px; }
-.team-all { display: flex; width: fit-content; margin: 20px auto 0; }
-/* See all: the title goes on top and everyone sits in one compact grid */
-.team-sect.is-all { grid-template-columns: 1fr; gap: 32px; }
-.team.is-all { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 28px 20px; }
-.team.is-all .member__ph { aspect-ratio: 1; margin-bottom: 10px; }
-.team.is-all .member__n { font-size: 16px; }
-.team.is-all .member__r { font-size: 14px; line-height: 20px; }
+/* See all: the same cards go on in rows of four; the title and "Show fewer" stay in view beside them */
+.team-sect.is-all .team-side { position: sticky; top: calc(var(--hdr-h) + 24px); }
 /* Prototype only: switches */
-.opts { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-top: 12px; padding: 4px; border: 1px dashed #adacaf; border-radius: 100px; background: #fff; font-size: 14px; line-height: 20px; }
+.opts { display: inline-flex; position: absolute; bottom: 8px; left: 16px; align-items: center; gap: 4px; padding: 2px; border: 1px dashed #adacaf; border-radius: 100px; background: #fff; font-size: 14px; line-height: 20px; }
 .opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
 .opts button { min-width: 40px; padding: 8px 12px; border-radius: 100px; }
 .opts button[aria-pressed="true"] { background: var(--black); color: #fff; }
@@ -859,7 +859,10 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .stat__n { font-size: 44px; line-height: 48px; }
   .stat__n svg { width: 30px; height: 30px; }
   .stat__l { font-size: 16px; line-height: 24px; }
-  .team-sect { grid-template-columns: 1fr; gap: 32px; }
+  .team-sect { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .team-side { display: contents; }
+  .team-ctl { order: 1; }
+  .team-sect.is-all .team-side { position: static; }
   .area-card { padding: 20px; gap: 16px; }
   .major__body { padding: 40px 32px 32px 88px; }
   .major__t { font-size: 30px; line-height: 38px; }
@@ -881,9 +884,10 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .stat__n svg { width: 26px; height: 26px; }
   .stat__l { font-size: 15px; line-height: 20px; }
   .team-sect { gap: 24px; }
+  .team-sect:has(.opts) { padding-bottom: 76px; } /* room for the prototype switch; goes with it */
   .team { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
-  .team.is-all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
-  .team-sect.is-all { gap: 24px; }
+  .team-ctl { flex-direction: column; align-items: stretch; gap: 20px; }
+  .team-ctl .dots { display: flex; }
   .team.is-slide { grid-auto-columns: 200px; margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px; }
   .member__ph { margin-bottom: 10px; }
   .finder { grid-template-columns: 1fr; gap: 16px; }
