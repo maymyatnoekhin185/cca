@@ -198,12 +198,14 @@
     $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; a.setAttribute("aria-label", "Call the store, " + st.phone); });
-    ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
+    ["#ftr-directions", "#about-directions", "#visit-directions", "#start-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
     $("#reviews").scrollLeft = 0;
     renderAreas(st);
     renderWork(st);
     renderBooking(st);
-    renderStart(st);
+    const front = st.mosaic[0];
+    $("#place-store").innerHTML = front ? `<img src="${front}" alt="" loading="lazy" />` : phHTML();
+    $("#place-open").textContent = openStatus(st.hours)[1];
   }
 
   /* ---------- Our work (#2248) ---------- */
@@ -303,25 +305,18 @@
     else if ($("#all-projects").getBoundingClientRect().top < 0) $("#all-projects").scrollIntoView({ block: "start" });
   });
 
-  /* ---------- Start: "I'm looking for … for my home in …" (Home, About us, Areas we service) ---------- */
-  // Only what the store sells and the suburbs it really visits. The answers follow the visitor from page to page and into the booking popup
-  let startSt = null;
-  const START_WHAT = [["carpet", s => s.includes("Carpet")], ["hard flooring", s => HARD.some(h => s.includes(h))], ["blinds", s => s.includes("Curtains & Blinds")], ["curtains", s => s.includes("Curtains & Blinds")], ["rugs", s => s.includes("Rugs")], ["a few things", () => true]];
-  function renderStart(st) {
-    startSt = st;
-    $("#start-what").innerHTML = START_WHAT.filter(([, has]) => has(st.services)).map(([l]) => `<option>${l}</option>`).join("");
-    $("#start-where").innerHTML = `<option value="">choose your suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("") + `<option value="other">another suburb</option>`;
-    $("#start-in").hidden = !st.areas.length;
-    startSay();
+  /* ---------- Start (every page): two ideas to compare ---------- */
+  // Words: the wireframe's where it has them (Home's question, Our work's banner, the welcome's "We'd love to help with your home")
+  let startOpt = "1", startPage = "home";
+  const WORK_START = ["Ready for your own before and after?", "Book a free measure and quote and we'll bring samples to your home."];
+  function renderStart(page) {
+    startPage = page;
+    const [t, d] = page === "work" ? WORK_START : startOpt === "1" ? ["Where would you like to start?", "We come to you, or you come to us."] : ["We'd love to help with your home", "Send us a few details and we'll arrange a free measure and quote."];
+    $("#start").dataset.opt = startOpt;
+    $("#start-t").textContent = t; $("#start-d").textContent = d;
+    $$("[data-start]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.start === startOpt)));
   }
-  function startSay() {
-    const w = $("#start-what"), a = $("#start-where"), go = $("#start-go"), real = a.value && a.value !== "other";
-    $("#start-what-v").textContent = w.value;
-    $("#start-where-v").textContent = a.selectedOptions[0].textContent;
-    $("#start-note").innerHTML = real ? `<svg class="i20" aria-hidden="true"><use href="#i-check-circle"/></svg>Yes, we come to ${esc(a.value)}.` : a.value === "other" ? "We often travel further. Send us your details and the team will let you know." : "";
-    go.dataset.for = w.value; go.dataset.suburb = real ? a.value : "";
-  }
-  ["#start-what", "#start-where"].forEach(q => $(q).addEventListener("change", startSay));
+  $("#start .opts").addEventListener("click", e => { const b = e.target.closest("[data-start]"); if (b) { startOpt = b.dataset.start; renderStart(startPage); } });
 
   /* ---------- Areas we service (#2247) ---------- */
   // Sample partnerships (the wireframe's examples), placed in the store's real suburbs, until stores send their own
@@ -458,9 +453,9 @@
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
     const view = page;
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
-    // Reviews (Home and About us), Start (Home, About us, Areas) and Follow us (every page) are one section each: move them into the open page's slot
+    // Reviews (Home and About us), Start and Follow us (every page) are one section each: move them into the open page's slot
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
-    $$(".start__more [data-page]").forEach(a => { a.hidden = a.dataset.page === page; });
+    renderStart(page);
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -519,7 +514,7 @@
   function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 2) bk = fresh(); }
   function renderBooking(st) { bkStore = st; bkLoad(); }
   const icon = (id, cls = "i20") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
-  const asked = () => bk.for || bk.suburb ? esc((bk.for || "your home").toLowerCase()) + (bk.suburb ? ` in ${esc(bk.suburb)}` : "") : ""; // "carpet in Albert Park", from the Start sentence or a project
+  const asked = () => bk.for || bk.suburb ? esc((bk.for || "your home").toLowerCase()) + (bk.suburb ? ` in ${esc(bk.suburb)}` : "") : ""; // "your home in Albert Park" from the suburb finder, or "carpet" from a project
   const what = () => `Free in-home measure${asked() ? ` (${asked()})` : ""} · ${esc(bkStore.name)}`;
   const summary = (change) => `<div class="bsum">${icon("i-calendar")}<div class="bsum__txt"><p class="bsum__t">${dLabel(bk.day)}, ${fmtT(bk.time)}</p><p class="bsum__s">${what()}</p></div>${change ? `<button type="button" class="bsum__change" data-bk="times">Change</button>` : ""}</div>`;
   const head = (over, title, sub) => `<div class="sh"><p class="sh__over">${over}</p><h2 class="sh__t" id="bm-title" tabindex="-1">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;

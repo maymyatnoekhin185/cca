@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=67" />
+  <link rel="stylesheet" href="styles.css?v=70" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -153,24 +153,36 @@
       </section>
 
       <template data-slot="start"></template>
-      <!-- Start (Home, About us, Areas we service): one sentence to finish instead of a row of link cards. The answers go into the booking popup; the other pages are quiet links under it -->
-      <section class="sect sect--soft" aria-labelledby="start-t" data-shared="start">
-        <div class="wrap">
-          <div class="start">
-            <div class="start__txt">
-              <h2 class="h2" id="start-t">Where would you like to start?</h2>
-              <p class="start__say">I'm looking for <span class="pick"><span class="pick__v" id="start-what-v" aria-hidden="true"></span><svg class="i20" aria-hidden="true"><use href="#i-caret-right"/></svg><select id="start-what" aria-label="What are you looking for?"></select></span> for my home<span id="start-in"> in <span class="pick"><span class="pick__v" id="start-where-v" aria-hidden="true"></span><svg class="i20" aria-hidden="true"><use href="#i-caret-right"/></svg><select id="start-where" aria-label="Which suburb is your home in?"></select></span></span>.</p>
-              <p class="start__note" id="start-note" aria-live="polite"></p>
-              <button type="button" class="btn btn--primary start__go" id="start-go" data-action="book">Get a free measure &amp; quote</button>
-              <p class="start__more"><span>Just looking?</span><a class="text-link" data-href="about" data-page="about">About us</a><a class="text-link" data-href="areas" data-page="areas">Areas we service</a><a class="text-link" data-href="work" data-page="work">Our work</a></p>
-            </div>
-            <img class="start__img" src="../store-pages/assets/img/home/hero-1-consult.webp" alt="" loading="lazy" />
+      <!-- Start: one full-width band on every page, between the last section and Follow us. Two ideas to compare (prototype-only switch):
+           1 = at your place or in our showroom; 2 = one blue closing band -->
+      <section class="start" id="start" data-opt="1" aria-labelledby="start-t" data-shared="start">
+        <div class="start__blue">
+          <h2 class="h2 start__t" id="start-t"></h2>
+          <p class="start__d" id="start-d"></p>
+          <div class="start__btns"><button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button><a class="start__call" data-tel><svg class="i20" aria-hidden="true"><use href="#i-phone"/></svg><span data-s="phone"></span></a></div>
+          <div class="opts" role="group" aria-label="Prototype only: compare two ideas"><span class="opts__l">Prototype only: idea</span><button type="button" data-start="1" aria-pressed="true">1</button><button type="button" data-start="2" aria-pressed="false">2</button></div>
+        </div>
+        <div class="place">
+          <span class="place__pic"><img src="../store-pages/assets/img/home/hero-1-consult.webp" alt="" loading="lazy" /></span>
+          <div class="place__card">
+            <h3 class="place__t">At your place</h3>
+            <p class="place__d">We bring the samples, measure up and give you a quote.</p>
+            <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free measure &amp; quote</button>
           </div>
         </div>
+        <div class="place">
+          <span class="place__pic" id="place-store"></span>
+          <div class="place__card">
+            <h3 class="place__t">In our showroom</h3>
+            <p class="place__d"><span data-s="address"></span><span class="place__open" id="place-open"></span></p>
+            <a class="btn btn--secondary btn--block" id="start-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
+          </div>
+        </div>
+        <img class="start__photo" src="../store-pages/assets/img/home/hero-1-consult.webp" alt="" loading="lazy" />
       </section>
 
       <template data-slot="follow"></template>
-      <section class="sect follow" aria-labelledby="follow-t" data-shared="follow">
+      <section class="sect sect--soft follow" aria-labelledby="follow-t" data-shared="follow">
         <div class="wrap">
           <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
           <ul class="posts" id="posts" role="list"></ul>
@@ -433,12 +445,10 @@
           </div>
           <ul class="projects" id="projects" role="list"></ul>
           <button type="button" class="btn btn--secondary projects-more" id="projects-more" aria-controls="projects" aria-expanded="false"></button>
-          <div class="qbanner">
-            <div><h2 class="qbanner__t" id="work-next-t">Ready for your own before and after?</h2><p class="qbanner__d">Book a free measure and quote and we'll bring samples to your home.</p></div>
-            <button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button>
-          </div>
         </div>
       </section>
+
+      <template data-slot="start"></template>
 
 
       <template data-slot="follow"></template>
@@ -502,6 +512,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=51"></script>
+  <script src="app.js?v=52"></script>
 </body>
 </html>
