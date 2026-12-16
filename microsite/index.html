@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -362,24 +362,21 @@
 
     <!-- ===== OUR WORK (#2248): staging has no project photos yet, so sample projects with sample photos until stores send theirs ===== -->
     <div class="view" data-view="work" hidden>
-      <!-- Hero: large two-tone type, the lead beside it, then one project named above a full-width photo -->
-      <section class="whero" aria-labelledby="work-t">
-        <div class="wrap">
-          <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
-          <div class="whero__top">
-            <h1 class="whero__title" id="work-t">Before and after: <span>homes we've</span> transformed</h1>
-            <div class="whero__side">
-              <p class="whero__lead" id="work-lead"></p>
+      <!-- Hero: same type, grey band and two buttons as the other pages; its own touch is the before and after photo pair -->
+      <section class="phero whero" aria-labelledby="work-t">
+        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+        <div class="wrap phero__inner">
+          <div class="phero__txt">
+            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
+            <h1 class="phero__title" id="work-t">Before and after: homes we've transformed</h1>
+            <p class="phero__lead" data-s="workLead"></p>
+            <div class="hero__btns">
               <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
+              <button type="button" class="btn btn--secondary" id="whero-go" data-action="show-project">Compare with slider</button>
             </div>
           </div>
-          <div class="whero__bar" id="whero-bar">
-            <p class="overline" id="whero-cat"></p>
-            <p class="whero__name" id="whero-name"></p>
-            <button type="button" class="whero__go" id="whero-go" data-action="show-project">Compare with slider<svg class="i20"><use href="#i-arrow-right"/></svg></button>
-          </div>
+          <div class="whero__pair" id="whero-pair"></div>
         </div>
-        <div class="whero__photo" id="whero-photo"></div>
       </section>
 
       <!-- Category: pick by picture -->
@@ -488,6 +485,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

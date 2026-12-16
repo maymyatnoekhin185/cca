@@ -208,11 +208,12 @@
     $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="catpick" data-cat="${k}" aria-pressed="false"><span class="catpick__img${k === "all" ? " catpick__img--all" : ""}">${(k === "all" ? cats.slice(0, 4) : [k]).map(c => `<img src="${first(c)}" alt="" />`).join("")}</span><span class="catpick__l">${l}</span></button>`).join("");
     // Every tile is a small before/after: the split follows the pointer, a click opens it in the large slider
     $("#projects").innerHTML = workList.map(p => `<li class="ptile" data-id="${p.id}" data-cat="${p.cat}"><button type="button" class="ptile__btn" data-action="show-project" data-id="${p.id}"><span class="ptile__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" /><img class="is-before" src="${p.img}" alt="" loading="lazy" /><span class="ptile__line"></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></span><span class="ptile__txt"><span class="ptile__cat">${p.cat} · ${esc(p.suburb)}</span><span class="ptile__t">${p.t}</span><span class="ptile__d">${p.rooms}</span></span><span class="ptile__go"><span class="ptile__cmp">Compare with slider<svg class="i20"><use href="#i-arrow-up"/></svg></span><span class="ptile__on">Showing above</span></span></button></li>`).join("");
-    const [l1, ...l2] = st.workLead.split(/(?<=\.) /);
-    $("#work-lead").innerHTML = `${esc(l1)} <span>${esc(l2.join(" "))}</span>`;
     const hp = workList.find(p => p.id === "hybrid-open-plan") || workList[1] || workList[0];
-    $("#whero-bar").hidden = $("#whero-photo").hidden = !hp;
-    if (hp) { $("#whero-cat").textContent = `Featured · ${hp.cat}`; $("#whero-name").textContent = hp.t; $("#whero-go").dataset.id = hp.id; $("#whero-photo").innerHTML = `<img src="${hp.img}" alt="Sample photo: ${esc(hp.t.toLowerCase())}" />`; }
+    $("#whero-go").hidden = $("#whero-pair").hidden = !hp;
+    if (hp) {
+      $("#whero-go").dataset.id = hp.id;
+      $("#whero-pair").innerHTML = [["after", "After"], ["before", "Before"]].map(([k, l]) => `<span class="whero__${k}"><img${k === "before" ? ' class="is-before"' : ""} src="${hp.img}" alt="${l}: ${esc(hp.t.toLowerCase())} (sample photo)" /><span class="compare__tag compare__tag--${k}">${l}</span></span>`).join("");
+    }
     workCat = "all"; workSel = null;
     setWorkCat("all", null);
   }

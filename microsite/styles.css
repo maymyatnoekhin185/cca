@@ -757,21 +757,16 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .nominate__fields[hidden] { display: none; }
 .nominate__fields .btn { min-height: 48px; margin-top: 26px; }
 
-/* Our work hero */
-.whero { padding-top: 56px; }
-.whero__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; margin-top: 32px; }
-.whero__title { font-weight: 700; font-size: 84px; line-height: 88px; letter-spacing: -1.5px; }
-.whero__title span, .whero__lead span { color: var(--text-20); }
-.whero__lead span { color: var(--text-30); }
-.whero__side { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 8px; }
-.whero__lead { font-weight: 500; font-size: 28px; line-height: 40px; }
-.whero__bar { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) minmax(0, 2fr); gap: 0; align-items: center; margin-top: 72px; padding-bottom: 20px; }
-.whero__bar[hidden] { display: none; }
-.whero__name { padding-left: 27px; font-weight: 500; font-size: 18px; line-height: 28px; }
-.whero__go { justify-self: end; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; font-size: 16px; line-height: 24px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
-.whero__go:hover { color: var(--blue); }
-.whero__photo { height: 480px; overflow: hidden; background: var(--grey-1); }
-.whero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Our work hero: the shared page hero (.phero), with a large After photo and a smaller Before photo over its corner */
+.whero .phero__inner { padding-bottom: 88px; }
+.whero__pair { position: relative; min-width: 0; padding: 0 0 40px 56px; }
+.whero__pair[hidden] { display: none; }
+.whero__pair span { display: block; }
+.whero__after, .whero__before { overflow: hidden; border-radius: var(--radius); background: var(--grey-1); }
+.whero__after { position: relative; aspect-ratio: 4 / 3; }
+.whero__before { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 4 / 3; box-shadow: 0 0 0 6px #fff; }
+.whero__pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.whero__before .compare__tag { top: 12px; left: 12px; }
 
 /* Category: pick by picture */
 .catpicks { padding-top: 56px; padding-bottom: 56px; }
@@ -837,8 +832,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .finder__pick { width: 380px; padding: 24px 24px 20px; }
   .area-card { width: 300px; padding: 20px; gap: 16px; }
   .area-card__t { font-size: 26px; line-height: 34px; }
-  .whero__title { font-size: 64px; line-height: 70px; }
-  .whero__lead { font-size: 22px; line-height: 32px; }
+  .whero__pair { padding: 0 0 32px 32px; }
   .nominate { gap: 28px; }
 }
 @media (max-width: 1023px) {
@@ -868,16 +862,12 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .nominate__t { font-size: 24px; line-height: 32px; }
   .nominate__fields { grid-template-columns: 1fr; gap: 16px; }
   .nominate__fields .btn { margin-top: 4px; }
-  .whero { padding-top: 24px; }
-  .whero__top { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
-  .whero__title { font-size: 44px; line-height: 48px; letter-spacing: -.6px; }
-  .whero__lead { font-size: 20px; line-height: 30px; }
-  .whero__side { gap: 20px; padding: 0; }
-  .whero__side .btn { width: 100%; }
-  .whero__bar { grid-template-columns: 1fr auto; gap: 0 12px; margin-top: 32px; padding-bottom: 12px; }
-  .whero__bar .overline { grid-column: 1 / -1; }
-  .whero__name { padding: 0; font-size: 16px; line-height: 24px; }
-  .whero__photo { height: 260px; }
+  .whero .phero__inner { padding-top: 16px; padding-bottom: 40px; }
+  .whero .phero__txt { order: 2; }
+  .whero__pair { order: 1; }
+  .whero__pair { padding: 0 0 20px 20px; }
+  .whero__before { box-shadow: 0 0 0 4px #fff; }
+  .whero__before .compare__tag { top: 8px; left: 8px; }
   .catpicks { padding-top: 32px; padding-bottom: 32px; }
   .catpicks__row { gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 8px -16px 0; padding: 8px 16px; }
   .catpicks__row::-webkit-scrollbar { display: none; }
