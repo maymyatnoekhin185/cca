@@ -332,9 +332,23 @@
   const statusClass = (s) => s.status === "soon" ? "status--soon" : s.status === "temp" ? "status--temp" : /^Closed/.test(s.open) ? "status--closed" : "";
   const statusHTML = (s) => `<span class="status ${statusClass(s)}"><span class="status__dot" aria-hidden="true"></span>${esc(s.open)}</span>`;
   const ratingHTML = (s) => s.status === "soon" ? `<span class="vnew">New store</span>` : `<span class="vrating">${icon("star.svg", 14)}<b>${s.rating}</b><span>(${s.reviews})</span></span>`;
-  // Google Maps directions to the store (mobile option A instead of an in-page map, 2026-12-02).
-  const dirURL = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name + ", " + s.address)}`;
-  const dirLink = (s, label) => `<a class="scard__dir" href="${dirURL(s)}" target="_blank" rel="noopener">${label}</a>`;
+  // Mobile "See on map" (feedback 8 Dec 2026: people want to SEE the store on a map, not only get directions).
+  //   Option 1: a full-screen map inside the CCA site, with "Get directions" to Google Maps from there.
+  //   Option 2: opens Google Maps at the store (the app on a phone), where directions are one tap away.
+  const dirURL = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.name + ", " + s.address.split(", ")[0] + ", " + (s.suburb || ""))}`;
+  const dirLink = (s) => `<button type="button" class="scard__dir" data-action="see-map" data-id="${s.id}" aria-haspopup="dialog">${icon("map-pin-blue.svg", 16)}See on map</button>`;
+  function openStoreMap(id, opener) {
+    if (!storeById(id)) return;
+    closeOverlays({ restore: false }); lastFocus = opener || document.activeElement; overlayKind = "fmap";
+    L.selectedId = id; saveL(); Object.assign(mapState, { x: 0, y: 0, z: 1, moved: false, areaLoading: false });
+    overlayRoot.innerHTML = `<div class="fmap" role="dialog" aria-modal="true" aria-labelledby="fmap-title">
+      <div class="fmap__bar"><button type="button" class="fmap__close" data-action="close-overlay" aria-label="Close map and go back to the list">${icon("close.svg", 24)}</button><div class="fmap__head"><p class="fmap__title" id="fmap-title">Map</p><p class="fmap__count" id="fmap-count"></p></div></div>
+      <div class="fmap__map" id="fmap-map"></div></div>`;
+    document.body.style.overflow = "hidden";
+    renderFmap();
+    setTimeout(() => $(".fmap__close", overlayRoot)?.focus(), 30);
+  }
+
 
   function cardHTML(s, i) {
     const sel = s.id === L.selectedId && (isMobile() || L.view === "map"); // the desktop list has no selected card: a click opens the store page
@@ -352,7 +366,7 @@
     </article>`;
   }
   function rowBookingHTML(s, featured) {
-    const dir = isMobile() ? dirLink(s, featured ? "Get directions" : "Directions") : "";
+    const dir = isMobile() ? dirLink(s) : "";
     if (s.bookable) return `<div class="scard__booking">
         <p class="scard__next-label">Earliest measure</p>
         <p class="scard__next">${esc(s.earliest)}</p>
@@ -431,13 +445,27 @@
     $$(".pin[data-id]", layer).forEach((p) => { const st = storeById(p.dataset.id); if (!st || !st.geo) return; const [x, y] = project(st.geo[0], st.geo[1], z); p.style.left = W / 2 + (x - cx) + "px"; p.style.top = H / 2 + (y - cy) + "px"; });
   }
   function renderMap() {
+    if (overlayKind === "fmap") return renderFmap(); // mobile "See on map", Option 1
     const target = L.view === "map" ? (isMobile() ? $("#map-mobile") : $("#map-desktop")) : null;
     const other = isMobile() ? $("#map-desktop") : $("#map-mobile");
     if (other) other.innerHTML = "";
     if (!target || isMobile()) { const mm = $("#map-mobile"); if (mm) mm.innerHTML = ""; return; }
     const list = L.status === "ready" ? resultsList() : [];
     const sel = list.find((s) => s.id === L.selectedId);
-    target.innerHTML = `<div class="mapbox ${isMobile() ? "mapbox--mobile" : ""}" id="mapbox" aria-label="Map of stores">
+    target.innerHTML = mapboxHTML(list, sel, "");
+    fitMap(); fitView(); positionPins();
+  }
+  // Mobile "See on map" Option 1: the same map as desktop (all stores, grey pins, blue selected pin, selected-store bar), full screen.
+  function renderFmap() {
+    const target = $("#fmap-map"); if (!target) return;
+    const list = L.status === "ready" ? resultsList() : [];
+    const sel = list.find((s) => s.id === L.selectedId);
+    target.innerHTML = mapboxHTML(list, sel, "mapbox--full");
+    const c = $("#fmap-count"); if (c) c.textContent = `${plural(list.length, "store", "stores")} ${L.loc === "success" ? "near you" : "within 50 km"}`;
+    fitView(); positionPins();
+  }
+  function mapboxHTML(list, sel, extra) {
+    return `<div class="mapbox ${extra}" id="mapbox" aria-label="Map of stores">
       <div class="mapbox__layer" id="maplayer" style="transform:translate(${mapState.x}px,${mapState.y}px) scale(${mapState.z})">
         <iframe class="mapbox__frame" title="Map" tabindex="-1" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         ${list.map((s) => pinHTML(s, s.id === L.selectedId)).join("")}
@@ -448,7 +476,6 @@
       ${mapState.moved || mapState.areaLoading ? `<button type="button" class="mapbox__area" data-action="search-area" ${mapState.areaLoading ? "aria-busy=true" : ""}>${mapState.areaLoading ? `<img class="spin" src="../shared/icons/circle-notch.svg" alt="" width="18" height="18" />Searching...` : `${icon("arrow-clockwise.svg", 18)}Search this area`}</button>` : ""}
       ${sel ? ssbarHTML(sel) : ""}
     </div>`;
-    fitMap(); fitView(); positionPins();
   }
   // Desktop split view: the map fills the visible screen below the header, then sticks while the list scrolls.
   function fitMap() {
@@ -468,18 +495,18 @@
   }
   function ssbarHTML(s) {
     return `<div class="ssbar" role="region" aria-label="Selected store">
-      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta">${s.km.toFixed(1)} km · ${esc(s.shortAddress)}</p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}<p class="ssbar__my">${myStoreHTML(s.id)}</p></div></div>
+      <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta ssbar__addr">${s.km.toFixed(1)} km · <a class="ssbar__dir" href="${dirURL(s)}" target="_blank" rel="noopener" aria-label="${esc(s.shortAddress)}. Get directions in Google Maps"><span class="ssbar__addrtext">${esc(s.shortAddress)}</span>${icon("arrow-square-out-blue.svg", 14)}</a></p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}</div></div>
       <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${s.bookable ? `<button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button>` : !s.status ? `<a class="btn btn--primary btn--icon-left" href="${"tel:" + s.phone.replace(/s/g, "")}">${icon("phone-white.svg", 20)}Call store</a>` : ""}</div>
       <button type="button" class="ssbar__close" data-action="close-ssbar" aria-label="Close selected store">${icon("close.svg", 24)}</button></div>`;
   }
   // Drag to pan
   let drag = null;
-  app.addEventListener("pointerdown", (e) => {
+  document.addEventListener("pointerdown", (e) => {
     const layer = e.target.closest("#maplayer"); if (!layer || e.target.closest(".pin")) return;
     drag = { sx: e.clientX, sy: e.clientY, x: mapState.x, y: mapState.y, moved: false };
     layer.setPointerCapture(e.pointerId); $("#mapbox").classList.add("is-dragging");
   });
-  app.addEventListener("pointermove", (e) => {
+  document.addEventListener("pointermove", (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
     if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
@@ -488,7 +515,7 @@
     const layer = $("#maplayer"); if (layer) layer.style.transform = `translate(${mapState.x}px,${mapState.y}px) scale(${mapState.z})`;
   });
   const endDrag = () => { if (!drag) return; const moved = drag.moved; drag = null; $("#mapbox")?.classList.remove("is-dragging"); if (moved && !mapState.moved) { mapState.moved = true; renderMap(); } };
-  app.addEventListener("pointerup", endDrag); app.addEventListener("pointercancel", endDrag);
+  document.addEventListener("pointerup", endDrag); document.addEventListener("pointercancel", endDrag);
 
   /* ----- Suggestions ----- */
   function suggestions(q) {
@@ -862,7 +889,15 @@
   }
   function closeOverlays(opts = {}) {
     if (!overlayRoot.innerHTML) return;
+    const wasMap = overlayKind === "fmap";
     overlayRoot.innerHTML = ""; document.body.style.overflow = ""; sheetHooks = null; overlayKind = null;
+    if (wasMap && $("#results")) {
+      renderResults();
+      if (L.selectedId && !$(`.scard[data-id="${L.selectedId}"]`)) { L.showAll = true; saveL(); renderResults(); } // the store picked on the map may sit below "Show more"
+      const card = $(`.scard[data-id="${L.selectedId}"]`);
+      if (card) { card.scrollIntoView({ block: "center" }); if (opts.restore !== false) $(".scard__dir", card)?.focus({ preventScroll: true }); }
+      return;
+    }
     if (opts.restore !== false && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
 
@@ -948,6 +983,7 @@
       case "hhero": goSlide(slide + Number(a.dataset.dir)); break;
       case "hhero-go": goSlide(Number(a.dataset.i)); break;
       case "open-chat": e.preventDefault(); openChat(a.dataset.context, a); break;
+      case "see-map": e.preventDefault(); openStoreMap(a.dataset.id, a); break;
       case "close-overlay": {
         const exitId = a.dataset.exit, stopId = a.dataset.stop;
         closeOverlays();
@@ -1026,7 +1062,7 @@
       else if (!$("#proto-panel").hidden) { $("#proto-panel").hidden = true; $(".proto__toggle").setAttribute("aria-expanded", "false"); }
     }
     // Keep focus inside modal dialogs
-    if (e.key === "Tab" && (overlayKind === "sheet" || overlayKind === "video" || (overlayKind === "hours" && isMobile()))) {
+    if (e.key === "Tab" && (overlayKind === "sheet" || overlayKind === "video" || overlayKind === "fmap" || (overlayKind === "hours" && isMobile()))) {
       const f = $$("button:not([disabled]), a[href], input:not([disabled])", overlayRoot).filter((x) => x.offsetParent !== null);
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }

@@ -564,3 +564,37 @@ The grey hero background shapes (d-hero-sections.png) are a design background, n
   - All photos are South Melbourne's own staging photos.
   - The team are placeholder profiles, and the area map is a real Google map.
   - The made-up staff names are gone.
+
+## Mobile "See on map" (8 Dec 2026, Vic's Figma comment)
+- **Why:** Vic: removing the map entirely isn't the answer; at minimum offer a "see it on a map" view that can link to Google Maps (seeing where a store is, which is different to getting directions).
+- **What changed:** mobile store cards (open and compact) now say **"See on map"** with a pin icon, instead of "Get directions" / "Directions".
+- **Two options to compare.** Switch between them in the Prototype menu, under Mobile "See on map".
+
+| Option | What happens |
+|---|---|
+| **1. Map inside the site (default)** | A full-screen map opens over the page, with the store's pin (Google embed, zoom 15).<br>Top bar: ✕ and the store name.<br>Bottom card: name, km, address and open status, plus **Get directions** (Google Maps directions) and **View store page**.<br>It closes with ✕ or Esc, and focus goes back to the link. The page behind doesn't scroll, and the visitor stays on CCA. |
+| **2. Open Google Maps** | The link opens Google Maps at the store (the Maps app on a phone) in a new tab. Directions are one tap away there. |
+
+- Desktop is unchanged: it keeps the full map view.
+
+Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on map" with a pin icon. It needs publishing, then the Design-file cards get updated. New Design-file section "Mobile - See on map (Option 1 / Option 2)" holds 3 screens: the list with the new link; Option 1, a full-screen map inside the site with the store card and Get directions / View store page; and Option 2, the Google Maps page it opens.
+
+### Option 1 updated (8 Dec 2026): same map as desktop
+- "See on map" opens a **full-screen map of all the stores in the list**. It uses the same design as the desktop map view: grey pins for other stores, a big blue pin with a label for the chosen store, Map / Satellite and full screen.
+- The tapped store is selected. Its bar at the bottom shows name, km, address, Set as my store, View store page, and Book now (or Call store). The ✕ on the bar deselects.
+- **Tap another pin:** the selected store and its bar change, the same as on desktop. Drag to move the map.
+- **Close (✕ top left, or Esc):** you're back on the list, and the store chosen on the map is now the open card, scrolled into view and focused. If it was below "Show more", the full list opens.
+- The top bar reads "Map" plus the count, e.g. "23 stores within 50 km".
+
+### Directions from the selected store bar (9 Dec 2026)
+- The selected store bar (desktop map view and mobile Option 1, same component) now makes the **address itself the link**: "18.7 km · 2/23 Susan Street, Eltham ↗", in blue and underlined, with an open-in-new icon.
+- Tapping it opens Google Maps in a new tab with the route to that store already set (`maps/dir/?api=1&destination=<store name, street, suburb>`).
+- **Set as my store is removed from the bar.** The store card already has it, so the bar stays simple: name, km and address, then View store page and Book now.
+- The address wraps instead of being cut off when the bar is narrow.
+- **Desktop bar stays side by side** (pin badge, name and address, View store page and Book now, ✕), as before; only Set as my store is gone and the address is the link. The user asked to keep this layout (9 Dec 2026) after trying a stacked 440px bar. Fallback: when the map panel is under 560px wide (around a 1024px laptop) the bar stacks, because side by side leaves the name and address about 40px wide there. At 1440px the name and address may wrap to two lines each.
+- It follows the selection: tap another pin and the link points at that store.
+- Tried and dropped: a separate "Directions" line (too busy), Directions next to Set as my store, and an icon-only button next to ✕.
+
+### Decision (9 Dec 2026): Option 1
+- Going with **Option 1, the in-site map**. It keeps Book now and View store page one tap away, lets people compare nearby stores on one map, matches desktop, and still gives directions through the address link.
+- Option 2 (open Google Maps) and the Prototype menu toggle are removed. "See on map" always opens the in-site map.

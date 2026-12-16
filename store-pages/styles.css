@@ -288,8 +288,10 @@ main { outline: none; }
 .mapbox__area { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border-radius: 50px; box-shadow: var(--shadow-md); font-weight: 500; font-size: 12px; }
 .mapbox__area img { width: 18px; height: 18px; }
 .pin { position: absolute; transform: translate(-50%, -50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.pin__badge { width: 36px; height: 36px; border-radius: 999px; background: #fff; border: 2px solid var(--blue); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 7px rgba(0,0,0,.25), var(--shadow-sm); transition: transform .15s; }
-.pin__badge img { width: 20px; height: 20px; }
+.pin__badge { position: relative; width: 28px; height: 28px; border-radius: 999px; background: #fff; border: 1px solid var(--grey-2); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .15s; }
+/* Small pins keep a bigger invisible tap area (about 40px desktop, 36px mobile). */
+.pin:not(.is-selected) .pin__badge::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.pin__badge img { width: 16px; height: 16px; }
 .pin:hover .pin__badge { transform: scale(1.08); }
 .pin.is-selected { z-index: 3; transform: translate(-50%, -32px); }
 .pin.is-selected .pin__halo { width: 64px; height: 64px; border-radius: 50%; background: rgba(62,135,203,.2); display: flex; align-items: center; justify-content: center; }
@@ -303,10 +305,25 @@ main { outline: none; }
 .ssbar__text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .ssbar__name { font-weight: 500; font-size: 16px; line-height: 20px; }
 .ssbar__meta { font-size: 12px; line-height: 16px; color: var(--text-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ssbar__addr { white-space: normal; overflow: visible; }
+.ssbar__dir { color: var(--blue); text-decoration: none; }
+.ssbar__addrtext { text-decoration: underline; text-underline-offset: 3px; }
+.ssbar__dir img { display: inline-block; width: 14px; height: 14px; margin-left: 4px; vertical-align: -3px; }
+@media (hover: hover) { .ssbar__dir:hover { color: var(--blue-dark, #2f6fab); } }
 .ssbar__actions { display: flex; gap: 8px; flex: none; }
 .ssbar__close { width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 .ssbar__close:hover { background: var(--soft); }
 .ssbar__close img { width: 24px; height: 24px; }
+/* Desktop: side by side. Only when the map panel is too narrow for that (under 560px, e.g. a 1024px laptop) the bar stacks so the name and address stay readable. */
+.mapbox { container-type: inline-size; }
+@media (min-width: 1024px) {
+  @container (max-width: 559px) {
+    .ssbar { flex-direction: column; align-items: stretch; gap: 12px; }
+    .ssbar__actions .btn { flex: 1 1 0; }
+    .ssbar__close { position: absolute; right: 8px; top: 8px; }
+    .ssbar__text { padding-right: 32px; }
+  }
+}
 
 /* ---------- Store Details ---------- */
 .hero { position: relative; background: #f3f3f3; overflow: hidden; }
@@ -641,12 +658,13 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .ssbar__actions .btn { flex: 1 1 0; min-height: 44px; font-size: 14px; }
   .ssbar__close { position: absolute; right: 8px; top: 10px; }
   .ssbar__text { padding-right: 32px; }
-  .pin__badge { width: 24px; height: 24px; }
-  .pin__badge img { width: 14px; height: 14px; }
+  .pin__badge { width: 20px; height: 20px; }
+  .pin__badge img { width: 12px; height: 12px; }
+  .pin:not(.is-selected) .pin__badge::after { inset: -8px; }
   .pin.is-selected { transform: translate(-50%, -25px); }
   .pin.is-selected .pin__halo { width: 50px; height: 50px; }
   .pin.is-selected .pin__badge { width: 38px; height: 38px; }
-  .pin.is-selected .pin__badge img { width: 20px; height: 20px; }
+  .pin.is-selected .pin__badge img { width: 16px; height: 16px; }
   .pin__label { font-size: 12px; line-height: 12px; padding: 5px 6px; }
   .mapbox__zoom { display: none; }
 
@@ -718,7 +736,6 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 
 
 /* ===== Entry points: header link + "My store" ===== */
-.ssbar__my { line-height: 16px; }
 .hero__mystore { display: inline-flex; }
 .hdr-mstore { display: none !important; } /* replaced by the mobile menu (3 Dec 2026) */
 
@@ -791,7 +808,6 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .scard__media { position: relative; flex: none; }
 .mypill--media { display: none; }
 .scard__name-row .mypill { margin-left: 4px; }
-.ssbar__my { line-height: 0; margin-top: 2px; }
 @media (max-width: 1023px) {
   .mypill--row { display: none; }
   .scard.is-featured .mypill--media { display: inline-flex; position: absolute; left: 8px; top: 8px; }
@@ -867,7 +883,7 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .vmodal__close::before, .vmodal__exit::before { content: ""; position: absolute; inset: -4px; }
 @media (max-width: 1023px) { .vmodal__exit { width: 36px; height: 36px; } .vmodal__exit img { width: 13px; height: 13px; } }
 /* Map: other stores are grey, the selected store stays blue */
-.pin:not(.is-selected) .pin__badge { border-color: var(--grey-3, #adacaf); }
+.pin:not(.is-selected) .pin__badge { border-color: var(--grey-2, #d6d6d6); }
 .pin:not(.is-selected):hover .pin__badge { border-color: var(--blue); }
 
 /* Real stores without a photo on carpetcourt.com.au */
@@ -890,3 +906,25 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .promo-card > .ph--fill { z-index: 0; }
 iframe.areas__map { border: 0; display: block; }
 span.hero__img.ph, span.visit__img.ph { display: flex; }
+
+/* ===== Mobile "See on map" (8 Dec 2026) ===== */
+.scard__dir { align-items: center; gap: 4px; background: none; border: 0; font-family: inherit; cursor: pointer; }
+@media (max-width: 1023px) { .scard__dir { display: inline-flex; } .scard__dir img { width: 16px; height: 16px; } }
+.proto__panel button[aria-pressed="true"] { background: var(--blue-tint); color: #1f5f99; }
+.fmap { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; background: #fff; }
+.fmap__bar { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px; border-bottom: 1px solid var(--grey-1, #f5f5f5); flex: none; }
+.fmap__close { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 22px; background: none; border: 0; cursor: pointer; }
+.fmap__close:hover { background: var(--soft); }
+.fmap__title { font-weight: 500; font-size: 16px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fmap__frame { flex: 1 1 auto; width: 100%; border: 0; display: block; }
+.fmap__head { display: flex; flex-direction: column; min-width: 0; }
+.fmap__count { font-size: 12px; line-height: 16px; color: var(--text-60); }
+.fmap__map { position: relative; flex: 1 1 auto; min-height: 0; }
+.fmap__map .mapbox { position: absolute; inset: 0; height: auto; margin: 0; border-radius: 0; }
+.fmap__map .ssbar { bottom: calc(8px + env(safe-area-inset-bottom)); }
+.fmap__card { flex: none; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(0,0,0,.12); background: #fff; display: flex; flex-direction: column; gap: 4px; }
+.fmap__name { font-weight: 500; font-size: 18px; line-height: 24px; }
+.fmap__km { font-weight: 400; font-size: 12px; color: var(--text-60); margin-left: 4px; }
+.fmap__addr { font-size: 14px; line-height: 20px; color: var(--text-60); }
+.fmap__actions { display: flex; gap: 8px; margin-top: 10px; }
+.fmap__actions .btn { flex: 1 1 0; }
