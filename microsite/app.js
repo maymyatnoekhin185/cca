@@ -296,6 +296,23 @@
   }
   $("#finder-opts").addEventListener("click", e => { const b = e.target.closest("[data-fopt]"); if (b && b.dataset.fopt !== finderOpt) { setFinderOpt(b.dataset.fopt); $("#area-map").dataset.src = ""; selectSuburb(areaSel, false); } }); // the map reloads to fit its new size
   const partnersIn = (st) => PARTNERS.reduce((m, p, i) => { const s = partnerAt(st, i); (m[s] = m[s] || []).push(p); return m; }, {});
+  // Regions, as the wireframe ("Tomaree Peninsula"). Staging has no regions, so the example store's are set here by its suburbs' real locations.
+  // Other stores, and any suburb missing here, fall under "<Store suburb> and surrounds" until the stores' regions are in the data
+  const REGIONS = {
+    "south-melbourne": [
+      ["Port Phillip", ["Albert Park", "Garden City", "Middle Park", "Port Melbourne", "South Melbourne", "St Kilda", "St Kilda South", "St Kilda West"]],
+      ["Melbourne City", ["Docklands", "East Melbourne", "Hotham Hill", "Melbourne", "South Wharf", "Southbank", "St Kilda Road Central", "St Kilda Road Melbourne", "West Melbourne"]],
+      ["Prahran and Windsor", ["Prahran", "Prahran East", "Windsor"]],
+      ["Footscray, Yarraville and surrounds", ["Brooklyn", "Footscray", "Kingsville", "Maidstone", "Seddon", "Seddon West", "Tottenham", "West Footscray", "Yarraville", "Yarraville West"]],
+      ["Williamstown, Newport and surrounds", ["Newport", "South Kingsville", "Spotswood", "Williamstown", "Williamstown North"]],
+    ],
+  };
+  function regionsOf(st) {
+    const left = new Set(st.areas), out = (REGIONS[st.id] || []).map(([l, subs]) => [l, st.areas.filter(s => subs.includes(s) && left.delete(s))]);
+    if (left.size) out.push([`${st.suburb} and surrounds`, [...left]]);
+    // The store's own suburb comes first in its group, as the wireframe; the rest stay A–Z
+    return out.filter(([, s]) => s.length).map(([l, s]) => [l, s.includes(st.suburb) ? [st.suburb, ...s.filter(x => x !== st.suburb)] : s]);
+  }
   function renderAreas(st) {
     areaStore = st;
     // Two rows of real suburbs moving in opposite directions; each row is doubled so the loop is seamless (the copy is hidden from screen readers and the keyboard)
@@ -310,13 +327,11 @@
     $(".finder").classList.toggle("is-empty", !has);
     $("#finder-opts").hidden = !has; setFinderOpt(finderOpt);
     $("#suburb-q").value = "";
-    // Suburb pills in A–Z groups (staging has no regions, so none are made up); a heart shows how many local partners are there
+    // Suburb pills grouped by region, as the wireframe; a heart shows how many local partners are there
     const pt = partnersIn(st);
     $("#heart-key").hidden = !has;
-    $("#suburbs").innerHTML = [["A", "F"], ["G", "M"], ["N", "R"], ["S", "S"], ["T", "Z"]].map(([a, z]) => {
-      const inG = st.areas.filter(s => { const c = s[0].toUpperCase(); return c >= a && c <= z; }); if (!inG.length) return "";
-      const label = a === z ? a : `${a} – ${z}`;
-      return `<div class="subs__g" role="group" aria-label="Suburbs ${label}"><p class="subs__h">${label}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" aria-label="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-heart"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
+    $("#suburbs").innerHTML = regionsOf(st).map(([label, inG]) => {
+      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" aria-label="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-heart"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
     }).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => partnerAt(st, i);
