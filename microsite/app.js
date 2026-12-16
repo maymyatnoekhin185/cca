@@ -53,7 +53,7 @@
       offerLine: offer.length ? `samples of ${list(offer)}` : "samples",
       areasTitle: `We come to homes all around ${suburb}`,
       areasLead: areasTotal ? `Free in-home measure and quote in ${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}. Find yours below.` : `Free in-home measure and quote at your place. Ask us whether we come to your suburb.`,
-      finderSub: areasTotal ? "Free measure and quote in every suburb below. Search or pick yours to see what we offer there." : "We haven't listed our service areas here yet. Ask us and the team will let you know.",
+      finderSub: areasTotal ? "Free measure and quote in every suburb below. Select your area to see what we offer there and the local groups we support." : "We haven't listed our service areas here yet. Ask us and the team will let you know.",
       communitySub: `From footy jerseys to school fetes, we support the groups that bring ${suburb} and the suburbs around it together.`,
       areasAboutLine: `Meet the ${short} team and visit the showroom.`,
       consultantRole: `Flooring consultant, ${short}`,
@@ -87,7 +87,7 @@
       welcomeTitle: "“Thanks for stopping by. We'd love to help with your home.”",
       welcomeVisit: "Whether you're updating a beach house, a rental or the family home, drop into the showroom or book a free visit and we'll bring the samples to you.",
       team: x.team || x.intro || `Drop into the ${short} showroom or book a free visit and we'll bring the samples to you.`,
-      areasLine: areasTotal ? `${areasTotal} suburbs, including ${list(areas.slice(0, 2))}.` : "Check whether we come to your suburb.",
+      areasLine: areasTotal ? `${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}.` : "Check whether we come to your suburb.",
       ratingText: rating ? `${rating[0].toFixed(1)} from ${rating[1]} Google reviews` : "See what our customers say on Google", // 8 stores have no rating on staging
       footTitle: `Visit our ${short} showroom`,
       copyright: `© ${new Date().getFullYear()} ${name} · Part of Carpet Court Australia`,
@@ -112,14 +112,6 @@
     return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
-  // Prototype only: compare the two Start / What's next designs; the choice applies to every page
-  function setPathsOption(o) { $$(".paths").forEach(p => { p.dataset.opt = o; }); $$("[data-nopt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.nopt === o))); }
-  $$(".paths").forEach(p => p.insertAdjacentHTML("beforebegin", '<div class="opts" role="group" aria-label="Prototype only: choose a design"><span class="opts__l">Prototype only</span><button type="button" data-nopt="1">Option 1</button><button type="button" data-nopt="2">Option 2</button></div>'));
-  document.addEventListener("click", e => { const b = e.target.closest("[data-nopt]"); if (b) setPathsOption(b.dataset.nopt); });
-  setPathsOption("1");
-  const PATH_IC = { about: "person", areas: "pin", book: "calendar" };
-  $$(".path").forEach(p => { $(".path__ic", p).innerHTML = `<svg><use href="#i-${PATH_IC[p.dataset.pic]}"/></svg>`; });
-
   // Team: up to four sit in a row, more than four slide. No names on staging, so placeholders; ?team=7 shows a bigger team
   const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
   function renderTeam(n) {
@@ -287,6 +279,13 @@
     { c: "Charity", t: "Local charity", img: "1628717341663-0007b0ee2597", d: "Team volunteer days and donated flooring for a community space." },
   ];
   let areaSel = null, areaStore = null, partnerFilter = "all";
+  // Spread the sample partners over different suburbs, also for stores with only a few
+  const partnerAt = (st, i) => {
+    const n = st.areas.length; if (!n) return st.suburb;
+    const step = [5, 3, 7].find(k => (n % k ? n : n / k) >= Math.min(n, 7)) || 1;
+    return st.areas[(i * step + 3) % n];
+  };
+  const partnersIn = (st) => PARTNERS.reduce((m, p, i) => { const s = partnerAt(st, i); (m[s] = m[s] || []).push(p); return m; }, {});
   function renderAreas(st) {
     areaStore = st;
     // Two rows of real suburbs moving in opposite directions; each row is doubled so the loop is seamless (the copy is hidden from screen readers and the keyboard)
@@ -300,9 +299,16 @@
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
     $("#suburb-q").value = "";
-    $("#suburbs").innerHTML = st.areas.map(a => `<li><button type="button" class="sub" aria-pressed="false" data-suburb="${esc(a)}"><svg class="i20"><use href="#i-pin"/></svg><span>${esc(a)}</span><svg class="i20 sub__ok"><use href="#i-check"/></svg></button></li>`).join("");
+    // Suburb pills in A–Z groups (staging has no regions, so none are made up); a heart shows how many local partners are there
+    const pt = partnersIn(st);
+    $("#heart-key").hidden = !has;
+    $("#suburbs").innerHTML = [["A", "F"], ["G", "M"], ["N", "R"], ["S", "S"], ["T", "Z"]].map(([a, z]) => {
+      const inG = st.areas.filter(s => { const c = s[0].toUpperCase(); return c >= a && c <= z; }); if (!inG.length) return "";
+      const label = a === z ? a : `${a} – ${z}`;
+      return `<div class="subs__g" role="group" aria-label="Suburbs ${label}"><p class="subs__h">${label}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" aria-label="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-heart"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
+    }).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
-    const pick = (i) => st.areas.length ? st.areas[(i * 5 + 3) % st.areas.length] : st.suburb;
+    const pick = (i) => partnerAt(st, i);
     $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="partner" data-c="${p.c}"><img class="partner__img" src="${unsplash(p.img)}" alt="Sample photo: ${p.t.toLowerCase()}" loading="lazy" /><span class="partner__cat">${p.c}</span><div class="partner__body"><h3 class="partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><button type="button" class="partner__pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}" aria-label="Show ${esc(pick(i))} on the map"><svg class="i20"><use href="#i-pin"/></svg>${esc(pick(i))}</button></div></li>`).join("");
     const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
     setPartnerFilter("all");
@@ -317,13 +323,15 @@
     $$(".sub", list).forEach(b => {
       const on = b.dataset.suburb === name; b.setAttribute("aria-pressed", String(on));
       // Keep the picked suburb in sight in the list, without moving the page
-      if (on) { const top = b.offsetTop - list.offsetTop; if (top < list.scrollTop || top + b.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 2 + b.offsetHeight / 2; }
+      if (on) { const lr = list.getBoundingClientRect(), br = b.getBoundingClientRect(); if (br.top < lr.top || br.bottom > lr.bottom) list.scrollTop += br.top - lr.top - (lr.height - br.height) / 2; }
     });
     const card = $("#area-card"); card.hidden = !name; $("#area-map").hidden = !name;
     if (!name) return;
     $("#area-name").textContent = name;
-    const svc = [["Free in-home measure & quote", `In ${name}`], ["Samples brought to your door", st.offerLine.replace(/^samples of /, "").replace(/^./, c => c.toUpperCase())], ["Installed by our local team", `From the ${st.short} showroom`]];
-    $("#area-services").innerHTML = svc.map(([t, c]) => `<li><svg class="i24"><use href="#i-check-circle"/></svg><div><p class="service__t">${t}</p><p class="service__c">${esc(c)}</p></div></li>`).join("");
+    $("#area-line").textContent = `We visit homes across ${name} with ${st.offerLine}.`;
+    const mine = partnersIn(st)[name] || [], box = $("#area-partners");
+    box.hidden = !mine.length;
+    box.innerHTML = `<p class="area-card__ph">Local partners in ${esc(name)}</p>` + mine.slice(0, 2).map(p => `<div class="lp"><img src="${unsplash(p.img)}" alt="" loading="lazy" /><div><p class="lp__t">${p.t}</p><p class="lp__c">${p.c}</p></div></div>`).join("") + (mine.length > 2 ? `<p class="lp__c">and ${mine.length - 2} more below</p>` : "");
     const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; b.dataset.suburb = name;
     const src = `https://maps.google.com/maps?q=${encodeURIComponent(`${name} ${st.state} Australia`)}&z=13&output=embed`;
     const map = $("#area-map");
@@ -337,7 +345,8 @@
     const st = areaStore; if (!st) return;
     const q = $("#suburb-q").value.trim().toLowerCase();
     let shown = 0;
-    $$("#suburbs li").forEach(li => { const ok = !q || li.textContent.toLowerCase().includes(q); li.hidden = !ok; if (ok) shown++; });
+    $$("#suburbs li").forEach(li => { const ok = !q || $(".sub", li).dataset.suburb.toLowerCase().includes(q); li.hidden = !ok; if (ok) shown++; });
+    $$("#suburbs .subs__g").forEach(g => { g.hidden = !$$("li", g).some(li => !li.hidden); });
     const none = st.areas.length && q && !shown;
     $("#suburb-none").hidden = !(none || !st.areas.length);
     $("#suburb-none-t").textContent = !st.areas.length ? "Ask us whether we come to you" : `We don't list "${$("#suburb-q").value.trim()}" yet`;
@@ -357,7 +366,7 @@
     if (e.key !== "Enter") return;
     e.preventDefault();
     const first = $$("#suburbs li").find(li => !li.hidden);
-    if (first) selectSuburb(first.textContent, true);
+    if (first) selectSuburb($(".sub", first).dataset.suburb, true);
   });
   $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
   $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });

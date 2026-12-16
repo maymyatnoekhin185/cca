@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -26,6 +26,7 @@
     <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5L20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1z" fill="currentColor"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -153,13 +154,11 @@
       </section>
 
       <section class="sect wrap" aria-labelledby="start-t">
-        <div class="paths">
-          <h2 class="h2" id="start-t">Where would you like to start?</h2>
-          <ul class="paths__list" role="list">
-            <li><a class="path" data-pic="about" data-href="about"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">About us</span><span class="path__t">Meet the team<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d">Our story, the people behind the store and how to find the showroom.</span></span></a></li>
-            <li><a class="path" data-pic="areas" data-href="areas"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Areas we service</span><span class="path__t">Find your suburb<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d" data-s="areasLine"></span></span></a></li>
-            <li><button type="button" class="path path--book" data-pic="book" data-action="book"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Get a free quote</span><span class="path__t">Book a visit<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d">Send a few details and we'll arrange a free measure and quote.</span></span></button></li>
-          </ul>
+        <div class="sect-hd"><h2 class="h2" id="start-t">Where would you like to start?</h2></div>
+        <div class="nexts">
+          <a class="next" data-href="about"><span class="overline">About us</span><span class="next__t">Meet the team<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Our story, the people behind the store and how to find the showroom.</span></a>
+          <a class="next" data-href="areas"><span class="overline">Areas we service</span><span class="next__t">Find your suburb<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasLine"></span></a>
+          <button type="button" class="next next--blue" data-action="book"><span class="overline">Get a free quote</span><span class="next__t">Book a visit<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></button>
         </div>
       </section>
 
@@ -243,13 +242,10 @@
 
       <template data-slot="reviews"></template>
 
-      <section class="sect wrap" aria-labelledby="next-t">
-        <div class="paths">
-          <h2 class="h2" id="next-t">What's next?</h2>
-          <ul class="paths__list" role="list">
-            <li><a class="path" data-pic="areas" data-href="areas"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Areas we service</span><span class="path__t">Find your suburb<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d" data-s="areasLine"></span></span></a></li>
-            <li><button type="button" class="path path--book" data-pic="book" data-action="book"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Get a free quote</span><span class="path__t">Book a visit<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d">Send a few details and we'll arrange a free measure and quote.</span></span></button></li>
-          </ul>
+      <section class="sect wrap" aria-label="What's next">
+        <div class="nexts">
+          <a class="next" data-href="areas"><span class="overline">Next</span><span class="next__t">Areas we service<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">See every suburb we visit for a free measure and quote.</span></a>
+          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send us a few details and we will arrange a visit to your home.</span></button>
         </div>
       </section>
 
@@ -276,9 +272,9 @@
           <div class="sect-hd">
             <p class="overline">Service areas</p>
             <h2 class="h2" id="finder-t">Find your suburb</h2>
-            <p class="sect-hd__sub" data-s="finderSub"></p>
+            <p class="sect-hd__sub"><span data-s="finderSub"></span> <span class="heart-key" id="heart-key"><svg aria-hidden="true"><use href="#i-heart"/></svg>= local partners</span></p>
           </div>
-          <!-- The map fills the section. The suburb list floats on the left, the picked suburb's card on the right -->
+          <!-- The map fills the section, with the wireframe's parts on it: suburb pills in groups (hearts = local partners) on the left, the picked suburb's card on the right -->
           <div class="finder">
             <div class="finder__map" id="area-map"></div>
             <div class="finder__pick">
@@ -288,7 +284,7 @@
                 <input id="suburb-q" type="search" placeholder="Start typing, e.g. Albert Park" autocomplete="off" aria-describedby="suburb-count" />
               </div>
               <p class="finder__count" id="suburb-count" aria-live="polite"></p>
-              <ul class="subs" id="suburbs" role="list"></ul>
+              <div class="subs" id="suburbs"></div>
               <div class="finder__none" id="suburb-none" hidden>
                 <p class="h4" id="suburb-none-t"></p>
                 <p class="body">We often travel further. Send us your details and the team will let you know.</p>
@@ -298,7 +294,13 @@
             </div>
             <aside class="area-card" id="area-card" aria-live="polite" tabindex="-1">
               <div class="area-card__hd"><h3 class="area-card__t" id="area-name"></h3><span class="area-card__st" data-s="state"></span></div>
-              <ul class="area-card__list" id="area-services" role="list"></ul>
+              <p class="area-card__d" id="area-line"></p>
+              <ul class="area-card__list" role="list">
+                <li><svg class="i20"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
+                <li><svg class="i20"><use href="#i-check"/></svg>Samples brought to your door</li>
+                <li><svg class="i20"><use href="#i-check"/></svg>Installed by our local team</li>
+              </ul>
+              <div class="area-card__pt" id="area-partners"></div>
               <button type="button" class="btn btn--primary btn--block" id="area-book" data-action="book"></button>
             </aside>
           </div>
@@ -346,13 +348,10 @@
         <p class="p-14 muted-30 sample-note">Partner names, details and photos are samples. They're replaced with the store's real community partnerships.</p>
       </section>
 
-      <section class="sect wrap" aria-labelledby="areas-next-t">
-        <div class="paths">
-          <h2 class="h2" id="areas-next-t">What's next?</h2>
-          <ul class="paths__list" role="list">
-            <li><button type="button" class="path path--book" data-pic="book" data-action="book"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Get a free quote</span><span class="path__t">Book a visit<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d">Tell us about your project and we'll bring the samples to you.</span></span></button></li>
-            <li><a class="path" data-pic="about" data-href="about"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">About us</span><span class="path__t">Meet the team<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d" data-s="areasAboutLine"></span></span></a></li>
-          </ul>
+      <section class="sect wrap" aria-label="What's next">
+        <div class="nexts">
+          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Ready to go? Tell us about your project and we will be in touch.</span></button>
+          <a class="next" data-href="about"><span class="overline">Next</span><span class="next__t">About us<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasAboutLine"></span></a>
         </div>
       </section>
 
@@ -421,12 +420,9 @@
       </section>
 
       <section class="sect wrap" aria-labelledby="work-next-t">
-        <div class="paths">
-          <h2 class="h2" id="work-next-t">What's next?</h2>
-          <ul class="paths__list" role="list">
-            <li><button type="button" class="path path--book" data-pic="book" data-action="book"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Get a free quote</span><span class="path__t">Book a visit<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d">Ready for your own before and after? We'll bring the samples to your home.</span></span></button></li>
-            <li><a class="path" data-pic="areas" data-href="areas"><span class="path__ic" aria-hidden="true"></span><span class="path__txt"><span class="overline">Areas we service</span><span class="path__t">Find your suburb<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="path__d" data-s="areasLine"></span></span></a></li>
-          </ul>
+        <div class="qbanner">
+          <div><h2 class="qbanner__t" id="work-next-t">Ready for your own before and after?</h2><p class="qbanner__d">Book a free measure and quote and we'll bring samples to your home.</p></div>
+          <button type="button" class="btn btn--white" data-action="book">Get a free quote</button>
         </div>
       </section>
 
@@ -489,6 +485,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
