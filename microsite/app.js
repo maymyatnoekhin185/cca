@@ -327,11 +327,10 @@
     $(".finder").classList.toggle("is-empty", !has);
     $("#finder-opts").hidden = !has; setFinderOpt(finderOpt);
     $("#suburb-q").value = "";
-    // Suburb pills grouped by region, as the wireframe; a heart shows how many local partners are there
+    // Suburb pills grouped by region, as the wireframe; a small label says how many local partners are there ("1 partner"; a heart was not clear)
     const pt = partnersIn(st);
-    $("#heart-key").hidden = !has;
     $("#suburbs").innerHTML = regionsOf(st).map(([label, inG]) => {
-      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" aria-label="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-heart"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
+      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n">${n} partner${n === 1 ? "" : "s"}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
     }).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => partnerAt(st, i);

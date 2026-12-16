@@ -888,15 +888,13 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .seg button { text-align: center; }
 
 /* ===== As the wireframe (May, 16 Dec) ===== */
-/* Suburb pills in groups; the heart shows local partners */
-.heart-key { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--blue); white-space: nowrap; }
-.heart-key svg, .sub__n svg { width: 14px; height: 14px; }
+/* Suburb pills in groups; a small label says how many local partners are there */
 .subs { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; margin-right: -16px; padding: 4px 16px 8px 0; scrollbar-width: thin; }
 .subs__g[hidden] { display: none; }
 .subs__h { margin-bottom: 12px; font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cool-grey); }
 .subs__l { display: flex; flex-wrap: wrap; gap: 8px; }
 .sub { gap: 8px; font-weight: 500; font-size: 16px; line-height: 20px; }
-.sub__n { display: inline-flex; align-items: center; gap: 4px; margin-right: -6px; padding: 1px 8px; border-radius: 100px; background: #f4f5f5; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--blue); }
+.sub__n { margin-right: -8px; padding: 1px 10px; border-radius: 100px; background: #f4f5f5; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--text-60); white-space: nowrap; }
 .area-card__d { font-size: 16px; line-height: 24px; color: var(--text-60); }
 .area-card__list { display: flex; flex-direction: column; gap: 10px; }
 .area-card__list li { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 24px; }
@@ -950,7 +948,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .finder[data-opt="2"] .subs { gap: 24px; max-height: none; overflow: visible; margin: 0; padding: 0; }
 .finder[data-opt="2"] .subs__g { padding: 24px; border-radius: var(--radius); background: #fff; }
 .finder[data-opt="2"] .sub[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
-.finder[data-opt="2"] .sub[aria-pressed="true"] .sub__n { background: #fff; }
+.finder[data-opt="2"] .sub[aria-pressed="true"] .sub__n { background: #fff; color: var(--black); }
 .finder[data-opt="2"] .finder__more { margin-top: 20px; padding: 0; border: 0; }
 .finder[data-opt="2"] .finder__side { position: sticky; top: calc(var(--hdr-h) + 24px); display: block; overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-md); }
 .finder[data-opt="2"] .finder__map { position: relative; inset: auto; height: 240px; margin: 0; border-radius: 0; }
