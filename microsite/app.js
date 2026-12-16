@@ -58,7 +58,7 @@
       consultantRole: `Flooring consultant, ${short}`,
       tzLine: `All times are local ${state} time`,
       requestSub: `Send your details and the ${short} team will call you to arrange a time that suits.`,
-      workLead: `Projects from homes around ${suburb}. Pick a category, then drag the slider to compare before and after.`,
+      workLead: `Projects from homes around ${suburb}. Drag the slider to compare, or pick a category to see more.`,
       areasHeroImg: storefront || photos[5] || photos[0] || null,
       street: street || suburb,
       aboutLead: `A showroom full of samples in ${suburb}, and a team who come to your home to measure, quote and install.`,
@@ -203,6 +203,7 @@
     renderAreas(st);
     renderWork(st);
     renderBooking(st);
+    renderStart(st);
   }
 
   /* ---------- Our work (#2248) ---------- */
@@ -239,17 +240,23 @@
     workCat = "all"; workSel = null;
     setWorkCat("all", null);
   }
-  function setWorkCat(cat, projectId) {
+  const WORK_FIRST = 6; // projects shown before "Show more"
+  let workAll = false;
+  function setWorkCat(cat, projectId, all = false) {
     if (!workStore) return;
+    workAll = all;
     if (cat !== "all" && !workList.some(p => p.cat === cat)) cat = "all";
     workCat = cat;
     $$("#work-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
     const tiles = $$("#projects .pcard");
-    tiles.forEach(li => { li.hidden = !(cat === "all" || li.dataset.cat === cat); });
-    const n = tiles.filter(li => !li.hidden).length;
-    $("#proj-count").textContent = `${n} project${n === 1 ? "" : "s"}`;
-    const inCat = workList.filter(p => cat === "all" || p.cat === cat);
-    const pick = inCat.find(p => p.id === projectId) || inCat.find(p => p.id === workSel) || inCat[0];
+    let n = 0;
+    tiles.forEach(li => { const fits = cat === "all" || li.dataset.cat === cat; li.hidden = !fits || (++n > WORK_FIRST && !all); });
+    $("#proj-count").textContent = n > WORK_FIRST && !all ? `${WORK_FIRST} of ${n} projects` : `${n} project${n === 1 ? "" : "s"}`;
+    const more = $("#projects-more");
+    more.hidden = n <= WORK_FIRST; more.setAttribute("aria-expanded", String(all));
+    more.textContent = all ? "Show fewer" : `Show ${n - WORK_FIRST} more project${n - WORK_FIRST === 1 ? "" : "s"}`;
+    // The big before and after above stays as it is while filtering; it changes only when a project is picked
+    const pick = workList.find(p => p.id === projectId) || workList.find(p => p.id === workSel) || workList.find(p => cat === "all" || p.cat === cat);
     showProject(pick ? pick.id : null, false);
   }
   function showProject(id, scroll) {
@@ -290,6 +297,31 @@
   projects.addEventListener("pointerdown", e => { downX = e.clientX; });
   projects.addEventListener("click", e => { const t = e.target.closest(".pcard__pics"); if (t && (downX === null || Math.abs(e.clientX - downX) < 6)) showProject(t.closest(".pcard").dataset.id, true); });
   $("#work-filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) setWorkCat(b.dataset.cat, null); });
+  $("#projects-more").addEventListener("click", () => {
+    const all = !workAll; setWorkCat(workCat, null, all);
+    if (all) { const p = $$("#projects .pcard").filter(li => !li.hidden)[WORK_FIRST]; if (p) $(".pcard__go", p).focus({ preventScroll: true }); } // keyboard goes on with the first new project
+    else if ($("#all-projects").getBoundingClientRect().top < 0) $("#all-projects").scrollIntoView({ block: "start" });
+  });
+
+  /* ---------- Start: "I'm looking for … for my home in …" (Home, About us, Areas we service) ---------- */
+  // Only what the store sells and the suburbs it really visits. The answers follow the visitor from page to page and into the booking popup
+  let startSt = null;
+  const START_WHAT = [["carpet", s => s.includes("Carpet")], ["hard flooring", s => HARD.some(h => s.includes(h))], ["blinds", s => s.includes("Curtains & Blinds")], ["curtains", s => s.includes("Curtains & Blinds")], ["rugs", s => s.includes("Rugs")], ["a few things", () => true]];
+  function renderStart(st) {
+    startSt = st;
+    $("#start-what").innerHTML = START_WHAT.filter(([, has]) => has(st.services)).map(([l]) => `<option>${l}</option>`).join("");
+    $("#start-where").innerHTML = `<option value="">choose your suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("") + `<option value="other">another suburb</option>`;
+    $("#start-in").hidden = !st.areas.length;
+    startSay();
+  }
+  function startSay() {
+    const w = $("#start-what"), a = $("#start-where"), go = $("#start-go"), real = a.value && a.value !== "other";
+    $("#start-what-v").textContent = w.value;
+    $("#start-where-v").textContent = a.selectedOptions[0].textContent;
+    $("#start-note").innerHTML = real ? `<svg class="i20" aria-hidden="true"><use href="#i-check-circle"/></svg>Yes, we come to ${esc(a.value)}.` : a.value === "other" ? "We often travel further. Send us your details and the team will let you know." : "";
+    go.dataset.for = w.value; go.dataset.suburb = real ? a.value : "";
+  }
+  ["#start-what", "#start-where"].forEach(q => $(q).addEventListener("change", startSay));
 
   /* ---------- Areas we service (#2247) ---------- */
   // Sample partnerships (the wireframe's examples), placed in the store's real suburbs, until stores send their own
@@ -426,8 +458,9 @@
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
     const view = page;
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
-    // Reviews (Home and About us) and Follow us (every page) are one section each: move them into the open page's slot
+    // Reviews (Home and About us), Start (Home, About us, Areas) and Follow us (every page) are one section each: move them into the open page's slot
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
+    $$(".start__more [data-page]").forEach(a => { a.hidden = a.dataset.page === page; });
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -486,7 +519,8 @@
   function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 2) bk = fresh(); }
   function renderBooking(st) { bkStore = st; bkLoad(); }
   const icon = (id, cls = "i20") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
-  const what = () => `Free in-home measure${bk.for ? ` (${esc(bk.for.toLowerCase())})` : ""} · ${esc(bkStore.name)}`;
+  const asked = () => bk.for || bk.suburb ? esc((bk.for || "your home").toLowerCase()) + (bk.suburb ? ` in ${esc(bk.suburb)}` : "") : ""; // "carpet in Albert Park", from the Start sentence or a project
+  const what = () => `Free in-home measure${asked() ? ` (${asked()})` : ""} · ${esc(bkStore.name)}`;
   const summary = (change) => `<div class="bsum">${icon("i-calendar")}<div class="bsum__txt"><p class="bsum__t">${dLabel(bk.day)}, ${fmtT(bk.time)}</p><p class="bsum__s">${what()}</p></div>${change ? `<button type="button" class="bsum__change" data-bk="times">Change</button>` : ""}</div>`;
   const head = (over, title, sub) => `<div class="sh"><p class="sh__over">${over}</p><h2 class="sh__t" id="bm-title" tabindex="-1">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
   const field = (name, label, ph, type = "text", extra = "") => `<label class="bfield"><span class="bfield__l">${label}</span><input name="${name}" type="${type}" placeholder="${ph}" value="${esc(bk[name] || "")}" ${extra} /><span class="bfield__err" id="err-${name}"></span></label>`;
@@ -508,7 +542,7 @@
     const s = bk.step;
     if (s === "times") {
       const slots = bk.day ? slotsFor(fromIso(bk.day)) : [], left = slots.filter(x => !x.off).length;
-      return head("Book online", "Pick a time that suits", "Live availability from the store's diary") + `<div class="bcard">${calHTML()}
+      return head("Book online", "Pick a time that suits", (asked() ? `For ${asked()}. ` : "") + "Live availability from the store's diary") + `<div class="bcard">${calHTML()}
         ${bk.day ? `<div class="btimes"><p class="times-label"><b>${dLabel(bk.day)}</b><span class="left">· ${left} time${left === 1 ? "" : "s"} left</span></p><div class="times" role="group" aria-label="Times on ${dLabel(bk.day)}">${slots.map(x => `<button type="button" class="slot${bk.time === x.m ? " is-selected" : ""}" data-time="${x.m}" ${x.off ? `disabled aria-label="${fmtT(x.m)}, taken"` : `aria-pressed="${bk.time === x.m}"`}>${fmtT(x.m)}${bk.time === x.m ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>` : `<p class="note">Pick a day to see times.</p>`}
         <div class="baction"><button type="button" class="btn btn--primary btn--block" data-bk="details" ${bk.time != null ? "" : 'disabled aria-disabled="true"'}>Continue</button><p class="note">${bk.time != null ? "Two fields after this. No account needed." : "Pick a time to continue. Two fields after that, no account needed."}</p></div></div>
         <hr class="divider" /><p class="note">Rather we called you? The store will ring back the same day.</p><button type="button" class="btn btn--secondary btn--block" data-bk="callback">Request a callback</button>`;
@@ -543,6 +577,7 @@
     lastFocus = document.activeElement;
     if (bk.step === "booked" || bk.step === "sent") bk = fresh(); // a finished booking: start a new one
     if (o.for) bk.for = o.for;
+    if (o.suburb != null) bk.suburb = o.suburb;
     modal.hidden = false; document.body.style.overflow = "hidden";
     go(o.path === "callback" ? "callback" : bk.step);
   }

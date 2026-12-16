@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=65" />
+  <link rel="stylesheet" href="styles.css?v=67" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -139,11 +139,11 @@
             <a class="btn btn--secondary btn--sm btn--icon-right" id="google-link" href="#" target="_blank" rel="noopener">Read them on Google<svg class="i20"><use href="#i-out"/></svg></a>
           </div>
           <!-- Sample reviews: staging has the rating and count, but not the review text. -->
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"They brought the samples to us, measured the same afternoon and the carpet looks beautiful. Easy from start to finish."</p><p class="p-xs muted">Sample review · Carpet · Google</p></article>
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Hybrid floors through the whole house. Great advice on what suits a busy family and the install team were spotless."</p><p class="p-xs muted">Sample review · Hard flooring · Google</p></article>
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Block-out blinds for the kids' rooms, fitted within two weeks. Friendly local team who actually call you back."</p><p class="p-xs muted">Sample review · Blinds · Google</p></article>
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Sheer curtains for the living room. The colour matching was spot on and they hung them perfectly."</p><p class="p-xs muted">Sample review · Curtains · Google</p></article>
-          <article class="review"><span class="stars" aria-label="4 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><p class="review__quote">"Good range of rugs in the showroom and they let us take two home to try. Happy with the one we kept."</p><p class="p-xs muted">Sample review · Rugs · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"They brought the samples to us, measured the same afternoon and the carpet looks beautiful. Easy from start to finish."</p><p class="p-xs muted">Reviewer name · Carpet · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Hybrid floors through the whole house. Great advice on what suits a busy family and the install team were spotless."</p><p class="p-xs muted">Reviewer name · Hard flooring · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Block-out blinds for the kids' rooms, fitted within two weeks. Friendly local team who actually call you back."</p><p class="p-xs muted">Reviewer name · Blinds · Google</p></article>
+          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Sheer curtains for the living room. The colour matching was spot on and they hung them perfectly."</p><p class="p-xs muted">Reviewer name · Curtains · Google</p></article>
+          <article class="review"><span class="stars" aria-label="4 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><p class="review__quote">"Good range of rugs in the showroom and they let us take two home to try. Happy with the one we kept."</p><p class="p-xs muted">Reviewer name · Rugs · Google</p></article>
         </div>
         <div class="slide-nav" id="reviews-nav">
           <button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews"><svg class="i20"><use href="#i-caret-left"/></svg></button>
@@ -152,17 +152,25 @@
         </div>
       </section>
 
-      <section class="sect wrap" aria-labelledby="start-t">
-        <div class="sect-hd"><h2 class="h2" id="start-t">Where would you like to start?</h2></div>
-        <div class="nexts">
-          <a class="next" data-href="about"><span class="overline">About us</span><span class="next__t">Meet the team<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Our story, the people behind the store and how to find the showroom.</span></a>
-          <a class="next" data-href="areas"><span class="overline">Areas we service</span><span class="next__t">Find your suburb<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasLine"></span></a>
-          <button type="button" class="next next--blue" data-action="book"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></button>
+      <template data-slot="start"></template>
+      <!-- Start (Home, About us, Areas we service): one sentence to finish instead of a row of link cards. The answers go into the booking popup; the other pages are quiet links under it -->
+      <section class="sect sect--soft" aria-labelledby="start-t" data-shared="start">
+        <div class="wrap">
+          <div class="start">
+            <div class="start__txt">
+              <h2 class="h2" id="start-t">Where would you like to start?</h2>
+              <p class="start__say">I'm looking for <span class="pick"><span class="pick__v" id="start-what-v" aria-hidden="true"></span><svg class="i20" aria-hidden="true"><use href="#i-caret-right"/></svg><select id="start-what" aria-label="What are you looking for?"></select></span> for my home<span id="start-in"> in <span class="pick"><span class="pick__v" id="start-where-v" aria-hidden="true"></span><svg class="i20" aria-hidden="true"><use href="#i-caret-right"/></svg><select id="start-where" aria-label="Which suburb is your home in?"></select></span></span>.</p>
+              <p class="start__note" id="start-note" aria-live="polite"></p>
+              <button type="button" class="btn btn--primary start__go" id="start-go" data-action="book">Get a free measure &amp; quote</button>
+              <p class="start__more"><span>Just looking?</span><a class="text-link" data-href="about" data-page="about">About us</a><a class="text-link" data-href="areas" data-page="areas">Areas we service</a><a class="text-link" data-href="work" data-page="work">Our work</a></p>
+            </div>
+            <img class="start__img" src="../store-pages/assets/img/home/hero-1-consult.webp" alt="" loading="lazy" />
+          </div>
         </div>
       </section>
 
       <template data-slot="follow"></template>
-      <section class="sect sect--soft follow" aria-labelledby="follow-t" data-shared="follow">
+      <section class="sect follow" aria-labelledby="follow-t" data-shared="follow">
         <div class="wrap">
           <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
           <ul class="posts" id="posts" role="list"></ul>
@@ -195,7 +203,7 @@
       </section>
 
       <!-- Our story: title left, the story right, then the store's photos, then a row of four number cards (as the wireframe) -->
-      <section class="sect story wrap" aria-labelledby="story-t">
+      <section class="sect sect--soft story wrap" aria-labelledby="story-t">
         <div class="story__hd sect-hd">
           <p class="overline">Our story</p>
           <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
@@ -231,7 +239,7 @@
       </section>
 
       <!-- Visit the showroom: one blue band with the address, opening hours and a map -->
-      <section class="wrap visit-sect" aria-labelledby="visit-t">
+      <section class="sect sect--soft wrap visit-sect" aria-labelledby="visit-t">
         <div class="visit">
           <div class="visit__info">
             <p class="overline">Visit the showroom</p>
@@ -247,12 +255,7 @@
 
       <template data-slot="reviews"></template>
 
-      <section class="sect wrap" aria-label="What's next">
-        <div class="nexts">
-          <a class="next" data-href="areas"><span class="overline">Next</span><span class="next__t">Areas we service<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">See every suburb we visit for a free measure and quote.</span></a>
-          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free measure &amp; quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send us a few details and we will arrange a visit to your home.</span></button>
-        </div>
-      </section>
+      <template data-slot="start"></template>
 
       <template data-slot="follow"></template>
 
@@ -366,15 +369,9 @@
             <button type="button" class="link" id="nominate-again">Nominate another group</button>
           </div>
         </form>
-        <p class="p-14 muted-30 sample-note">Partner names, details and photos are samples. They're replaced with the store's real community partnerships.</p>
       </section>
 
-      <section class="sect wrap" aria-label="What's next">
-        <div class="nexts">
-          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free measure &amp; quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Ready to go? Tell us about your project and we will be in touch.</span></button>
-          <a class="next" data-href="about"><span class="overline">Next</span><span class="next__t">About us<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasAboutLine"></span></a>
-        </div>
-      </section>
+      <template data-slot="start"></template>
 
       <template data-slot="follow"></template>
 
@@ -399,13 +396,7 @@
         </div>
       </section>
 
-      <!-- Category: filter buttons, as the wireframe (no counts) -->
-      <div class="wrap workbar">
-        <p class="workbar__l" id="catbar-l">Category</p>
-        <div class="filters" role="group" aria-labelledby="catbar-l" id="work-filters"></div>
-      </div>
-
-      <section class="sect sect--soft" aria-labelledby="proj-t">
+      <section class="sect" aria-labelledby="proj-t">
         <div class="wrap feature">
           <div class="feature__media">
             <div class="compare" id="compare" style="--pos: 50%">
@@ -433,18 +424,22 @@
         </div>
       </section>
 
-      <section class="sect wrap" aria-labelledby="all-t">
-        <div class="sect-hd sect-hd--row"><h2 class="h2" id="all-t">All projects</h2><p class="muted" id="proj-count" aria-live="polite"></p></div>
-        <ul class="projects" id="projects" role="list"></ul>
-        <p class="p-14 muted-30 sample-note">Project titles, suburbs, details and photos are samples. They're replaced with the store's real completed jobs and photos.</p>
-      </section>
-
-      <section class="sect wrap" aria-labelledby="work-next-t">
-        <div class="qbanner">
-          <div><h2 class="qbanner__t" id="work-next-t">Ready for your own before and after?</h2><p class="qbanner__d">Book a free measure and quote and we'll bring samples to your home.</p></div>
-          <button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button>
+      <!-- All projects: the category filter belongs to this grid (not a line of its own); six projects first, then Show more -->
+      <section class="sect sect--soft" id="all-projects" aria-labelledby="all-t">
+        <div class="wrap">
+          <div class="sect-hd projects-hd">
+            <div><h2 class="h2" id="all-t">All projects</h2><p class="muted" id="proj-count" aria-live="polite"></p></div>
+            <div class="filters" role="group" aria-label="Category" id="work-filters"></div>
+          </div>
+          <ul class="projects" id="projects" role="list"></ul>
+          <button type="button" class="btn btn--secondary projects-more" id="projects-more" aria-controls="projects" aria-expanded="false"></button>
+          <div class="qbanner">
+            <div><h2 class="qbanner__t" id="work-next-t">Ready for your own before and after?</h2><p class="qbanner__d">Book a free measure and quote and we'll bring samples to your home.</p></div>
+            <button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button>
+          </div>
         </div>
       </section>
+
 
       <template data-slot="follow"></template>
 
@@ -507,6 +502,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=49"></script>
+  <script src="app.js?v=51"></script>
 </body>
 </html>

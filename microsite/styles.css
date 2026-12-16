@@ -3,6 +3,7 @@
    (Figma: 1680 frame with 136 side padding, as on the Store pages). */
 
 :root { --wrap: 1440px; --hdr-h: 80px; --radius: 16px; }
+:root { --soft: #f4f5f5; } /* the light grey sections and panels, a touch stronger than brand.css so the sections read (May, 17 Dec) */
 :root { --blue-tint: #f0f5fb; } /* Primary Blue at 8%: a very light blue behind blue icons, so the icon stands out (May, 16 Dec). Micro site only; ../shared/brand.css keeps its own */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr-h) + 16px); }
@@ -61,7 +62,9 @@ svg { flex: none; }
 /* ===== Sections ===== */
 .sect { padding-top: 72px; padding-bottom: 72px; }
 .sect--soft { background: var(--soft); }
-.sect:not(.sect--soft) + .sect:not(.sect--soft) { padding-top: 0; } /* two white sections in a row share one gap */
+/* Every page goes white, light grey, white … A soft section that is also the content width gets its grey to the page edges */
+.sect--soft.wrap { box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); }
+.sect--soft .stat { background: #fff; }
 .sect-hd { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
 .sect-hd__sub { font-size: 18px; line-height: 28px; color: var(--text-60); }
 .sect-hd--row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -141,7 +144,6 @@ svg { flex: none; }
 .visit__phone a { color: var(--blue); font-weight: 500; text-decoration: none; margin-left: 4px; }
 .visit .btn { margin-top: 8px; }
 .starts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sect:not(.sect--soft) + template + .sect:not(.sect--soft) { padding-top: 0; } /* shared sections sit after a slot marker */
 
 /* ===== Shared bits for the inner pages ===== */
 .link { display: inline; color: var(--blue); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -159,7 +161,6 @@ svg { flex: none; }
 .field__err { display: none; font-size: 14px; line-height: 20px; color: var(--error); }
 .field.is-bad input, .field.is-bad select, .field.is-bad textarea { border-color: var(--error); }
 .field.is-bad .field__err { display: block; }
-.sample-note { margin-top: 24px; text-align: center; }
 
 /* ===== Areas we service (#2247) ===== */
 
@@ -586,7 +587,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 
 /* ===== About us round 2 (15 Dec, May): its own look, not the Home layouts ===== */
 /* Hero: showroom photo across the page; white card overlaps its bottom-left */
-.ahero { position: relative; }
+.ahero { position: relative; z-index: 1; background: var(--soft); }
 .ahero__media { display: block; overflow: hidden; height: 560px; background: var(--grey-1); }
 .ahero__media img, .ahero__media .ph { display: flex; width: 100%; height: 100%; object-fit: cover; object-position: 75% 100%; border-radius: 0; }
 .ahero__wrap { position: relative; margin-top: -200px; }
@@ -605,7 +606,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .member { align-items: flex-start; gap: 2px; text-align: left; }
 
 /* Visit the showroom: blue band, address | hours | map */
-.visit-sect { padding-bottom: 72px; }
 .visit { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 48px; align-items: stretch; padding: 40px; border-radius: var(--radius); background: var(--blue); color: #fff; }
 .visit__info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .visit .overline { color: #fff; }
@@ -626,7 +626,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .visit__map { min-height: 280px; overflow: hidden; border-radius: 12px; background: rgba(255, 255, 255, .15); }
 .visit__map iframe { display: block; width: 100%; height: 100%; min-height: 280px; border: 0; }
 
-/* Start cards (Home "Where would you like to start?", What's next on About, Areas, Our work): photo on top, hover as the category tiles; Book stays blue */
 
 @media (max-width: 1199px) {
   .ahero__wrap { margin-top: -112px; }
@@ -645,7 +644,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .story { grid-template-columns: 1fr; gap: 20px; }
   .sect.story { padding-top: 48px; padding-bottom: 48px; }
   .story__lead { font-size: 19px; line-height: 30px; }
-  .visit-sect { padding-bottom: 48px; }
   .visit { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; }
   .visit__t { font-size: 26px; line-height: 34px; }
   .visit__addr, .visit__phone { font-size: 16px; line-height: 24px; }
@@ -794,9 +792,11 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .whero__pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .whero__before .compare__tag { top: 12px; left: 12px; }
 
-/* Category: pick by picture */
-.workbar { display: flex; align-items: center; gap: 20px; padding-top: 20px; padding-bottom: 20px; }
-.workbar__l { flex: none; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--text-60); }
+/* All projects: title and count, then the category filter right above the cards it filters */
+.projects-hd { gap: 20px; }
+.projects-hd > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.projects-more { display: flex; width: fit-content; min-width: 220px; margin: 32px auto 0; }
+#all-projects .qbanner { margin-top: 72px; }
 
 /* Before and after: light grey labels; at either end only that photo shows */
 @property --pos { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
@@ -813,7 +813,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .seg button:hover { color: var(--black); }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--black); font-weight: 500; box-shadow: var(--shadow-sm); }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 4px 0 8px; }
-.fact { padding: 16px; border-radius: 12px; background: #fff; }
+.fact { padding: 16px; border-radius: 12px; background: var(--soft); }
 .fact dt { font-size: 14px; line-height: 20px; color: var(--text-60); }
 .fact dd { margin: 2px 0 0; font-weight: 500; font-size: 16px; line-height: 24px; }
 
@@ -914,7 +914,9 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .whero__pair { padding: 0 0 20px 20px; }
   .whero__before { box-shadow: 0 0 0 4px #fff; }
   .whero__before .compare__tag { top: 8px; left: 8px; }
-  .workbar { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; padding-bottom: 16px; }
+  .projects-hd { gap: 16px; }
+  .projects-more { width: 100%; margin-top: 20px; }
+  #all-projects .qbanner { margin-top: 48px; }
   .seg { align-self: stretch; }
   .seg button { flex: 1; padding: 8px 4px; font-size: 15px; }
   .compare__tag { top: 12px; padding: 4px 12px; }
@@ -949,30 +951,42 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .lp__c { font-size: 14px; line-height: 20px; color: var(--text-60); }
 
 /* Where would you like to start? / Next: plain cards, the quote in blue */
-.nexts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
-.next { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 32px 36px; border-radius: var(--radius); background: #f4f5f5; color: var(--black); text-align: left; text-decoration: none; transition: box-shadow .15s; }
-.next:hover { box-shadow: 0 2px 14px rgba(0, 0, 0, .14); }
-.next__t { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 26px; line-height: 34px; }
-.next__t svg { flex: none; transition: transform .15s; }
-.next:hover .next__t svg { transform: translateX(4px); }
-.next__d { font-size: 16px; line-height: 24px; color: var(--text-60); }
-.next--blue { background: var(--blue); }
-.next--blue, .next--blue .overline, .next--blue .next__d { color: #fff; }
+/* Start: one sentence to finish, with a photo; the blue words are the pickers (a native select lies over each) */
+.start { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); overflow: hidden; border-radius: var(--radius); background: #fff; }
+.start__txt { display: flex; flex-direction: column; align-items: flex-start; padding: 56px 56px 40px; }
+.start__img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 24% 50%; }
+.start__say { margin-top: 20px; font-size: 30px; line-height: 52px; color: var(--black); text-wrap: pretty; }
+.pick { position: relative; display: inline-flex; align-items: center; gap: 4px; line-height: 40px; border-bottom: 2px solid var(--blue); border-radius: 4px 4px 0 0; color: var(--blue); font-weight: 500; white-space: nowrap; transition: background-color .15s; }
+.pick svg { transform: rotate(90deg); }
+.pick:hover { background: var(--blue-tint); }
+.pick:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
+.pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font: inherit; font-size: 16px; cursor: pointer; }
+.start__note { display: flex; align-items: center; gap: 8px; min-height: 28px; margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--text-60); }
+.start__note svg { color: var(--success); }
+.start__go { min-height: 52px; margin-top: 20px; padding: 12px 28px; }
+.start__more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; align-self: stretch; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--grey-2); font-size: 16px; line-height: 24px; color: var(--text-60); }
+.start__more .text-link { min-height: 44px; font-size: 16px; }
 .qbanner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; border-radius: var(--radius); background: var(--blue); color: #fff; }
 .qbanner__t { font-weight: 700; font-size: 32px; line-height: 40px; }
 .qbanner__d { margin-top: 4px; font-size: 18px; line-height: 28px; }
 .qbanner .btn { flex: none; min-height: 52px; padding: 12px 28px; }
 @media (max-width: 1199px) {
-  .nexts { gap: 16px; }
-  .next { padding: 24px; }
-  .next__t { font-size: 22px; line-height: 30px; }
+  .start__txt { padding: 40px 40px 28px; }
+  .start__say { font-size: 26px; line-height: 46px; }
 }
 @media (max-width: 1023px) {
   .subs { gap: 12px; }
   .subs__g { padding: 16px 16px 20px; }
   .area-card__list { gap: 8px; }
-  .nexts { grid-auto-flow: row; gap: 12px; }
-  .next { gap: 6px; padding: 20px; }
+  .start { grid-template-columns: 1fr; }
+  .start__img { order: -1; height: auto; aspect-ratio: 16 / 9; }
+  .start__txt { padding: 24px 20px 12px; }
+  .start__say { margin-top: 12px; font-size: 24px; line-height: 44px; }
+  .pick { line-height: 36px; }
+  .start__note { align-items: flex-start; }
+  .start__go { width: 100%; margin-top: 16px; }
+  .start__more { column-gap: 20px; margin-top: 24px; padding-top: 12px; }
+  .start__more > span { width: 100%; }
   .qbanner { flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 20px; }
   .qbanner__t { font-size: 24px; line-height: 32px; }
   .qbanner__d { font-size: 16px; line-height: 24px; }
