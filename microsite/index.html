@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -310,10 +310,11 @@
         </div>
       </section>
 
-      <!-- Local partnerships: staging has none, so names, details and photos are samples until the store sends its real ones. Two layouts to choose from -->
+      <!-- Local partnerships: staging has none, so names, details and photos are samples until the store sends its real ones. Cards slide sideways -->
       <section class="sect wrap" aria-labelledby="community-t">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Local partnerships</p><h2 class="h2" id="community-t">Proud to back our local community</h2><p class="sect-hd__sub" data-s="communitySub"></p></div>
+          <div class="sect-hd__tools">
           <div class="filters" role="group" aria-label="Filter partnerships" id="community-filters">
             <button type="button" class="filter" aria-pressed="true" data-f="all">All</button>
             <button type="button" class="filter" aria-pressed="false" data-f="Sport">Sport</button>
@@ -321,15 +322,13 @@
             <button type="button" class="filter" aria-pressed="false" data-f="Events">Events</button>
             <button type="button" class="filter" aria-pressed="false" data-f="Charity">Charity</button>
           </div>
-        </div>
-        <div class="opts">
-          <div class="opts__pick" role="group" aria-label="Prototype only: choose a layout"><span class="opts__l">Prototype only</span><button type="button" data-popt="1" aria-pressed="true">Option 1</button><button type="button" data-popt="2" aria-pressed="false">Option 2</button></div>
-          <div class="slide-btns" id="partner-btns" hidden>
+          <div class="slide-btns" id="partner-btns">
             <button type="button" class="round-btn" data-dir="-1" aria-label="Previous partnerships"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
             <button type="button" class="round-btn" data-dir="1" aria-label="More partnerships"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
           </div>
+          </div>
         </div>
-        <ul class="partners partners--1" id="partners" role="list"></ul>
+        <ul class="partners" id="partners" role="list"></ul>
         <p class="partners__empty muted" id="partners-empty" hidden>No partnerships in this group yet.</p>
 
         <form class="nominate" id="nominate" novalidate>
@@ -501,6 +500,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

@@ -126,19 +126,19 @@
     $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
   }
 
-  // Sliding rows (team, partnerships): arrows only when there is more to see
+  // Sliding rows (team, partnerships): arrows only when there is more to see. keep: the arrows stay (disabled) so the filters beside them don't jump
   const sliders = [];
-  function slider(trackSel, btnsSel) {
+  function slider(trackSel, btnsSel, keep) {
     const tr = $(trackSel), box = $(btnsSel), bs = $$("button", box);
-    const update = () => { const max = tr.scrollWidth - tr.clientWidth; box.hidden = max < 4; bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2; };
+    const update = () => { const max = tr.scrollWidth - tr.clientWidth; box.hidden = !keep && max < 4; bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2; };
     bs.forEach(b => b.addEventListener("click", () => tr.scrollBy({ left: Number(b.dataset.dir) * tr.clientWidth * .8, behavior: "smooth" })));
     tr.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     sliders.push(update);
   }
-  slider("#team", "#team-btns"); slider("#partners", "#partner-btns");
+  slider("#team", "#team-btns"); slider("#partners", "#partner-btns", true);
 
-  // Photo mosaics (projects, partnerships): rows of wide + narrow, three, narrow + wide, with no gaps for any number of tiles
+  // Photo mosaic (projects): rows of wide + narrow, three, narrow + wide, with no gaps for any number of tiles
   function spans(n) {
     const out = []; let twos = 0, afterTwo = false;
     while (n > 0) {
@@ -356,7 +356,6 @@
     $$("#community-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
     const cards = $$("#partners .partner");
     cards.forEach(p => { p.hidden = !(f === "all" || p.dataset.c === f); });
-    layoutMosaic(cards);
     $("#partners").scrollLeft = 0;
     $("#partners-empty").hidden = cards.some(p => !p.hidden);
     sliders.forEach(u => u());
@@ -369,11 +368,6 @@
     if (first) selectSuburb(first.textContent, true);
   });
   $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
-  $(".opts__pick").addEventListener("click", e => { // prototype only: compare the two partnership layouts
-    const b = e.target.closest("[data-popt]"); if (!b) return;
-    $$(".opts__pick [data-popt]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    $("#partners").className = `partners partners--${b.dataset.popt}`; $("#partners").scrollLeft = 0; sliders.forEach(u => u());
-  });
   $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });
   const nom = $("#nominate");
   nom.addEventListener("submit", e => {
