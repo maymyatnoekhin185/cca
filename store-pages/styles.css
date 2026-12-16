@@ -813,7 +813,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 
 /* Hero: text in the middle of the left half, the store's photo to the right edge */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 600px; background: #f3f3f3; }
-.hero__txt { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 68px 64px 84px max(16px, calc(100% - 704px)); } /* lines up with .wrap: half the page less half the content width */
+.hero__txt { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 72px 64px 72px max(16px, calc(100% - 704px)); } /* lines up with .wrap: half the page less half the content width */
 .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; opacity: .2; pointer-events: none; }
 .hero__crumbs { position: absolute; top: 24px; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--cool-grey); }
 .hero__crumbs a { text-decoration: none; }
@@ -849,25 +849,20 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 .hero__media { position: relative; background: var(--grey-1); }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Second navigation: a white bar over the bottom of the hero. White with a Primary Black active tab, so it never competes with the blue buttons. Stays at the top while scrolling, with the store name and the booking button */
-.subnav { position: sticky; top: 12px; z-index: 20; display: flex; justify-content: center; max-width: var(--wrap); margin: -32px auto 0; padding: 0 16px; pointer-events: none; }
-.subnav__bar { display: flex; align-items: center; gap: 16px; min-width: 0; max-width: 100%; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 4px 24px rgba(56, 46, 44, .14); pointer-events: auto; }
+/* Second navigation: a white bar under the hero, in the page flow (it doesn't overlap the hero or follow the scroll). White, with Primary Black for the picked tab, so it never competes with the blue buttons */
+.subnav { display: flex; justify-content: center; max-width: var(--wrap); margin: 24px auto 0; padding: 0 16px; }
+.subnav__bar { min-width: 0; max-width: 100%; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 2px 12px rgba(56, 46, 44, .1); }
 .subnav__tabs { position: relative; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
 .subnav__tabs::-webkit-scrollbar { display: none; }
-.subnav__brand, .subnav__cta { display: none; }
-.subnav__brand { padding-left: 20px; max-width: 250px; overflow: hidden; text-overflow: ellipsis; font-weight: 500; font-size: 16px; line-height: 24px; white-space: nowrap; }
-.subnav.is-stuck .subnav__bar { width: 100%; justify-content: space-between; }
-.subnav.is-stuck .subnav__brand { display: block; }
-.subnav.is-stuck .subnav__cta { display: inline-flex; flex: none; }
-.tab { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 16px; line-height: 24px; white-space: nowrap; text-decoration: none; transition: background-color .15s, color .15s; }
-.tab:hover { background: var(--grey-1); }
-.tab.is-active { background: var(--black); color: #fff; }
+.tab { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 16px; line-height: 24px; white-space: nowrap; text-decoration: none; } /* no fade: black as soon as it's clicked */
+@media (hover: hover) { .tab:hover { background: var(--grey-1); } }
+.tab:active, .tab.is-active { background: var(--black); color: #fff; }
 .tab:focus-visible { outline-offset: -2px; }
 .tab--mobile-only { display: none; }
 
 /* Section header: blue label, big title, then space before the content */
-.details { padding-top: 56px; }
-.section { padding: 40px 32px; display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 92px; }
+.details { padding-top: 24px; }
+.section { padding: 40px 32px; display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 16px; }
 .details .overline { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; color: var(--blue); }
 .details .h2 { font-weight: 500; font-size: 32px; line-height: 40px; letter-spacing: -.1px; }
 .sh { display: flex; flex-direction: column; gap: 8px; }
@@ -990,7 +985,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 .visit__actions .btn { flex: 1 1 auto; }
 
 /* Booking panel: room between the month, the weekdays and the dates; text at reading size */
-.bpanel, .mapcard { padding: 40px 32px; display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 92px; }
+.bpanel, .mapcard { padding: 40px 32px; display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 16px; }
 .mapcard { gap: 20px; }
 .bcard { display: flex; flex-direction: column; gap: 24px; padding: 20px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-lg); }
 .cal { display: flex; flex-direction: column; gap: 24px; }
@@ -1010,8 +1005,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 
 @media (max-width: 1199px) {
   .hero { min-height: 560px; }
-  .hero__txt { padding: 68px 32px 84px 16px; }
-  .subnav__brand, .subnav.is-stuck .subnav__brand { display: none; }
+  .hero__txt { padding: 68px 32px 56px 16px; }
   .tab { padding: 0 12px; }
   .hero__name { font-size: 44px; line-height: 52px; }
   .hero__name--long { font-size: 34px; line-height: 42px; }
@@ -1038,10 +1032,9 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 @media (max-width: 1023px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero__media { order: -1; aspect-ratio: 3 / 2; }
-  .hero__txt { padding: 20px 16px 60px; }
-  .subnav { top: 8px; margin-top: -30px; padding: 0 8px; }
+  .hero__txt { padding: 20px 16px 32px; }
+  .subnav { margin-top: 16px; }
   .subnav__bar { width: 100%; padding: 6px; }
-  .subnav__cta, .subnav.is-stuck .subnav__cta { display: none; }
   .tab { padding: 0 16px; }
   .tab--mobile-only { display: flex; }
   .mystore__t { font-size: 15px; }
@@ -1054,7 +1047,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
   .hero__facts { margin-top: 20px; }
   .hero__addr { font-size: 16px; }
   .hero__ctas { flex-direction: column; align-self: stretch; margin-top: 24px; }
-  .details { display: flex; align-items: stretch; padding-top: 24px; } /* stretch: a sliding row must not widen the page */
+  .details { display: flex; align-items: stretch; padding-top: 16px; } /* stretch: a sliding row must not widen the page */
   .section, .bpanel, .mapcard { padding: 28px 16px; gap: 24px; }
   .details .h2 { font-size: 26px; line-height: 34px; }
   .details .overline { font-size: 13px; }

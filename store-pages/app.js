@@ -761,9 +761,7 @@
         <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
       </section>
       <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__bar">
-        <span class="subnav__brand">${esc(st.name)}</span>
         <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.filter(([k]) => k !== "areas" || (st.areas && st.areas.length)).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
-        <button type="button" class="btn btn--primary subnav__cta" data-action="open-chat" data-context="consultation">Book a free consultation</button>
       </div></nav>
       <div class="details wrap">
         <div class="details__main">
@@ -825,7 +823,7 @@
         <button type="button" class="btn btn--primary btn--sm" data-action="scroll-to" data-target="book" tabindex="-1">Book measure</button>
       </div>`;
     renderTeam(); renderBooking();
-    setupScrollSpy();
+    setupSticky();
     fitHeroText(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroText);
   }
   // Store intros run from 1 to 14 lines: more than 4 lines fold behind "Read more", so the buttons stay on screen.
@@ -877,25 +875,21 @@
       <button type="button" class="btn btn--secondary btn--block" data-action="open-chat" data-context="callback">Request a callback</button>`;
   }
 
-  /* ----- Scroll spy, sticky states ----- */
+  /* ----- Second navigation, sticky states ----- */
+  // The bar stays under the hero. A tab turns black when it's picked, so coming back up shows where you went.
+  function setTab(tab) {
+    $$("#tabs .tab").forEach((t) => { const on = t === tab; t.classList.toggle("is-active", on); if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+    $("#tabs").scrollTo({ left: tab.offsetLeft - 16, behavior: "smooth" });
+  }
   let heroObs;
-  function setupScrollSpy() {
+  function setupSticky() {
     if (heroObs) heroObs.disconnect();
-    const tabs = $$("#tabs .tab");
-    const setActive = (id) => tabs.forEach((t) => { const on = t.dataset.target === id; t.classList.toggle("is-active", on); if (on) { t.setAttribute("aria-current", "true"); const bar = $("#tabs"); if (bar) bar.scrollTo({ left: t.offsetLeft - 16, behavior: "smooth" }); } else t.removeAttribute("aria-current"); });
-    const ids = [...(isMobile() ? ["book"] : []), ...TABS.map((t) => t[0])].filter((id) => document.getElementById(id));
-    let current = null, raf = 0;
+    let raf = 0;
     const spy = () => {
       raf = 0;
-      const sub = $("#subnav"); if (sub) sub.classList.toggle("is-stuck", sub.getBoundingClientRect().top <= parseFloat(getComputedStyle(sub).top) + 1);
-      let id = ids[0];
-      let best = -Infinity; // by place on the page: Reviews sits above Why us, but its tab comes after
-      for (const k of ids) { const el = document.getElementById(k), top = el ? el.getBoundingClientRect().top : Infinity; if (top <= 160 && top > best) { best = top; id = k; } }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = "visit";
-      if (id !== current) { current = id; setActive(id); }
       // Sticky right column: stick at the top, or at the bottom when it's taller than the screen.
       const side = $(".details__side");
-      if (side && !isMobile()) side.style.top = Math.min(88, innerHeight - side.offsetHeight - 16) + "px";
+      if (side && !isMobile()) side.style.top = Math.min(16, innerHeight - side.offsetHeight - 16) + "px";
     };
     window.removeEventListener("scroll", window.__ccSpy || (() => {}));
     window.removeEventListener("resize", window.__ccSpy || (() => {}));
@@ -992,7 +986,7 @@
   function scrollToId(id) {
     const el = document.getElementById(id); if (!el) return;
     if (id === "book" && !isMobile()) { // the booking panel sits in the sticky column: scroll to the top of the columns
-      const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - 40, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       setTimeout(() => ($("#book .day.is-selected") || el).focus({ preventScroll: true }), 400); return;
     }
     el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -1064,7 +1058,7 @@
       case "map-type": { const g = a.closest(".gmap"); g.querySelector("iframe").src = gmapSrc(g.dataset.q, a.dataset.t); g.querySelectorAll(".gmap__type button").forEach((b) => b.setAttribute("aria-pressed", String(b === a))); g.classList.add("is-live"); break; }
       case "map-full": { const g = a.closest(".gmap"); g.classList.add("is-live"); if (document.fullscreenElement) document.exitFullscreen(); else if (g.requestFullscreen) g.requestFullscreen(); break; }
       case "hours": openHours(a); break;
-      case "scroll-to": e.preventDefault(); scrollToId(a.dataset.target); break;
+      case "scroll-to": e.preventDefault(); if (a.closest("#tabs")) setTab(a); scrollToId(a.dataset.target); break;
       case "faq": {
         const item = a.closest(".faq"), open = a.getAttribute("aria-expanded") === "true";
         a.setAttribute("aria-expanded", String(!open)); item.classList.toggle("is-open", !open); $(".faq__a", item).hidden = open; break;
