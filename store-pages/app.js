@@ -140,7 +140,7 @@
     if (h.startsWith("/map")) { history.replaceState(null, "", "#/stores/map"); h = "/stores/map"; } // old links
     const params = new URLSearchParams(qs);
     const m = h.match(/^\/store\/([\w-]+)/);
-    document.body.classList.remove("has-mcta");
+    document.body.classList.remove("has-mcta", "nav-pinned");
     renderHeaderStore();
     if (m) renderDetails(m[1]);
     else if (h.startsWith("/stores")) {
@@ -150,7 +150,7 @@
       if (params.get("q")) { const q = params.get("q"); $("#loc-q").value = q; $(".searchbox__clear").hidden = false; runSearch(q); }
       else if (params.get("loc")) useLocation();
     } else renderHome();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" }); // a new page starts at the top, no gliding
     app.focus({ preventScroll: true });
     if (m && /#book$/.test(h)) setTimeout(() => scrollToId("book"), 60); // "More times" deep link
   }
@@ -876,21 +876,48 @@
   }
 
   /* ----- Second navigation, sticky states ----- */
-  // The bar stays under the hero. A tab is black just for the click (feedback), then goes back to normal: no tab stays picked.
-  function flashTab(tab) {
-    $$("#tabs .tab").forEach((t) => t.classList.remove("is-active"));
-    tab.classList.add("is-active");
-    setTimeout(() => tab.classList.remove("is-active"), 500);
+  // Smart navigation. The bar rests under the hero and normal scrolling leaves it there. Picking a tab pins it to the top,
+  // so the next section is one click away. Scrolling back up to the hero puts it back.
+  let navGoing = 0; // moving to the picked section: don't light up the sections passed on the way
+  function markTab(id) {
+    $$("#tabs .tab").forEach((t) => {
+      const on = t.dataset.target === id; if (on === t.classList.contains("is-active")) return;
+      t.classList.toggle("is-active", on);
+      if (!on) return t.removeAttribute("aria-current");
+      t.setAttribute("aria-current", "true");
+      const bar = $("#tabs"); bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: "smooth" }); // phones: keep the next tabs in view
+    });
   }
+  function pinNav(tab) {
+    document.body.classList.add("nav-pinned"); markTab(tab.dataset.target);
+    clearTimeout(navGoing); navGoing = setTimeout(navArrived, 1500); // fallback where "scrollend" is missing
+    window.__ccSpy();
+  }
+  function navArrived() { if (!navGoing) return; clearTimeout(navGoing); navGoing = 0; window.__ccSpy(); }
+  window.addEventListener("scrollend", (e) => { if (e.target === document) navArrived(); });
+  ["wheel", "touchmove"].forEach((ev) => window.addEventListener(ev, navArrived, { passive: true })); // the visitor took over the scroll
+  const navPinned = () => document.body.classList.contains("nav-pinned");
   let heroObs;
   function setupSticky() {
     if (heroObs) heroObs.disconnect();
+    clearTimeout(navGoing); navGoing = 0; document.body.classList.remove("nav-pinned");
+    const ids = ["book", ...TABS.map((t) => t[0])];
     let raf = 0;
     const spy = () => {
       raf = 0;
-      // Sticky right column: stick at the top, or at the bottom when it's taller than the screen.
+      const sub = $("#subnav"), hero = $(".hero"); if (!sub || !hero) return;
+      if (navPinned() && !navGoing) {
+        const css = getComputedStyle(sub), home = hero.getBoundingClientRect().bottom + parseFloat(css.marginTop) > parseFloat(css.top) + 8; // back at its place under the hero
+        if (home) { document.body.classList.remove("nav-pinned"); markTab(null); }
+        else {
+          let id = null, best = -Infinity; // the section at the top of the screen, by its place on the page
+          for (const k of ids) { if (k === "book" && !isMobile()) continue; const el = document.getElementById(k), top = el ? el.getBoundingClientRect().top : Infinity; if (top <= 160 && top > best) { best = top; id = k; } }
+          if (id) markTab(id);
+        }
+      }
+      // Sticky right column: stick at the top (under the bar when it's pinned), or at the bottom when it's taller than the screen.
       const side = $(".details__side");
-      if (side && !isMobile()) side.style.top = Math.min(16, innerHeight - side.offsetHeight - 16) + "px";
+      if (side && !isMobile()) side.style.top = Math.min(navPinned() ? 88 : 16, innerHeight - side.offsetHeight - 16) + "px";
     };
     window.removeEventListener("scroll", window.__ccSpy || (() => {}));
     window.removeEventListener("resize", window.__ccSpy || (() => {}));
@@ -1059,7 +1086,7 @@
       case "map-type": { const g = a.closest(".gmap"); g.querySelector("iframe").src = gmapSrc(g.dataset.q, a.dataset.t); g.querySelectorAll(".gmap__type button").forEach((b) => b.setAttribute("aria-pressed", String(b === a))); g.classList.add("is-live"); break; }
       case "map-full": { const g = a.closest(".gmap"); g.classList.add("is-live"); if (document.fullscreenElement) document.exitFullscreen(); else if (g.requestFullscreen) g.requestFullscreen(); break; }
       case "hours": openHours(a); break;
-      case "scroll-to": e.preventDefault(); if (a.closest("#tabs")) flashTab(a); scrollToId(a.dataset.target); break;
+      case "scroll-to": e.preventDefault(); if (a.closest("#tabs")) pinNav(a); scrollToId(a.dataset.target); break;
       case "faq": {
         const item = a.closest(".faq"), open = a.getAttribute("aria-expanded") === "true";
         a.setAttribute("aria-expanded", String(!open)); item.classList.toggle("is-open", !open); $(".faq__a", item).hidden = open; break;

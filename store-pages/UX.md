@@ -624,7 +624,15 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 **Figma:** not updated yet. May checks the prototype first.
 
 ### Round 2 (May, 16 Dec 2026)
-- **Second navigation:** a white bar under the hero (May's reference: Choices Flooring's blue bar). It sits 24px below the hero, doesn't overlap it, and stays there when the page scrolls (May, 17 Dec: no overlap, no sticky bar at the top). A tab turns Primary Black for the click (about half a second), then goes back to normal: no tab stays black, because the bar doesn't follow the scroll (May, 17 Dec). Not blue, because blue is kept for the main buttons. Tabs follow the page order (Reviews before Why us). Phone: the same bar, swipes sideways, starts with Book. Booking stays in reach without the bar: the booking panel is sticky on desktop, and phones have the bottom bar.
+- **Second navigation (smart, May, 17 Dec):** a white bar under the hero (May's reference: Choices Flooring's blue bar). It sits 24px below the hero and doesn't overlap it. Not blue, because blue is kept for the main buttons. Tabs follow the page order (Reviews before Why us). Phone: the same bar, swipes sideways, starts with Book.
+
+| What the visitor does | What the bar does |
+|---|---|
+| Scrolls without using the bar | Stays under the hero, as any other block. |
+| Clicks a tab | The page moves to that section and the bar comes along, 12px from the top (8px on phones). The next section is one click away, with no scrolling back up. |
+| Keeps scrolling after that | The bar stays at the top. The tab of the section on screen is Primary Black. |
+| Scrolls back up to the hero | The bar is back under the hero and no tab is black. |
+| Opens another store or page | Starts again under the hero. |
 - **Team size:** up to 4 people sit in a row (2 × 2 on phones). More than 4: the row slides and shows part of the next person, with ‹ dots › under it. "See all 14 people" opens everyone in a compact grid, "Show fewer" closes it. Same rules as the micro site. Try 4, 7 and 14 in the Prototype menu.
 - **Promotions:** Carpet Court's own category photos (from the staging home page) instead of the store's photos, because 130 of the 201 stores have only one photo and all three cards would look the same. Lead offer: large photo with a white card over it. The other two: large photo, then label, title and link. Replaces the dark photo cards and the blue block.
 - **FAQ video:** kept because it's in the wireframe. The questions now use the full width and the video is an optional row under them: "Rather watch? The team answers these questions in a 1-minute video." This line is ours: the wireframe has no text there. **To ask the client:** what is the video for?

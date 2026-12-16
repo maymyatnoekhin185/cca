@@ -849,12 +849,15 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 .hero__media { position: relative; background: var(--grey-1); }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Second navigation: a white bar under the hero, in the page flow (it doesn't overlap the hero or follow the scroll). White, with Primary Black only while a tab is clicked, so it never competes with the blue buttons */
+/* Second navigation: a white bar under the hero, in the page flow. Picking a tab pins it to the top (body.nav-pinned) until you're back at the hero. White, with Primary Black for the section you're in, so it never competes with the blue buttons */
 .subnav { display: flex; justify-content: center; max-width: var(--wrap); margin: 24px auto 0; padding: 0 16px; }
 .subnav__bar { min-width: 0; max-width: 100%; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 2px 12px rgba(56, 46, 44, .1); }
+.nav-pinned .subnav { position: sticky; top: 12px; z-index: 20; pointer-events: none; }
+.nav-pinned .subnav__bar { pointer-events: auto; box-shadow: 0 4px 24px rgba(56, 46, 44, .16); }
+.nav-pinned .section, .nav-pinned .bpanel { scroll-margin-top: 88px; }
 .subnav__tabs { position: relative; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
 .subnav__tabs::-webkit-scrollbar { display: none; }
-.tab { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 16px; line-height: 24px; white-space: nowrap; text-decoration: none; } /* no fade: black for the click, then back */
+.tab { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 16px; line-height: 24px; white-space: nowrap; text-decoration: none; } /* no fade: black as soon as it's clicked */
 @media (hover: hover) { .tab:hover { background: var(--grey-1); } }
 .tab:active, .tab.is-active { background: var(--black); color: #fff; }
 .tab:focus-visible { outline-offset: -2px; }
@@ -1034,6 +1037,8 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
   .hero__media { order: -1; aspect-ratio: 3 / 2; }
   .hero__txt { padding: 20px 16px 32px; }
   .subnav { margin-top: 16px; }
+  .nav-pinned .subnav { top: 8px; }
+  .nav-pinned .section, .nav-pinned .bpanel { scroll-margin-top: 80px; }
   .subnav__bar { width: 100%; padding: 6px; }
   .tab { padding: 0 16px; }
   .tab--mobile-only { display: flex; }
