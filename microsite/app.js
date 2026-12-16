@@ -172,7 +172,7 @@
     // Visit band map: the store's own pin
     $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
-    $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; });
+    $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; a.setAttribute("aria-label", "Call the store, " + st.phone); });
     ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
     $("#reviews").scrollLeft = 0;
     renderAreas(st);
@@ -288,6 +288,14 @@
   };
   // Prototype only: Option 1 = the map fills the section; Option 2 = the wireframe layout (no search: every suburb is in view)
   let finderOpt = "1";
+  // Prototype only: three partner icons to compare
+  let picon = "a";
+  $("#picon-opts").addEventListener("click", e => {
+    const b = e.target.closest("[data-picon-opt]"); if (!b) return;
+    picon = b.dataset.piconOpt;
+    $$("[data-picon-opt]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $$("[data-picon]").forEach(u => u.setAttribute("href", "#i-partner-" + picon));
+  });
   function setFinderOpt(o) {
     finderOpt = o;
     $(".finder").dataset.opt = areaStore && areaStore.areas.length ? o : "1";
@@ -325,12 +333,12 @@
     }).join("");
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
-    $("#finder-opts").hidden = !has; setFinderOpt(finderOpt);
+    $("#finder-opts").hidden = $("#picon-opts").hidden = $("#partner-key").hidden = !has; setFinderOpt(finderOpt);
     $("#suburb-q").value = "";
-    // Suburb pills grouped by region, as the wireframe; a small label says how many local partners are there ("1 partner"; a heart was not clear)
+    // Suburb pills grouped by region, as the wireframe; an icon and number show how many local partners are there (explained in the intro)
     const pt = partnersIn(st);
     $("#suburbs").innerHTML = regionsOf(st).map(([label, inG]) => {
-      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n">${n} partner${n === 1 ? "" : "s"}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
+      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" role="img" aria-label="${n} local partner${n === 1 ? "" : "s"}" title="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use data-picon href="#i-partner-${picon}"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
     }).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => partnerAt(st, i);
