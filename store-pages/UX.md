@@ -598,3 +598,27 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 ### Decision (9 Dec 2026): Option 1
 - Going with **Option 1, the in-site map**. It keeps Book now and View store page one tap away, lets people compare nearby stores on one map, matches desktop, and still gives directions through the address link.
 - Option 2 (open Google Maps) and the Prototype menu toggle are removed. "See on map" always opens the in-site map.
+
+## Store Details, micro site look (ticket 1792, May, 16 Dec 2026)
+**Rule:** the wireframe decides the section order, the wording and the two columns (booking stays sticky on the right). The micro site decides how it looks, so a store's page and its micro site feel like one design.
+
+| Part | Before | Now |
+|---|---|---|
+| Hero | Text sat low on the left, 560px photo | Split like the micro site: text in the middle of the left half, the store's photo fills the right half to the edge (600px high). Name 56/64 Bold with the place in Primary Blue. Phone: photo first, then the text. |
+| Store intro | Always full length (1 to 14 lines) | 18/28. More than 4 lines fold behind "Read more", so the buttons stay on screen. |
+| Section headers | Grey label and 24px title, close together | Blue label (14 Bold, 1.5px tracking), 32/40 title, 32px before the content. |
+| Meet the team | One wide paragraph, round photos, 14/12px names | Title left, the store's words right: first sentence leads (20/30 Medium), the rest is body (16/26). Portrait cards 4:5, name 18, role 16. Video row is bigger, on light blue. |
+| Awards | 12–14px text | Icon in a light blue circle, title 18, text 16. |
+| Promotions | Three photo cards with small text | The offer is the biggest thing on the card. One lead offer in blue ("30% off" at 64px), two beside it on light blue, each with "View offer" or "View plans". Same words as the wireframe. Phone: stacked, not swiped, so none is missed. |
+| Reviews, Services | | Layout unchanged. Only the header and small text sizes follow the new scale. |
+| Why us | Text and video at different heights | First sentence leads, then body. Text and video share one height; the caption sits on the video. |
+| FAQs | 14px | Question 18/26, answer 16/26. First one open on arrival, as the wireframe. Bullet lists show one per line. |
+| Visit us | Photo and text at different heights | One block: photo left, blue panel right (address, status, hours, buttons), so the heights always match. Days with the same hours share a row, as the wireframe. Today in Bold. |
+| Booking panel | Month close to the weekdays, 10–12px text | Blue label, 24px above and below the weekdays, dates 14 in 36px circles (40 on phones), times 44px high. |
+| Active tab | "Why us" lit up "Reviews" | Follows the order on the page. |
+
+**Checked:** all 201 stores at 1440px (no overflow, text clears the breadcrumb, Visit heights match), every fifth store at 375px, plus 1024px and 1920px.
+
+**Photo quality:** staging photos are 560 to 720px wide, so the hero photo is slightly soft on large screens. The real site needs photos at least 1400px wide.
+
+**Figma:** not updated yet. May checks the prototype first.

@@ -633,11 +633,15 @@
 
   const todayIdx = () => (new Date().getDay() + 6) % 7; // Monday = 0
   const weekOf = (st) => (st && st.hours) || D.HOURS;
-  function hoursHTML(withHeader, st = detailStore(DS.storeId)) {
+  function statusOf(st) {
     const today = todayIdx(), week = weekOf(st), t = week[today][1];
     const status = t === "Closed" ? `Closed today${(() => { for (let k = 1; k <= 7; k++) { const n = week[(today + k) % 7]; if (n[1] !== "Closed") return ` · opens ${n[1].split(" - ")[0]} ${k === 1 ? "tomorrow" : n[0]}`; } return ""; })()}` : `Open today · closes ${t.split(" - ")[1] || ""}`;
+    return { status, closed: t === "Closed" };
+  }
+  function hoursHTML(withHeader, st = detailStore(DS.storeId)) {
+    const today = todayIdx(), week = weekOf(st), { status, closed } = statusOf(st);
     return `<div class="hours">${withHeader ? `<div class="popover__head"><p class="h4" id="hours-title">Opening hours</p><button type="button" class="popover__close" data-action="close-overlay" aria-label="Close opening hours">${icon("close.svg", 20)}</button></div>` : ""}
-      <p class="hours__status ${t === "Closed" ? "is-closed" : ""}"><span class="hours__dot"></span>${esc(status)}</p>
+      <p class="hours__status ${closed ? "is-closed" : ""}"><span class="hours__dot"></span>${esc(status)}</p>
       <div class="hours__days">${week.map(([d, h], i) => `<div class="hours__row ${i === today ? "is-today" : ""}"><span>${d}</span><span class="${h === "Closed" ? "closed" : ""}">${esc(h)}</span></div>`).join("")}</div>
       <p class="hours__note">Public holiday hours may vary.</p></div>`;
   }
@@ -646,13 +650,31 @@
   const PH_PERSON = `<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   const phPhoto = (cls = "") => `<span class="ph ${cls}" role="img" aria-label="Photo coming soon">${PH_PHOTO}</span>`;
   const photoAt = (st, k) => (st && st.photos && st.photos.length ? st.photos[k % st.photos.length] : null); // cycles the store's photos
+  const arrowIco = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // Long store text: the first sentence leads (bigger, black), the rest follows as body text. No words are added or changed.
+  function leadHTML(text) {
+    const m = text.match(/^([\s\S]{40,260}?[.!?])\s+(?=[A-Z\u2018\u201c])([\s\S]+)$/);
+    return m ? `<p class="lead">${esc(m[1])}</p><p class="copy">${esc(m[2])}</p>` : `<p class="${text.length > 260 ? "copy" : "lead"}">${esc(text)}</p>`;
+  }
+  const listLines = (t) => ((t.match(/ \u2022 /g) || []).length > 1 ? t.replace(/\s*\u2022 /g, "\n\u2022 ") : t); // staging runs its bullet lists together: one per line
+  // "Eltham Carpet Court": the place in Primary Blue, as the micro site hero. Other name patterns stay black.
+  const nameHTML = (st) => (st.name === `${st.short} Carpet Court` ? `<span class="hero__place">${esc(st.short)}</span> Carpet Court` : esc(st.name));
+  // Visit: days with the same hours share a row, as the wireframe ("Mon–Thu").
+  function visitHoursHTML(st) {
+    const week = weekOf(st), today = todayIdx(), groups = [];
+    week.forEach(([d, h], i) => { const g = groups[groups.length - 1]; if (g && g.h === h) { g.to = d; g.days.push(i); } else groups.push({ from: d, to: d, h, days: [i] }); });
+    const { status, closed } = statusOf(st);
+    return `<p class="vstatus ${closed ? "is-closed" : ""}"><span aria-hidden="true"></span>${esc(status)}</p>
+      <dl class="vhours">${groups.map((g) => `<div class="${g.days.includes(today) ? "is-today" : ""}"><dt>${g.from === g.to ? g.from : `${g.from.slice(0, 3)} – ${g.to.slice(0, 3)}`}</dt><dd>${esc(g.h.replace(" - ", " – "))}</dd></div>`).join("")}</dl>`;
+  }
   const sh = (over, title, sub) => `<div class="sh"><p class="overline">${over}</p><h2 class="h2">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
-  const featureVideo = (id, caption, w, thumb) => `<div class="vfeature" ${w ? `style="width:${w}px"` : ""}>
+  const featureVideo = (id, caption, thumb) => `<div class="vfeature">
       <div class="vfeature__player" id="vp-${id}" data-video="${id}">
         ${thumb ? `<img src="${thumb}" alt="" />` : phPhoto("ph--dark")}
         <button type="button" class="vfeature__play" data-action="video-play" data-video="${id}" aria-label="Play video: ${esc(caption)}"><span class="playbtn playbtn--lg">${icon("d-play-circle1.svg", 28)}</span></button>
+        <p class="vfeature__cap">${esc(caption)}</p>
         <button type="button" class="fsbtn" data-action="video-full" data-video="${id}" data-caption="${esc(caption)}" aria-label="View full screen">${icon("d-corners-out.svg", 20)}</button>
-      </div><p class="p-xs muted">${esc(caption)}</p></div>`;
+      </div></div>`;
 
   // Find us map: a live Google map (free embed) styled like carpetcourt.com.au, with our Store Map Pin on top until the
   // visitor uses the map (the embed cannot show a custom pin, so Google's own pin takes over once the map is live).
@@ -683,18 +705,18 @@
     const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.name + " " + st.fullAddress)}`;
     app.innerHTML = `
       <section class="hero">
-        <img class="hero__bg" src="assets/img/d-hero-sections.png" alt="" />
-        <div class="hero__inner wrap">
+        <div class="hero__txt">
+          <img class="hero__bg" src="assets/img/d-hero-sections.png" alt="" />
           <p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/stores">Find a store</a></p>
-          <div class="hero__main">
-            <div>
-              <div class="hero__chips"><p class="hero__badge">Locally owned since 2001</p><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
-              <h1 class="hero__name">${esc(st.name)}</h1>
-              <p class="hero__desc">${esc(st.intro || `Carpet Court is a trusted carpet and flooring store in ${st.short} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.`)}</p>
-              <p class="hero__addr">${icon("d-store-locator1.svg")}${esc(st.fullAddress)}</p>
+          <div class="hero__inner">
+            <div class="hero__chips"><p class="hero__badge">Locally owned since 2001</p><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
+            <h1 class="hero__name ${st.name.length > 30 ? "hero__name--long" : ""}">${nameHTML(st)}</h1>
+            <div class="hero__desc"><p id="hero-desc">${esc(st.intro || `Carpet Court is a trusted carpet and flooring store in ${st.short} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.`)}</p><button type="button" class="hero__more" data-action="hero-more" aria-expanded="false" aria-controls="hero-desc" hidden>Read more</button></div>
+            <div class="hero__facts">
+              <p class="hero__addr">${icon("d-store-locator1.svg")}<span>${esc(st.fullAddress)}</span></p>
               <div class="hero__hours hours-anchor">
-                <span class="hero__rating">★★★★★ ${st.rating} <span>(${st.reviews})</span></span>
-                <span class="hero__today"><span>Today</span><span>${esc(weekOf(st)[todayIdx()][1].replace(" - ", " – "))}</span></span>
+                <a class="hero__rating" href="#reviews" data-action="scroll-to" data-target="reviews" aria-label="${st.rating} out of 5 from ${st.reviews} Google reviews"><span class="hero__stars" aria-hidden="true">★★★★★</span> ${st.rating} <span>(${st.reviews})</span></a>
+                <span class="hero__today"><span>Today</span> ${esc(weekOf(st)[todayIdx()][1].replace(" - ", " – "))}</span>
                 <button type="button" class="link-btn" data-action="hours" aria-haspopup="dialog"><span class="only-d">View full hours</span><span class="only-m">Full hours</span></button>
               </div>
             </div>
@@ -704,8 +726,8 @@
               <a class="btn btn--secondary" href="${dir}" target="_blank" rel="noopener">Get directions</a>
             </div>
           </div>
-          ${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}
         </div>
+        <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
       </section>
       <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__inner wrap">
         <span class="subnav__brand">${esc(st.name)}</span>
@@ -714,15 +736,22 @@
       </div></nav>
       <div class="details wrap">
         <div class="details__main">
-          <section class="card section" id="team">${sh("MEET THE TEAM", "Get to know the showroom", esc(st.teamText || "The people who'll measure, quote and lay your floor."))}
-            <div class="team">${["Store owner", "Flooring consultant", "Interior designer", "Installer"].map((r) => `<div class="member"><span class="ph ph--avatar" role="img" aria-label="Team member photo coming soon">${PH_PERSON}</span><p class="h5">Team member</p><p class="p-xs muted">${r}</p></div>`).join("")}</div>
-            <button type="button" class="vcard-compact" data-action="video-full" data-video="tour" data-caption="Take a look inside - ${esc(st.name)}"><span class="vthumb">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn">${icon("d-play-circle.svg", 20)}</span></span><span class="item-text" style="gap:4px"><span class="h5">Take a look inside</span><span class="p-xs muted">A 90-second walkthrough of the showroom before you visit.</span></span></button>
+          <section class="card section" id="team">
+            <div class="team-hd">${sh("MEET THE TEAM", "Get to know the showroom")}<div class="team-hd__txt">${leadHTML(st.teamText || "The people who'll measure, quote and lay your floor.")}</div></div>
+            <ul class="team">${["Store owner", "Flooring consultant", "Interior designer", "Installer"].map((r) => `<li class="member"><span class="ph member__photo" role="img" aria-label="Team member photo coming soon">${PH_PERSON}</span><p class="member__name">Team member</p><p class="member__role">${r}</p></li>`).join("")}</ul>
+            <button type="button" class="vcard" data-action="video-full" data-video="tour" data-caption="Take a look inside - ${esc(st.name)}"><span class="vthumb">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn playbtn--lg">${icon("d-play-circle1.svg", 28)}</span></span><span class="vcard__txt"><span class="vcard__t">Take a look inside</span><span class="vcard__d">A 90-second walkthrough of the showroom before you visit.</span></span></button>
           </section>
           <section class="card section" id="awards">${sh("AWARDS", "What we're recognised for")}
-            <div class="awards">${[["Winner", "Best Performing New Member 2026"], ["Finalist", "State Member of the Year NSW/ACT 2026"], ["Finalist", "Window Furnishings Growth & Excellence 2026"]].map(([s, a]) => `<div class="award">${icon("d-trophy.svg", 32)}<div class="item-text"><p class="h6">${s}</p><p class="p-xs muted">${esc(a)}</p></div></div>`).join("")}</div>
+            <div class="awards">${[["Winner", "Best Performing New Member 2026"], ["Finalist", "State Member of the Year NSW/ACT 2026"], ["Finalist", "Window Furnishings Growth & Excellence 2026"]].map(([s, a]) => `<div class="award"><span class="award__ic">${icon("d-trophy.svg", 28)}</span><div><p class="award__t">${s}</p><p class="award__d">${esc(a)}</p></div></div>`).join("")}</div>
           </section>
           <section class="card section" id="promotions">${sh("PROMOTIONS", `What's on at ${esc(st.short)}`)}
-            <div class="promos">${[[4, "Network offer · ends 30 Sept", "Up to 30% off selected carpet"], [5, "Available in store", "Interest-free payment plans"], [6, `${esc(st.short)} only`, "Free underlay with blinds bundle"]].map(([k, l, t]) => `<a class="promo-card" href="#">${photoAt(st, k) ? `<img src="${photoAt(st, k)}" alt="" loading="lazy" />` : phPhoto("ph--fill")}<p class="p-xs">${l}</p><p class="h4">${t}</p></a>`).join("")}</div>
+            <div class="promos">${[
+              { k: 4, label: "Network offer · ends 30 Sept", pre: "Up to", big: "30% off", post: "selected carpet", cta: "View offer" },
+              { k: 5, label: "Available in store", pre: "", big: "Interest-free", post: "payment plans", cta: "View plans" },
+              { k: 6, label: `${esc(st.short)} only`, pre: "", big: "Free underlay", post: "with blinds bundle", cta: "View offer" },
+            ].map((p, i) => `<a class="offer ${i === 0 ? "offer--lead" : ""}" href="#promotions" data-action="promo">
+              <span class="offer__media">${photoAt(st, p.k) ? `<img src="${photoAt(st, p.k)}" alt="" loading="lazy" />` : phPhoto("ph--fill")}</span>
+              <span class="offer__txt"><span class="offer__label">${p.label}</span><span class="offer__t">${p.pre ? `<span>${p.pre}</span> ` : ""}<strong>${p.big}</strong> <span>${p.post}</span></span><span class="offer__cta">${p.cta} ${arrowIco}</span></span></a>`).join("")}</div>
           </section>
           <section class="card section" id="services">${sh("SERVICES AVAILABLE", "What we do here")}
             <div class="services">${(st.servicesReal && st.servicesReal.length ? st.servicesReal.map((t) => [t, ""]) : [["Free in-home measure", ""], ["Installation", ""], ["Blinds & curtains", ""]]).map(([t, c]) => `<div class="service">${icon("d-check-circle.svg")}<div class="item-text"><p class="h6">${esc(t)}</p>${c ? `<p class="p-xs muted">${esc(c)}</p>` : ""}</div></div>`).join("")}</div>
@@ -732,8 +761,8 @@
             ${[["“They came on time, had all the carpet books in the van, and the quote arrived the same afternoon.”", "David H. · Google"], ["“Incredibly helpful in choosing a water-resistant laminate for our holiday rental.”", "Jennifer B. · Google"]].map(([q, a]) => `<figure class="review" style="margin:0"><span class="stars stars--gap2" aria-label="5 out of 5 stars">${icon("d-star.svg", 14).repeat(5)}</span><blockquote class="review__quote" style="margin:0">${q}</blockquote><figcaption class="p-xs muted">${a}</figcaption></figure>`).join("")}
           </div></section>
           <section class="card section" id="why-us">${sh("WHY US", "Here is why we're the best at what we do")}
-            <div class="whyus"><div class="whyus__text p-sm"><p>At Carpet Court, we're proud to offer the best in flooring and window furnishings. With years of experience, we provide expert advice and personalised service to help you find the perfect carpets, rugs, timber, vinyl and laminate flooring that match your style and budget.</p><p>Our wide range of curtains and blinds pairs beautifully with the flooring options, helping you create a cohesive and welcoming space. We're committed to quality and customer satisfaction, using only top-grade materials and trusted brands to ensure durability and elegance.</p></div>
-            ${featureVideo("whyus", "2 minutes with the team", 0, photoAt(st, 2))}</div>
+            <div class="whyus"><div class="whyus__text"><p class="lead">At Carpet Court, we're proud to offer the best in flooring and window furnishings.</p><p class="copy">With years of experience, we provide expert advice and personalised service to help you find the perfect carpets, rugs, timber, vinyl and laminate flooring that match your style and budget.</p><p class="copy">Our wide range of curtains and blinds pairs beautifully with the flooring options, helping you create a cohesive and welcoming space. We're committed to quality and customer satisfaction, using only top-grade materials and trusted brands to ensure durability and elegance.</p></div>
+            ${featureVideo("whyus", "2 minutes with the team", photoAt(st, 2))}</div>
           </section>
           ${st.areas && st.areas.length ? `<section class="card section" id="areas">${sh("SERVICE AREAS", "Where we come to you", `Free measure and quote across ${esc(st.short)} and surrounds.`)}
             <div class="areas"><iframe class="areas__map" title="Map of the area around ${esc(st.short)}" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?${st.geo ? `ll=${st.geo[0]},${st.geo[1]}` : `q=${encodeURIComponent(st.fullAddress)}`}&z=11&t=m&output=embed"></iframe><div class="areas__tags">${st.areas.slice(0, 24).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}${st.areasTotal > 24 ? `<span class="tag tag--more">+ ${st.areasTotal - 24} more</span>` : ""}</div></div>
@@ -742,13 +771,13 @@
             <div class="social-grid">${Array.from({ length: 8 }, (_, i) => (st.photos || [])[i]).map((f) => (f ? `<a href="#" aria-label="Instagram post"><img src="${f}" alt="" loading="lazy" /></a>` : `<span class="social-grid__ph">${phPhoto("ph--fill")}</span>`)).join("")}</div>
           </section>
           <section class="card section" id="faqs">${sh("FAQS", "Questions we get asked here")}
-            <div class="faqs"><div class="faqs__list">${(st.faqs && st.faqs.length ? st.faqs.map(([q, a]) => ({ q, a })) : D.FAQS).map((f, i) => `<div class="faq" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="false" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" hidden>${esc(f.a)}</p></div>`).join("")}</div>
-            ${featureVideo("faq", "1-minute video", 340, photoAt(st, 3))}</div>
+            <div class="faqs"><div class="faqs__list">${(st.faqs && st.faqs.length ? st.faqs.map(([q, a]) => ({ q, a })) : D.FAQS).map((f, i) => `<div class="faq ${i === 0 ? "is-open" : ""}" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="${i === 0}" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" ${i === 0 ? "" : "hidden"}>${esc(listLines(f.a))}</p></div>`).join("")}</div>
+            ${featureVideo("faq", "1-minute video", photoAt(st, 3))}</div>
           </section>
           <section class="card section" id="visit">${sh("VISIT US", "Pop in - the kettle's on")}
-            <div class="visit">${st.img || (st.photos && st.photos[0]) ? `<img class="visit__img" src="${st.img || st.photos[0]}" alt="${esc(st.name)} storefront" loading="lazy" />` : phPhoto("visit__img")}
-              <div class="visit__info"><p class="p-sm">${esc(st.fullAddress)}</p>${hoursHTML(false, st)}
-                <div class="visit__actions"><a class="btn btn--primary" href="${dir}" target="_blank" rel="noopener">Get directions</a><a class="btn btn--secondary" href="tel:${st.phone.replace(/\s/g, "")}">Call ${esc(st.phone)}</a></div></div></div>
+            <div class="visit"><div class="visit__media">${st.img || (st.photos && st.photos[0]) ? `<img class="visit__img" src="${st.img || st.photos[0]}" alt="${esc(st.name)} storefront" loading="lazy" />` : phPhoto("visit__img")}</div>
+              <div class="visit__info"><p class="visit__addr">${esc(st.fullAddress)}</p>${visitHoursHTML(st)}
+                <div class="visit__actions"><a class="btn btn--white" href="${dir}" target="_blank" rel="noopener">Get directions</a><a class="btn btn--line" href="tel:${st.phone.replace(/\s/g, "")}">Call ${esc(st.phone)}</a></div></div></div>
           </section>
           ${mapCardHTML(st, "mapcard--mobile")}
         </div>
@@ -764,7 +793,14 @@
       </div>`;
     renderBooking();
     setupScrollSpy();
+    fitHeroText(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroText);
   }
+  // Store intros run from 1 to 14 lines: more than 4 lines fold behind "Read more", so the buttons stay on screen.
+  function fitHeroText() {
+    const p = $("#hero-desc"), b = $(".hero__more"); if (!p || !b || b.getAttribute("aria-expanded") === "true") return;
+    b.hidden = p.scrollHeight <= p.clientHeight + 2;
+  }
+  window.addEventListener("resize", fitHeroText);
 
   /* ----- Booking panel ----- */
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -790,13 +826,13 @@
       <div class="sh"><p class="overline">BOOK ONLINE</p><h2 class="h2" id="book-title">Pick a time that suits</h2><p class="sh__sub">Live availability from the store's diary</p></div>
       <div class="bcard">
         <div class="cal">
-          <div class="cal__head"><div class="cal__month"><p class="h5" aria-live="polite">${MONTHS[m]} ${y}</p>
+          <div class="cal__head"><div class="cal__month"><p class="cal__title" aria-live="polite">${MONTHS[m]} ${y}</p>
             <button type="button" class="cal__nav cal__nav--prev" data-action="month" data-dir="-1" aria-label="Previous month" ${m <= 8 ? "disabled" : ""}><img src="../shared/icons/${m <= 8 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg"}" alt="" width="20" height="20" style="${m <= 8 ? "" : "transform:rotate(180deg)"}" /></button>
             <button type="button" class="cal__nav" data-action="month" data-dir="1" aria-label="Next month" ${m >= 9 ? "disabled" : ""}><img src="../shared/icons/${m >= 9 ? "d-prev-month-disabled-current-month.svg" : "d-next-month.svg"}" alt="" width="20" height="20" style="${m >= 9 ? "transform:rotate(180deg)" : ""}" /></button></div>
           </div>
           <div class="cal__grid" role="group" aria-label="${MONTHS[m]} ${y}">${["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].map((w) => `<span class="cal__wd" aria-hidden="true">${w}</span>`).join("")}${cells.join("")}</div>
         </div>
-        ${DS.day ? `<div style="display:flex;flex-direction:column;gap:8px"><p class="times-label"><span class="h6">${dLabel}</span><span class="left">· ${plural(left, "time", "times")} left</span></p>
+        ${DS.day ? `<div class="btimes"><p class="times-label"><span class="times-label__d">${dLabel}</span><span class="left">· ${plural(left, "time", "times")} left</span></p>
           <div class="times" role="group" aria-label="Times on ${dLabel}">${slots.map((s) => `<button type="button" class="slot ${DS.time === s.t ? "is-selected" : ""}" data-action="pick-time" data-time="${s.t}" ${s.off ? "disabled aria-label=\"" + s.t + ", taken\"" : `aria-pressed="${DS.time === s.t}"`}>${s.t}${DS.time === s.t ? icon("check-white.svg", 16) : ""}</button>`).join("")}</div></div>` : `<p class="p-xs muted">Pick a day to see times.</p>`}
         <div class="baction">
           <button type="button" class="btn btn--primary btn--block" data-action="book-continue" ${DS.time ? "" : 'disabled aria-disabled="true"'}>Continue</button>
@@ -819,7 +855,8 @@
     const spy = () => {
       raf = 0;
       let id = ids[0];
-      for (const k of ids) { const el = document.getElementById(k); if (el && el.getBoundingClientRect().top <= 140) id = k; }
+      let best = -Infinity; // by place on the page: Reviews sits above Why us, but its tab comes after
+      for (const k of ids) { const el = document.getElementById(k), top = el ? el.getBoundingClientRect().top : Infinity; if (top <= 140 && top > best) { best = top; id = k; } }
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = "visit";
       if (id !== current) { current = id; setActive(id); }
       // Sticky right column: stick at the top, or at the bottom when it's taller than the screen.
@@ -1002,6 +1039,8 @@
       }
       case "video-play": setPlaying(a.dataset.video, true); break;
       case "video-pause": setPlaying(a.dataset.video, false); break;
+      case "promo": e.preventDefault(); toast("Prototype: this opens the promotion page."); break;
+      case "hero-more": { const on = a.getAttribute("aria-expanded") !== "true"; a.setAttribute("aria-expanded", String(on)); $("#hero-desc").classList.toggle("is-open", on); a.textContent = on ? "Read less" : "Read more"; break; }
       case "video-full": openVideo(a.dataset.video, a.dataset.caption); break;
       case "pick-day": DS.day = Number(a.dataset.day); DS.time = null; renderBooking(); $(`#book .day[data-day="${DS.day}"]`)?.focus(); break;
       case "pick-time": DS.time = a.dataset.time; renderBooking(); $(`#book .slot[data-time="${DS.time}"]`)?.focus(); break;
