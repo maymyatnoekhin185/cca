@@ -715,11 +715,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .team.is-slide > li { scroll-snap-align: start; scroll-margin-left: 8px; }
 /* See all: the same cards go on in rows of four; the title and "Show fewer" stay in view beside them */
 .team-sect.is-all .team-side { position: sticky; top: calc(var(--hdr-h) + 24px); }
-/* Prototype only: switches */
-.opts { display: inline-flex; position: absolute; bottom: 8px; left: 16px; align-items: center; gap: 4px; padding: 2px; border: 1px dashed #adacaf; border-radius: 100px; background: #fff; font-size: 14px; line-height: 20px; }
-.opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
-.opts button { min-width: 40px; padding: 8px 12px; border-radius: 100px; }
-.opts button[aria-pressed="true"] { background: var(--black); color: #fff; }
 .member__ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 14px; border-radius: var(--radius); box-shadow: var(--shadow-md); }
 
 /* Areas: the map fills the section, the suburb list and the picked suburb float on it */
@@ -884,7 +879,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .stat__n svg { width: 26px; height: 26px; }
   .stat__l { font-size: 15px; line-height: 20px; }
   .team-sect { gap: 24px; }
-  .team-sect:has(.opts) { padding-bottom: 76px; } /* room for the prototype switch; goes with it */
   .team { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
   .team-ctl { flex-direction: column; align-items: stretch; gap: 20px; }
   .team-ctl .dots { display: flex; }
