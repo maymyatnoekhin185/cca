@@ -130,7 +130,10 @@ svg { flex: none; }
 .sect.story { padding-bottom: 40px; }
 
 /* How we work + Visit the showroom */
+.member { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .i48 { width: 48px; height: 48px; }
+.member__n { font-weight: 500; font-size: 18px; line-height: 24px; }
+.member__r { font-size: 16px; line-height: 24px; color: var(--text-60); }
 .visit { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; border-radius: var(--radius); background: var(--soft); }
 .visit__t { font-weight: 500; font-size: 28px; line-height: 36px; }
 .visit__addr { font-size: 16px; line-height: 24px; color: var(--text-60); }
@@ -355,6 +358,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .phero .hero__btns .btn { width: 100%; }
   .story { grid-template-columns: 1fr; gap: 28px; }
   .sect.story { padding-bottom: 28px; }
+  .member__n { font-size: 16px; }
+  .member__r { font-size: 14px; line-height: 20px; }
   .visit { padding: 24px; }
   .visit__t { font-size: 22px; line-height: 28px; }
   .starts--2 { grid-template-columns: 1fr; }
@@ -596,6 +601,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .story__lead { font-size: 22px; line-height: 34px; color: var(--black); }
 /* The store in numbers: one blue-tint panel, icon + big number + label, thin dividers */
 
+/* Meet the team: title beside four portrait cards (CC rounded photo frames) */
+.member { align-items: flex-start; gap: 2px; text-align: left; }
 
 /* Visit the showroom: blue band, address | hours | map */
 .visit-sect { padding-bottom: 72px; }
@@ -693,37 +700,27 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .stat__n svg { width: 36px; height: 36px; }
 .stat__l { font-size: 18px; line-height: 26px; color: var(--black); }
 
-/* Meet the team: everyone always in view. Idea 1: one large photo with a white card over it, and everybody's round face to pick from */
-.team-sect { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr auto; gap: 32px 64px; }
-.team-sect .sect-hd { margin: 0; align-self: end; }
-.team-sect .sample-note { grid-column: 1 / -1; margin: 0; }
-.faces { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 16px; }
-.face { width: 84px; height: 84px; border-radius: 50%; transition: box-shadow .15s; }
-.face__img { display: flex; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.face:hover { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--grey-2); }
-.face[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--blue); }
-.stage { position: relative; grid-column: 2; grid-row: 1 / span 2; min-height: 540px; overflow: hidden; border-radius: var(--radius); background: #f4f5f5; }
-.stage__img { position: absolute; top: 0; right: 0; bottom: 0; display: flex; width: 58%; height: 100%; object-fit: cover; object-position: 50% 20%; animation: person .35s ease-out; }
-@keyframes person { from { opacity: 0; } }
-.stage__card { position: absolute; left: 32px; bottom: 48px; width: calc(42% + 24px); padding: 28px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-lg); }
-.stage__n { font-weight: 700; font-size: 24px; line-height: 32px; }
-.stage__r { font-weight: 500; font-size: 16px; line-height: 24px; color: var(--blue); }
-.stage__d { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--text-60); }
-/* Idea 2: round faces in a box per role, as the suburb groups; a box is as wide as its number of people */
-.roles { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; }
-.role { flex: var(--n) 1 calc(var(--n) * 116px + 52px); min-width: 0; padding: 24px; border-radius: var(--radius); background: #f4f5f5; }
-.role__t { margin-bottom: 20px; font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1px; text-transform: uppercase; color: var(--cool-grey); }
-.role__l { display: flex; flex-wrap: wrap; gap: 24px 16px; }
-.role__l li { width: 100px; text-align: center; }
-.role__img { display: flex; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: #fff; }
-.role__n { margin-top: 12px; font-weight: 500; font-size: 16px; line-height: 24px; }
-.team-sect[data-idea="1"] .roles, .team-sect[data-idea="2"] .faces, .team-sect[data-idea="2"] .stage { display: none; }
-.team-sect[data-idea="2"] .sect-hd { grid-column: 1 / -1; }
+/* Meet the team: title beside portrait cards; more than four slide */
+.team-sect { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: center; }
+.team-sect .sect-hd { margin: 0; }
+.team-col { min-width: 0; }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.team.is-slide { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 3.6); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px; padding: 8px; }
+.team.is-slide::-webkit-scrollbar { display: none; }
+.team.is-slide > li { scroll-snap-align: start; scroll-margin-left: 8px; }
+.team-all { display: flex; width: fit-content; margin: 20px auto 0; }
+/* See all: the title goes on top and everyone sits in one compact grid */
+.team-sect.is-all { grid-template-columns: 1fr; gap: 32px; }
+.team.is-all { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 28px 20px; }
+.team.is-all .member__ph { aspect-ratio: 1; margin-bottom: 10px; }
+.team.is-all .member__n { font-size: 16px; }
+.team.is-all .member__r { font-size: 14px; line-height: 20px; }
 /* Prototype only: switches */
 .opts { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-top: 12px; padding: 4px; border: 1px dashed #adacaf; border-radius: 100px; background: #fff; font-size: 14px; line-height: 20px; }
 .opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
 .opts button { min-width: 40px; padding: 8px 12px; border-radius: 100px; }
 .opts button[aria-pressed="true"] { background: var(--black); color: #fff; }
+.member__ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 14px; border-radius: var(--radius); box-shadow: var(--shadow-md); }
 
 /* Areas: the map fills the section, the suburb list and the picked suburb float on it */
 .finder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px; align-items: start; }
@@ -862,9 +859,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .stat__n { font-size: 44px; line-height: 48px; }
   .stat__n svg { width: 30px; height: 30px; }
   .stat__l { font-size: 16px; line-height: 24px; }
-  .team-sect { gap: 28px 32px; }
-  .face { width: 68px; height: 68px; }
-  .stage { min-height: 480px; }
+  .team-sect { grid-template-columns: 1fr; gap: 32px; }
   .area-card { padding: 20px; gap: 16px; }
   .major__body { padding: 40px 32px 32px 88px; }
   .major__t { font-size: 30px; line-height: 38px; }
@@ -885,19 +880,12 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .stat__n { font-size: 40px; line-height: 44px; gap: 8px; }
   .stat__n svg { width: 26px; height: 26px; }
   .stat__l { font-size: 15px; line-height: 20px; }
-  .team-sect { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
-  .stage { grid-column: auto; grid-row: auto; order: 1; min-height: 0; overflow: visible; background: none; }
-  .stage__img { position: static; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius); }
-  .stage__card { position: relative; left: auto; bottom: auto; width: auto; margin: -56px 12px 0; padding: 20px; }
-  .faces { order: 2; justify-content: center; gap: 14px; }
-  .face { width: 56px; height: 56px; }
-  .roles { order: 3; gap: 12px; }
-  .role { flex: 1 1 100%; padding: 20px 16px; }
-  .role__l { gap: 20px 12px; }
-  .role__l li { width: calc((100% - 24px) / 3); }
-  .role__img { width: 84px; height: 84px; margin: 0 auto; }
-  .role__n { margin-top: 8px; font-size: 14px; line-height: 20px; }
-  .team-sect .sample-note { order: 4; }
+  .team-sect { gap: 24px; }
+  .team { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .team.is-all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+  .team-sect.is-all { gap: 24px; }
+  .team.is-slide { grid-auto-columns: 200px; margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px; }
+  .member__ph { margin-bottom: 10px; }
   .finder { grid-template-columns: 1fr; gap: 16px; }
   .finder__side { position: static; }
   .finder__map { height: 220px; }
