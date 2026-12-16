@@ -325,9 +325,9 @@
     }).join("");
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
-    $("#finder-opts").hidden = $("#partner-key").hidden = !has; setFinderOpt(finderOpt);
+    $("#finder-opts").hidden = !has; setFinderOpt(finderOpt);
     $("#suburb-q").value = "";
-    // Suburb pills grouped by region, as the wireframe; an icon and number show how many local partners are there (explained in the intro)
+    // Suburb pills grouped by region, as the wireframe; an icon and number show how many local partners are there (named in its tooltip, and on the suburb's card)
     const pt = partnersIn(st);
     $("#suburbs").innerHTML = regionsOf(st).map(([label, inG]) => {
       return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" role="img" aria-label="${n} local partner${n === 1 ? "" : "s"}" title="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-handshake"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;

@@ -889,9 +889,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .seg button { text-align: center; }
 
 /* ===== As the wireframe (May, 16 Dec) ===== */
-/* Suburb pills in groups; an icon and number show the local partners there, explained in the intro */
-.partner-key { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--blue); white-space: nowrap; }
-.partner-key svg { width: 20px; height: 20px; }
+/* Suburb pills in groups; an icon and number show the local partners there */
 .sub__n svg { width: 18px; height: 18px; color: var(--blue); }
 .subs { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; margin-right: -16px; padding: 4px 16px 8px 0; scrollbar-width: thin; }
 .subs__g[hidden] { display: none; }
