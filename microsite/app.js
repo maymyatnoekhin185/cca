@@ -285,6 +285,15 @@
     const step = [5, 3, 7].find(k => (n % k ? n : n / k) >= Math.min(n, 7)) || 1;
     return st.areas[(i * step + 3) % n];
   };
+  // Prototype only: Option 1 = the map fills the section; Option 2 = the wireframe layout (no search: every suburb is in view)
+  let finderOpt = "1";
+  function setFinderOpt(o) {
+    finderOpt = o;
+    $(".finder").dataset.opt = areaStore && areaStore.areas.length ? o : "1";
+    $$("[data-fopt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fopt === o)));
+    if (o === "2" && $("#suburb-q").value) { $("#suburb-q").value = ""; filterSuburbs(); }
+  }
+  $("#finder-opts").addEventListener("click", e => { const b = e.target.closest("[data-fopt]"); if (b && b.dataset.fopt !== finderOpt) { setFinderOpt(b.dataset.fopt); $("#area-map").dataset.src = ""; selectSuburb(areaSel, false); } }); // the map reloads to fit its new size
   const partnersIn = (st) => PARTNERS.reduce((m, p, i) => { const s = partnerAt(st, i); (m[s] = m[s] || []).push(p); return m; }, {});
   function renderAreas(st) {
     areaStore = st;
@@ -298,6 +307,7 @@
     }).join("");
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
+    $("#finder-opts").hidden = !has; setFinderOpt(finderOpt);
     $("#suburb-q").value = "";
     // Suburb pills in A–Z groups (staging has no regions, so none are made up); a heart shows how many local partners are there
     const pt = partnersIn(st);
