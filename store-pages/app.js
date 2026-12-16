@@ -722,12 +722,8 @@
       <a class="btn btn--secondary btn--block" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get directions</a></section>`;
   }
 
-  // Hero: a question says what it is for, then a real button. Once saved it says so, with Remove beside it.
-  function heroMyStoreHTML(st) {
-    return isMy(st.id)
-      ? `<p class="mystore__t is-on"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.4l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>This is your store</p><button type="button" class="mystore__x" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">Remove</button>`
-      : `<p class="mystore__t">Is this your local store?</p><button type="button" class="btn btn--outline-blue btn--sm" data-action="set-store" data-id="${st.id}">${icon("map-pin-blue.svg", 16)}Set as my store</button>`;
-  }
+  // Hero: on the photo, as on the store cards on phones, so it isn't a fourth button beside the main actions.
+  const heroMyStoreHTML = (st) => myStoreHTML(st.id, "mypill--hero");
   function renderDetails(id) {
     const st = detailStore(id);
     document.title = `${st.name} | Carpet Court`;
@@ -755,10 +751,9 @@
               <a class="btn btn--secondary" href="#visit" data-action="scroll-to" data-target="visit">Full store details</a>
               <a class="btn btn--secondary" href="${dir}" target="_blank" rel="noopener">Get directions</a>
             </div>
-            <div class="mystore" id="hero-mystore">${heroMyStoreHTML(st)}</div>
           </div>
         </div>
-        <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
+        <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}<span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
       </section>
       <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__bar">
         <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.filter(([k]) => k !== "areas" || (st.areas && st.areas.length)).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
@@ -803,7 +798,7 @@
           </section>
           <section class="card section" id="faqs">${sh("FAQS", "Questions we get asked here")}
             <div class="faqs"><div class="faqs__list">${(st.faqs && st.faqs.length ? st.faqs.map(([q, a]) => ({ q, a })) : D.FAQS).map((f, i) => `<div class="faq ${i === 0 ? "is-open" : ""}" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="${i === 0}" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" ${i === 0 ? "" : "hidden"}>${esc(f.a)}</p></div>`).join("")}</div>
-            <button type="button" class="vcard vcard--sm" data-action="video-full" data-video="faq" data-caption="1-minute video"><span class="vthumb">${photoAt(st, 3) ? `<img src="${photoAt(st, 3)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn">${icon("d-play-circle.svg", 20)}</span></span><span class="vcard__txt"><span class="vcard__t">Rather watch?</span><span class="vcard__d">The team answers these questions in a 1-minute video.</span></span></button></div>
+            <button type="button" class="vcard vcard--sm" data-action="video-full" data-video="faq" data-caption="1-minute video"><span class="vthumb">${photoAt(st, 3) ? `<img src="${photoAt(st, 3)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn">${icon("d-play-circle.svg", 20)}</span></span><span class="vcard__txt"><span class="vcard__t">1-minute video</span></span></button></div>
           </section>
           <section class="card section" id="visit">${sh("VISIT US", "Pop in - the kettle's on")}
             <div class="visit"><div class="visit__media">${st.img || (st.photos && st.photos[0]) ? `<img class="visit__img" src="${st.img || st.photos[0]}" alt="${esc(st.name)} storefront" loading="lazy" />` : phPhoto("visit__img")}</div>
