@@ -721,7 +721,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .sub span { flex: 1; }
 .sub:hover { background: var(--soft); }
 .sub .sub__ok { display: none; }
-.sub[aria-pressed="true"] { background: var(--blue-tint); font-weight: 500; }
+.sub[aria-pressed="true"] { background: #f4f5f5; font-weight: 500; } /* CC Style Guide: Supplementary / Grey Light Active */
 .sub[aria-pressed="true"] svg { display: block; color: var(--blue); }
 .finder__none { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; border-radius: 12px; background: var(--soft); }
 .finder__none[hidden] { display: none; }
@@ -908,56 +908,52 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .zhero:has(.zhero__rows[hidden]) { padding-bottom: 56px; } /* stores with no suburbs listed: no moving rows */
 .seg button { text-align: center; }
 
-/* ===== Start / What's next, round 4 (May, 16 Dec): small and quiet. Two options to compare ===== */
-.opts { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px dashed var(--grey-2); border-radius: 100px; font-size: 14px; line-height: 20px; }
+/* ===== Start / What's next, round 5 (May, 16 Dec): icons only, no photos. Two options to compare ===== */
+.opts { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 24px; padding: 4px; border: 1px dashed var(--grey-2); border-radius: 100px; font-size: 14px; line-height: 20px; }
 .opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
 .opts button { padding: 8px 14px; border-radius: 100px; }
 .opts button[aria-pressed="true"] { background: var(--black); color: #fff; }
-.paths__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-.path { display: flex; width: 100%; height: 100%; color: var(--black); text-align: left; text-decoration: none; }
-.path__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.paths__list { display: grid; grid-auto-flow: column; }
+.path { display: flex; width: 100%; height: 100%; color: var(--black); text-decoration: none; }
+.path__txt { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .path .overline { font-size: 12px; line-height: 16px; letter-spacing: 1.2px; }
-.path__t { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 20px; line-height: 28px; }
+.path__t { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 22px; line-height: 30px; }
 .path__t svg { flex: none; color: var(--blue); transition: transform .15s; }
-.path:hover .path__t { color: var(--blue); }
 .path:hover .path__t svg { transform: translateX(4px); }
 .path__d { font-size: 16px; line-height: 24px; color: var(--text-60); }
-.path__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--blue); }
-.path--book .path__ic { background: var(--blue); color: #fff; }
-.path__thumb { flex: none; overflow: hidden; background: var(--grey-1); }
-.path__thumb img, .path__thumb .ph { display: flex; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease-in-out; }
-/* Option 1: one slim panel, the heading beside small links with icons */
-.paths[data-opt="1"] { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: center; padding: 32px 40px; border-radius: var(--radius); background: var(--soft); }
-.paths[data-opt="1"] .h2 { font-size: 28px; line-height: 36px; }
-.paths[data-opt="1"] .path { gap: 16px; padding: 4px 28px; }
-.paths[data-opt="1"] li { border-left: 1px solid var(--grey-2); }
-.paths[data-opt="1"] .path__thumb { display: none; }
-/* Option 2: small cards, a little photo on the left */
-.paths[data-opt="2"] .paths__list { gap: 24px; margin-top: 24px; }
-.paths[data-opt="2"] .path { align-items: stretch; overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: 0 1px 10px rgba(0, 0, 0, .1); transition: box-shadow .15s; }
-.paths[data-opt="2"] .path:hover { box-shadow: 0 2px 16px rgba(0, 0, 0, .16); }
-.paths[data-opt="2"] .path__ic { display: none; }
-.paths[data-opt="2"] .path__thumb { position: relative; width: 132px; min-height: 132px; }
-.paths[data-opt="2"] .path__thumb > * { position: absolute; inset: 0; }
-.paths[data-opt="2"] .path__txt { justify-content: center; padding: 20px 24px; }
-@media (hover: hover) { .paths[data-opt="2"] .path:hover .path__thumb img { transform: scale(1.1); } }
+.path__ic { flex: none; display: flex; align-items: center; justify-content: center; color: var(--blue); transition: background-color .2s, border-color .2s, color .2s; }
+/* Option 1: centred, no box. Round icons that fill blue when you point at them */
+.paths[data-opt="1"] { text-align: center; }
+.paths[data-opt="1"] .paths__list { grid-auto-columns: minmax(0, 320px); justify-content: center; gap: 72px; margin-top: 40px; }
+.paths[data-opt="1"] .path { flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.paths[data-opt="1"] .path__txt { align-items: center; }
+.paths[data-opt="1"] .path__ic { width: 96px; height: 96px; border: 1px solid var(--grey-2); border-radius: 50%; background: #fff; }
+.paths[data-opt="1"] .path__ic svg { width: 40px; height: 40px; }
+.paths[data-opt="1"] .path--book .path__ic, .paths[data-opt="1"] .path:hover .path__ic, .paths[data-opt="1"] .path:focus-visible .path__ic { border-color: var(--blue); background: var(--blue); color: #fff; }
+/* Option 2: one white card in parts, as the trust badges on Home */
+.paths[data-opt="2"] .paths__list { grid-auto-columns: minmax(0, 1fr); margin-top: 24px; overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-lg); }
+.paths[data-opt="2"] li + li { border-left: 1px solid var(--grey-2); }
+.paths[data-opt="2"] .path { gap: 20px; padding: 32px; text-align: left; transition: background-color .15s; }
+.paths[data-opt="2"] .path:hover { background: var(--soft); }
+.paths[data-opt="2"] .path__ic { align-self: flex-start; }
+.paths[data-opt="2"] .path__ic svg { width: 40px; height: 40px; }
 @media (max-width: 1199px) {
-  .paths[data-opt="1"] { grid-template-columns: 1fr; gap: 20px; padding: 28px; }
-  .paths[data-opt="1"] .path { padding: 4px 20px; }
-  .paths[data-opt="1"] li:first-child { border-left: 0; }
-  .paths[data-opt="1"] li:first-child .path { padding-left: 0; }
-  .paths[data-opt="2"] .paths__list { gap: 16px; }
-  .paths[data-opt="2"] .path__thumb { width: 96px; }
-  .paths[data-opt="2"] .path__txt { padding: 16px; }
+  .paths[data-opt="1"] .paths__list { gap: 40px; }
+  .paths[data-opt="2"] .path { gap: 16px; padding: 24px 20px; }
+  .paths[data-opt="2"] .path__ic svg { width: 32px; height: 32px; }
+  .path__t { font-size: 20px; line-height: 28px; }
 }
 @media (max-width: 1023px) {
+  .opts { margin-bottom: 16px; }
   .paths__list { grid-auto-flow: row; }
   .path__d { font-size: 15px; line-height: 22px; }
-  .paths[data-opt="1"] { gap: 8px; padding: 24px 16px 12px; }
-  .paths[data-opt="1"] .h2 { font-size: 24px; line-height: 32px; }
-  .paths[data-opt="1"] li { border-left: 0; }
-  .paths[data-opt="1"] li + li { border-top: 1px solid var(--grey-2); }
-  .paths[data-opt="1"] .path { gap: 14px; padding: 16px 0; }
-  .path__ic { width: 44px; height: 44px; }
-  .paths[data-opt="2"] .paths__list { gap: 12px; margin-top: 16px; }
+  .paths[data-opt="1"] { text-align: left; }
+  .paths[data-opt="1"] .paths__list { grid-template-columns: 1fr; gap: 24px; margin-top: 20px; }
+  .paths[data-opt="1"] .path { flex-direction: row; align-items: center; gap: 16px; text-align: left; }
+  .paths[data-opt="1"] .path__txt { flex: 1; align-items: flex-start; }
+  .paths[data-opt="1"] .path__ic { width: 72px; height: 72px; }
+  .paths[data-opt="1"] .path__ic svg { width: 32px; height: 32px; }
+  .paths[data-opt="2"] .paths__list { margin-top: 16px; }
+  .paths[data-opt="2"] li + li { border-top: 1px solid var(--grey-2); border-left: 0; }
+  .paths[data-opt="2"] .path { padding: 20px 16px; }
 }
