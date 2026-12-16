@@ -360,7 +360,7 @@
     partnerFilter = f;
     $$("#community-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
     const cards = $$("#partners .partner");
-    $("#major").hidden = !(f === "all" || $("#major").dataset.c === f);
+    $("#major-opts").hidden = $("#major").hidden = !(f === "all" || $("#major").dataset.c === f);
     cards.forEach(p => { p.hidden = !(f === "all" || p.dataset.c === f); });
     $("#partners").scrollLeft = 0;
     $("#partners-empty").hidden = cards.some(p => !p.hidden);
@@ -368,6 +368,12 @@
   }
   $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
   $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });
+  // Prototype only: two colour versions of the major partner
+  $("#major-opts").addEventListener("click", e => {
+    const b = e.target.closest("[data-mopt]"); if (!b) return;
+    $("#major").classList.toggle("major--blue", b.dataset.mopt === "blue"); $("#major").classList.toggle("major--light", b.dataset.mopt === "light");
+    $$("[data-mopt]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  });
   const nom = $("#nominate");
   nom.addEventListener("submit", e => {
     e.preventDefault();

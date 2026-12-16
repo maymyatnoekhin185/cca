@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=54" />
+  <link rel="stylesheet" href="styles.css?v=55" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -319,24 +319,25 @@
             <button type="button" class="filter" aria-pressed="false" data-f="Charity">Charity</button>
           </div>
         </div>
-        <!-- Major partner, as the wireframe (photo, story, three facts, link): a wide photo with the story on a white card, and the facts in a CC blue bar underneath. Story and facts stay the wireframe's placeholders -->
-        <article class="major" id="major" aria-labelledby="major-t">
-          <div class="major__top">
-            <img class="major__img" id="major-img" alt="Sample photo: local football club" loading="lazy" />
-            <div class="major__card">
-              <p class="major__tag"><svg class="i20" aria-hidden="true"><use href="#i-handshake"/></svg><span id="major-tag"></span></p>
-              <h3 class="major__t" id="major-t">Local football club sponsorship</h3>
-              <p class="major__d">Partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club president.</p>
-            </div>
-          </div>
-          <div class="major__bar">
+        <div class="opts" id="major-opts" role="group" aria-label="Prototype only: choose the major partner colours"><span class="opts__l">Prototype only</span><button type="button" data-mopt="blue" aria-pressed="true">A Blue</button><button type="button" data-mopt="light" aria-pressed="false">B Light</button></div>
+        <!-- Major partner, as the wireframe: photo and story in one block; the round seal on the join is its own touch. Story and numbers stay the wireframe's placeholders -->
+        <article class="major major--blue" id="major" aria-labelledby="major-t">
+          <img class="major__img" id="major-img" alt="Sample photo: local football club" loading="lazy" />
+          <div class="major__body">
+            <p class="overline" id="major-tag"></p>
+            <h3 class="major__t" id="major-t">Local football club sponsorship</h3>
+            <p class="major__d">Partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club president.</p>
             <dl class="major__facts">
               <div><dt>Partner since</dt><dd>20XX</dd></div>
               <div><dt>Players supported</dt><dd>XX</dd></div>
               <div><dt>&amp; ground signage</dt><dd>Jerseys</dd></div>
             </dl>
-            <button type="button" class="btn btn--white major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+            <button type="button" class="major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
           </div>
+          <span class="seal" aria-hidden="true">
+            <svg class="seal__ring" viewBox="0 0 144 144"><defs><path id="seal-p" d="M72 72m-55 0a55 55 0 1 1 110 0a55 55 0 1 1 -110 0"/></defs><text><textPath href="#seal-p" textLength="340">MAJOR PARTNER • MAJOR PARTNER •</textPath></text></svg>
+            <svg class="seal__ic"><use href="#i-handshake"/></svg>
+          </span>
         </article>
         <ul class="partners" id="partners" role="list"></ul>
         <div class="slide-nav" id="partners-nav">
@@ -504,6 +505,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=38"></script>
 </body>
 </html>
