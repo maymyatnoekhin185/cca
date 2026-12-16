@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=52" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -58,7 +58,7 @@
       </nav>
       <div class="ms-hdr__actions">
         <a class="btn btn--secondary ms-hdr__call" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
-        <button type="button" class="btn btn--primary ms-hdr__cta" data-action="book">Get a free quote</button>
+        <button type="button" class="btn btn--primary ms-hdr__cta" data-action="book">Get a free measure &amp; quote</button>
       </div>
       <a class="ms-icon-btn ms-hdr__call-m" data-tel aria-label="Call the store"><svg class="i24"><use href="#i-phone"/></svg></a>
       <button type="button" class="ms-icon-btn ms-menu-btn" id="ms-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ms-menu">
@@ -71,7 +71,7 @@
       <a data-href="about" data-nav="about">About us</a>
       <a data-href="areas" data-nav="areas">Areas we service</a>
       <a data-href="work" data-nav="work">Our work</a>
-      <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free quote</button>
+      <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free measure &amp; quote</button>
       <a class="btn btn--secondary btn--block" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
     </nav>
   </header>
@@ -158,7 +158,7 @@
         <div class="nexts">
           <a class="next" data-href="about"><span class="overline">About us</span><span class="next__t">Meet the team<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Our story, the people behind the store and how to find the showroom.</span></a>
           <a class="next" data-href="areas"><span class="overline">Areas we service</span><span class="next__t">Find your suburb<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasLine"></span></a>
-          <button type="button" class="next next--blue" data-action="book"><span class="overline">Get a free quote</span><span class="next__t">Book a visit<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></button>
+          <button type="button" class="next next--blue" data-action="book"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></button>
         </div>
       </section>
 
@@ -245,7 +245,7 @@
       <section class="sect wrap" aria-label="What's next">
         <div class="nexts">
           <a class="next" data-href="areas"><span class="overline">Next</span><span class="next__t">Areas we service<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">See every suburb we visit for a free measure and quote.</span></a>
-          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send us a few details and we will arrange a visit to your home.</span></button>
+          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free measure &amp; quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send us a few details and we will arrange a visit to your home.</span></button>
         </div>
       </section>
 
@@ -309,7 +309,6 @@
       <section class="sect wrap" aria-labelledby="community-t">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Local partnerships</p><h2 class="h2" id="community-t">Proud to back our local community</h2><p class="sect-hd__sub" data-s="communitySub"></p></div>
-          <div class="sect-hd__tools">
           <div class="filters" role="group" aria-label="Filter partnerships" id="community-filters">
             <button type="button" class="filter" aria-pressed="true" data-f="all">All</button>
             <button type="button" class="filter" aria-pressed="false" data-f="Sport">Sport</button>
@@ -317,13 +316,31 @@
             <button type="button" class="filter" aria-pressed="false" data-f="Events">Events</button>
             <button type="button" class="filter" aria-pressed="false" data-f="Charity">Charity</button>
           </div>
-          <div class="slide-btns" id="partner-btns">
-            <button type="button" class="round-btn" data-dir="-1" aria-label="Previous partnerships"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
-            <button type="button" class="round-btn" data-dir="1" aria-label="More partnerships"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
-          </div>
-          </div>
         </div>
+        <!-- Major partner, as the wireframe: photo and story in one block; the round seal on the join is its own touch. Story and numbers stay the wireframe's placeholders -->
+        <article class="major" id="major" aria-labelledby="major-t">
+          <img class="major__img" id="major-img" alt="Sample photo: local football club" loading="lazy" />
+          <div class="major__body">
+            <p class="overline" id="major-tag"></p>
+            <h3 class="major__t" id="major-t">Local football club sponsorship</h3>
+            <p class="major__d">Partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club president.</p>
+            <dl class="major__facts">
+              <div><dt>Partner since</dt><dd>20XX</dd></div>
+              <div><dt>Players supported</dt><dd>XX</dd></div>
+              <div><dt>&amp; ground signage</dt><dd>Jerseys</dd></div>
+            </dl>
+            <button type="button" class="major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+          </div>
+          <span class="seal" aria-hidden="true">
+            <svg class="seal__ring" viewBox="0 0 144 144"><defs><path id="seal-p" d="M72 72m-55 0a55 55 0 1 1 110 0a55 55 0 1 1 -110 0"/></defs><text><textPath href="#seal-p" textLength="340">MAJOR PARTNER • MAJOR PARTNER •</textPath></text></svg>
+            <svg class="seal__ic"><use href="#i-handshake"/></svg>
+          </span>
+        </article>
         <ul class="partners" id="partners" role="list"></ul>
+        <div class="slide-btns partner-btns" id="partner-btns">
+          <button type="button" class="round-btn" data-dir="-1" aria-label="Previous partnerships"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
+          <button type="button" class="round-btn" data-dir="1" aria-label="More partnerships"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
+        </div>
         <p class="partners__empty muted" id="partners-empty" hidden>No partnerships in this group yet.</p>
 
         <form class="nominate" id="nominate" novalidate>
@@ -348,7 +365,7 @@
 
       <section class="sect wrap" aria-label="What's next">
         <div class="nexts">
-          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Ready to go? Tell us about your project and we will be in touch.</span></button>
+          <button type="button" class="next next--blue" data-action="book"><span class="overline">Next</span><span class="next__t">Get a free measure &amp; quote<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Ready to go? Tell us about your project and we will be in touch.</span></button>
           <a class="next" data-href="about"><span class="overline">Next</span><span class="next__t">About us<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasAboutLine"></span></a>
         </div>
       </section>
@@ -368,7 +385,7 @@
             <h1 class="phero__title" id="work-t">Before and after: homes we've transformed</h1>
             <p class="phero__lead" data-s="workLead"></p>
             <div class="hero__btns">
-              <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
+              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
               <button type="button" class="btn btn--secondary" id="whero-go" data-action="show-project">Compare with slider</button>
             </div>
           </div>
@@ -376,11 +393,11 @@
         </div>
       </section>
 
-      <!-- Category: pick by picture -->
-      <section class="wrap catpicks" aria-labelledby="catbar-l">
-        <h2 class="catpicks__l" id="catbar-l">Category</h2>
-        <div class="catpicks__row" role="group" aria-labelledby="catbar-l" id="work-filters"></div>
-      </section>
+      <!-- Category: filter buttons, as the wireframe (no counts) -->
+      <div class="wrap workbar">
+        <p class="workbar__l" id="catbar-l">Category</p>
+        <div class="filters" role="group" aria-labelledby="catbar-l" id="work-filters"></div>
+      </div>
 
       <section class="sect sect--soft" aria-labelledby="proj-t">
         <div class="wrap feature">
@@ -419,7 +436,7 @@
       <section class="sect wrap" aria-labelledby="work-next-t">
         <div class="qbanner">
           <div><h2 class="qbanner__t" id="work-next-t">Ready for your own before and after?</h2><p class="qbanner__d">Book a free measure and quote and we'll bring samples to your home.</p></div>
-          <button type="button" class="btn btn--white" data-action="book">Get a free quote</button>
+          <button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button>
         </div>
       </section>
 
@@ -447,7 +464,7 @@
           <h2 class="ms-ftr__title" data-s="footTitle"></h2>
           <p class="ms-ftr__details"><span data-s="address"></span><br /><a id="ftr-phone" data-tel data-s="phone"></a></p>
           <div class="ms-ftr__btns">
-            <button type="button" class="btn btn--primary" data-action="book">Get a free quote</button>
+            <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
             <a class="btn btn--secondary" id="ftr-directions" target="_blank" rel="noopener">Get directions</a>
           </div>
           <div class="ms-ftr__socials">
@@ -458,7 +475,7 @@
         </div>
         <nav class="ms-ftr__col" aria-label="Micro site pages">
           <p class="ms-ftr__h">Our store</p>
-          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><button type="button" data-action="book">Get a free quote</button>
+          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><button type="button" data-action="book">Get a free measure &amp; quote</button>
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
@@ -484,6 +501,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=35"></script>
+  <script src="app.js?v=36"></script>
 </body>
 </html>

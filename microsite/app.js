@@ -119,29 +119,18 @@
     $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
   }
 
-  // Sliding rows (team, partnerships): arrows only when there is more to see. keep: the arrows stay (disabled) so the filters beside them don't jump
+  // Sliding rows (team, partnerships): arrows only when there is more to see
   const sliders = [];
-  function slider(trackSel, btnsSel, keep) {
+  function slider(trackSel, btnsSel) {
     const tr = $(trackSel), box = $(btnsSel), bs = $$("button", box);
-    const update = () => { const max = tr.scrollWidth - tr.clientWidth; box.hidden = !keep && max < 4; bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2; };
+    const update = () => { const max = tr.scrollWidth - tr.clientWidth; box.hidden = max < 4; bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2; };
     bs.forEach(b => b.addEventListener("click", () => tr.scrollBy({ left: Number(b.dataset.dir) * tr.clientWidth * .8, behavior: "smooth" })));
     tr.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     sliders.push(update);
   }
-  slider("#team", "#team-btns"); slider("#partners", "#partner-btns", true);
+  slider("#team", "#team-btns"); slider("#partners", "#partner-btns");
 
-  // Photo mosaic (projects): rows of wide + narrow, three, narrow + wide, with no gaps for any number of tiles
-  function spans(n) {
-    const out = []; let twos = 0, afterTwo = false;
-    while (n > 0) {
-      if (n === 1) { out.push(3); n = 0; }
-      else if (n === 3 || (afterTwo && n > 4)) { out.push(1, 1, 1); n -= 3; afterTwo = false; }
-      else { out.push(...(twos++ % 2 ? [1, 2] : [2, 1])); n -= 2; afterTwo = true; }
-    }
-    return out;
-  }
-  function layoutMosaic(items) { const on = items.filter(li => !li.hidden), s = spans(on.length); on.forEach((li, i) => li.style.setProperty("--span", s[i])); }
 
   let current = null;
   function renderStore(st) {
@@ -202,12 +191,9 @@
     const areas = st.areas.length ? st.areas : [st.suburb];
     workList = PROJECTS.filter(p => sells(p.cat)).map((p, i) => ({ ...p, suburb: areas[(i * 7 + 2) % areas.length] }));
     const cats = WORK_CATS.filter(c => workList.some(p => p.cat === c));
-    // Close-ups from the Home categories where there is one, otherwise the category's first project
-    const CLOSE = { Carpet: "carpet", Curtains: "curtains", Rugs: "rugs" };
-    const first = (c) => CLOSE[c] ? `assets/img/cat-${CLOSE[c]}.webp` : workList.find(p => p.cat === c).img;
-    $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="catpick" data-cat="${k}" aria-pressed="false"><span class="catpick__img${k === "all" ? " catpick__img--all" : ""}">${(k === "all" ? cats.slice(0, 4) : [k]).map(c => `<img src="${first(c)}" alt="" />`).join("")}</span><span class="catpick__l">${l}</span></button>`).join("");
-    // Every tile is a small before/after: the split follows the pointer, a click opens it in the large slider
-    $("#projects").innerHTML = workList.map(p => `<li class="ptile" data-id="${p.id}" data-cat="${p.cat}"><button type="button" class="ptile__btn" data-action="show-project" data-id="${p.id}"><span class="ptile__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" /><img class="is-before" src="${p.img}" alt="" loading="lazy" /><span class="ptile__line"></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></span><span class="ptile__txt"><span class="ptile__cat">${p.cat} · ${esc(p.suburb)}</span><span class="ptile__t">${p.t}</span><span class="ptile__d">${p.rooms}</span></span><span class="ptile__go"><span class="ptile__cmp">Compare with slider<svg class="i20"><use href="#i-arrow-up"/></svg></span><span class="ptile__on">Showing above</span></span></button></li>`).join("");
+    $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="filter" data-cat="${k}" aria-pressed="false">${l}</button>`).join("");
+    // Same-size cards: the photo is a small before/after (the line follows the pointer only over the photo), the words and the link sit under it
+    $("#projects").innerHTML = workList.map(p => `<li class="pcard" data-id="${p.id}" data-cat="${p.cat}"><div class="pcard__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" draggable="false" /><img class="is-before" src="${p.img}" alt="" loading="lazy" draggable="false" /><span class="pcard__line"><span class="pcard__knob"><svg class="i16"><use href="#i-arrow-left"/></svg><svg class="i16"><use href="#i-arrow-right"/></svg></span></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></div><div class="pcard__body"><p class="pcard__cat">${p.cat} · ${esc(p.suburb)}</p><h3 class="pcard__t">${p.t}</h3><p class="pcard__d">${p.rooms}</p><button type="button" class="pcard__go" data-action="show-project" data-id="${p.id}" aria-label="Compare with slider: ${p.t}">Compare with slider<svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><p class="pcard__on"><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Showing above</p></div></li>`).join("");
     const hp = workList.find(p => p.id === "hybrid-open-plan") || workList[1] || workList[0];
     $("#whero-go").hidden = $("#whero-pair").hidden = !hp;
     if (hp) {
@@ -221,10 +207,9 @@
     if (!workStore) return;
     if (cat !== "all" && !workList.some(p => p.cat === cat)) cat = "all";
     workCat = cat;
-    $$("#work-filters .catpick").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
-    const tiles = $$("#projects .ptile");
+    $$("#work-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+    const tiles = $$("#projects .pcard");
     tiles.forEach(li => { li.hidden = !(cat === "all" || li.dataset.cat === cat); });
-    layoutMosaic(tiles);
     const n = tiles.filter(li => !li.hidden).length;
     $("#proj-count").textContent = `${n} project${n === 1 ? "" : "s"}`;
     const inCat = workList.filter(p => cat === "all" || p.cat === cat);
@@ -235,7 +220,7 @@
     const p = workList.find(x => x.id === id);
     workSel = p ? p.id : null;
     $(".feature").hidden = !p;
-    $$("#projects .ptile").forEach(li => li.classList.toggle("is-on", li.dataset.id === workSel));
+    $$("#projects .pcard").forEach(li => li.classList.toggle("is-on", li.dataset.id === workSel));
     if (!p) return;
     $("#proj-tag").textContent = `Featured · ${p.cat}`;
     $("#proj-t").textContent = p.t;
@@ -260,18 +245,22 @@
   }
   range.addEventListener("input", () => setPos(range.value));
   $(".compare__btns").addEventListener("click", e => { const b = e.target.closest("[data-pos]"); if (b) setPos(b.dataset.pos, true); });
-  if (window.matchMedia("(hover: hover)").matches) {
-    $("#projects").addEventListener("pointermove", e => { const t = e.target.closest(".ptile__btn"); if (!t) return; const r = t.getBoundingClientRect(); t.classList.add("is-live"); t.style.setProperty("--pos", Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + "%"); });
-    $("#projects").addEventListener("pointerout", e => { const t = e.target.closest(".ptile__btn"); if (t && !t.contains(e.relatedTarget)) { t.classList.remove("is-live"); t.style.removeProperty("--pos"); } });
-  }
+  // Project cards: the line follows the mouse (or a finger dragged sideways) over the photo only; leaving it, the line goes back to the middle. A click on the photo opens the project in the slider
+  const projects = $("#projects");
+  let downX = null;
+  const cardPos = (pics, v) => { pics.style.setProperty("--pos", v + "%"); pics.classList.toggle("is-after-only", v < 22); pics.classList.toggle("is-before-only", v > 78); };
+  projects.addEventListener("pointermove", e => { const t = e.target.closest(".pcard__pics"); if (!t) return; const r = t.getBoundingClientRect(); t.classList.add("is-live"); cardPos(t, Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))); });
+  projects.addEventListener("pointerout", e => { const t = e.target.closest(".pcard__pics"); if (t && e.pointerType === "mouse" && !t.contains(e.relatedTarget)) { t.classList.remove("is-live"); cardPos(t, 50); } });
+  projects.addEventListener("pointerdown", e => { downX = e.clientX; });
+  projects.addEventListener("click", e => { const t = e.target.closest(".pcard__pics"); if (t && (downX === null || Math.abs(e.clientX - downX) < 6)) showProject(t.closest(".pcard").dataset.id, true); });
   $("#work-filters").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) setWorkCat(b.dataset.cat, null); });
 
   /* ---------- Areas we service (#2247) ---------- */
   // Sample partnerships (the wireframe's examples), placed in the store's real suburbs, until stores send their own
   // Sample photos from Unsplash (free licence), in card order: Kiros Amin, Tlou Manamela, Sebastian Mark, Jason Ng, Srinivas Silwer, Jonathan Borba, Ismael Paramo
-  const unsplash = (id) => `https://images.unsplash.com/photo-${id}?w=1000&q=75&auto=format&fit=crop`;
+  const unsplash = (id, w = 1000) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
   const PARTNERS = [
-    { c: "Sport", t: "Local football club", img: "1777177163385-b4408a941bd3", d: "Jersey sponsor and ground signage for junior and senior teams." },
+    { major: true, c: "Sport", t: "Local football club", img: "1777177163385-b4408a941bd3", d: "Jersey sponsor and ground signage for junior and senior teams." },
     { c: "Sport", t: "Junior netball club", img: "1729963421538-31c333335b3c", d: "Player of the match awards every Saturday of the season." },
     { c: "Schools", t: "Primary school fete", img: "1631179234473-f48fedffed9a", d: "Raffle prizes and a library reading nook refit." },
     { c: "Events", t: "Community markets", img: "1757609907613-57c5ad21f12a", d: "Monthly market stall and a kids' activity tent." },
@@ -280,9 +269,9 @@
     { c: "Charity", t: "Local charity", img: "1628717341663-0007b0ee2597", d: "Team volunteer days and donated flooring for a community space." },
   ];
   let areaSel = null, areaStore = null, partnerFilter = "all";
-  // Spread the sample partners over different suburbs, also for stores with only a few
+  // Spread the sample partners over different suburbs, also for stores with only a few; the major partner is in the store's own suburb
   const partnerAt = (st, i) => {
-    const n = st.areas.length; if (!n) return st.suburb;
+    const n = st.areas.length; if (!n || (PARTNERS[i].major && st.areas.includes(st.suburb))) return st.suburb;
     const step = [5, 3, 7].find(k => (n % k ? n : n / k) >= Math.min(n, 7)) || 1;
     return st.areas[(i * step + 3) % n];
   };
@@ -324,7 +313,12 @@
     }).join("");
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => partnerAt(st, i);
-    $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="partner" data-c="${p.c}"><img class="partner__img" src="${unsplash(p.img)}" alt="Sample photo: ${p.t.toLowerCase()}" loading="lazy" /><span class="partner__cat">${p.c}</span><div class="partner__body"><h3 class="partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><button type="button" class="partner__pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}" aria-label="Show ${esc(pick(i))} on the map"><svg class="i20"><use href="#i-pin"/></svg>${esc(pick(i))}</button></div></li>`).join("");
+    const mi = PARTNERS.findIndex(p => p.major), major = PARTNERS[mi];
+    $("#major").dataset.c = major.c;
+    $("#major-img").src = unsplash(major.img, 1600);
+    $("#major-tag").textContent = `Major partner · ${pick(mi)}`;
+    $("#major-see").hidden = !has; $("#major-see").dataset.suburb = pick(mi); $("#major-see span").textContent = `See ${pick(mi)} on the service map`;
+    $("#partners").innerHTML = PARTNERS.map((p, i) => p.major ? "" : `<li class="partner" data-c="${p.c}"><img class="partner__img" src="${unsplash(p.img)}" alt="Sample photo: ${p.t.toLowerCase()}" loading="lazy" /><span class="partner__cat">${p.c}</span><div class="partner__body"><h3 class="partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><button type="button" class="partner__pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}" aria-label="Show ${esc(pick(i))} on the map"><svg class="i20"><use href="#i-pin"/></svg>${esc(pick(i))}</button></div></li>`).join("");
     const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
     setPartnerFilter("all");
     selectSuburb(home || null, false);
@@ -340,7 +334,7 @@
     $("#area-line").textContent = `We visit homes across ${name} with ${st.offerLine}.`;
     const mine = partnersIn(st)[name] || [], box = $("#area-partners");
     box.hidden = !mine.length;
-    box.innerHTML = `<p class="area-card__ph">Local partners in ${esc(name)}</p>` + mine.slice(0, 2).map(p => `<div class="lp"><img src="${unsplash(p.img)}" alt="" loading="lazy" /><div><p class="lp__t">${p.t}</p><p class="lp__c">${p.c}</p></div></div>`).join("") + (mine.length > 2 ? `<p class="lp__c">and ${mine.length - 2} more below</p>` : "");
+    box.innerHTML = `<p class="area-card__ph">Local partners in ${esc(name)}</p>` + mine.slice(0, 2).map(p => `<div class="lp"><img src="${unsplash(p.img)}" alt="" loading="lazy" /><div><p class="lp__t">${p.t}</p><p class="lp__c">${p.major ? "Major partner · " : ""}${p.c}</p></div></div>`).join("") + (mine.length > 2 ? `<p class="lp__c">and ${mine.length - 2} more below</p>` : "");
     const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; b.dataset.suburb = name;
     const src = `https://maps.google.com/maps?q=${encodeURIComponent(`${name} ${st.state} Australia`)}&z=13&output=embed`;
     const map = $("#area-map");
@@ -354,6 +348,7 @@
     partnerFilter = f;
     $$("#community-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
     const cards = $$("#partners .partner");
+    $("#major").hidden = !(f === "all" || $("#major").dataset.c === f);
     cards.forEach(p => { p.hidden = !(f === "all" || p.dataset.c === f); });
     $("#partners").scrollLeft = 0;
     $("#partners-empty").hidden = cards.some(p => !p.hidden);
@@ -552,7 +547,7 @@
     if (!t) return;
     if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb }); }
     if (t.dataset.action === "close-book") closeBook();
-    if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); }
+    if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); range.focus({ preventScroll: true }); }
     if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "callback" }); }
     if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
     if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); const on = $('#suburbs .sub[aria-pressed="true"]'); if (on) setTimeout(() => on.focus({ preventScroll: true }), 400); }
