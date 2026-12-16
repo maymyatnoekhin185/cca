@@ -112,32 +112,31 @@
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
   // Sample team photo for the About us hero (the wireframe's "the showroom team"): Gustavo Alves on Unsplash, free licence. No store has sent one yet
   const TEAM_PHOTO = "https://images.unsplash.com/photo-1526560244950-1a3c1ace48f9?w=2000&q=75&auto=format";
-  // Team: up to four sit in a row; more than four slide a page at a time, and "See all" opens a compact grid. No names on staging, so placeholders; ?team=7 (or the prototype switch) shows a bigger team
-  const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
+  // Meet the team. No names or photos on staging, so a sample team; ?team=20 (or the prototype switch) sets its size, people without a photo get the placeholder
+  // Sample portraits from Unsplash (free licence), in order: city_hive, podmatch, wocintechchat, smartins20, raystudiosgh, mikenaboa, ofspace, samuelyongbo, sincerelymedia, vic_online, shraddhavida, dannypostma, litoondev, raystudiosgh
+  const FACES = ["1694163343379-7ee728b3bef7", "1746813627978-02ecacd2e572", "1573497161161-c3e73707e25c", "1709912760136-3da61d6f1361", "1666867540898-aaa1993ffabc", "1608229338359-6b4c70e07af7", "1681164314348-1cab4b4eb17f", "1728516687003-58347d3412b3", "1678956446924-a574c39ae7af", "1754926981910-ff527608846c", "1551999695-bc520160d575", "1705645930353-0e335311ef20", "1752853280128-c64fdfc8a099", "1666867936058-de34bfd5b320"];
+  const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"], ROLE_GROUPS = ["Store owner", "Flooring consultants", "Window furnishings", "Installers"];
+  const facePhoto = (p, w, hgt, cls) => p.img ? `<img class="${cls}" src="https://images.unsplash.com/photo-${p.img}?w=${w}&h=${hgt}&fit=crop&crop=faces&q=75&auto=format" alt="" />` : `<span class="ph ${cls}" aria-hidden="true"><svg class="i32"><use href="#i-person"/></svg></span>`;
+  let people = [];
   function renderTeam(n) {
-    $("#team").dataset.n = n;
+    people = Array.from({ length: n }, (_, i) => ({ r: i < 4 ? i : 1 + (i - 4) % 3, name: "Team member", img: FACES[i] }));
     $$("[data-team]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.team) === n)));
-    setTeamAll(false);
-    $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
+    $("#faces").innerHTML = people.map((p, i) => `<button type="button" class="face" data-person="${i}" aria-label="${p.name}, ${ROLES[p.r]}">${facePhoto(p, 192, 192, "face__img")}</button>`).join("");
+    $("#roles").innerHTML = ROLE_GROUPS.map((g, r) => { const in_ = people.filter(p => p.r === r); return in_.length ? `<div class="role" style="--n: ${in_.length}"><h3 class="role__t">${g}</h3><ul class="role__l" role="list">${in_.map(p => `<li>${facePhoto(p, 256, 256, "role__img")}<p class="role__n">${p.name}</p></li>`).join("")}</ul></div>` : ""; }).join("");
+    $("#faces").hidden = n < 2;
+    pickPerson(0);
   }
-
-  function setTeamAll(all) {
-    const n = Number($("#team").dataset.n), b = $("#team-all");
-    $("#team").classList.toggle("is-slide", n > 4 && !all);
-    $("#team").classList.toggle("is-all", all);
-    $(".team-sect").classList.toggle("is-all", all);
-    $("#team").scrollLeft = 0;
-    b.hidden = n <= 4; b.setAttribute("aria-expanded", String(all));
-    b.textContent = all ? "Show fewer" : `See all ${n} people`;
+  function pickPerson(i) {
+    const p = people[i]; if (!p) return;
+    $$("#faces .face").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    $("#stage").innerHTML = `${facePhoto(p, 960, 1120, "stage__img")}<div class="stage__card"><h3 class="stage__n">${p.name}</h3><p class="stage__r">${ROLES[p.r]}</p><p class="stage__d">A short line about this person goes here: what they help with and how long they've been with the store.</p></div>`;
   }
-  $("#team-all").addEventListener("click", e => {
-    const all = e.currentTarget.getAttribute("aria-expanded") !== "true", s = $(".team-sect");
-    setTeamAll(all); sliders.forEach(u => u());
-    if (!all && s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: "start" }); // the page got shorter: stay with the team
-  });
-  $("#team-opts").addEventListener("click", e => { const b = e.target.closest("[data-team]"); if (b) { renderTeam(Number(b.dataset.team)); sliders.forEach(u => u()); } });
+  $("#faces").addEventListener("click", e => { const b = e.target.closest("[data-person]"); if (b) pickPerson(Number(b.dataset.person)); });
+  // Prototype only: the two ideas and the team's size
+  $("#team-ideas").addEventListener("click", e => { const b = e.target.closest("[data-idea-opt]"); if (!b) return; $(".team-sect").dataset.idea = b.dataset.ideaOpt; $$("[data-idea-opt]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); });
+  $("#team-opts").addEventListener("click", e => { const b = e.target.closest("[data-team]"); if (b) renderTeam(Number(b.dataset.team)); });
 
-  // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots ›. One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
+  // Sliding rows (reviews, partnerships): one control under the row, in the middle: ‹ dots ›. One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
   const sliders = [];
   function slider(trackSel, navSel) {
     const tr = $(trackSel), box = $(navSel), bs = $$("button", box), dots = $(".dots", box);
@@ -160,7 +159,7 @@
     window.addEventListener("resize", update);
     sliders.push(update);
   }
-  slider("#reviews", "#reviews-nav"); slider("#team", "#team-nav"); slider("#partners", "#partners-nav");
+  slider("#reviews", "#reviews-nav"); slider("#partners", "#partners-nav");
 
 
   let current = null;
@@ -428,7 +427,7 @@
     });
     document.title = `${TITLES[page]}: ${st.name}`;
     if (page === "work") { const q = new URLSearchParams(query); setWorkCat(q.get("cat") || workCat, q.get("project")); }
-    if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 4)));
+    if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 7)));
     if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
