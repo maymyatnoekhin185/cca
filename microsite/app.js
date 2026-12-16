@@ -286,15 +286,6 @@
     const step = [5, 3, 7].find(k => (n % k ? n : n / k) >= Math.min(n, 7)) || 1;
     return st.areas[(i * step + 3) % n];
   };
-  // Prototype only: Option 1 = the map fills the section; Option 2 = the wireframe layout (no search: every suburb is in view)
-  let finderOpt = "1";
-  function setFinderOpt(o) {
-    finderOpt = o;
-    $(".finder").dataset.opt = areaStore && areaStore.areas.length ? o : "1";
-    $$("[data-fopt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fopt === o)));
-    if (o === "2" && $("#suburb-q").value) { $("#suburb-q").value = ""; filterSuburbs(); }
-  }
-  $("#finder-opts").addEventListener("click", e => { const b = e.target.closest("[data-fopt]"); if (b && b.dataset.fopt !== finderOpt) { setFinderOpt(b.dataset.fopt); $("#area-map").dataset.src = ""; selectSuburb(areaSel, false); } }); // the map reloads to fit its new size
   const partnersIn = (st) => PARTNERS.reduce((m, p, i) => { const s = partnerAt(st, i); (m[s] = m[s] || []).push(p); return m; }, {});
   // Regions, as the wireframe ("Tomaree Peninsula"). Staging has no regions, so the example store's are set here by its suburbs' real locations.
   // Other stores, and any suburb missing here, fall under "<Store suburb> and surrounds" until the stores' regions are in the data
@@ -325,8 +316,7 @@
     }).join("");
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
-    $("#finder-opts").hidden = !has; setFinderOpt(finderOpt);
-    $("#suburb-q").value = "";
+    $("#suburb-none").hidden = has;
     // Suburb pills grouped by region, as the wireframe; an icon and number show how many local partners are there (named in its tooltip, and on the suburb's card)
     const pt = partnersIn(st);
     $("#suburbs").innerHTML = regionsOf(st).map(([label, inG]) => {
@@ -337,19 +327,13 @@
     $("#partners").innerHTML = PARTNERS.map((p, i) => `<li class="partner" data-c="${p.c}"><img class="partner__img" src="${unsplash(p.img)}" alt="Sample photo: ${p.t.toLowerCase()}" loading="lazy" /><span class="partner__cat">${p.c}</span><div class="partner__body"><h3 class="partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><button type="button" class="partner__pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}" aria-label="Show ${esc(pick(i))} on the map"><svg class="i20"><use href="#i-pin"/></svg>${esc(pick(i))}</button></div></li>`).join("");
     const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
     setPartnerFilter("all");
-    filterSuburbs();
     selectSuburb(home || null, false);
   }
   function selectSuburb(name, scroll) {
     const st = areaStore; if (!st) return;
     if (name && !st.areas.includes(name)) name = null;
     areaSel = name;
-    const list = $("#suburbs");
-    $$(".sub", list).forEach(b => {
-      const on = b.dataset.suburb === name; b.setAttribute("aria-pressed", String(on));
-      // Keep the picked suburb in sight in the list, without moving the page
-      if (on) { const lr = list.getBoundingClientRect(), br = b.getBoundingClientRect(); if (br.top < lr.top || br.bottom > lr.bottom) list.scrollTop += br.top - lr.top - (lr.height - br.height) / 2; }
-    });
+    $$("#suburbs .sub").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.suburb === name)));
     const card = $("#area-card"); card.hidden = !name; $("#area-map").hidden = !name;
     if (!name) return;
     $("#area-name").textContent = name;
@@ -366,17 +350,6 @@
     if (base.endsWith("/areas")) history.replaceState(null, "", `${base}?suburb=${encodeURIComponent(name)}`);
     if (scroll) card.scrollIntoView({ behavior: "smooth", block: mobile.matches ? "start" : "nearest" });
   }
-  function filterSuburbs() {
-    const st = areaStore; if (!st) return;
-    const q = $("#suburb-q").value.trim().toLowerCase();
-    let shown = 0;
-    $$("#suburbs li").forEach(li => { const ok = !q || $(".sub", li).dataset.suburb.toLowerCase().includes(q); li.hidden = !ok; if (ok) shown++; });
-    $$("#suburbs .subs__g").forEach(g => { g.hidden = !$$("li", g).some(li => !li.hidden); });
-    const none = st.areas.length && q && !shown;
-    $("#suburb-none").hidden = !(none || !st.areas.length);
-    $("#suburb-none-t").textContent = !st.areas.length ? "Ask us whether we come to you" : `We don't list "${$("#suburb-q").value.trim()}" yet`;
-    $("#suburb-count").textContent = !st.areas.length ? "" : q ? `${shown} of ${st.areas.length} suburbs match` : `${st.areas.length} suburbs`;
-  }
   function setPartnerFilter(f) {
     partnerFilter = f;
     $$("#community-filters .filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
@@ -386,13 +359,6 @@
     $("#partners-empty").hidden = cards.some(p => !p.hidden);
     sliders.forEach(u => u());
   }
-  $("#suburb-q").addEventListener("input", filterSuburbs);
-  $("#suburb-q").addEventListener("keydown", e => {
-    if (e.key !== "Enter") return;
-    e.preventDefault();
-    const first = $$("#suburbs li").find(li => !li.hidden);
-    if (first) selectSuburb($(".sub", first).dataset.suburb, true);
-  });
   $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
   $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });
   const nom = $("#nominate");
@@ -589,7 +555,7 @@
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); }
     if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "callback" }); }
     if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
-    if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#suburb-q").focus({ preventScroll: true }), 400); }
+    if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); const on = $('#suburbs .sub[aria-pressed="true"]'); if (on) setTimeout(() => on.focus({ preventScroll: true }), 400); }
   });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
