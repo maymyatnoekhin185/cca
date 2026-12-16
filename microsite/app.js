@@ -67,10 +67,10 @@
       aboutHeroImg: aboutHero,
       mosaic: [storefront || others[1] || null, others[0] || null, others[2] || others[3] || null],
       stats: [
-        rating && { n: rating[0].toFixed(1), ic: "star", l: `Google rating from ${rating[1]} reviews` },
-        areasTotal && { n: areasTotal, ic: "pin", l: "Suburbs we come to" },
-        ranges.length && { n: ranges.length, ic: "swatch", l: "Ranges to see in the showroom" },
-        daysOpen && { n: daysOpen, ic: "clock", l: "Days a week the showroom is open" },
+        rating && { n: rating[0].toFixed(1), star: true, l: `Google rating from ${rating[1]} reviews` },
+        areasTotal && { n: areasTotal, l: "Suburbs we come to" },
+        ranges.length && { n: ranges.length, l: "Ranges to see in the showroom" },
+        daysOpen && { n: daysOpen, l: "Days a week the showroom is open" },
       ].filter(Boolean),
       id, name, short, suburb, phone, hours, lat, lng, services, rating,
       address: `${street ? street + ", " : ""}${suburb} ${state} ${postcode}`,
@@ -171,12 +171,11 @@
       : `<li>${phHTML("post")}</li>`).join("");
     // About us
     $("#about-hero-media").innerHTML = st.aboutHeroImg ? `<img class="phero__img" src="${st.aboutHeroImg}" alt="Inside the ${esc(st.short)} showroom" />` : phHTML("phero__img");
-    // Photos and numbers in one 4-column grid: wide photo, number, photo / number, photo, number, number
-    const pic = (src, cls, o, span) => `<li class="bento__pic${cls}" style="--o:${o};--span:${span}">${src ? `<img src="${src}" alt="" loading="lazy" />` : phHTML()}</li>`;
-    const num = (x, o) => x ? `<li class="bento__num" style="--o:${o}"><span class="bento__ic"><svg class="i24"><use href="#i-${x.ic}"/></svg></span><p class="bento__n">${esc(x.n)}</p><p class="bento__l">${esc(x.l)}</p></li>` : "";
-    const [n0, ...nRest] = st.stats;
-    $("#story-bento").innerHTML = pic(st.mosaic[0], " bento__pic--wide", 0, 2) + num(n0, 1) + pic(st.mosaic[1], "", 3, n0 ? 1 : 2)
-      + num(nRest[0], 2) + pic(st.mosaic[2], "", 4, 4 - nRest.length) + num(nRest[1], 5) + num(nRest[2], 6);
+    // The store's photos, then a row of number cards (as the wireframe: number, label, a star beside the rating)
+    $("#story-photos").innerHTML = st.mosaic.map(m => m ? `<img src="${m}" alt="" loading="lazy" />` : phHTML()).join("");
+    $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><p class="stat__n">${esc(x.n)}${x.star ? '<svg aria-hidden="true"><use href="#i-star"/></svg>' : ""}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
+    $("#about-stats").style.setProperty("--n", st.stats.length || 1);
+    $("#about-stats").hidden = !st.stats.length;
     // Visit band map: the store's own pin
     $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     // Start / What's next: each row has its photo; the large one follows the row you point at (phones show a small one per row)

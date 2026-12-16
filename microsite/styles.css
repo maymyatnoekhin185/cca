@@ -593,7 +593,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 
 /* Our story: title | story, then photos and numbers across */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
-.sect.story { padding-top: 80px; }
+.sect.story { padding-top: 80px; padding-bottom: 72px; }
 .story__hd { margin: 0; }
 .story__txt { display: flex; flex-direction: column; gap: 16px; }
 .story__lead { font-size: 22px; line-height: 34px; color: var(--black); }
@@ -703,17 +703,15 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .path--book .path__go, .path:hover .path__go, .path:focus-visible .path__go { border-color: var(--blue); background: var(--blue); color: #fff; }
 @media (hover: hover) { .path.is-on { padding-left: 16px; } .path.is-on .path__t { color: var(--blue); } }
 
-/* About: the store's photos and numbers in one grid */
-.bento { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; margin-top: 32px; }
-.bento > li { overflow: hidden; border-radius: var(--radius); }
-.bento > .bento__pic { grid-column: span var(--span, 1); background: var(--grey-1); }
-.bento__pic img, .bento__pic .ph { display: flex; width: 100%; height: 100%; object-fit: cover; }
-.bento__num { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px; background: var(--soft); }
-.bento__ic { position: absolute; top: 24px; right: 24px; display: flex; color: var(--blue); }
-.bento__ic svg { width: 32px; height: 32px; }
-.bento__n { font-weight: 700; font-size: 80px; line-height: 80px; letter-spacing: -2px; color: var(--blue); }
-.bento__l { font-size: 18px; line-height: 26px; color: var(--black); }
-@media (max-width: 1023px) { .bento > li { order: var(--o); } } /* phones: wide photo, two numbers, two photos, two numbers */
+/* About: the store's photos, then a row of number cards (as the wireframe) */
+.story__photos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; height: 400px; margin-top: 32px; }
+.story__photos > * { display: flex; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--radius); background: var(--grey-1); }
+.story__photos > :first-child { grid-column: span 2; }
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 16px; margin-top: -16px; }
+.stat { display: flex; flex-direction: column; gap: 8px; padding: 32px; border-radius: var(--radius); background: var(--soft); }
+.stat__n { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 56px; line-height: 60px; letter-spacing: -1px; color: var(--blue); }
+.stat__n svg { width: 36px; height: 36px; }
+.stat__l { font-size: 18px; line-height: 26px; color: var(--black); }
 
 /* Meet the team: title beside portrait cards; more than four slide */
 .team-sect { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: center; }
@@ -859,7 +857,12 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 @media (max-width: 1199px) {
   .paths { gap: 40px; }
   .path__t { font-size: 34px; line-height: 42px; }
-  .bento__n { font-size: 60px; line-height: 64px; }
+  .story__photos { height: 320px; margin-top: 12px; }
+  .stats { margin-top: -12px; }
+  .stat { padding: 24px; }
+  .stat__n { font-size: 44px; line-height: 48px; }
+  .stat__n svg { width: 30px; height: 30px; }
+  .stat__l { font-size: 16px; line-height: 24px; }
   .team-sect { grid-template-columns: 1fr; gap: 32px; }
   .finder__pick { width: 340px; }
   .area-card { width: 320px; }
@@ -877,15 +880,14 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .path__t { font-size: 24px; line-height: 30px; letter-spacing: 0; }
   .path__d { font-size: 15px; line-height: 22px; }
   .path__go { width: 44px; height: 44px; }
-  .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 172px; gap: 8px; margin-top: 8px; }
-  .bento > .bento__pic { grid-column: auto; }
-  .bento > .bento__pic--wide { grid-column: 1 / -1; grid-row: span 1; height: 220px; }
-  .bento { grid-template-rows: 220px; }
-  .bento__num { gap: 4px; padding: 16px; }
-  .bento__ic { top: 16px; right: 16px; }
-  .bento__ic svg { width: 24px; height: 24px; }
-  .bento__n { font-size: 48px; line-height: 52px; letter-spacing: -1px; }
-  .bento__l { font-size: 15px; line-height: 20px; }
+  .story__photos { grid-template-columns: 1fr 1fr; height: auto; gap: 8px; margin-top: 8px; }
+  .story__photos > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .story__photos > :not(:first-child) { aspect-ratio: 1; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { gap: 4px; padding: 20px 16px; }
+  .stat__n { font-size: 40px; line-height: 44px; gap: 8px; }
+  .stat__n svg { width: 26px; height: 26px; }
+  .stat__l { font-size: 15px; line-height: 20px; }
   .team-sect { gap: 24px; }
   .team { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
   .team.is-slide { grid-auto-columns: 200px; margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px; }
