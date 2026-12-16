@@ -587,8 +587,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 /* ===== About us round 2 (15 Dec, May): its own look, not the Home layouts ===== */
 /* Hero: showroom photo across the page; white card overlaps its bottom-left */
 .ahero { position: relative; }
-.ahero__media { display: block; height: 560px; background: var(--grey-1); }
-.ahero__media img, .ahero__media .ph { display: flex; width: 100%; height: 100%; object-fit: cover; }
+.ahero__media { display: block; overflow: hidden; height: 560px; background: var(--grey-1); }
+.ahero__media img, .ahero__media .ph { display: flex; width: 100%; height: 100%; object-fit: cover; object-position: 75% 100%; border-radius: 0; }
 .ahero__wrap { position: relative; margin-top: -200px; }
 .ahero__card { max-width: 760px; padding: 40px 48px 48px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-lg); }
 .ahero__card .phero__title { margin-top: 16px; font-size: 52px; line-height: 60px; }
@@ -629,6 +629,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 /* Start cards (Home "Where would you like to start?", What's next on About, Areas, Our work): photo on top, hover as the category tiles; Book stays blue */
 
 @media (max-width: 1199px) {
+  .ahero__wrap { margin-top: -112px; }
   .ahero__card .phero__title { font-size: 44px; line-height: 52px; }
   .story { gap: 28px 40px; }
   .visit { grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -636,6 +637,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 }
 @media (max-width: 1023px) {
   .ahero__media { height: auto; aspect-ratio: 4 / 3; }
+  .ahero__media img { transform: scale(1.4); transform-origin: 68% 84%; }
   .ahero__wrap { margin-top: -48px; }
   .ahero__card { padding: 24px 20px 28px; }
   .ahero__card .phero__title { margin-top: 12px; font-size: 34px; line-height: 42px; }
@@ -706,6 +708,18 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .team.is-slide { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 3.6); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px; padding: 8px; }
 .team.is-slide::-webkit-scrollbar { display: none; }
 .team.is-slide > li { scroll-snap-align: start; scroll-margin-left: 8px; }
+.team-all { display: flex; width: fit-content; margin: 20px auto 0; }
+/* See all: the title goes on top and everyone sits in one compact grid */
+.team-sect.is-all { grid-template-columns: 1fr; gap: 32px; }
+.team.is-all { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 28px 20px; }
+.team.is-all .member__ph { aspect-ratio: 1; margin-bottom: 10px; }
+.team.is-all .member__n { font-size: 16px; }
+.team.is-all .member__r { font-size: 14px; line-height: 20px; }
+/* Prototype only: switches */
+.opts { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-top: 12px; padding: 4px; border: 1px dashed #adacaf; border-radius: 100px; background: #fff; font-size: 14px; line-height: 20px; }
+.opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
+.opts button { min-width: 40px; padding: 8px 12px; border-radius: 100px; }
+.opts button[aria-pressed="true"] { background: var(--black); color: #fff; }
 .member__ph { width: 100%; aspect-ratio: 4 / 5; margin-bottom: 14px; border-radius: var(--radius); box-shadow: var(--shadow-md); }
 
 /* Areas: the map fills the section, the suburb list and the picked suburb float on it */
@@ -868,6 +882,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .stat__l { font-size: 15px; line-height: 20px; }
   .team-sect { gap: 24px; }
   .team { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .team.is-all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+  .team-sect.is-all { gap: 24px; }
   .team.is-slide { grid-auto-columns: 200px; margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px; }
   .member__ph { margin-bottom: 10px; }
   .finder { grid-template-columns: 1fr; gap: 16px; }

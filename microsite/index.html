@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=56" />
+  <link rel="stylesheet" href="styles.css?v=58" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -178,7 +178,7 @@
 
     <!-- ===== ABOUT US (#2246), same style as Home, filled from the store's real data ===== -->
     <div class="view" data-view="about" hidden>
-      <!-- About hero: the showroom photo across the page, the text on a white card that overlaps its bottom (Home uses a split hero) -->
+      <!-- About hero: a photo of the showroom team across the page (as the wireframe; a sample until the store sends its own), the text on a white card that overlaps its bottom (Home uses a split hero) -->
       <section class="ahero" aria-labelledby="about-t">
         <span class="ahero__media" id="about-hero-media"></span>
         <div class="wrap ahero__wrap">
@@ -209,13 +209,14 @@
         <ul class="stats" id="about-stats" role="list" aria-label="The store in numbers"></ul>
       </section>
 
-      <!-- Meet the team: up to four people sit in a row. More than four: the row slides (arrows on desktop, swipe on mobile). Try ?team=7.
+      <!-- Meet the team: up to four people sit in a row. More than four: the row slides a page at a time, and "See all" opens everyone in one compact grid.
            Staging has no names or photos yet, so neutral placeholders until the store sends them -->
       <section class="sect wrap team-sect" aria-labelledby="team-t">
         <div class="sect-hd">
           <p class="overline">Meet the team</p>
           <h2 class="h2" id="team-t">Get to know the showroom</h2>
           <p class="sect-hd__sub">The people who'll measure, quote and install in your home.</p>
+          <div class="opts" id="team-opts" role="group" aria-label="Prototype only: choose how many people are in the team"><span class="opts__l">Prototype only: people</span><button type="button" data-team="4" aria-pressed="true">4</button><button type="button" data-team="7" aria-pressed="false">7</button><button type="button" data-team="14" aria-pressed="false">14</button></div>
         </div>
         <div class="team-col">
           <ul class="team" id="team" role="list"></ul>
@@ -224,6 +225,7 @@
             <span class="dots" aria-hidden="true"></span>
             <button type="button" class="round-btn" data-dir="1" aria-label="More team members"><svg class="i20"><use href="#i-caret-right"/></svg></button>
           </div>
+          <button type="button" class="btn btn--secondary team-all" id="team-all" aria-expanded="false" aria-controls="team" hidden></button>
         </div>
       </section>
 
@@ -504,6 +506,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=39"></script>
+  <script src="app.js?v=42"></script>
 </body>
 </html>

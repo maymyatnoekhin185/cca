@@ -40,9 +40,8 @@
     const services = x.services || [];
     const rating = (window.CC_RATINGS || {})[id];
     const areas = x.areas || [], areasTotal = x.areasTotal || 0;
-    // About us: a different photo from Home's hero; the story mosaic = storefront + two more of the store's photos
-    const aboutHero = photos[4] || photos[3] || photos[0] || storefront;
-    const others = photos.filter(p => p !== aboutHero && p !== hero);
+    // About us: the story photos = storefront + two of the store's photos that aren't Home's hero
+    const others = photos.filter(p => p !== hero);
     const ranges = services.filter(v => v !== "Qantas Points");
     const lc = (v) => v.toLowerCase();
     const daysOpen = hours.filter(h => h !== "Closed").length;
@@ -64,7 +63,6 @@
       street: street || suburb,
       aboutLead: `A showroom full of samples in ${suburb}, and a team who come to your home to measure, quote and install.`,
       storyRange: ranges.length ? `Our showroom${street ? " at " + street : ""} has ${list(ranges.map(lc))} to see and touch${areasTotal ? `, and our team visits homes in ${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}` : ""}.` : "",
-      aboutHeroImg: aboutHero,
       mosaic: [storefront || others[1] || null, others[0] || null, others[2] || others[3] || null],
       stats: [
         rating && { n: rating[0].toFixed(1), star: true, l: `Google rating from ${rating[1]} reviews` },
@@ -112,30 +110,51 @@
     return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
-  // Team: up to four sit in a row, more than four slide. No names on staging, so placeholders; ?team=7 shows a bigger team
+  // Sample team photo for the About us hero (the wireframe's "the showroom team"): Gustavo Alves on Unsplash, free licence. No store has sent one yet
+  const TEAM_PHOTO = "https://images.unsplash.com/photo-1526560244950-1a3c1ace48f9?w=2000&q=75&auto=format";
+  // Team: up to four sit in a row; more than four slide a page at a time, and "See all" opens a compact grid. No names on staging, so placeholders; ?team=7 (or the prototype switch) shows a bigger team
   const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
   function renderTeam(n) {
-    $("#team").classList.toggle("is-slide", n > 4);
+    $("#team").dataset.n = n;
+    $$("[data-team]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.team) === n)));
+    setTeamAll(false);
     $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
   }
 
-  // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots ›. One click moves one card. It shows only when there is more to see (phones: swipe, dots only)
+  function setTeamAll(all) {
+    const n = Number($("#team").dataset.n), b = $("#team-all");
+    $("#team").classList.toggle("is-slide", n > 4 && !all);
+    $("#team").classList.toggle("is-all", all);
+    $(".team-sect").classList.toggle("is-all", all);
+    $("#team").scrollLeft = 0;
+    b.hidden = n <= 4; b.setAttribute("aria-expanded", String(all));
+    b.textContent = all ? "Show fewer" : `See all ${n} people`;
+  }
+  $("#team-all").addEventListener("click", e => {
+    const all = e.currentTarget.getAttribute("aria-expanded") !== "true", s = $(".team-sect");
+    setTeamAll(all); sliders.forEach(u => u());
+    if (!all && s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: "start" }); // the page got shorter: stay with the team
+  });
+  $("#team-opts").addEventListener("click", e => { const b = e.target.closest("[data-team]"); if (b) { renderTeam(Number(b.dataset.team)); sliders.forEach(u => u()); } });
+
+  // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots ›. One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
   const sliders = [];
   function slider(trackSel, navSel) {
     const tr = $(trackSel), box = $(navSel), bs = $$("button", box), dots = $(".dots", box);
     const cards = () => Array.from(tr.children).filter(c => !c.hidden);
-    const step = () => { const c = cards(); return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : tr.clientWidth; };
+    const step = () => { const c = cards(); if (c.length < 2) return tr.clientWidth; const one = c[1].offsetLeft - c[0].offsetLeft; return Math.max(1, Math.floor((tr.clientWidth + 24) / one)) * one; };
+    let page = 0;
     const update = () => {
       if (!tr.offsetParent) return;
       const max = tr.scrollWidth - tr.clientWidth;
       box.hidden = max < 4;
       if (box.hidden) return;
       bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2;
-      const n = Math.ceil((max - 4) / step()) + 1, on = Math.round(tr.scrollLeft / max * (n - 1));
+      const n = Math.ceil((max - 4) / step()) + 1, on = page = tr.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, Math.round(tr.scrollLeft / step()));
       if (dots.children.length !== n) dots.innerHTML = "<span></span>".repeat(n);
       Array.from(dots.children).forEach((x, i) => x.classList.toggle("on", i === on));
     };
-    bs.forEach(b => b.addEventListener("click", () => tr.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: "smooth" })));
+    bs.forEach(b => b.addEventListener("click", () => tr.scrollTo({ left: (page + Number(b.dataset.dir)) * step(), behavior: "smooth" })));
     let raf = 0;
     tr.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener("resize", update);
@@ -164,7 +183,7 @@
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
     // About us
-    $("#about-hero-media").innerHTML = st.aboutHeroImg ? `<img class="phero__img" src="${st.aboutHeroImg}" alt="Inside the ${esc(st.short)} showroom" />` : phHTML("phero__img");
+    $("#about-hero-media").innerHTML = `<img class="phero__img" src="${TEAM_PHOTO}" alt="Sample photo: the showroom team" />`;
     // The store's photos, then a row of number cards (as the wireframe: number, label, a star beside the rating)
     $("#story-photos").innerHTML = st.mosaic.map(m => m ? `<img src="${m}" alt="" loading="lazy" />` : phHTML()).join("");
     $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><p class="stat__n">${esc(x.n)}${x.star ? '<svg aria-hidden="true"><use href="#i-star"/></svg>' : ""}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
@@ -409,7 +428,7 @@
     });
     document.title = `${TITLES[page]}: ${st.name}`;
     if (page === "work") { const q = new URLSearchParams(query); setWorkCat(q.get("cat") || workCat, q.get("project")); }
-    if (page === "about") renderTeam(Math.max(1, Math.min(12, Number(new URLSearchParams(query).get("team")) || 4)));
+    if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 4)));
     if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
