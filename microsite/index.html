@@ -8,14 +8,13 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=52" />
+  <link rel="stylesheet" href="styles.css?v=54" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -130,10 +129,6 @@
       <section class="sect wrap" aria-labelledby="rev-t" data-shared="reviews">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Google reviews</p><h2 class="h2" id="rev-t">What our customers say</h2></div>
-          <div class="carousel-btns" data-carousel-btns="reviews">
-            <button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
-            <button type="button" class="round-btn" data-dir="1" aria-label="Next reviews"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
-          </div>
         </div>
         <div class="reviews swipe" id="reviews" tabindex="0" aria-label="Google reviews, scroll sideways for more">
           <div class="rsum">
@@ -150,7 +145,11 @@
           <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Sheer curtains for the living room. The colour matching was spot on and they hung them perfectly."</p><p class="p-xs muted">Sample review · Curtains · Google</p></article>
           <article class="review"><span class="stars" aria-label="4 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><p class="review__quote">"Good range of rugs in the showroom and they let us take two home to try. Happy with the one we kept."</p><p class="p-xs muted">Sample review · Rugs · Google</p></article>
         </div>
-        <div class="dots" id="reviews-dots" aria-hidden="true"></div>
+        <div class="slide-nav" id="reviews-nav">
+          <button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews"><svg class="i20"><use href="#i-caret-left"/></svg></button>
+          <span class="dots" aria-hidden="true"></span>
+          <button type="button" class="round-btn" data-dir="1" aria-label="Next reviews"><svg class="i20"><use href="#i-caret-right"/></svg></button>
+        </div>
       </section>
 
       <section class="sect wrap" aria-labelledby="start-t">
@@ -217,12 +216,15 @@
           <p class="overline">Meet the team</p>
           <h2 class="h2" id="team-t">Get to know the showroom</h2>
           <p class="sect-hd__sub">The people who'll measure, quote and install in your home.</p>
-          <div class="slide-btns" id="team-btns" hidden>
-            <button type="button" class="round-btn" data-dir="-1" aria-label="Previous team members"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
-            <button type="button" class="round-btn" data-dir="1" aria-label="More team members"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <div class="team-col">
+          <ul class="team" id="team" role="list"></ul>
+          <div class="slide-nav" id="team-nav">
+            <button type="button" class="round-btn" data-dir="-1" aria-label="Previous team members"><svg class="i20"><use href="#i-caret-left"/></svg></button>
+            <span class="dots" aria-hidden="true"></span>
+            <button type="button" class="round-btn" data-dir="1" aria-label="More team members"><svg class="i20"><use href="#i-caret-right"/></svg></button>
           </div>
         </div>
-        <ul class="team" id="team" role="list"></ul>
       </section>
 
       <!-- Visit the showroom: one blue band with the address, opening hours and a map -->
@@ -317,29 +319,30 @@
             <button type="button" class="filter" aria-pressed="false" data-f="Charity">Charity</button>
           </div>
         </div>
-        <!-- Major partner, as the wireframe: photo and story in one block; the round seal on the join is its own touch. Story and numbers stay the wireframe's placeholders -->
+        <!-- Major partner, as the wireframe (photo, story, three facts, link): a wide photo with the story on a white card, and the facts in a CC blue bar underneath. Story and facts stay the wireframe's placeholders -->
         <article class="major" id="major" aria-labelledby="major-t">
-          <img class="major__img" id="major-img" alt="Sample photo: local football club" loading="lazy" />
-          <div class="major__body">
-            <p class="overline" id="major-tag"></p>
-            <h3 class="major__t" id="major-t">Local football club sponsorship</h3>
-            <p class="major__d">Partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club president.</p>
+          <div class="major__top">
+            <img class="major__img" id="major-img" alt="Sample photo: local football club" loading="lazy" />
+            <div class="major__card">
+              <p class="major__tag"><svg class="i20" aria-hidden="true"><use href="#i-handshake"/></svg><span id="major-tag"></span></p>
+              <h3 class="major__t" id="major-t">Local football club sponsorship</h3>
+              <p class="major__d">Partnership story goes here: the club's name, how long the store has been involved, what the sponsorship covers (jerseys, ground signage, player awards) and a quote from the club president.</p>
+            </div>
+          </div>
+          <div class="major__bar">
             <dl class="major__facts">
               <div><dt>Partner since</dt><dd>20XX</dd></div>
               <div><dt>Players supported</dt><dd>XX</dd></div>
               <div><dt>&amp; ground signage</dt><dd>Jerseys</dd></div>
             </dl>
-            <button type="button" class="major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+            <button type="button" class="btn btn--white major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
           </div>
-          <span class="seal" aria-hidden="true">
-            <svg class="seal__ring" viewBox="0 0 144 144"><defs><path id="seal-p" d="M72 72m-55 0a55 55 0 1 1 110 0a55 55 0 1 1 -110 0"/></defs><text><textPath href="#seal-p" textLength="340">MAJOR PARTNER • MAJOR PARTNER •</textPath></text></svg>
-            <svg class="seal__ic"><use href="#i-handshake"/></svg>
-          </span>
         </article>
         <ul class="partners" id="partners" role="list"></ul>
-        <div class="slide-btns partner-btns" id="partner-btns">
-          <button type="button" class="round-btn" data-dir="-1" aria-label="Previous partnerships"><svg class="i20"><use href="#i-arrow-left"/></svg></button>
-          <button type="button" class="round-btn" data-dir="1" aria-label="More partnerships"><svg class="i20"><use href="#i-arrow-right"/></svg></button>
+        <div class="slide-nav" id="partners-nav">
+          <button type="button" class="round-btn" data-dir="-1" aria-label="Previous partnerships"><svg class="i20"><use href="#i-caret-left"/></svg></button>
+          <span class="dots" aria-hidden="true"></span>
+          <button type="button" class="round-btn" data-dir="1" aria-label="More partnerships"><svg class="i20"><use href="#i-caret-right"/></svg></button>
         </div>
         <p class="partners__empty muted" id="partners-empty" hidden>No partnerships in this group yet.</p>
 
@@ -407,7 +410,7 @@
               <img class="compare__img compare__before is-before" alt="" />
               <span class="compare__tag compare__tag--before">Before</span>
               <span class="compare__tag compare__tag--after">After</span>
-              <span class="compare__line" aria-hidden="true"><span class="compare__knob"><svg class="i16"><use href="#i-arrow-left"/></svg><svg class="i16"><use href="#i-arrow-right"/></svg></span></span>
+              <span class="compare__line" aria-hidden="true"><span class="compare__knob"><svg class="i20"><use href="#i-caret-left"/></svg><svg class="i20"><use href="#i-caret-right"/></svg></span></span>
               <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: drag left for more of the after photo, right for more of the before" />
             </div>
             <div class="seg compare__btns" role="group" aria-label="Compare view">
@@ -501,6 +504,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>

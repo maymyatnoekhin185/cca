@@ -119,17 +119,29 @@
     $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
   }
 
-  // Sliding rows (team, partnerships): arrows only when there is more to see
+  // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots ›. One click moves one card. It shows only when there is more to see (phones: swipe, dots only)
   const sliders = [];
-  function slider(trackSel, btnsSel) {
-    const tr = $(trackSel), box = $(btnsSel), bs = $$("button", box);
-    const update = () => { const max = tr.scrollWidth - tr.clientWidth; box.hidden = max < 4; bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2; };
-    bs.forEach(b => b.addEventListener("click", () => tr.scrollBy({ left: Number(b.dataset.dir) * tr.clientWidth * .8, behavior: "smooth" })));
-    tr.addEventListener("scroll", update, { passive: true });
+  function slider(trackSel, navSel) {
+    const tr = $(trackSel), box = $(navSel), bs = $$("button", box), dots = $(".dots", box);
+    const cards = () => Array.from(tr.children).filter(c => !c.hidden);
+    const step = () => { const c = cards(); return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : tr.clientWidth; };
+    const update = () => {
+      if (!tr.offsetParent) return;
+      const max = tr.scrollWidth - tr.clientWidth;
+      box.hidden = max < 4;
+      if (box.hidden) return;
+      bs[0].disabled = tr.scrollLeft <= 2; bs[1].disabled = tr.scrollLeft >= max - 2;
+      const n = Math.ceil((max - 4) / step()) + 1, on = Math.round(tr.scrollLeft / max * (n - 1));
+      if (dots.children.length !== n) dots.innerHTML = "<span></span>".repeat(n);
+      Array.from(dots.children).forEach((x, i) => x.classList.toggle("on", i === on));
+    };
+    bs.forEach(b => b.addEventListener("click", () => tr.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: "smooth" })));
+    let raf = 0;
+    tr.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener("resize", update);
     sliders.push(update);
   }
-  slider("#team", "#team-btns"); slider("#partners", "#partner-btns");
+  slider("#reviews", "#reviews-nav"); slider("#team", "#team-nav"); slider("#partners", "#partners-nav");
 
 
   let current = null;
@@ -193,7 +205,7 @@
     const cats = WORK_CATS.filter(c => workList.some(p => p.cat === c));
     $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="filter" data-cat="${k}" aria-pressed="false">${l}</button>`).join("");
     // Same-size cards: the photo is a small before/after (the line follows the pointer only over the photo), the words and the link sit under it
-    $("#projects").innerHTML = workList.map(p => `<li class="pcard" data-id="${p.id}" data-cat="${p.cat}"><div class="pcard__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" draggable="false" /><img class="is-before" src="${p.img}" alt="" loading="lazy" draggable="false" /><span class="pcard__line"><span class="pcard__knob"><svg class="i16"><use href="#i-arrow-left"/></svg><svg class="i16"><use href="#i-arrow-right"/></svg></span></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></div><div class="pcard__body"><p class="pcard__cat">${p.cat} · ${esc(p.suburb)}</p><h3 class="pcard__t">${p.t}</h3><p class="pcard__d">${p.rooms}</p><button type="button" class="pcard__go" data-action="show-project" data-id="${p.id}" aria-label="Compare with slider: ${p.t}">Compare with slider<svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><p class="pcard__on"><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Showing above</p></div></li>`).join("");
+    $("#projects").innerHTML = workList.map(p => `<li class="pcard" data-id="${p.id}" data-cat="${p.cat}"><div class="pcard__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" draggable="false" /><img class="is-before" src="${p.img}" alt="" loading="lazy" draggable="false" /><span class="pcard__line"><span class="pcard__knob"><svg><use href="#i-caret-left"/></svg><svg><use href="#i-caret-right"/></svg></span></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></div><div class="pcard__body"><p class="pcard__cat">${p.cat} · ${esc(p.suburb)}</p><h3 class="pcard__t">${p.t}</h3><p class="pcard__d">${p.rooms}</p><button type="button" class="pcard__go" data-action="show-project" data-id="${p.id}" aria-label="Compare with slider: ${p.t}">Compare with slider<svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><p class="pcard__on"><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Showing above</p></div></li>`).join("");
     const hp = workList.find(p => p.id === "hybrid-open-plan") || workList[1] || workList[0];
     $("#whero-go").hidden = $("#whero-pair").hidden = !hp;
     if (hp) {
@@ -401,7 +413,7 @@
     if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
-    updateCarousel(); sliders.forEach(u => u());
+    sliders.forEach(u => u());
   }
   window.addEventListener("hashchange", route);
 
@@ -556,34 +568,6 @@
     if (e.key !== "Escape") return;
     if (!modal.hidden) closeBook(); else closeMenu(true);
   });
-
-  /* ---------- Reviews carousel (arrows + dots; swipe on touch) ---------- */
-  const track = $("#reviews"), dots = $("#reviews-dots");
-  const btns = $$("[data-carousel-btns='reviews'] .round-btn");
-  function pages() {
-    const card = track.firstElementChild; if (!card) return 1;
-    const step = card.getBoundingClientRect().width + 24;
-    const visible = Math.max(1, Math.round((track.clientWidth + 24) / step));
-    return Math.max(1, track.children.length - visible + 1);
-  }
-  function updateCarousel() {
-    if (!track || !track.offsetParent) return;
-    const max = track.scrollWidth - track.clientWidth;
-    btns[0].disabled = track.scrollLeft <= 2;
-    btns[1].disabled = track.scrollLeft >= max - 2;
-    const n = pages();
-    if (dots.children.length !== n) dots.innerHTML = "<span></span>".repeat(n);
-    const i = max > 0 ? Math.round((track.scrollLeft / max) * (n - 1)) : 0;
-    Array.from(dots.children).forEach((d, k) => d.classList.toggle("on", k === i));
-    dots.style.visibility = n > 1 ? "visible" : "hidden";
-  }
-  btns.forEach(b => b.addEventListener("click", () => {
-    const card = track.children[1] || track.firstElementChild;
-    track.scrollBy({ left: Number(b.dataset.dir) * (card.getBoundingClientRect().width + 24), behavior: "smooth" });
-  }));
-  let raf = 0;
-  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateCarousel); }, { passive: true });
-  window.addEventListener("resize", updateCarousel);
 
   route();
 })();
