@@ -415,7 +415,7 @@
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}`; });
     const view = page;
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
-    // Reviews are shared by Home and About us: move them into the open page's slot (Follow us is only on Home)
+    // Reviews (Home and About us) and Follow us (every page) are one section each: move them into the open page's slot
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");

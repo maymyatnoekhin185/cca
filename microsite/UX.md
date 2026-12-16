@@ -58,7 +58,7 @@ Same type, colours, spacing, header and footer as Home.
 5. **Visit the showroom** (blue band, May): street, full address, phone (tap to call) and Get directions (white button) | Opening hours with the open/closed status as a white pill, today in Bold | Google map of the store. Mobile: stacked.
 6. **Google reviews**: the same block as Home.
 7. **Next** (as the wireframe, no heading): Areas we service (light grey) and Get a free quote (blue).
-8. The footer. Follow us is only on Home (May, 16 Dec).
+8. **Follow us**: the same section as Home, last on the page (back on every page: May, 16 Dec). Then the footer.
 
 **Next cards, all pages (May, 16 Dec: "lets do like wireframe"):** after several other designs (photo cards, large photo and type rows, icon panels), these follow the wireframe: plain cards, no photos or icons, one blue card for the quote; its wording and order on each page. The wireframe's navy card is CC blue. Our work has the wireframe's blue banner instead. Mobile: stacked.
 
@@ -84,7 +84,7 @@ Same type, colours, spacing, header and footer as Home.
 2. **Find your suburb**, two layouts to compare (prototype-only switch). **Option 1** (our map layout with the wireframe's parts; May, 16 Dec): the Google map fills the section (680px). On its left, a white panel with the search box and every suburb from staging as pills (CC Filter Chip) in groups. The wireframe groups by region; staging has no regions, so the groups are A – F, G – M, N – R, S and T – Z. A heart with a number on a pill shows how many local partners are there ("♥ = local partners" in the intro). Typing filters the pills ("2 of 35 suburbs match"); Enter picks the first. On its right, the picked suburb's card: name and state, "We visit homes across <suburb> with samples of …" (the ranges the store sells), three ticks, its local partners (two at most, then "and N more below"; left out when there are none) and "Get a quote in <suburb>" (opens the booking popup). The map moves to the picked suburb. It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No match: "We don't list <x> yet" and "Ask us anyway" (opens Request a callback). Mobile: pills, then map, then the card overlapping the map. **Option 2** (the wireframe layout): the suburb groups as white boxes on the left, then "Not on the list?"; on the right one card, the map on top (240px) and the same suburb details under it, which stays in view while the groups scroll. No search, as the wireframe: every suburb is in view. The picked pill is solid blue. Mobile: groups, then the card.
 3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity) and sliding cards (May chose this over a photo mosaic, 16 Dec): photo, with the words on a white card that overlaps it. Arrow buttons beside the filters on desktop (greyed out when everything fits), swipe on mobile. The suburb under each one shows it in the finder. Staging has none, so names and details are the wireframe's examples in the store's real suburbs, with sample photos from Unsplash (free licence; photographers listed in app.js); a note under them says so. Then "Know a local group that needs support?": text left, fields 2 × 2 right with Send nomination as the fourth cell; inline errors and a thank-you; nothing is sent.
 4. **Next** (as the wireframe): Get a free quote (blue) and About us (light grey).
-5. The footer. Follow us is only on Home.
+5. **Follow us**: the same section as Home, last on the page. Then the footer.
 
 | Scenario | Behaviour |
 |---|---|
@@ -99,7 +99,7 @@ Same type, colours, spacing, header and footer as Home.
 3. **Featured project** (grey band): the before/after slider (drag anywhere on the image, or arrow keys on it) and one light grey control: Show before, Side by side, Show after. Show before shows only the before photo and its label; Show after only the after. Labels are light grey with dark text. Beside it: category, title, story, the wireframe's four detail cards (Suburb, Rooms, Product, Completed) and "Get a quote for something similar".
 4. **All projects**: a photo mosaic. Every tile is a small before and after: the split follows the pointer, and a click loads it into the slider and scrolls up. The one in the slider has a blue ring and "Showing above". Rows always fill, whatever the category. Category and project are kept in the address.
 5. **Quote banner** (as the wireframe): blue, "Ready for your own before and after?" with a white Get a free quote button.
-6. The footer. Follow us is only on Home.
+6. **Follow us**: the same section as Home, last on the page. Then the footer.
 
 **Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs; a note under them says so. Photos are samples (carpetcourt.com.au and the Design file). There are no real "before" photos, so Before is the same photo, faded. Product and Completed keep the wireframe's placeholders ("Product name", "Month 20XX"), not made up.
 
