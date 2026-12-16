@@ -622,3 +622,12 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 **Photo quality:** staging photos are 560 to 720px wide, so the hero photo is slightly soft on large screens. The real site needs photos at least 1400px wide.
 
 **Figma:** not updated yet. May checks the prototype first.
+
+### Round 2 (May, 16 Dec 2026)
+- **Second navigation:** a floating white bar over the bottom of the hero (May's reference: Choices Flooring's blue bar). White with a Primary Black active tab, because blue is kept for the main buttons. It stays at the top while scrolling, where it also shows the store name and "Book a free consultation". Tabs follow the page order (Reviews before Why us). Phone: the same bar, swipes sideways, starts with Book.
+- **Team size:** up to 4 people sit in a row (2 × 2 on phones). More than 4: the row slides and shows part of the next person, with ‹ dots › under it. "See all 14 people" opens everyone in a compact grid, "Show fewer" closes it. Same rules as the micro site. Try 4, 7 and 14 in the Prototype menu.
+- **Promotions:** Carpet Court's own category photos (from the staging home page) instead of the store's photos, because 130 of the 201 stores have only one photo and all three cards would look the same. Lead offer: large photo with a white card over it. The other two: large photo, then label, title and link. Replaces the dark photo cards and the blue block.
+- **FAQ video:** kept because it's in the wireframe. The questions now use the full width and the video is an optional row under them: "Rather watch? The team answers these questions in a 1-minute video." This line is ours: the wireframe has no text there. **To ask the client:** what is the video for?
+- **Visit us:** very light blue panel (as "Take a look inside") instead of solid blue. Get directions is Primary, Call is Secondary.
+- **Set as my store:** it looked like a label beside "Locally owned since 2001". In the hero it now has its own row under the main buttons: "Is this your local store?" and a blue outline button. After a tap: green tick, "This is your store", and Remove. On the Find a store cards the pill has the same blue outline and is 32px high. **Rule:** blue outline = you can tap it; grey or white pill = a label.
+- **Checked:** all 201 stores at 1440px and 375px, plus 1024px and 320px. Team of 4, 7 and 14. Set, Remove and Undo for My store.

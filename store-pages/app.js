@@ -51,7 +51,7 @@
   // One control everywhere: "Set as my store" (outline pill) becomes "My store ✕" (soft blue pill). ✕ removes it.
   const myStoreHTML = (id, cls = "") => isMy(id)
     ? `<span class="mypill is-on ${cls}">${icon("map-pin-blue.svg", 14)}My store<button type="button" class="mypill__x" data-action="clear-store" aria-label="Remove ${esc(anyStore(id).name)} as my store">${icon("close.svg", 14)}</button></span>`
-    : `<button type="button" class="mypill ${cls}" data-action="set-store" data-id="${id}">${icon("store-locator.svg", 14)}Set as my store</button>`;
+    : `<button type="button" class="mypill ${cls}" data-action="set-store" data-id="${id}">${icon("map-pin-blue.svg", 14)}Set as my store</button>`;
 
   // Header entry point: "Find your local store" (or the saved store's name) always opens the Find a store page. No dropdown.
   let hdrMenu = false; // header "My store" menu open?
@@ -629,7 +629,7 @@
     }
     return { ...D.DETAIL_ONLY, fullAddress: D.DETAIL_ONLY.address, rating: 4.8, reviews: 84 };
   }
-  const TABS = [["team", "Team"], ["promotions", "Promotions"], ["services", "Services"], ["why-us", "Why us"], ["reviews", "Reviews"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
+  const TABS = [["team", "Team"], ["promotions", "Promotions"], ["services", "Services"], ["reviews", "Reviews"], ["why-us", "Why us"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
 
   const todayIdx = () => (new Date().getDay() + 6) % 7; // Monday = 0
   const weekOf = (st) => (st && st.hours) || D.HOURS;
@@ -651,12 +651,39 @@
   const phPhoto = (cls = "") => `<span class="ph ${cls}" role="img" aria-label="Photo coming soon">${PH_PHOTO}</span>`;
   const photoAt = (st, k) => (st && st.photos && st.photos.length ? st.photos[k % st.photos.length] : null); // cycles the store's photos
   const arrowIco = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const caret = (dir) => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${dir < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // Team, same rules as the micro site. Staging has no team data, so the size comes from the Prototype menu (4, 7 or 14).
+  const ROLES = ["Store owner", "Flooring consultant", "Interior designer", "Installer"];
+  let teamSize = 4;
+  function renderTeam(n = teamSize) {
+    const ul = $("#team-list"); if (!ul) return;
+    teamSize = n;
+    ul.innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__photo" role="img" aria-label="Team member photo coming soon">${PH_PERSON}</span><p class="member__name">Team member</p><p class="member__role">${i < 4 ? ROLES[i] : ROLES[1 + ((i - 4) % 3)]}</p></li>`).join("");
+    setTeamAll(false);
+  }
+  function setTeamAll(all) {
+    const ul = $("#team-list"), b = $("#team-all");
+    ul.classList.toggle("is-slide", teamSize > 4 && !all); ul.classList.toggle("is-all", all); ul.scrollLeft = 0;
+    b.hidden = teamSize <= 4; b.setAttribute("aria-expanded", String(all)); b.textContent = all ? "Show fewer" : `See all ${teamSize} people`;
+    updateTeamNav();
+  }
+  const teamStep = (ul) => { const [a, b] = ul.children, one = b.offsetLeft - a.offsetLeft; return Math.max(1, Math.floor((ul.clientWidth + 24) / one)) * one; };
+  function updateTeamNav() {
+    const ul = $("#team-list"), nav = $("#team-nav"); if (!ul || !nav) return;
+    const max = ul.scrollWidth - ul.clientWidth, on = ul.classList.contains("is-slide") && max > 4;
+    nav.hidden = !on; if (!on) return;
+    const step = teamStep(ul), n = Math.ceil((max - 4) / step) + 1, page = ul.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, Math.round(ul.scrollLeft / step));
+    nav.dataset.page = page;
+    const [prev, next] = $$(".round-btn", nav); prev.disabled = page === 0; next.disabled = page === n - 1;
+    $(".dots", nav).innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i === page ? "on" : ""}"></span>`).join("");
+  }
+  window.addEventListener("resize", updateTeamNav);
+  document.addEventListener("scroll", (e) => { if (e.target.id === "team-list") updateTeamNav(); }, { capture: true, passive: true });
   // Long store text: the first sentence leads (bigger, black), the rest follows as body text. No words are added or changed.
   function leadHTML(text) {
     const m = text.match(/^([\s\S]{40,260}?[.!?])\s+(?=[A-Z\u2018\u201c])([\s\S]+)$/);
     return m ? `<p class="lead">${esc(m[1])}</p><p class="copy">${esc(m[2])}</p>` : `<p class="${text.length > 260 ? "copy" : "lead"}">${esc(text)}</p>`;
   }
-  const listLines = (t) => ((t.match(/ \u2022 /g) || []).length > 1 ? t.replace(/\s*\u2022 /g, "\n\u2022 ") : t); // staging runs its bullet lists together: one per line
   // "Eltham Carpet Court": the place in Primary Blue, as the micro site hero. Other name patterns stay black.
   const nameHTML = (st) => (st.name === `${st.short} Carpet Court` ? `<span class="hero__place">${esc(st.short)}</span> Carpet Court` : esc(st.name));
   // Visit: days with the same hours share a row, as the wireframe ("Mon–Thu").
@@ -695,8 +722,11 @@
       <a class="btn btn--secondary btn--block" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get directions</a></section>`;
   }
 
+  // Hero: a question says what it is for, then a real button. Once saved it says so, with Remove beside it.
   function heroMyStoreHTML(st) {
-    return myStoreHTML(st.id); // sits in the chip row next to "Locally owned since 2001" (no "All stores" link)
+    return isMy(st.id)
+      ? `<p class="mystore__t is-on"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.4l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>This is your store</p><button type="button" class="mystore__x" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">Remove</button>`
+      : `<p class="mystore__t">Is this your local store?</p><button type="button" class="btn btn--outline-blue btn--sm" data-action="set-store" data-id="${st.id}">${icon("map-pin-blue.svg", 16)}Set as my store</button>`;
   }
   function renderDetails(id) {
     const st = detailStore(id);
@@ -709,7 +739,7 @@
           <img class="hero__bg" src="assets/img/d-hero-sections.png" alt="" />
           <p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/stores">Find a store</a></p>
           <div class="hero__inner">
-            <div class="hero__chips"><p class="hero__badge">Locally owned since 2001</p><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
+            <p class="hero__badge">Locally owned since 2001</p>
             <h1 class="hero__name ${st.name.length > 30 ? "hero__name--long" : ""}">${nameHTML(st)}</h1>
             <div class="hero__desc"><p id="hero-desc">${esc(st.intro || `Carpet Court is a trusted carpet and flooring store in ${st.short} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.`)}</p><button type="button" class="hero__more" data-action="hero-more" aria-expanded="false" aria-controls="hero-desc" hidden>Read more</button></div>
             <div class="hero__facts">
@@ -725,11 +755,12 @@
               <a class="btn btn--secondary" href="#visit" data-action="scroll-to" data-target="visit">Full store details</a>
               <a class="btn btn--secondary" href="${dir}" target="_blank" rel="noopener">Get directions</a>
             </div>
+            <div class="mystore" id="hero-mystore">${heroMyStoreHTML(st)}</div>
           </div>
         </div>
         <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
       </section>
-      <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__inner wrap">
+      <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__bar">
         <span class="subnav__brand">${esc(st.name)}</span>
         <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.filter(([k]) => k !== "areas" || (st.areas && st.areas.length)).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
         <button type="button" class="btn btn--primary subnav__cta" data-action="open-chat" data-context="consultation">Book a free consultation</button>
@@ -738,7 +769,9 @@
         <div class="details__main">
           <section class="card section" id="team">
             <div class="team-hd">${sh("MEET THE TEAM", "Get to know the showroom")}<div class="team-hd__txt">${leadHTML(st.teamText || "The people who'll measure, quote and lay your floor.")}</div></div>
-            <ul class="team">${["Store owner", "Flooring consultant", "Interior designer", "Installer"].map((r) => `<li class="member"><span class="ph member__photo" role="img" aria-label="Team member photo coming soon">${PH_PERSON}</span><p class="member__name">Team member</p><p class="member__role">${r}</p></li>`).join("")}</ul>
+            <div class="team-box"><ul class="team" id="team-list" role="list"></ul>
+              <div class="slide-nav" id="team-nav" hidden><button type="button" class="round-btn" data-action="team-slide" data-dir="-1" aria-label="Previous team members">${caret(-1)}</button><span class="dots" aria-hidden="true"></span><button type="button" class="round-btn" data-action="team-slide" data-dir="1" aria-label="More team members">${caret(1)}</button></div>
+              <button type="button" class="btn btn--secondary team-all" id="team-all" data-action="team-all" aria-expanded="false" aria-controls="team-list" hidden></button></div>
             <button type="button" class="vcard" data-action="video-full" data-video="tour" data-caption="Take a look inside - ${esc(st.name)}"><span class="vthumb">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn playbtn--lg">${icon("d-play-circle1.svg", 28)}</span></span><span class="vcard__txt"><span class="vcard__t">Take a look inside</span><span class="vcard__d">A 90-second walkthrough of the showroom before you visit.</span></span></button>
           </section>
           <section class="card section" id="awards">${sh("AWARDS", "What we're recognised for")}
@@ -746,12 +779,12 @@
           </section>
           <section class="card section" id="promotions">${sh("PROMOTIONS", `What's on at ${esc(st.short)}`)}
             <div class="promos">${[
-              { k: 4, label: "Network offer · ends 30 Sept", pre: "Up to", big: "30% off", post: "selected carpet", cta: "View offer" },
-              { k: 5, label: "Available in store", pre: "", big: "Interest-free", post: "payment plans", cta: "View plans" },
-              { k: 6, label: `${esc(st.short)} only`, pre: "", big: "Free underlay", post: "with blinds bundle", cta: "View offer" },
+              { img: "cat-carpet", label: "Network offer · ends 30 Sept", t: "<span>Up to</span> <strong>30% off</strong> <span>selected carpet</span>", cta: "View offer" },
+              { img: "cat-flooring", label: "Available in store", t: "Interest-free payment plans", cta: "View plans" },
+              { img: "cat-curtains", label: `${esc(st.short)} only`, t: "Free underlay with blinds bundle", cta: "View offer" },
             ].map((p, i) => `<a class="offer ${i === 0 ? "offer--lead" : ""}" href="#promotions" data-action="promo">
-              <span class="offer__media">${photoAt(st, p.k) ? `<img src="${photoAt(st, p.k)}" alt="" loading="lazy" />` : phPhoto("ph--fill")}</span>
-              <span class="offer__txt"><span class="offer__label">${p.label}</span><span class="offer__t">${p.pre ? `<span>${p.pre}</span> ` : ""}<strong>${p.big}</strong> <span>${p.post}</span></span><span class="offer__cta">${p.cta} ${arrowIco}</span></span></a>`).join("")}</div>
+              <span class="offer__media"><img src="assets/img/home/${p.img}.webp" alt="" loading="lazy" /></span>
+              <span class="offer__txt"><span class="offer__label">${p.label}</span><span class="offer__t">${p.t}</span><span class="offer__cta">${p.cta} ${arrowIco}</span></span></a>`).join("")}</div>
           </section>
           <section class="card section" id="services">${sh("SERVICES AVAILABLE", "What we do here")}
             <div class="services">${(st.servicesReal && st.servicesReal.length ? st.servicesReal.map((t) => [t, ""]) : [["Free in-home measure", ""], ["Installation", ""], ["Blinds & curtains", ""]]).map(([t, c]) => `<div class="service">${icon("d-check-circle.svg")}<div class="item-text"><p class="h6">${esc(t)}</p>${c ? `<p class="p-xs muted">${esc(c)}</p>` : ""}</div></div>`).join("")}</div>
@@ -771,13 +804,13 @@
             <div class="social-grid">${Array.from({ length: 8 }, (_, i) => (st.photos || [])[i]).map((f) => (f ? `<a href="#" aria-label="Instagram post"><img src="${f}" alt="" loading="lazy" /></a>` : `<span class="social-grid__ph">${phPhoto("ph--fill")}</span>`)).join("")}</div>
           </section>
           <section class="card section" id="faqs">${sh("FAQS", "Questions we get asked here")}
-            <div class="faqs"><div class="faqs__list">${(st.faqs && st.faqs.length ? st.faqs.map(([q, a]) => ({ q, a })) : D.FAQS).map((f, i) => `<div class="faq ${i === 0 ? "is-open" : ""}" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="${i === 0}" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" ${i === 0 ? "" : "hidden"}>${esc(listLines(f.a))}</p></div>`).join("")}</div>
-            ${featureVideo("faq", "1-minute video", photoAt(st, 3))}</div>
+            <div class="faqs"><div class="faqs__list">${(st.faqs && st.faqs.length ? st.faqs.map(([q, a]) => ({ q, a })) : D.FAQS).map((f, i) => `<div class="faq ${i === 0 ? "is-open" : ""}" id="faq-${i}"><button type="button" class="faq__q" data-action="faq" aria-expanded="${i === 0}" aria-controls="faq-a-${i}"><span>${esc(f.q)}</span><i class="faq__icon" aria-hidden="true"></i></button><p class="faq__a" id="faq-a-${i}" ${i === 0 ? "" : "hidden"}>${esc(f.a)}</p></div>`).join("")}</div>
+            <button type="button" class="vcard vcard--sm" data-action="video-full" data-video="faq" data-caption="1-minute video"><span class="vthumb">${photoAt(st, 3) ? `<img src="${photoAt(st, 3)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn">${icon("d-play-circle.svg", 20)}</span></span><span class="vcard__txt"><span class="vcard__t">Rather watch?</span><span class="vcard__d">The team answers these questions in a 1-minute video.</span></span></button></div>
           </section>
           <section class="card section" id="visit">${sh("VISIT US", "Pop in - the kettle's on")}
             <div class="visit"><div class="visit__media">${st.img || (st.photos && st.photos[0]) ? `<img class="visit__img" src="${st.img || st.photos[0]}" alt="${esc(st.name)} storefront" loading="lazy" />` : phPhoto("visit__img")}</div>
               <div class="visit__info"><p class="visit__addr">${esc(st.fullAddress)}</p>${visitHoursHTML(st)}
-                <div class="visit__actions"><a class="btn btn--white" href="${dir}" target="_blank" rel="noopener">Get directions</a><a class="btn btn--line" href="tel:${st.phone.replace(/\s/g, "")}">Call ${esc(st.phone)}</a></div></div></div>
+                <div class="visit__actions"><a class="btn btn--primary" href="${dir}" target="_blank" rel="noopener">Get directions</a><a class="btn btn--secondary" href="tel:${st.phone.replace(/\s/g, "")}">Call ${esc(st.phone)}</a></div></div></div>
           </section>
           ${mapCardHTML(st, "mapcard--mobile")}
         </div>
@@ -791,7 +824,7 @@
         <a class="mcta__call" href="tel:${st.phone.replace(/\s/g, "")}" aria-label="Call ${esc(st.phone)}" tabindex="-1">${icon("phone-call.svg", 20)}</a>
         <button type="button" class="btn btn--primary btn--sm" data-action="scroll-to" data-target="book" tabindex="-1">Book measure</button>
       </div>`;
-    renderBooking();
+    renderTeam(); renderBooking();
     setupScrollSpy();
     fitHeroText(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroText);
   }
@@ -845,23 +878,24 @@
   }
 
   /* ----- Scroll spy, sticky states ----- */
-  let heroObs, subObs;
+  let heroObs;
   function setupScrollSpy() {
-    [heroObs, subObs].forEach((o) => o && o.disconnect());
+    if (heroObs) heroObs.disconnect();
     const tabs = $$("#tabs .tab");
     const setActive = (id) => tabs.forEach((t) => { const on = t.dataset.target === id; t.classList.toggle("is-active", on); if (on) { t.setAttribute("aria-current", "true"); const bar = $("#tabs"); if (bar) bar.scrollTo({ left: t.offsetLeft - 16, behavior: "smooth" }); } else t.removeAttribute("aria-current"); });
     const ids = [...(isMobile() ? ["book"] : []), ...TABS.map((t) => t[0])].filter((id) => document.getElementById(id));
     let current = null, raf = 0;
     const spy = () => {
       raf = 0;
+      const sub = $("#subnav"); if (sub) sub.classList.toggle("is-stuck", sub.getBoundingClientRect().top <= parseFloat(getComputedStyle(sub).top) + 1);
       let id = ids[0];
       let best = -Infinity; // by place on the page: Reviews sits above Why us, but its tab comes after
-      for (const k of ids) { const el = document.getElementById(k), top = el ? el.getBoundingClientRect().top : Infinity; if (top <= 140 && top > best) { best = top; id = k; } }
+      for (const k of ids) { const el = document.getElementById(k), top = el ? el.getBoundingClientRect().top : Infinity; if (top <= 160 && top > best) { best = top; id = k; } }
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = "visit";
       if (id !== current) { current = id; setActive(id); }
       // Sticky right column: stick at the top, or at the bottom when it's taller than the screen.
       const side = $(".details__side");
-      if (side && !isMobile()) side.style.top = Math.min(56, innerHeight - side.offsetHeight - 16) + "px";
+      if (side && !isMobile()) side.style.top = Math.min(88, innerHeight - side.offsetHeight - 16) + "px";
     };
     window.removeEventListener("scroll", window.__ccSpy || (() => {}));
     window.removeEventListener("resize", window.__ccSpy || (() => {}));
@@ -874,8 +908,6 @@
       heroObs = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; mcta.classList.toggle("is-on", on); mcta.setAttribute("aria-hidden", String(!on)); $$("a,button", mcta).forEach((b) => (b.tabIndex = on ? 0 : -1)); document.body.classList.toggle("has-mcta", on); });
       heroObs.observe(ctas);
     }
-    const sub = $("#subnav");
-    if (sub) { const sentinel = document.createElement("div"); sub.before(sentinel); subObs = new IntersectionObserver(([e]) => sub.classList.toggle("is-stuck", !e.isIntersecting)); subObs.observe(sentinel); }
   }
 
   /* ================= Overlays ================= */
@@ -960,7 +992,7 @@
   function scrollToId(id) {
     const el = document.getElementById(id); if (!el) return;
     if (id === "book" && !isMobile()) { // the booking panel sits in the sticky column: scroll to the top of the columns
-      const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - 56, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - 40, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       setTimeout(() => ($("#book .day.is-selected") || el).focus({ preventScroll: true }), 400); return;
     }
     el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -1039,6 +1071,8 @@
       }
       case "video-play": setPlaying(a.dataset.video, true); break;
       case "video-pause": setPlaying(a.dataset.video, false); break;
+      case "team-slide": { const ul = $("#team-list"); ul.scrollTo({ left: (Number($("#team-nav").dataset.page) + Number(a.dataset.dir)) * teamStep(ul), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); break; }
+      case "team-all": { const all = a.getAttribute("aria-expanded") !== "true"; setTeamAll(all); if (!all && $("#team").getBoundingClientRect().top < 0) $("#team").scrollIntoView({ block: "start" }); break; } // the page got shorter: stay with the team
       case "promo": e.preventDefault(); toast("Prototype: this opens the promotion page."); break;
       case "hero-more": { const on = a.getAttribute("aria-expanded") !== "true"; a.setAttribute("aria-expanded", String(on)); $("#hero-desc").classList.toggle("is-open", on); a.textContent = on ? "Read less" : "Read more"; break; }
       case "video-full": openVideo(a.dataset.video, a.dataset.caption); break;
@@ -1133,6 +1167,7 @@
       case "loc-blocked": reset(); toLocator(); after(() => useLocation("blocked")); break;
       case "filters": reset(); toLocator(); after(() => { if (isMobile()) openFilterSheet(); else openDropdown("services"); }); break;
       case "details": location.hash = "#/store/south-melbourne"; break;
+      case "team-4": case "team-7": case "team-14": teamSize = Number(k.slice(5)); if (!$("#team-list")) location.hash = "#/store/south-melbourne"; else renderTeam(); after(() => $("#team").scrollIntoView({ block: "start" })); break;
       case "hours": location.hash = "#/store/south-melbourne"; after(() => { const l = $('[data-action="hours"]'); l?.scrollIntoView({ block: "center" }); setTimeout(() => openHours(l), 80); }); break;
       case "video": location.hash = "#/store/south-melbourne"; after(() => openVideo("whyus", "2 minutes with the team")); break;
       case "book": location.hash = "#/store/south-melbourne"; after(() => { DS.day = 10; DS.time = "10:30am"; renderBooking(); scrollToId("book"); }); break;
