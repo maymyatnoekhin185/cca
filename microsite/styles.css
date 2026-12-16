@@ -942,7 +942,6 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 /* ===== Find your suburb: prototype-only switch, and Option 2 = the wireframe layout (May, 16 Dec) ===== */
 .opts { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 20px; padding: 4px; border: 1px dashed var(--grey-3, #adacaf); border-radius: 100px; background: #fff; font-size: 14px; line-height: 20px; }
 .opts[hidden] { display: none; }
-#picon-opts { margin-left: 8px; }
 .opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
 .opts button { padding: 8px 14px; border-radius: 100px; }
 .opts button[aria-pressed="true"] { background: var(--black); color: #fff; }
@@ -960,8 +959,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .finder[data-opt="2"] .area-card { position: static; width: auto; margin: 0; padding: 24px; border-radius: 0; box-shadow: none; }
 .finder[data-opt="2"] .area-card__t { font-size: 28px; line-height: 36px; }
 @media (max-width: 1023px) {
-  .opts { margin-bottom: 12px; }
-  #picon-opts { margin: 0 0 16px; flex-wrap: wrap; border-radius: 24px; }
+  .opts { margin-bottom: 16px; }
   .finder[data-opt="2"] { grid-template-columns: 1fr; gap: 16px; }
   .finder[data-opt="2"] .subs { gap: 12px; }
   .finder[data-opt="2"] .subs__g { padding: 16px 16px 20px; }
