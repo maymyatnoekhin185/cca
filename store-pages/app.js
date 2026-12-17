@@ -722,10 +722,10 @@
       <a class="btn btn--secondary btn--block" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get directions</a></section>`;
   }
 
-  // Hero: a text link beside the address (as "View full hours" is beside the hours), so it isn't a fourth button.
+  // Hero: the Style Guide's Text Button (Icon Left) beside the address, so it isn't a fourth button in the main group.
   const heroMyStoreHTML = (st) => isMy(st.id)
-    ? `<span class="hero__saved">My store</span><button type="button" class="hero__set" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">Remove</button>`
-    : `<button type="button" class="hero__set" data-action="set-store" data-id="${st.id}">Set as my store</button>`;
+    ? `<span class="hero__saved">My store</span><button type="button" class="btn btn--tertiary" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">${icon("close.svg", 24)}<span>Remove</span></button>`
+    : `<button type="button" class="btn btn--tertiary" data-action="set-store" data-id="${st.id}">${icon("map-pin-black.svg", 24)}<span>Set as my store</span></button>`;
   function renderDetails(id) {
     const st = detailStore(id);
     document.title = `${st.name} | Carpet Court`;
