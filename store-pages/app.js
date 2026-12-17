@@ -126,7 +126,7 @@
     renderHeaderStore();
     if ($("#results")) renderResults();
     const bar = $(".ssbar"); if (bar) { const s = storeById(L.selectedId); if (s) bar.outerHTML = ssbarHTML(s); }
-    const hm = $("#hero-mystore"); if (hm) { const had = hm.contains(document.activeElement); hm.innerHTML = heroMyStoreHTML(detailStore(DS.storeId)); if (had) hm.querySelector("button").focus({ preventScroll: true }); }
+    $$(".js-mystore").forEach((hm) => { const had = hm.contains(document.activeElement); hm.innerHTML = heroMyStoreHTML(detailStore(DS.storeId)); if (had) hm.querySelector("button").focus({ preventScroll: true }); });
   }
 
   /* ================= Router =================
@@ -722,9 +722,9 @@
       <a class="btn btn--secondary btn--block" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get directions</a></section>`;
   }
 
-  // Hero: the Style Guide's Text Button (Icon Left) beside the address, so it isn't a fourth button in the main group.
+  // Hero: the Style Guide's Text Button (Icon Left). Desktop: beside the address. Phones: opposite the breadcrumb, so it doesn't add a line.
   const heroMyStoreHTML = (st) => isMy(st.id)
-    ? `<span class="hero__saved">My store</span><button type="button" class="btn btn--tertiary" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">${icon("close.svg", 24)}<span>Remove</span></button>`
+    ? `<span class="hero__saved">My store</span><button type="button" class="btn btn--tertiary" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">${icon("close.svg", 24)}<span class="only-d">Remove</span></button>`
     : `<button type="button" class="btn btn--tertiary" data-action="set-store" data-id="${st.id}">${icon("map-pin-black.svg", 24)}<span>Set as my store</span></button>`;
   function renderDetails(id) {
     const st = detailStore(id);
@@ -735,17 +735,17 @@
       <section class="hero">
         <div class="hero__txt">
           <img class="hero__bg" src="assets/img/d-hero-sections.png" alt="" />
-          <p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/stores">Find a store</a></p>
+          <div class="hero__top"><p class="hero__crumbs"><a href="#/">Home</a> / <a href="#/stores">Find a store</a></p><span class="hero__mystore hero__mystore--m js-mystore">${heroMyStoreHTML(st)}</span></div>
           <div class="hero__inner">
             <p class="hero__badge">Locally owned since 2001</p>
             <h1 class="hero__name ${st.name.length > 30 ? "hero__name--long" : ""}">${nameHTML(st)}</h1>
             <div class="hero__desc"><p id="hero-desc">${esc(st.intro || `Carpet Court is a trusted carpet and flooring store in ${st.short} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.`)}</p><button type="button" class="hero__more" data-action="hero-more" aria-expanded="false" aria-controls="hero-desc" hidden>Read more</button></div>
             <div class="hero__facts">
-              <div class="hero__addr">${icon("d-store-locator1.svg")}<div class="hero__addr-row"><span>${esc(st.fullAddress)}</span><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div></div>
+              <div class="hero__addr">${icon("d-store-locator1.svg")}<div class="hero__addr-row"><span>${esc(st.fullAddress)}</span><span class="hero__mystore hero__mystore--d js-mystore">${heroMyStoreHTML(st)}</span></div></div>
               <div class="hero__hours hours-anchor">
-                <a class="hero__rating" href="#reviews" data-action="scroll-to" data-target="reviews" aria-label="${st.rating} out of 5 from ${st.reviews} Google reviews"><span class="hero__stars" aria-hidden="true">★★★★★</span> ${st.rating} <span>(${st.reviews})</span></a>
-                <span class="hero__today"><span>Today</span> ${esc(weekOf(st)[todayIdx()][1].replace(" - ", " – "))}</span>
-                <button type="button" class="link-btn" data-action="hours" aria-haspopup="dialog"><span class="only-d">View full hours</span><span class="only-m">Full hours</span></button>
+                <a class="hero__rating" href="#reviews" data-action="scroll-to" data-target="reviews" aria-label="${st.rating} out of 5 from ${st.reviews} Google reviews"><span class="hero__stars" aria-hidden="true">★<span class="only-d">★★★★</span></span> ${st.rating} <span>(${st.reviews})</span></a>
+                <div class="hero__open"><span class="hero__today"><span>Today</span> ${esc(weekOf(st)[todayIdx()][1].replace(" - ", " – "))}</span>
+                <button type="button" class="link-btn" data-action="hours" aria-haspopup="dialog" aria-label="View full hours"><span class="only-d">View full hours</span><span class="only-m"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
               </div>
             </div>
             <div class="hero__ctas" id="hero-ctas">
