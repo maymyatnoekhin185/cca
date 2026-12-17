@@ -40,8 +40,12 @@
     const services = x.services || [];
     const rating = (window.CC_RATINGS || {})[id];
     const areas = x.areas || [], areasTotal = x.areasTotal || 0;
-    // About us: the story photos = storefront + two of the store's photos that aren't Home's hero
-    const others = photos.filter(p => p !== hero);
+    // About us: the story photos = three of the store's photos that aren't Home's hero or the About hero
+    // About us hero: the store's own front photo (May, 17 Dec), the sharpest copy there is (fronts.js); never shown again in Our story
+    const F = window.CC_FRONTS || { big: [], same: {} }, sameAsFront = (F.same[id] || []).map(n => photos[n - 1]);
+    const front = F.big.includes(id) ? `assets/img/fronts/${id}.jpg` : sameAsFront[0] || storefront || photos[0] || null;
+    const rest = photos.filter(p => p !== front && !sameAsFront.includes(p)), others = rest.filter(p => p !== hero);
+    const story = [others[2] || (others.length < 3 && rest.includes(hero) ? hero : null), others[0], others[1]].filter(Boolean);
     const ranges = services.filter(v => v !== "Qantas Points");
     const lc = (v) => v.toLowerCase();
     const daysOpen = hours.filter(h => h !== "Closed").length;
@@ -63,7 +67,8 @@
       street: street || suburb,
       aboutLead: `A showroom full of samples in ${suburb}, and a team who come to your home to measure, quote and install.`,
       storyRange: ranges.length ? `Our showroom${street ? " at " + street : ""} has ${list(ranges.map(lc))} to see and touch${areasTotal ? `, and our team visits homes in ${areasTotal} suburbs, from ${areas[0]} to ${areas[areas.length - 1]}` : ""}.` : "",
-      mosaic: [storefront || others[1] || null, others[0] || null, others[2] || others[3] || null],
+      frontImg: front,
+      mosaic: story.length ? [0, 1, 2].map(i => story[i] || null) : [], // no other photos: the row is left out
       stats: [
         rating && { n: rating[0].toFixed(1), star: true, l: `Google rating from ${rating[1]} reviews` },
         areasTotal && { n: areasTotal, l: "Suburbs we come to" },
@@ -110,16 +115,12 @@
     return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
-  // Sample team photo for the About us hero (the wireframe's "the showroom team"): Gustavo Alves on Unsplash, free licence. No store has sent one yet
-  const TEAM_PHOTO = "https://images.unsplash.com/photo-1526560244950-1a3c1ace48f9?w=2000&q=75&auto=format";
-  // Team: up to four sit in a row; more than four: arrows and "See all" under the title, and "See all" goes on in rows of four. No names or photos on staging, so sample portraits (a person without one gets the grey placeholder); ?team=14 shows a bigger team
-  // Sample portraits from Unsplash (free licence), in order: city_hive, podmatch, wocintechchat, smartins20, raystudiosgh, mikenaboa, ofspace, samuelyongbo, sincerelymedia, vic_online, shraddhavida, dannypostma, litoondev, raystudiosgh
-  const FACES = ["1694163343379-7ee728b3bef7", "1746813627978-02ecacd2e572", "1573497161161-c3e73707e25c", "1709912760136-3da61d6f1361", "1666867540898-aaa1993ffabc", "1608229338359-6b4c70e07af7", "1681164314348-1cab4b4eb17f", "1728516687003-58347d3412b3", "1678956446924-a574c39ae7af", "1754926981910-ff527608846c", "1551999695-bc520160d575", "1705645930353-0e335311ef20", "1752853280128-c64fdfc8a099", "1666867936058-de34bfd5b320"];
+  // Team: up to four sit in a row; more than four: arrows and "See all" under the title, and "See all" goes on in rows of four. No names or photos on staging, so everyone has the grey placeholder (no sample portraits: May, 17 Dec); ?team=14 shows a bigger team
   const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
   function renderTeam(n) {
     $("#team").dataset.n = n;
     setTeamAll(false);
-    $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member">${FACES[i] ? `<img class="member__ph" src="https://images.unsplash.com/photo-${FACES[i]}?w=560&h=700&fit=crop&crop=faces&q=75&auto=format" alt="Sample photo: ${ROLES[i < 4 ? i : 1 + (i - 4) % 3].toLowerCase()}" loading="lazy" />` : `<span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span>`}<p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
+    $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
   }
 
   function setTeamAll(all) {
@@ -188,8 +189,9 @@
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
     // About us
-    $("#about-hero-media").innerHTML = `<img class="phero__img" src="${TEAM_PHOTO}" alt="Sample photo: the showroom team" />`;
+    $("#about-hero-media").innerHTML = st.frontImg ? `<img class="phero__img" src="${st.frontImg}" alt="The front of ${esc(st.name)}" />` : phHTML();
     // The store's photos, then a row of number cards (as the wireframe: number, label, a star beside the rating)
+    $("#story-photos").hidden = !st.mosaic.length;
     $("#story-photos").innerHTML = st.mosaic.map(m => m ? `<img src="${m}" alt="" loading="lazy" />` : phHTML()).join("");
     $("#about-stats").innerHTML = st.stats.map(x => `<li class="stat"><p class="stat__n">${esc(x.n)}${x.star ? '<svg aria-hidden="true"><use href="#i-star"/></svg>' : ""}</p><p class="stat__l">${esc(x.l)}</p></li>`).join("");
     $("#about-stats").style.setProperty("--n", st.stats.length || 1);
