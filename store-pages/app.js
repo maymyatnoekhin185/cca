@@ -750,7 +750,7 @@
             </div>
             <div class="hero__ctas" id="hero-ctas">
               <button type="button" class="btn btn--primary" data-action="open-chat" data-context="consultation">Book a free consultation</button>
-              <a class="btn btn--secondary" href="#visit" data-action="scroll-to" data-target="visit">Full store details</a>
+              <a class="btn btn--secondary" href="../microsite/#/${st.id}/">Full store details</a>
               <a class="btn btn--secondary" href="${dir}" target="_blank" rel="noopener">Get directions</a>
             </div>
           </div>
