@@ -948,8 +948,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .lp__t { font-weight: 500; font-size: 16px; line-height: 22px; }
 .lp__c { font-size: 14px; line-height: 20px; color: var(--text-60); }
 
-/* Where would you like to start? / What's next?: the wireframe's cards. Every card has the same text colours, so label, title and line are easy to tell apart;
-   the main one (booking) has the solid blue arrow (May, 17 Dec: no white text on a blue card) */
+/* Where would you like to start? / What's next?: the wireframe's cards. Booking is the main action, so its card is solid blue (May, 17 Dec);
+   its label is a white tag and its arrow a white button, so label, title and line still look different although the words are on blue */
 .nexts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
 .next { display: flex; align-items: center; gap: 24px; padding: 36px; border-radius: var(--radius); background: var(--blue-tint); color: var(--black); text-align: left; text-decoration: none; transition: box-shadow .15s; }
 .next:hover { box-shadow: 0 2px 14px rgba(0, 0, 0, .14); }
@@ -957,7 +957,10 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .next__t { font-weight: 700; font-size: 28px; line-height: 36px; }
 .next__d { font-size: 18px; line-height: 28px; color: var(--text-60); }
 .next__go { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: var(--shadow-sm); transition: transform .15s; }
-.next--main .next__go { background: var(--blue); color: #fff; }
+.next--main { background: var(--blue); color: #fff; }
+.next--main .overline { align-self: flex-start; margin: -4px 0 0; padding: 4px 12px; border-radius: 100px; background: #fff; white-space: nowrap; }
+.next--main .next__d { color: #fff; }
+.next--main:focus-visible { outline-color: var(--black); }
 .next:hover .next__go { transform: translateX(4px); }
 
 /* A region's name: a plain heading on desktop, a row that opens and closes on mobile */
@@ -988,6 +991,7 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .nexts { grid-auto-flow: row; gap: 12px; }
   .next { gap: 16px; padding: 20px; }
   .next__txt { gap: 4px; }
+  .next--main .overline { margin-bottom: 4px; padding: 4px 10px; letter-spacing: .8px; }
   .next__go { width: 44px; height: 44px; }
 
   /* ----- Mobile pass (May, 17 Dec): shorter pages, 44px to tap, no text under 14px except labels and the credits line ----- */
