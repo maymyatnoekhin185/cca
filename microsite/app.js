@@ -451,6 +451,8 @@
     const st = storeData(id);
     closeMenu(false);
     document.body.classList.toggle("is-nostore", !st);
+    // Prototype: back to the store page that "Full store details" was clicked on (an unknown store goes to the store list)
+    $("#back-link").href = st ? `../store-pages/#/store/${st.id}` : "../store-pages/#/stores"; $("#back-link").textContent = st ? "Back to store page" : "Find a store";
     if (!st) {
       current = null;
       $$("[data-s]").forEach(el => { el.textContent = ""; });

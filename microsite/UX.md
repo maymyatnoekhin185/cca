@@ -84,6 +84,8 @@ Same type, colours, spacing, header and footer as Home.
 - **Style Guide**, page "Microsite - New Components": 12 component sets updated in place (Header, Hero, Trust Strip, Start Card, Social Follow Card, Page Hero with one variant per page, Stat, Team Card, Visit Card, Footer, Area Card, Before After Slider) and 11 new ones (Team Member, Category Card, Reviews Summary, Review Card, Slider Control, Suburb Chip, Region, Major Partner, Partner Card, Nominate Form, Project Card), all desktop and mobile, plus 13 text styles.
 - **Linked (17 Dec, after May published):** the headers, heroes, cards, sliders, forms and footers on all screens are now the Style Guide components, with each page's own words and photos. Still plain layers: the suburb chips that show a partner number, four regions on desktop (their number of suburbs differs), Our story, the welcome, the photos, filters and section titles. Two small component fixes wait for the next publish: Start Card (description fills the card) and Microsite Region (long names wrap on mobile); the screens already have both.
 
+**How people get here (May, 17 Dec):** the "Full store details" button in the hero of each store's page (`store-pages/#/store/<id>`) opens that store's micro site Home in the same tab. The browser's Back, or the small "Back to store page" pill (prototype only, bottom left), returns to the same store's page. Every one of the 201 stores has both pages, with the same id and data.
+
 **Rule: no "these are samples" notes on the pages (May, 17 Dec).** Placeholders speak for themselves ("Team member", "Product name", "Reviewer name", 20XX); what is sample content is listed in this file and in the code.
 
 | Scenario | Behaviour |

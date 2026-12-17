@@ -87,7 +87,7 @@ On mobile the location button is icon-only.
 |---|---|---|---|---|
 | D1 | Breadcrumbs (Home / Store locator) | Both | Navigates. "Store locator" returns to the last results if there were any. | Breadcrumbs (existing) |
 | D2 | Hero "Book a free consultation" | Both | Desktop: focuses the Booking Panel in the right column (scroll + short highlight). Mobile: scrolls to the Book online section. | – |
-| D3 | Hero "Full store details" | Both | Scrolls to the Visit section (address, hours, phone). | – |
+| D3 | Hero "Full store details" | Both | Opens that store's micro site (`../microsite/#/<store-id>/`) in the same tab, so Back returns to the store page. The micro site's "Back to store page" pill does the same. (May, 17 Dec; it used to scroll to the Visit section.) | – |
 | D4 | Hero "Get directions" | Both | Google Maps directions in a new tab (mobile: the Maps app). | External |
 | D5 | Rating "4.8 (84)" | Both | Scrolls to Reviews. | – |
 | D6 | "View full hours" | Both | Desktop: hours popover under the link. Mobile: bottom sheet. Close with X, Esc or a click outside. | **Opening Hours List / Popover** (new) |
