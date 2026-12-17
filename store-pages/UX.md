@@ -621,7 +621,7 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 
 **Photo quality:** staging photos are 560 to 720px wide, so the hero photo is slightly soft on large screens. The real site needs photos at least 1400px wide.
 
-**Figma:** not updated yet. May checks the prototype first.
+**Figma (17 Dec 2026):** Style Guide components updated, waiting for May to publish; then the Design file screens. Text uses the Microsite styles plus 7 new "Store Pages/…" styles (Section Title, Lead, Offer, Offer Title). A few line heights in the prototype moved by 1 to 2px to match those styles. New components: Store Hero, Lead Text, Team Slide Nav, Store Visit Card. Team Member Card has Photo = Portrait / Compact for this page; Round stays for the micro site.
 
 ### Round 2 (May, 16 Dec 2026)
 - **Second navigation (smart, May, 17 Dec):** a white bar under the hero (May's reference: Choices Flooring's blue bar). It sits 24px below the hero and doesn't overlap it. Not blue, because blue is kept for the main buttons. Tabs follow the page order (Reviews before Why us). Phone: the same bar, swipes sideways, starts with Book.
