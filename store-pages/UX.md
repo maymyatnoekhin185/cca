@@ -553,6 +553,18 @@ Rule: no generated or stock images on store pages. Only each store's own staging
 
 The grey hero background shapes (d-hero-sections.png) are a design background, not a photo, so they stay.
 
+### Figma synced with the real data (4 Dec 2026)
+- **Locator screens (all 4 locator sections):**
+  - Cards show the real Melbourne list with real photos, ratings, services and earliest times: Eltham, Craigieburn, Moorabbin, South Melbourne, Abbotsford, then Brighton and Preston on mobile.
+  - Two example cards show the extra states (May chose neutral names): "Example Carpet Court" (Temporarily closed) and "New Example Carpet Court" (Coming soon), with grey photo boxes.
+  - Search screens use 3000 (Melbourne) and "23 stores within 50 km".
+  - The desktop map is a real Google map of Melbourne with pins at the real stores. The example cards have no pins.
+- **Store Details screens (South Melbourne):**
+  - Real team intro, 9 real services, 11 real areas + "+ 24 more", 2 real FAQs, real hours and phone (03) 9699 1066.
+  - All photos are South Melbourne's own staging photos.
+  - The team are placeholder profiles, and the area map is a real Google map.
+  - The made-up staff names are gone.
+
 ## Mobile "See on map" (8 Dec 2026, Vic's Figma comment)
 - **Why:** Vic: removing the map entirely isn't the answer; at minimum offer a "see it on a map" view that can link to Google Maps (seeing where a store is, which is different to getting directions).
 - **What changed:** mobile store cards (open and compact) now say **"See on map"** with a pin icon, instead of "Get directions" / "Directions".
@@ -586,3 +598,44 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 ### Decision (9 Dec 2026): Option 1
 - Going with **Option 1, the in-site map**. It keeps Book now and View store page one tap away, lets people compare nearby stores on one map, matches desktop, and still gives directions through the address link.
 - Option 2 (open Google Maps) and the Prototype menu toggle are removed. "See on map" always opens the in-site map.
+
+## Store Details, micro site look (ticket 1792, May, 16 Dec 2026)
+**Rule:** the wireframe decides the section order, the wording and the two columns (booking stays sticky on the right). The micro site decides how it looks, so a store's page and its micro site feel like one design.
+
+| Part | Before | Now |
+|---|---|---|
+| Hero | Text sat low on the left, 560px photo | Split like the micro site: text in the middle of the left half, the store's photo fills the right half to the edge (600px high). Name 56/64 Bold with the place in Primary Blue. Phone: photo first, then the text. |
+| Store intro | Always full length (1 to 14 lines) | 18/28. More than 4 lines fold behind "Read more", so the buttons stay on screen. |
+| Section headers | Grey label and 24px title, close together | Blue label (14 Bold, 1.5px tracking), 32/40 title, 32px before the content. |
+| Meet the team | One wide paragraph, round photos, 14/12px names | Title left, the store's words right: first sentence leads (20/30 Medium), the rest is body (16/26). Portrait cards 4:5, name 18, role 16. Video row is bigger, on light blue. |
+| Awards | 12–14px text | Icon in a light blue circle, title 18, text 16. |
+| Promotions | Three photo cards with small text | The offer is the biggest thing on the card. One lead offer in blue ("30% off" at 64px), two beside it on light blue, each with "View offer" or "View plans". Same words as the wireframe. Phone: stacked, not swiped, so none is missed. |
+| Reviews, Services | | Layout unchanged. Only the header and small text sizes follow the new scale. |
+| Why us | Text and video at different heights | First sentence leads, then body. Text and video share one height; the caption sits on the video. |
+| FAQs | 14px | Question 18/26, answer 16/26. First one open on arrival, as the wireframe. Bullet lists show one per line. |
+| Visit us | Photo and text at different heights | One block: photo left, blue panel right (address, status, hours, buttons), so the heights always match. Days with the same hours share a row, as the wireframe. Today in Bold. |
+| Booking panel | Month close to the weekdays, 10–12px text | Blue label, 24px above and below the weekdays, dates 14 in 36px circles (40 on phones), times 44px high. |
+| Active tab | "Why us" lit up "Reviews" | Follows the order on the page. |
+
+**Checked:** all 201 stores at 1440px (no overflow, text clears the breadcrumb, Visit heights match), every fifth store at 375px, plus 1024px and 1920px.
+
+**Photo quality:** staging photos are 560 to 720px wide, so the hero photo is slightly soft on large screens. The real site needs photos at least 1400px wide.
+
+**Figma (17 Dec 2026):** done. Style Guide components published; the 12 visible Store Details screens, the 4 store pages in Entry points and the Find a store cards (new pill) in the Design file use them. Not touched: LATEST wireframes, hidden screens, Micro Site screens. There's no screen yet for a team of more than 4 (the components exist). Text uses the Microsite styles plus 7 new "Store Pages/…" styles (Section Title, Lead, Offer, Offer Title). A few line heights in the prototype moved by 1 to 2px to match those styles. New components: Store Hero, Lead Text, Team Slide Nav, Store Visit Card. Team Member Card has Photo = Portrait / Compact for this page; Round stays for the micro site.
+
+### Round 2 (May, 16 Dec 2026)
+- **Second navigation (smart, May, 17 Dec):** a white bar under the hero (May's reference: Choices Flooring's blue bar). It sits 24px below the hero and doesn't overlap it. Not blue, because blue is kept for the main buttons. Tabs follow the page order (Reviews before Why us). Phone: the same bar, swipes sideways, starts with Book.
+
+| What the visitor does | What the bar does |
+|---|---|
+| Scrolls without using the bar | Stays under the hero, as any other block. |
+| Clicks a tab | The page moves to that section and the bar comes along, 12px from the top (8px on phones). The next section is one click away, with no scrolling back up. |
+| Keeps scrolling after that | The bar stays at the top. The tab of the section on screen is Primary Black. |
+| Scrolls back up to the hero | The bar is back under the hero and no tab is black. |
+| Opens another store or page | Starts again under the hero. |
+- **Team size:** up to 4 people sit in a row (2 × 2 on phones). More than 4: the row slides and shows part of the next person, with ‹ dots › under it. "See all 14 people" opens everyone in a compact grid, "Show fewer" closes it. Same rules as the micro site. Try 4, 7 and 14 in the Prototype menu.
+- **Promotions:** Carpet Court's own category photos (from the staging home page) instead of the store's photos, because 130 of the 201 stores have only one photo and all three cards would look the same. Lead offer: large photo with a white card over it. The other two: large photo, then label, title and link. Replaces the dark photo cards and the blue block.
+- **FAQ video:** kept because it's in the wireframe. The questions use the full width and the video is a row under them, labelled only "1-minute video" (May, 17 Dec: the client hasn't said what the video is about, so we don't describe it). **To ask the client:** what is the video?
+- **Visit us:** very light blue panel (as "Take a look inside") instead of solid blue. Get directions is Primary, Call is Secondary.
+- **Set as my store (updated 17 Dec, round 3):** a Tertiary button beside the store address (May's pick). Tertiary = the Style Guide's Button, Style "Text Button", Icon Left: black text, underline on hover, 16px (14px on phones), solid black map pin as in the My Store Pill. It wraps under the address when there's no room (always on phones). Once saved it reads "My store  Remove", with Undo in the toast. Tried and dropped: beside "Locally owned since 2001" (read as a label), under the main buttons with "Is this your local store?" (unclear wording, four buttons in one place), and a pill on the hero photo (nothing to do with the photo). The Find a store cards keep the pill. Checked on all 201 stores at 1440, 1024 and 375px.
+- **Checked:** all 201 stores at 1440px and 375px, plus 1024px and 320px. Team of 4, 7 and 14. Set, Remove and Undo for My store.
