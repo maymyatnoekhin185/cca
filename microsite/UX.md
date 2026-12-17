@@ -65,13 +65,19 @@ Same type, colours, spacing, header and footer as Home.
 8. **Follow us**: the same section as Home, last on the page (back on every page: May, 16 Dec). Then the footer.
 
 **Where would you like to start? / What's next?: the wireframe's cards (round 12, May, 17 Dec: back to the wireframe after trying other ideas).** On Home, About us and Areas we service, between the last section and Follow us. Not on Our work (May).
-- A card is a small blue label, a bold title with an arrow and one line, on light blue (`--blue-tint`); the whole card is clickable. Booking is the solid blue card and always last.
+- A card is a small blue label, a bold title and one line on light blue (`--blue-tint`), with a round arrow button at the right; the whole card is clickable. All cards have the same text colours, so label, title and line are easy to tell apart. Booking is always last and has the solid blue arrow (May, 17 Dec: not a solid blue card with all its text in white).
 - **Home (3), "Where would you like to start?":** Meet the team, Find your suburb, Book a visit. **About us (2), "What's next?":** Find your suburb, Book a visit. **Areas (2), "What's next?":** Meet the team, Book a visit.
 - Differs from the wireframe: the two-card pages have a title (May: two cards without one feel empty) and use the same cards as Home instead of "Next"; Areas has booking last.
 - Meet the team goes straight to the team (`about?to=team`), Find your suburb to the finder (`areas?to=finder`). Book a visit opens the booking popup. Mobile: one under the other.
 - Tried and turned down: photo cards, a large photo with type rows, icon links, a split panel, a sentence to finish, "At your place or in our showroom", one blue closing band, numbered steps with faces, suburbs and days.
 
 **Rule: sections alternate (May, 17 Dec).** Every page alternates light grey (#F4F5F5, `--soft` in styles.css) and white, so each section is clearly its own. Counted back from the bottom: Follow us is light grey, so it runs straight into the grey behind the footer's rounded top, as on carpetcourt.com.au; the start cards sit on white, Reviews light grey. Home: welcome grey, What we do white, Reviews grey. About us: story white, team grey, visit white, Reviews grey. Areas: finder white, partnerships grey. Our work: white hero, featured project grey, All projects white. Panels inside a light grey section are white, and the other way round.
+
+**Mobile pass (round 13, May, 17 Dec), below 1024px:**
+- Everything to tap is at least 44px high (menu, footer links and icons, suburb names in the hero, breadcrumb, days in the booking popup). Text is 14px or more, except the small labels and the credits line.
+- **Follow us** is about half as tall: photos three in a row, and each account is one row (icon, name, "Follow"). The line about each account shows on desktop only.
+- **Find your suburb:** with several regions each is a row with its number of suburbs that opens and closes; the picked suburb's region starts open. A region with more than 12 suburbs shows 12, then "Show all 60 suburbs". Picking a suburb scrolls to its map and card. Desktop shows everything, as before.
+- Owner photo is square, project photos are 16:10, and the buttons in the featured project are full width.
 
 **Rule: no "these are samples" notes on the pages (May, 17 Dec).** Placeholders speak for themselves ("Team member", "Product name", "Reviewer name", 20XX); what is sample content is listed in this file and in the code.
 

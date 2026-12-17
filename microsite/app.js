@@ -356,9 +356,13 @@
     $("#suburb-none").hidden = has;
     // Suburb pills grouped by region, as the wireframe; an icon and number show how many local partners are there (named in its tooltip, and on the suburb's card)
     const pt = partnersIn(st);
-    $("#suburbs").innerHTML = regionsOf(st).map(([label, inG]) => {
-      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" role="img" aria-label="${n} local partner${n === 1 ? "" : "s"}" title="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-handshake"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul></div>`;
+    // Mobile: with more than one region each is a row that opens and closes (the picked suburb's starts open), and a long one shows 12 suburbs, then "Show all". Desktop shows everything
+    const groups = regionsOf(st);
+    $("#suburbs").innerHTML = groups.map(([label, inG]) => {
+      return `<div class="subs__g" role="group" aria-label="${esc(label)}"><p class="subs__h">${groups.length > 1 ? `<button type="button" class="subs__tg" aria-expanded="true">${esc(label)}<span class="subs__n">${inG.length}</span><svg class="i20" aria-hidden="true"><use href="#i-caret-right"/></svg></button>` : esc(label)}</p><ul class="subs__l" role="list">${inG.map(s => { const n = (pt[s] || []).length; return `<li><button type="button" class="chip sub" aria-pressed="false" data-suburb="${esc(s)}">${esc(s)}${n ? `<span class="sub__n" role="img" aria-label="${n} local partner${n === 1 ? "" : "s"}" title="${n} local partner${n === 1 ? "" : "s"}"><svg aria-hidden="true"><use href="#i-handshake"/></svg>${n}</span>` : ""}</button></li>`; }).join("")}</ul>${inG.length > 12 ? `<button type="button" class="link subs__all">Show all ${inG.length} suburbs</button>` : ""}</div>`;
     }).join("");
+    $$("#suburbs .subs__g").forEach(g => openRegion(g, false));
+    regionsForScreen();
     $("#nominate-suburb").innerHTML = `<option value="">Choose a suburb</option>` + st.areas.map(a => `<option>${esc(a)}</option>`).join("");
     const pick = (i) => partnerAt(st, i);
     const mi = PARTNERS.findIndex(p => p.major), major = PARTNERS[mi];
@@ -371,11 +375,20 @@
     setPartnerFilter("all");
     selectSuburb(home || null, false);
   }
+  function openRegion(g, open) {
+    const b = $(".subs__tg", g); if (!b) return;
+    g.classList.toggle("is-closed", !open); b.setAttribute("aria-expanded", String(open || !mobile.matches));
+  }
+  // Desktop: every region is open and its name is not a button to tab to
+  function regionsForScreen() { $$("#suburbs .subs__tg").forEach(b => { b.disabled = !mobile.matches; b.setAttribute("aria-expanded", String(!mobile.matches || !b.closest(".subs__g").classList.contains("is-closed"))); }); }
+  mobile.addEventListener("change", regionsForScreen);
   function selectSuburb(name, scroll) {
     const st = areaStore; if (!st) return;
     if (name && !st.areas.includes(name)) name = null;
     areaSel = name;
     $$("#suburbs .sub").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.suburb === name)));
+    const on = name && $$("#suburbs .sub").find(b => b.dataset.suburb === name);
+    if (on) { const g = on.closest(".subs__g"); openRegion(g, true); if ($$(".sub", g).indexOf(on) > 11) g.classList.add("is-all"); }
     const card = $("#area-card"); card.hidden = !name; $("#area-map").hidden = !name;
     if (!name) return;
     $("#area-name").textContent = name;
@@ -390,7 +403,7 @@
     // Keep the suburb in the address so a refresh or a shared link opens the same suburb
     const base = location.hash.split("?")[0];
     if (base.endsWith("/areas")) history.replaceState(null, "", `${base}?suburb=${encodeURIComponent(name)}`);
-    if (scroll) card.scrollIntoView({ behavior: "smooth", block: mobile.matches ? "start" : "nearest" });
+    if (scroll) (mobile.matches ? $(".finder__side") : card).scrollIntoView({ behavior: "smooth", block: mobile.matches ? "start" : "nearest" });
   }
   function setPartnerFilter(f) {
     partnerFilter = f;
@@ -402,7 +415,12 @@
     $("#partners-empty").hidden = cards.some(p => !p.hidden);
     sliders.forEach(u => u());
   }
-  $("#suburbs").addEventListener("click", e => { const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches); });
+  $("#suburbs").addEventListener("click", e => {
+    const tg = e.target.closest(".subs__tg"), all = e.target.closest(".subs__all");
+    if (tg) { const g = tg.closest(".subs__g"); openRegion(g, g.classList.contains("is-closed")); return; }
+    if (all) { const g = all.closest(".subs__g"); g.classList.add("is-all"); $$(".sub", g)[12].focus({ preventScroll: true }); return; }
+    const b = e.target.closest(".sub"); if (b) selectSuburb(b.dataset.suburb, mobile.matches);
+  });
   $("#community-filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) setPartnerFilter(b.dataset.f); });
   const nom = $("#nominate");
   nom.addEventListener("submit", e => {

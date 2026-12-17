@@ -948,16 +948,22 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .lp__t { font-weight: 500; font-size: 16px; line-height: 22px; }
 .lp__c { font-size: 14px; line-height: 20px; color: var(--text-60); }
 
-/* Where would you like to start? / What's next?: the wireframe's cards, light blue, booking in blue */
+/* Where would you like to start? / What's next?: the wireframe's cards. Every card has the same text colours, so label, title and line are easy to tell apart;
+   the main one (booking) has the solid blue arrow (May, 17 Dec: no white text on a blue card) */
 .nexts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
-.next { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 36px; border-radius: var(--radius); background: var(--blue-tint); color: var(--black); text-align: left; text-decoration: none; transition: box-shadow .15s; }
+.next { display: flex; align-items: center; gap: 24px; padding: 36px; border-radius: var(--radius); background: var(--blue-tint); color: var(--black); text-align: left; text-decoration: none; transition: box-shadow .15s; }
 .next:hover { box-shadow: 0 2px 14px rgba(0, 0, 0, .14); }
-.next__t { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 28px; line-height: 36px; }
-.next__t svg { flex: none; transition: transform .15s; }
-.next:hover .next__t svg { transform: translateX(4px); }
+.next__txt { flex: 1; align-self: flex-start; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.next__t { font-weight: 700; font-size: 28px; line-height: 36px; }
 .next__d { font-size: 18px; line-height: 28px; color: var(--text-60); }
-.next--blue { background: var(--blue); }
-.next--blue, .next--blue .overline, .next--blue .next__d { color: #fff; }
+.next__go { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: var(--shadow-sm); transition: transform .15s; }
+.next--main .next__go { background: var(--blue); color: #fff; }
+.next:hover .next__go { transform: translateX(4px); }
+
+/* A region's name: a plain heading on desktop, a row that opens and closes on mobile */
+.subs__tg { display: flex; align-items: center; gap: 8px; width: 100%; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.subs__tg:disabled { cursor: default; }
+.subs__n, .subs__tg svg, .subs__all { display: none; }
 
 /* Panels are white inside a light grey section, light grey inside a white one */
 .sect--soft .rsum, .sect--soft .fact, .sect--soft .major, .sect--soft .nominate { background: #fff; }
@@ -980,5 +986,54 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
   .subs__g { padding: 16px 16px 20px; }
   .area-card__list { gap: 8px; }
   .nexts { grid-auto-flow: row; gap: 12px; }
-  .next { gap: 6px; padding: 20px; }
+  .next { gap: 16px; padding: 20px; }
+  .next__txt { gap: 4px; }
+  .next__go { width: 44px; height: 44px; }
+
+  /* ----- Mobile pass (May, 17 Dec): shorter pages, 44px to tap, no text under 14px except labels and the credits line ----- */
+  .ms-menu a.btn { padding: 9px 19px; border-bottom: 1px solid var(--cool-grey); font-size: 16px; line-height: 24px; }
+  .welcome__frame { aspect-ratio: 1; }
+  .text-link { min-height: 44px; }
+  .welcome .text-link { margin-top: 14px; }
+  .crumbs a { margin: -12px 0; padding: 12px 0; }
+  .zchip { min-height: 44px; font-size: 15px; }
+  .reviews .p-xs { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+  .rsum .btn { min-height: 44px; }
+  .feature__info .btn { width: 100%; }
+  .pcard__pics { aspect-ratio: 16 / 10; }
+  /* Regions open and close; a long one shows 12 suburbs first */
+  .subs__g:has(.subs__tg) { padding: 4px 16px; }
+  .subs__g:has(.subs__tg) .subs__h { margin: 0; }
+  .subs__g:has(.subs__tg) .subs__l { padding: 4px 0 16px; }
+  .subs__tg { min-height: 52px; }
+  .subs__n { display: block; margin-left: auto; font-weight: 500; letter-spacing: 0; }
+  .subs__tg svg { display: block; color: var(--blue); transform: rotate(90deg); transition: transform .2s; }
+  .subs__tg[aria-expanded="true"] svg { transform: rotate(-90deg); }
+  .subs__g.is-closed .subs__l, .subs__g.is-closed .subs__all { display: none; }
+  .subs__g:not(.is-all) .subs__l li:nth-child(n + 13) { display: none; }
+  .subs__g:not(.is-all) .subs__all { display: block; min-height: 44px; margin-top: 8px; }
+  /* Follow us: three photos in a row, each account on one line */
+  .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .socials { grid-template-columns: minmax(0, 1fr); }
+  .social { flex-direction: row; align-items: center; gap: 8px; min-width: 0; padding: 12px; }
+  .social__top { flex: 1; min-width: 0; }
+  .social__top > div { min-width: 0; }
+  .social__handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-60); }
+  .social__line { display: none; }
+  .social .btn { flex: none; width: auto; padding: 9px 14px; }
+  .social__on { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ms-brand { justify-content: center; min-height: 44px; }
+  .visit__phone a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
+  .ms-ftr__store { gap: 12px; }
+  .ms-ftr__details a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ms-ftr__socials { gap: 8px; margin: 0 0 0 -10px; }
+  .ms-ftr__socials a { align-items: center; justify-content: center; width: 44px; height: 44px; }
+  .ms-ftr__col { gap: 0; }
+  .ms-ftr__col:has(.hours) { gap: 8px; }
+  .ms-ftr__col > a, .ms-ftr__col > button { display: flex; align-items: center; width: 100%; min-height: 44px; }
+  /* Booking popup: small links and days are easier to tap, same look */
+  .bback { min-height: 44px; margin: -14px 0; font-size: 14px; }
+  .bsum__change { margin: -12px; padding: 12px; }
+  .day--avail { position: relative; }
+  .day--avail::after { content: ""; position: absolute; inset: -4px; }
 }
