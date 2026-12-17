@@ -948,59 +948,64 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .lp__t { font-weight: 500; font-size: 16px; line-height: 22px; }
 .lp__c { font-size: 14px; line-height: 20px; color: var(--text-60); }
 
-/* Where would you like to start? / Next: plain cards, the quote in blue */
-/* Start: one band across the page */
-.start { display: grid; color: #fff; background: var(--blue); }
-.start[data-opt="1"] { grid-template-columns: minmax(0, 10fr) minmax(0, 12fr) minmax(0, 12fr); min-height: 540px; }
-.start[data-opt="2"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 440px; }
-.start[data-opt="1"] .start__btns, .start[data-opt="1"] .start__photo, .start[data-opt="2"] .place { display: none; }
-.start__blue { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 72px 48px 72px max(16px, calc((100vw - var(--wrap)) / 2 + 16px)); }
-.start__t { font-size: 44px; line-height: 52px; text-wrap: balance; }
-.start__d { max-width: 460px; font-size: 20px; line-height: 30px; }
-.start__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 20px; }
-.start__btns .btn { min-height: 52px; padding: 12px 28px; }
-.start__call { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-weight: 500; font-size: 18px; line-height: 24px; text-decoration: none; }
-.start__call:hover { text-decoration: underline; text-underline-offset: 4px; }
-.start :focus-visible { outline-color: #fff; }
-.start .place :focus-visible { outline-color: var(--blue); }
-.start__photo { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 20% 50%; }
-/* One place: the photo fills the column, the words sit on a white card at its foot */
-.place { position: relative; display: flex; align-items: flex-end; min-width: 0; padding: 24px; color: var(--black); }
-.place + .place { box-shadow: -2px 0 0 #fff; }
-.place__pic { position: absolute; inset: 0; overflow: hidden; background: var(--grey-1); }
-.place__pic img, .place__pic .ph { display: flex; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.place__pic > img { object-position: 8% 50%; }
-#place-store img { object-position: 64% 30%; }
-@media (hover: hover) { .place:hover .place__pic img { transform: scale(1.05); } }
-.place__card { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 24px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-md); }
-.place__t { font-weight: 700; font-size: 26px; line-height: 34px; }
-.place__d { min-height: 48px; font-size: 16px; line-height: 24px; color: var(--text-60); }
-.place__open { display: block; }
-.place__card .btn { margin-top: 16px; min-height: 48px; }
-/* Prototype only: switch */
-.opts { display: inline-flex; position: absolute; bottom: 16px; left: max(16px, calc((100vw - var(--wrap)) / 2 + 16px)); align-items: center; gap: 4px; padding: 2px; border-radius: 100px; background: #fff; color: var(--black); font-size: 14px; line-height: 20px; }
-.opts__l { padding: 0 8px 0 12px; color: var(--text-60); }
-.opts button { min-width: 40px; text-align: center; padding: 8px 12px; border-radius: 100px; }
-.opts button[aria-pressed="true"] { background: var(--blue-tint); color: var(--blue); font-weight: 500; }
+/* How to get started: numbered steps on one line, each with a card that shows the real thing (faces, suburbs, free days) */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.step { position: relative; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.step__n { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 20px; line-height: 24px; }
+.step:not(:last-child)::before { content: ""; position: absolute; top: 23px; left: 60px; right: -12px; height: 2px; background: var(--blue); opacity: .35; }
+.step__card { flex: 1; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: 0 0 0 1px var(--grey-2), var(--shadow-md); }
+.step__show { display: flex; align-items: center; height: 232px; padding: 24px; background: var(--blue-tint); }
+.step__faces { gap: 4px; padding: 0; background: #fff; }
+.step__faces img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: 50% 20%; background: var(--grey-1); }
+.step__subs { display: flex; flex-wrap: wrap; gap: 8px; }
+.step__subs li { max-width: 100%; }
+.step__subs .chip { display: block; max-width: 100%; overflow: hidden; padding: 11px 16px; font-weight: 500; font-size: 16px; text-align: center; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.step__subs .chip:hover { border-color: var(--blue); color: var(--blue); }
+.step__more .chip { border-color: transparent; background: none; color: var(--blue); }
+.step__more .chip:hover { text-decoration: underline; text-underline-offset: 4px; border-color: transparent; }
+.step__days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.step__call { grid-column: 1 / -1; text-align: center; }
+.sday { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; padding: 16px 4px; border: 1px solid var(--grey-2); border-radius: 12px; background: #fff; font-size: 16px; line-height: 22px; color: var(--text-60); text-align: center; transition: border-color .15s, color .15s; }
+.sday b { font-weight: 700; font-size: 32px; line-height: 40px; color: var(--black); }
+.sday:hover, .sday:hover b { border-color: var(--blue); color: var(--blue); }
+.step__body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 24px; }
+.step__t { font-weight: 700; font-size: 26px; line-height: 34px; }
+.step__d { flex: 1; font-size: 18px; line-height: 28px; color: var(--text-60); }
+.step__body .btn { margin-top: 18px; min-height: 48px; }
+/* Two steps: the title takes the first column, so a step card is the same size on every page */
+@media (min-width: 1024px) {
+  .start[data-n="2"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: center; }
+  .start[data-n="2"] .sect-hd { margin: 0; padding-right: 40px; text-wrap: balance; }
+  .start[data-n="2"] .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Panels are white inside a light grey section, light grey inside a white one */
+.sect--soft .rsum, .sect--soft .fact, .sect--soft .major, .sect--soft .nominate { background: #fff; }
+.sect--soft .seg { background: #e6e8e8; }
+.subs__g, .finder__none { background: var(--soft); }
+.sect--soft .welcome__frame { background: #fff; }
+/* Home: the trust strip hangs over the light grey welcome, so the page itself is light grey there and the white sections are painted */
+.view[data-view="home"] { background: var(--soft); }
+.view[data-view="home"] > .sect:not(.sect--soft) { background: #fff; }
+.view[data-view="home"] > .sect.wrap:not(.sect--soft) { box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+.phero.whero { background: #fff; } /* Our work: white hero, because the featured project under it is light grey */
 @media (max-width: 1199px) {
-  .start__blue { padding-right: 24px; }
-  .start__t { font-size: 34px; line-height: 42px; }
-  .start__d { font-size: 18px; line-height: 28px; }
-  .place { padding: 16px; }
-  .place__card { padding: 20px; }
+  .step__show:not(.step__faces) { padding: 16px; }
+  .step__body { padding: 20px; }
+  .step__t { font-size: 22px; line-height: 30px; }
+  .step__d { font-size: 16px; line-height: 24px; }
+  .step__body .btn { padding-left: 12px; padding-right: 12px; }
+  .sday b { font-size: 26px; line-height: 34px; }
 }
 @media (max-width: 1023px) {
   .subs { gap: 12px; }
   .subs__g { padding: 16px 16px 20px; }
   .area-card__list { gap: 8px; }
-  .start[data-opt] { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .start__blue { padding: 40px 16px; }
-  .start__blue:has(.opts) { padding-bottom: 84px; } /* room for the prototype switch; goes with it */
-  .start__t { font-size: 30px; line-height: 38px; }
-  .start__btns { align-self: stretch; }
-  .start__btns .btn { width: 100%; }
-  .start__photo { order: -1; aspect-ratio: 16 / 9; height: auto; }
-  .place { padding: 200px 16px 16px; }
-  .place + .place { box-shadow: 0 -2px 0 #fff; }
-  .place__d { min-height: 0; }
+  /* One under the other: the number sits on the card's top edge and a short line joins it to the card before */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 28px; max-width: 560px; }
+  .step { gap: 0; }
+  .step__n { position: absolute; top: -28px; left: 20px; width: 40px; height: 40px; font-size: 18px; box-shadow: 0 0 0 4px #fff; }
+  .step:not(:last-child)::before { top: auto; bottom: -52px; left: 39px; right: auto; width: 2px; height: 52px; }
+  .step__show { height: auto; min-height: 188px; padding: 36px 16px 20px; }
+  .step__faces { height: 220px; padding: 0; }
 }

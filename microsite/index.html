@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=70" />
+  <link rel="stylesheet" href="styles.css?v=75" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -102,7 +102,7 @@
         <li><span class="trust__ic"><svg class="i24"><use href="#i-shield"/></svg></span>Part of Australia's largest flooring and blinds retailer</li>
       </ul></div>
 
-      <section class="sect welcome wrap" aria-labelledby="welcome-t">
+      <section class="sect sect--soft welcome wrap" aria-labelledby="welcome-t">
         <div class="welcome__media"><span class="welcome__frame" id="welcome-media"></span></div>
         <div class="welcome__txt">
           <p class="overline">A welcome from the team</p>
@@ -118,7 +118,7 @@
         </div>
       </section>
 
-      <section class="sect sect--soft" aria-labelledby="what-t">
+      <section class="sect" aria-labelledby="what-t">
         <div class="wrap">
           <div class="sect-hd"><p class="overline">What we do</p><h2 class="h2" id="what-t">Everything for your floors and windows</h2></div>
           <ul class="cats swipe" id="cats" role="list"></ul>
@@ -126,7 +126,7 @@
       </section>
 
       <template data-slot="reviews"></template>
-      <section class="sect wrap" aria-labelledby="rev-t" data-shared="reviews">
+      <section class="sect sect--soft wrap" aria-labelledby="rev-t" data-shared="reviews">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Google reviews</p><h2 class="h2" id="rev-t">What our customers say</h2></div>
         </div>
@@ -153,32 +153,48 @@
       </section>
 
       <template data-slot="start"></template>
-      <!-- Start: one full-width band on every page, between the last section and Follow us. Two ideas to compare (prototype-only switch):
-           1 = at your place or in our showroom; 2 = one blue closing band -->
-      <section class="start" id="start" data-opt="1" aria-labelledby="start-t" data-shared="start">
-        <div class="start__blue">
-          <h2 class="h2 start__t" id="start-t"></h2>
-          <p class="start__d" id="start-d"></p>
-          <div class="start__btns"><button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button><a class="start__call" data-tel><svg class="i20" aria-hidden="true"><use href="#i-phone"/></svg><span data-s="phone"></span></a></div>
-          <div class="opts" role="group" aria-label="Prototype only: compare two ideas"><span class="opts__l">Prototype only: idea</span><button type="button" data-start="1" aria-pressed="true">1</button><button type="button" data-start="2" aria-pressed="false">2</button></div>
+      <!-- Getting started: the way to a quote as numbered steps, booking always last. Home has all three; About us leaves out the team, Areas leaves out the suburb (app.js, renderStart). Not on Our work -->
+      <section class="sect wrap start" id="start" aria-labelledby="start-t" data-shared="start">
+        <div class="sect-hd">
+          <p class="overline">How to get started</p>
+          <h2 class="h2" id="start-t"></h2>
+          <p class="sect-hd__sub" id="start-d"></p>
         </div>
-        <div class="place">
-          <span class="place__pic"><img src="../store-pages/assets/img/home/hero-1-consult.webp" alt="" loading="lazy" /></span>
-          <div class="place__card">
-            <h3 class="place__t">At your place</h3>
-            <p class="place__d">We bring the samples, measure up and give you a quote.</p>
-            <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free measure &amp; quote</button>
-          </div>
-        </div>
-        <div class="place">
-          <span class="place__pic" id="place-store"></span>
-          <div class="place__card">
-            <h3 class="place__t">In our showroom</h3>
-            <p class="place__d"><span data-s="address"></span><span class="place__open" id="place-open"></span></p>
-            <a class="btn btn--secondary btn--block" id="start-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
-          </div>
-        </div>
-        <img class="start__photo" src="../store-pages/assets/img/home/hero-1-consult.webp" alt="" loading="lazy" />
+        <ol class="steps" role="list">
+          <li class="step" data-step="team">
+            <span class="step__n" aria-hidden="true"></span>
+            <div class="step__card">
+              <a class="step__show step__faces" id="step-faces" data-href="about" data-q="to=team" tabindex="-1" aria-hidden="true"></a>
+              <div class="step__body">
+                <h3 class="step__t">Meet the team</h3>
+                <p class="step__d">See who'll measure, quote and install in your home.</p>
+                <a class="btn btn--secondary btn--block" data-href="about" data-q="to=team">See the team</a>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step="suburb">
+            <span class="step__n" aria-hidden="true"></span>
+            <div class="step__card">
+              <div class="step__show"><ul class="step__subs" id="step-subs" role="list"></ul></div>
+              <div class="step__body">
+                <h3 class="step__t">Find your suburb</h3>
+                <p class="step__d" id="step-subs-d"></p>
+                <a class="btn btn--secondary btn--block" id="step-subs-go" data-href="areas" data-q="to=finder"></a>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step="book">
+            <span class="step__n" aria-hidden="true"></span>
+            <div class="step__card">
+              <div class="step__show"><ul class="step__days" id="step-days" role="list" aria-label="Next free days"></ul></div>
+              <div class="step__body">
+                <h3 class="step__t">Book your free visit</h3>
+                <p class="step__d" id="step-days-d"></p>
+                <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free measure &amp; quote</button>
+              </div>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <template data-slot="follow"></template>
@@ -215,7 +231,7 @@
       </section>
 
       <!-- Our story: title left, the story right, then the store's photos, then a row of four number cards (as the wireframe) -->
-      <section class="sect sect--soft story wrap" aria-labelledby="story-t">
+      <section class="sect story wrap" aria-labelledby="story-t">
         <div class="story__hd sect-hd">
           <p class="overline">Our story</p>
           <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
@@ -231,7 +247,7 @@
 
       <!-- Meet the team: the title on the left, four people on the right. More than four: ‹ › and "See all" sit under the title; "See all" continues the same cards in rows of four.
            Staging has no names or photos yet, so sample portraits until the store sends them -->
-      <section class="sect wrap team-sect" aria-labelledby="team-t">
+      <section class="sect sect--soft wrap team-sect" aria-labelledby="team-t">
         <div class="team-side">
           <div class="sect-hd">
             <p class="overline">Meet the team</p>
@@ -251,7 +267,7 @@
       </section>
 
       <!-- Visit the showroom: one blue band with the address, opening hours and a map -->
-      <section class="sect sect--soft wrap visit-sect" aria-labelledby="visit-t">
+      <section class="sect wrap visit-sect" aria-labelledby="visit-t">
         <div class="visit">
           <div class="visit__info">
             <p class="overline">Visit the showroom</p>
@@ -289,7 +305,7 @@
         <div class="zhero__rows" id="zhero-rows" role="group" aria-label="Suburbs we come to"></div>
       </section>
 
-      <section class="sect sect--soft" id="finder" aria-labelledby="finder-t">
+      <section class="sect" id="finder" aria-labelledby="finder-t">
         <div class="wrap">
           <div class="sect-hd">
             <p class="overline">Service areas</p>
@@ -326,7 +342,7 @@
       </section>
 
       <!-- Local partnerships: staging has none, so names, details and photos are samples until the store sends its real ones. Cards slide sideways -->
-      <section class="sect wrap" aria-labelledby="community-t">
+      <section class="sect sect--soft wrap" aria-labelledby="community-t">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Local partnerships</p><h2 class="h2" id="community-t">Proud to back our local community</h2><p class="sect-hd__sub" data-s="communitySub"></p></div>
           <div class="filters" role="group" aria-label="Filter partnerships" id="community-filters">
@@ -408,7 +424,7 @@
         </div>
       </section>
 
-      <section class="sect" aria-labelledby="proj-t">
+      <section class="sect sect--soft" aria-labelledby="proj-t">
         <div class="wrap feature">
           <div class="feature__media">
             <div class="compare" id="compare" style="--pos: 50%">
@@ -437,7 +453,7 @@
       </section>
 
       <!-- All projects: the category filter belongs to this grid (not a line of its own); six projects first, then Show more -->
-      <section class="sect sect--soft" id="all-projects" aria-labelledby="all-t">
+      <section class="sect" id="all-projects" aria-labelledby="all-t">
         <div class="wrap">
           <div class="sect-hd projects-hd">
             <div><h2 class="h2" id="all-t">All projects</h2><p class="muted" id="proj-count" aria-live="polite"></p></div>
@@ -447,9 +463,6 @@
           <button type="button" class="btn btn--secondary projects-more" id="projects-more" aria-controls="projects" aria-expanded="false"></button>
         </div>
       </section>
-
-      <template data-slot="start"></template>
-
 
       <template data-slot="follow"></template>
 
@@ -512,6 +525,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=52"></script>
+  <script src="app.js?v=55"></script>
 </body>
 </html>
