@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=89" />
+  <link rel="stylesheet" href="styles.css?v=92" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -181,7 +181,7 @@
 
     <!-- ===== ABOUT US (#2246), same style as Home, filled from the store's real data ===== -->
     <div class="view" data-view="about" hidden>
-      <!-- About hero: a photo of the showroom team across the page (as the wireframe; a sample until the store sends its own), the text on a white card that overlaps its bottom (Home uses a split hero) -->
+      <!-- About hero: the store's own front photo across the page, the text on a white card that overlaps its bottom (Home uses a split hero) -->
       <section class="ahero" aria-labelledby="about-t">
         <span class="ahero__media" id="about-hero-media"></span>
         <div class="wrap ahero__wrap">
@@ -488,7 +488,7 @@
         </div>
         <div class="bside__more">
           <!-- Consultant: placeholders from the wireframe and a sample portrait until the store sends its own -->
-          <div class="bside__who"><img id="bside-img" alt="Sample photo: the store's flooring consultant" /><div><p class="bside__name">Consultant name</p><p class="bside__role">Your local flooring expert</p></div></div>
+          <div class="bside__who"><span class="ph" role="img" aria-label="Consultant photo coming soon"><svg class="i32"><use href="#i-person"/></svg></span><div><p class="bside__name">Consultant name</p><p class="bside__role">Your local flooring expert</p></div></div>
           <blockquote class="bside__quote"><p>"I look forward to meeting you and helping you find the right flooring for your space."</p><footer>Consultant first name</footer></blockquote>
           <ul class="bside__list" role="list">
             <li><span class="bside__ic"><svg class="i20" aria-hidden="true"><use href="#i-clock"/></svg></span><div><p class="bside__lt">Takes approx. XX minutes</p><p class="bside__ld">Measure, view samples</p></div></li>
@@ -504,6 +504,7 @@
   <script src="../store-pages/stores.js?v=62"></script>
   <script src="../store-pages/details.js?v=62"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=61"></script>
+  <script src="fronts.js?v=1"></script>
+  <script src="app.js?v=63"></script>
 </body>
 </html>
