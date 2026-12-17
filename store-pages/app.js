@@ -126,7 +126,7 @@
     renderHeaderStore();
     if ($("#results")) renderResults();
     const bar = $(".ssbar"); if (bar) { const s = storeById(L.selectedId); if (s) bar.outerHTML = ssbarHTML(s); }
-    const hm = $("#hero-mystore"); if (hm) hm.innerHTML = heroMyStoreHTML(detailStore(DS.storeId));
+    const hm = $("#hero-mystore"); if (hm) { const had = hm.contains(document.activeElement); hm.innerHTML = heroMyStoreHTML(detailStore(DS.storeId)); if (had) hm.querySelector("button").focus({ preventScroll: true }); }
   }
 
   /* ================= Router =================
@@ -722,8 +722,10 @@
       <a class="btn btn--secondary btn--block" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get directions</a></section>`;
   }
 
-  // Hero: on the photo, as on the store cards on phones, so it isn't a fourth button beside the main actions.
-  const heroMyStoreHTML = (st) => myStoreHTML(st.id, "mypill--hero");
+  // Hero: a text link beside the address (as "View full hours" is beside the hours), so it isn't a fourth button.
+  const heroMyStoreHTML = (st) => isMy(st.id)
+    ? `<span class="hero__saved">My store</span><button type="button" class="hero__set" data-action="clear-store" aria-label="Remove ${esc(st.name)} as my store">Remove</button>`
+    : `<button type="button" class="hero__set" data-action="set-store" data-id="${st.id}">Set as my store</button>`;
   function renderDetails(id) {
     const st = detailStore(id);
     document.title = `${st.name} | Carpet Court`;
@@ -739,7 +741,7 @@
             <h1 class="hero__name ${st.name.length > 30 ? "hero__name--long" : ""}">${nameHTML(st)}</h1>
             <div class="hero__desc"><p id="hero-desc">${esc(st.intro || `Carpet Court is a trusted carpet and flooring store in ${st.short} for flooring solutions and window furnishings. We offer a wide range of carpets, rugs, timber, vinyl and laminate flooring, curtains and blinds to create your dream space.`)}</p><button type="button" class="hero__more" data-action="hero-more" aria-expanded="false" aria-controls="hero-desc" hidden>Read more</button></div>
             <div class="hero__facts">
-              <p class="hero__addr">${icon("d-store-locator1.svg")}<span>${esc(st.fullAddress)}</span></p>
+              <div class="hero__addr">${icon("d-store-locator1.svg")}<div class="hero__addr-row"><span>${esc(st.fullAddress)}</span><span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div></div>
               <div class="hero__hours hours-anchor">
                 <a class="hero__rating" href="#reviews" data-action="scroll-to" data-target="reviews" aria-label="${st.rating} out of 5 from ${st.reviews} Google reviews"><span class="hero__stars" aria-hidden="true">★★★★★</span> ${st.rating} <span>(${st.reviews})</span></a>
                 <span class="hero__today"><span>Today</span> ${esc(weekOf(st)[todayIdx()][1].replace(" - ", " – "))}</span>
@@ -753,7 +755,7 @@
             </div>
           </div>
         </div>
-        <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}<span class="hero__mystore" id="hero-mystore">${heroMyStoreHTML(st)}</span></div>
+        <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
       </section>
       <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__bar">
         <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.filter(([k]) => k !== "areas" || (st.areas && st.areas.length)).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
