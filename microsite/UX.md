@@ -129,21 +129,28 @@ Same type, colours, spacing, header and footer as Home.
 **Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs (no note on the page: May, 17 Dec). Photos are samples (carpetcourt.com.au and the Design file). There are no real "before" photos, so Before is the same photo, faded. Product and Completed keep the wireframe's placeholders ("Product name", "Month 20XX"), not made up.
 
 ## Booking popup, #2249
-**Same as Store Details:** the Style Guide's Store Pages Booking Modal + Booking Panel, so booking looks and works the same on every Carpet Court page (14 Dec, May: reuse, don't duplicate). Opens from every "Get a free quote" / "Book a visit" button. Desktop: centred popup, 520 wide. Mobile: sheet from the bottom.
-1. **Pick a time that suits** (BOOK ONLINE): month calendar (Date Cell), days the store opens from tomorrow to 5 weeks ahead; the day's times (Time Slot; taken ones greyed); Continue; "Rather we called you?" + Request a callback.
-2. **Your details**: back to times, the picked day and time (with Change), full name, mobile number, Confirm booking. Mobile error: "Enter a 10-digit Australian mobile, e.g. 0412 345 678".
-3. **You're booked in**: the day and time, "We've texted a confirmation to <mobile>", Add to calendar (Google Calendar, new tab), Get directions.
-- **Request a callback** (CALL ME BACK): full name, mobile, best time (Morning / Afternoon / Any time), Request callback, then "Thanks, we'll call you soon".
+**As the client's wireframe (May, 17 Dec; replaces the small 520px Store Pages booking popup).** Opens from every "Get a free measure & quote" / "Book a visit" button. Desktop: 1080 wide, two parts, the same height on every step. Left, always there: the label "Free in-home measure & quote", "We bring the showroom to you.", the consultant (photo, name, quote) and two promises. Right: the steps. Mobile and tablet: a sheet from the bottom with the label and the close button fixed on top; the step comes first and the consultant under it (not on the forms, so they stay short).
+1. **When suits you?** (steps 1 and 2 of 3 on one screen): month calendar on the left, that day's free times on the right, split into Morning and Afternoon. The first free day is already picked, so times show at once. Only free times are listed. Picking a time goes straight to step 3 (no Continue, as the wireframe). "All times shown in VIC time". "None of these suit? Request a visit".
+2. **Your details** (step 3 of 3): the picked day and time with Change, what to measure (only what the store sells, more than one is fine), name, mobile, email, street address, suburb, notes (optional), offers and news tick box (off). Confirm my measure & quote, Back.
+3. **You're booked in**: day and time, where the consultant will visit, Done, Change booking.
+- **Request a visit** (from "Request a visit", and "Ask us anyway" on Areas): "Tell us about your project", the same fields plus Best time to call, then "Thanks, we've got your request" with Done and Edit my request.
 
 | Scenario | Behaviour |
 |---|---|
-| Closes it half way (X, Esc, tap outside) or reloads | The step, day, time, name and mobile are kept for that store until the browser tab closes. |
-| Opened from a category card | The summary says "Free in-home measure (carpet) · <store>". |
-| After "You're booked in" or "Thanks, we'll call you soon" | The next open starts a new booking. |
+| Closes it half way (X, Esc, click outside) or reloads | Everything typed or picked is kept for that store until the browser tab closes. |
+| Presses Back, Change, Change booking or Edit my request | Nothing typed is lost; the picked time stays marked. |
+| Opened from a project ("Get a quote for something similar") | That product is already picked under "What would you like measured?". |
+| Opened from a suburb ("Get a quote in Albert Park") | That suburb is already picked. |
+| Suburb isn't in the list (big stores list only their first 60) | "Another suburb" opens a field to type it. |
+| Store has no opening hours in the data (Belrose) | Opens on Request a visit, because there are no times to pick. |
+| Something is missing or wrong | A message under each field; the first one gets the focus. The message goes as soon as it's right. |
+| After "You're booked in" or the thank-you | The next open starts a new booking. |
 | Keyboard / screen reader | Focus moves to each step's heading, stays inside the popup, and goes back to the button that opened it. |
-| Nothing is sent | It's a prototype: no booking or callback leaves the browser. |
+| Nothing is sent | It's a prototype: no booking or request leaves the browser. |
 
-**Changed from the wireframe for consistency:** the wireframe's side panel (We bring the showroom to you, consultant), the "what to measure" chips and the email / address / notes fields are not in the Store Pages booking, so they're left out; two fields, as on Store Details.
+**Different from the wireframe:** Carpet Court blue and light tints instead of navy (the label, the picked day); street address and suburb share a row. **Our words, not the wireframe's:** "None of these suit? Request a visit", "Rather pick a time now? See available times", "Another suburb", "See our Privacy Policy", "Pick at least one" and the other error messages. Placeholders kept: Consultant name, Consultant first name, XX minutes; the portrait is a sample.
+
+**Not live and not in Figma yet (May, 17 Dec):** on branch `microsite/2249-booking-popup`. The Store Details page still has its own booking panel. The Figma notes below are about the earlier popup.
 
 **Needs the store's input:** real availability, partner details and photos, project photos and details.
 

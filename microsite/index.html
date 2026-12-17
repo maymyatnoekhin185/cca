@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=84" />
+  <link rel="stylesheet" href="styles.css?v=89" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -30,6 +30,7 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-caret-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-caret-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -476,13 +477,25 @@
     </div>
   </footer>
 
-  <!-- Booking popup (#2249): the Store Pages Booking Modal + Booking Panel (pick a time, your details, booked in; or request a callback). Answers are kept if it's closed. -->
+  <!-- Booking popup (#2249), as the client's wireframe: who is coming on the left, the steps on the right (app.js fills #bpanel). Answers are kept if it's closed. -->
   <div class="modal" id="book-modal" hidden>
     <div class="bmodal" role="dialog" aria-modal="true" aria-labelledby="bm-title">
-      <div class="bmodal__hd">
-        <div class="bmodal__store"><p class="bmodal__name" data-s="name"></p><p class="bmodal__meta" data-s="address"></p></div>
-        <button type="button" class="bmodal__close" data-action="close-book" aria-label="Close"><svg class="i24"><use href="#i-x"/></svg></button>
-      </div>
+      <button type="button" class="bmodal__close" data-action="close-book" aria-label="Close"><svg class="i20"><use href="#i-x"/></svg></button>
+      <aside class="bside" aria-label="About your visit">
+        <div class="bside__top">
+          <div class="bside__bar"><p class="bside__pill"><svg class="i20" aria-hidden="true"><use href="#i-house"/></svg>Free in-home measure &amp; quote</p></div>
+          <div class="bside__intro"><p class="bside__t">We bring the showroom to you.</p><p class="bside__d">See it, feel it, love it, all from the comfort of your home.</p></div>
+        </div>
+        <div class="bside__more">
+          <!-- Consultant: placeholders from the wireframe and a sample portrait until the store sends its own -->
+          <div class="bside__who"><img id="bside-img" alt="Sample photo: the store's flooring consultant" /><div><p class="bside__name">Consultant name</p><p class="bside__role">Your local flooring expert</p></div></div>
+          <blockquote class="bside__quote"><p>"I look forward to meeting you and helping you find the right flooring for your space."</p><footer>Consultant first name</footer></blockquote>
+          <ul class="bside__list" role="list">
+            <li><span class="bside__ic"><svg class="i20" aria-hidden="true"><use href="#i-clock"/></svg></span><div><p class="bside__lt">Takes approx. XX minutes</p><p class="bside__ld">Measure, view samples</p></div></li>
+            <li><span class="bside__ic"><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg></span><div><p class="bside__lt">No cost, no obligation</p><p class="bside__ld">Quote is emailed to review at your leisure</p></div></li>
+          </ul>
+        </div>
+      </aside>
       <div class="bpanel" id="bpanel"></div>
     </div>
   </div>
@@ -491,6 +504,6 @@
   <script src="../store-pages/stores.js?v=62"></script>
   <script src="../store-pages/details.js?v=62"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=58"></script>
+  <script src="app.js?v=61"></script>
 </body>
 </html>

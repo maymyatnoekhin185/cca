@@ -503,94 +503,105 @@
   scrim.addEventListener("click", () => closeMenu(true));
   mobile.addEventListener("change", e => { if (!e.matches) closeMenu(false); });
 
-  /* ---------- Booking popup (#2249): the Store Pages Booking Modal + Booking Panel ---------- */
-  // Steps as in the Style Guide Booking Panel: Pick a time that suits -> Your details -> You're booked in, or
-  // Request a callback -> Thanks, we'll call you soon. Answers are kept per store for the browser session.
-  // Days come from the store's real opening hours; which slots are taken is sample data.
-  const modal = $("#book-modal"), panel = $("#bpanel");
+  /* ---------- Booking popup (#2249), as the client's wireframe ---------- */
+  // Step 1 pick a day + step 2 pick a time (one screen) -> step 3 your details -> You're booked in. Or: request a visit -> Thanks, we've got your request.
+  // Answers are kept per store for the browser session. Days come from the store's real opening hours; which times are free is sample data. Nothing is sent.
+  const modal = $("#book-modal"), panel = $("#bpanel"), sheet = $(".bmodal", modal);
   let lastFocus = null, bk = null, bkStore = null;
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
   const WD3 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const dow = (d) => (d.getDay() + 6) % 7;
   const fmtT = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")}${m < 720 ? "am" : "pm"}`;
-  const dLabel = (s) => { const d = fromIso(s); return `${WD3[dow(d)]} ${d.getDate()} ${MON3[d.getMonth()]}`; };
-  function slotsFor(d) { // the Booking Panel's four times, inside the store's hours that day; some taken (sample)
+  const dLong = (s) => { const d = fromIso(s); return `${DAY_FULL[dow(d)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  function timesFor(d) { // the wireframe's five times, inside the store's hours that day, without the taken ones (sample)
     const h = bkStore.hours[dow(d)]; if (!h || h === "Closed") return [];
     const [o, c] = h.split(" - ").map(toMin);
-    return [540, 630, 780, 870].filter(m => m >= o && m <= c - 60).map((m, i) => ({ m, off: (d.getDate() + i) % 4 === 0 }));
+    return [540, 630, 780, 900, 960].filter((m, i) => m >= o && m <= c - 60 && (d.getDate() + i) % 4 !== 0);
   }
   function bkRange() { const a = new Date(); a.setHours(0, 0, 0, 0); a.setDate(a.getDate() + 1); const b = new Date(a); b.setDate(b.getDate() + 34); return [a, b]; }
-  const freeDay = (d) => { const [a, b] = bkRange(); return d >= a && d <= b && slotsFor(d).some(s => !s.off); };
-  const fresh = () => ({ v: 2, step: "times", month: null, day: null, time: null, name: "", mobile: "", when: "Any time", for: "" });
+  const freeDay = (d) => { const [a, b] = bkRange(); return d >= a && d <= b && timesFor(d).length > 0; };
+  function firstFree() { const [a, b] = bkRange(); for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) if (freeDay(d)) return iso(d); return null; }
+  const fresh = () => ({ v: 3, step: "times", month: null, day: null, time: null, want: [], name: "", mobile: "", email: "", address: "", suburb: "", other: "", notes: "", news: false, when: "Any time" });
   const bkKey = () => "cc-booking-" + (bkStore && bkStore.id);
   function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: memory only */ } }
-  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 2) bk = fresh(); }
-  function renderBooking(st) { bkStore = st; bkLoad(); }
-  const icon = (id, cls = "i20") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
-  const asked = () => bk.for || bk.suburb ? esc((bk.for || "your home").toLowerCase()) + (bk.suburb ? ` in ${esc(bk.suburb)}` : "") : ""; // "your home in Albert Park" from the suburb finder, or "carpet" from a project
-  const what = () => `Free in-home measure${asked() ? ` (${asked()})` : ""} · ${esc(bkStore.name)}`;
-  const summary = (change) => `<div class="bsum">${icon("i-calendar")}<div class="bsum__txt"><p class="bsum__t">${dLabel(bk.day)}, ${fmtT(bk.time)}</p><p class="bsum__s">${what()}</p></div>${change ? `<button type="button" class="bsum__change" data-bk="times">Change</button>` : ""}</div>`;
-  const head = (over, title, sub) => `<div class="sh"><p class="sh__over">${over}</p><h2 class="sh__t" id="bm-title" tabindex="-1">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
-  const field = (name, label, ph, type = "text", extra = "") => `<label class="bfield"><span class="bfield__l">${label}</span><input name="${name}" type="${type}" placeholder="${ph}" value="${esc(bk[name] || "")}" ${extra} /><span class="bfield__err" id="err-${name}"></span></label>`;
+  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 3) bk = fresh(); }
+  function renderBooking(st) { bkStore = st; bkLoad(); $("#bside-img").src = `https://images.unsplash.com/photo-${FACES[1]}?w=320&h=400&fit=crop&crop=faces&q=75&auto=format`; }
+  const icon = (id, cls = "i20") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  // What the store sells, in the wireframe's order
+  const measures = () => WORK_CATS.filter(c => c === "Blinds" || c === "Curtains" ? bkStore.services.includes("Curtains & Blinds") : bkStore.services.includes(c));
+  const ELSE = "Another suburb";
+  const bkSuburbs = () => bkStore.areas.length ? (bkStore.areas.includes(bkStore.suburb) ? bkStore.areas : [bkStore.suburb, ...bkStore.areas]) : [bkStore.suburb];
+  const where = () => bk.suburb === ELSE ? bk.other.trim() || "your suburb" : bk.suburb || bkStore.suburb;
+  const opt = `<span class="bfield__opt">(optional)</span>`;
+  const head = (over, title, sub) => `<div class="sh">${over}${title ? `<h2 class="sh__t" id="bm-title" tabindex="-1">${title}</h2>` : ""}${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
+  const stepNo = (n, t) => `<p class="sh__over"><span>Step ${n} of 3 ·</span> ${t}</p>`;
+  const field = (name, label, ph, type, extra, cls = "") => `<label class="bfield ${cls}"><span class="bfield__l">${label}</span><input name="${name}" type="${type}" placeholder="${ph}" value="${esc(bk[name] || "")}" ${extra} /><span class="bfield__err" id="err-${name}"></span></label>`;
+  const pickHTML = (name, label, opts, cls = "") => `<label class="bfield ${cls}"><span class="bfield__l">${label}</span><span class="bselect"><select name="${name}">${opts.map(o => `<option${o === bk[name] ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>${icon("i-caret-right")}</span></label>`;
+  const slotHTML = (change) => `<div class="bslot">${icon("i-calendar")}<p class="bslot__t"><span>${dLong(bk.day)}</span><span class="bslot__dot"> · </span><span>${fmtT(bk.time)}</span></p>${change ? `<button type="button" class="bslot__c" data-bk="times">Change</button>` : ""}</div>`;
   function calHTML() {
-    const [a, b] = bkRange();
-    if (!bk.month) { const f = new Date(a); while (f <= b && !freeDay(f)) f.setDate(f.getDate() + 1); bk.month = iso(f).slice(0, 7); }
+    const [a, b] = bkRange(); if (!bk.month) bk.month = (bk.day || firstFree() || iso(a)).slice(0, 7);
     const [y, m] = bk.month.split("-").map(Number);
     const prev = y * 12 + m <= a.getFullYear() * 12 + a.getMonth() + 1, next = y * 12 + m >= b.getFullYear() * 12 + b.getMonth() + 1;
     const first = dow(new Date(y, m - 1, 1)), days = new Date(y, m, 0).getDate();
     let cells = `<span class="day" aria-hidden="true"></span>`.repeat(first);
     for (let d = 1; d <= days; d++) { const dt = new Date(y, m - 1, d), id = iso(dt), sel = bk.day === id;
-      cells += freeDay(dt) ? `<button type="button" class="day day--avail${sel ? " is-selected" : ""}" data-day="${id}" aria-pressed="${sel}" aria-label="${dLabel(id)}${sel ? ", selected" : ""}">${d}</button>` : `<span class="day" aria-label="${dLabel(id)}, unavailable">${d}</span>`; }
+      cells += freeDay(dt) ? `<button type="button" class="day day--avail${sel ? " is-selected" : ""}" data-day="${id}" aria-pressed="${sel}" aria-label="${dLong(id)}${sel ? ", selected" : ""}">${d}</button>` : `<span class="day" aria-label="${dLong(id)}, unavailable">${d}</span>`; }
     return `<div class="cal"><div class="cal__month"><p class="cal__name" aria-live="polite">${MONTHS[m - 1]} ${y}</p>
       <button type="button" class="cal__nav" data-month="-1" aria-label="Previous month" ${prev ? "disabled" : ""}>${icon("i-caret-left")}</button>
       <button type="button" class="cal__nav" data-month="1" aria-label="Next month" ${next ? "disabled" : ""}>${icon("i-caret-right")}</button></div>
-      <div class="cal__grid" role="group" aria-label="${MONTHS[m - 1]} ${y}">${WD3.map(w => `<span class="cal__wd" aria-hidden="true">${w.toUpperCase()}</span>`).join("")}${cells}</div></div>`;
+      <div class="cal__grid" role="group" aria-label="${MONTHS[m - 1]} ${y}">${WD3.map(w => `<span class="cal__wd" aria-hidden="true">${w}</span>`).join("")}${cells}</div></div>`;
+  }
+  function timesHTML() {
+    if (!bk.day) return `<div class="btimes">${stepNo(2, "Pick a time")}<p class="sh__sub">Pick a day to see its times.</p></div>`;
+    const t = timesFor(fromIso(bk.day)), part = (l, x) => x.length ? `<p class="btimes__p">${l}</p><div class="times" role="group" aria-label="${l}">${x.map(m => `<button type="button" class="slot${bk.time === m ? " is-selected" : ""}" data-time="${m}" aria-label="${fmtT(m)}, ${dLong(bk.day)}">${fmtT(m)}</button>`).join("")}</div>` : "";
+    return `<div class="btimes" id="btimes" aria-live="polite">${stepNo(2, "Pick a time")}<p class="btimes__d">${dLong(bk.day)}</p><p class="btimes__n">${t.length} time${t.length === 1 ? "" : "s"} available</p>${part("Morning", t.filter(m => m < 720))}${part("Afternoon", t.filter(m => m >= 720))}</div>`;
+  }
+  function formHTML(visit) { // visit: "Tell us about your project" (no time picked); otherwise step 3
+    if (!bk.suburb) bk.suburb = bkStore.suburb;
+    return `<form class="bform" id="${visit ? "rq-form" : "bk-form"}" novalidate>
+      <div class="bfield" id="f-want"><span class="bfield__l" id="want-l">What would you like measured?</span><div class="bwant" role="group" aria-labelledby="want-l">${measures().map(c => `<button type="button" class="chip" data-want="${c}" aria-pressed="${bk.want.includes(c)}">${c}</button>`).join("")}</div><span class="bfield__err" id="err-want"></span></div>
+      <div class="bgrid">
+        ${field("name", "Full name", "Your name", "text", 'autocomplete="name"')}${field("mobile", "Mobile", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}${field("email", "Email", "you@example.com", "email", 'autocomplete="email"')}
+        ${field("address", "Street address", "Street address", "text", 'autocomplete="street-address"', visit ? "" : "span2")}${pickHTML("suburb", "Suburb", [...bkSuburbs(), ELSE])}${visit ? pickHTML("when", `Best time to call ${opt}`, ["Any time", "Morning", "Afternoon"]) : ""}
+        ${field("other", "Your suburb", "Suburb and postcode", "text", bk.suburb === ELSE ? "" : "disabled", "span3 bother").replace('class="bfield span3 bother"', `class="bfield span3 bother" ${bk.suburb === ELSE ? "" : "hidden"}`)}
+      </div>
+      <label class="bfield"><span class="bfield__l">Anything we should know? ${opt}</span><textarea name="notes" rows="2" placeholder="${visit ? "Number of rooms, timing, stairs, access notes" : "Number of rooms, stairs, access notes"}">${esc(bk.notes)}</textarea></label>
+      <label class="bcheck"><input type="checkbox" name="news"${bk.news ? " checked" : ""} /><span>Keep me updated with offers and news from Carpet Court</span></label>
+      <div class="bacts">${visit ? `<button type="submit" class="btn btn--primary">Request my free measure &amp; quote</button>` : `<button type="submit" class="btn btn--primary">Confirm my measure &amp; quote</button><button type="button" class="btext" data-bk="times">Back</button>`}</div>
+      ${visit ? `<p class="note">Free and no obligation. See our Privacy Policy.</p>` : ""}</form>`;
   }
   function stepHTML() {
     const s = bk.step;
-    if (s === "times") {
-      const slots = bk.day ? slotsFor(fromIso(bk.day)) : [], left = slots.filter(x => !x.off).length;
-      return head("Book online", "Pick a time that suits", (asked() ? `For ${asked()}. ` : "") + "Live availability from the store's diary") + `<div class="bcard">${calHTML()}
-        ${bk.day ? `<div class="btimes"><p class="times-label"><b>${dLabel(bk.day)}</b><span class="left">· ${left} time${left === 1 ? "" : "s"} left</span></p><div class="times" role="group" aria-label="Times on ${dLabel(bk.day)}">${slots.map(x => `<button type="button" class="slot${bk.time === x.m ? " is-selected" : ""}" data-time="${x.m}" ${x.off ? `disabled aria-label="${fmtT(x.m)}, taken"` : `aria-pressed="${bk.time === x.m}"`}>${fmtT(x.m)}${bk.time === x.m ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>` : `<p class="note">Pick a day to see times.</p>`}
-        <div class="baction"><button type="button" class="btn btn--primary btn--block" data-bk="details" ${bk.time != null ? "" : 'disabled aria-disabled="true"'}>Continue</button><p class="note">${bk.time != null ? "Two fields after this. No account needed." : "Pick a time to continue. Two fields after that, no account needed."}</p></div></div>
-        <hr class="divider" /><p class="note">Rather we called you? The store will ring back the same day.</p><button type="button" class="btn btn--secondary btn--block" data-bk="callback">Request a callback</button>`;
-    }
-    if (s === "details") return `<button type="button" class="bback" data-bk="times">${icon("i-caret-left", "i16")}Back to times</button>` + head("Book online", "Your details", "We'll text you a confirmation and a reminder the day before.") + summary(true) +
-      `<form class="bform" id="bk-form" novalidate>${field("name", "Full name", "Your full name", "text", 'autocomplete="name"')}${field("mobile", "Mobile number", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}<button type="submit" class="btn btn--primary btn--block">Confirm booking</button><p class="note">By booking you agree to our Privacy Policy. No account needed.</p></form>`;
-    if (s === "booked") {
-      const d = fromIso(bk.day), start = new Date(d); start.setMinutes(bk.time); const end = new Date(start.getTime() + 60 * 60000);
-      const z = (t) => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Free measure & quote: " + bkStore.name)}&dates=${z(start)}/${z(end)}&location=${encodeURIComponent(bkStore.address)}`;
-      return `<div class="bdone">${icon("i-check-circle", "i40")}<h2 class="sh__t" id="bm-title" tabindex="-1">You're booked in</h2><p class="sh__sub">The store will see you on ${dLabel(bk.day)} at ${fmtT(bk.time)}. We've texted a confirmation to ${esc(bk.mobile)}.</p></div>${summary(false)}
-        <a class="btn btn--secondary btn--block" href="${gcal}" target="_blank" rel="noopener">Add to calendar</a><a class="btext" href="https://www.google.com/maps/search/?api=1&query=${bkStore.lat},${bkStore.lng}" target="_blank" rel="noopener">Get directions</a>`;
-    }
-    if (s === "callback") return `<button type="button" class="bback" data-bk="times">${icon("i-caret-left", "i16")}Back to booking</button>` + head("Call me back", "Request a callback", `The store will ring you back the same day (${esc(bkStore.hoursShort.replace(/ · Sun closed/, ""))}).`) +
-      `<form class="bform" id="cb-form" novalidate>${field("name", "Full name", "Your full name", "text", 'autocomplete="name"')}${field("mobile", "Mobile number", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}
-        <div class="bfield"><span class="bfield__l" id="when-l">Best time to call</span><div class="when" role="group" aria-labelledby="when-l">${["Morning", "Afternoon", "Any time"].map(w => `<button type="button" class="slot${bk.when === w ? " is-selected" : ""}" data-when="${w}" aria-pressed="${bk.when === w}">${w}${bk.when === w ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>
-        <button type="submit" class="btn btn--primary btn--block">Request callback</button></form>`;
-    if (s === "sent") return `<div class="bdone">${icon("i-check-circle", "i40")}<h2 class="sh__t" id="bm-title" tabindex="-1">Thanks, we'll call you soon</h2><p class="sh__sub">${esc(bkStore.name)} will call ${esc(bk.mobile)} ${bk.when === "Morning" ? "in the morning" : bk.when === "Afternoon" ? "in the afternoon" : "the same day"}.</p><button type="button" class="btext" data-bk="times">Back to booking</button></div>`;
+    if (s === "times") return `<div class="bpick"><div class="bpick__day">${head(stepNo(1, "Pick a day"), "When suits you?", "Choose a day and we'll show you the available times.")}${calHTML()}
+        <div class="bpick__foot"><p class="btz">${icon("i-clock")}All times shown in ${esc(bkStore.state)} time</p><p>None of these suit? <button type="button" class="link" data-bk="request">Request a visit</button></p></div></div>${timesHTML()}</div>`;
+    if (s === "details") return head(stepNo(3, "Your details"), "") .replace("</div>", '<h2 class="sr" id="bm-title" tabindex="-1">Your details</h2></div>') + slotHTML(true) + formHTML(false);
+    if (s === "request") return head(`<p class="sh__over">Request a visit</p>`, "Tell us about your project", `Send your details and the ${esc(bkStore.short)} team will call you to arrange a time that suits.`) + formHTML(true) + (!firstFree() ? "" : `<p class="note">Rather pick a time now? <button type="button" class="link" data-bk="times">See available times</button></p>`);
+    if (s === "booked") return `<div class="bdone">${icon("i-check-ring", "i48")}<h2 class="sh__t" id="bm-title" tabindex="-1">You're booked in</h2>${slotHTML(false)}<p class="sh__sub">Your consultant will visit you in ${esc(where())} with samples. We'll send a confirmation by SMS and email, plus a reminder the day before.</p><div class="bacts"><button type="button" class="btn btn--primary" data-action="close-book">Done</button><button type="button" class="btn btn--secondary" data-bk="times">Change booking</button></div></div>`;
+    if (s === "sent") return `<div class="bdone">${icon("i-check-ring", "i48")}<h2 class="sh__t" id="bm-title" tabindex="-1">Thanks, we've got your request</h2><p class="sh__sub">The ${esc(bkStore.short)} team will call you to arrange a time to visit you in ${esc(where())} with samples. We'll also send a confirmation by email.</p><div class="bacts"><button type="button" class="btn btn--primary" data-action="close-book">Done</button><button type="button" class="btn btn--secondary" data-bk="request">Edit my request</button></div></div>`;
     return "";
   }
   function go(step, focusSel) {
     if (step === "details" && (!bk.day || bk.time == null)) step = "times";
+    if (bk.day && !freeDay(fromIso(bk.day))) { bk.day = bk.time = null; bk.month = null; if (step === "details") step = "times"; } // a day kept from before that has passed
+    if (step === "times" && !firstFree()) step = "request"; // no opening hours for this store yet: nothing to pick, so ask for a visit
+    if (step === "times" && !bk.day) bk.day = firstFree(); // the first free day is picked, so its times show at once
     bk.step = step; bkSave();
-    panel.innerHTML = stepHTML(); panel.dataset.step = step;
+    panel.innerHTML = stepHTML(); sheet.dataset.step = step;
     const f = focusSel ? $(focusSel, panel) : $("#bm-title", panel);
-    if (f) f.focus({ preventScroll: !!focusSel });
-    if (!focusSel) $(".bmodal", modal).scrollTop = 0;
+    if (f) f.focus({ preventScroll: true });
+    if (!focusSel) { sheet.scrollTop = 0; panel.scrollTop = 0; }
   }
   function openBook(o = {}) {
     if (!bkStore) return;
     closeMenu(false);
     lastFocus = document.activeElement;
     if (bk.step === "booked" || bk.step === "sent") bk = fresh(); // a finished booking: start a new one
-    if (o.for) bk.for = o.for;
-    if (o.suburb != null) bk.suburb = o.suburb;
+    if (o.for) { const c = measures().find(x => x.toLowerCase() === o.for.toLowerCase()); if (c && !bk.want.includes(c)) bk.want.push(c); } // "Get a quote for something similar" on a project
+    if (o.suburb && bkSuburbs().includes(o.suburb)) bk.suburb = o.suburb; // "Get a quote in Albert Park"
     modal.hidden = false; document.body.style.overflow = "hidden";
-    go(o.path === "callback" ? "callback" : bk.step);
+    go(o.path === "request" ? "request" : bk.step === "request" ? "times" : bk.step);
   }
   function closeBook() {
     if (modal.hidden) return;
@@ -601,25 +612,38 @@
   modal.addEventListener("click", e => {
     if (e.target === modal) { closeBook(); return; }
     const t = e.target;
-    const day = t.closest("[data-day]"); if (day) { bk.day = day.dataset.day; bk.time = null; go("times", `[data-day="${bk.day}"]`); return; }
-    const time = t.closest("[data-time]"); if (time && !time.disabled) { bk.time = Number(time.dataset.time); go("times", `[data-time="${bk.time}"]`); return; }
-    const mv = t.closest("[data-month]"); if (mv && !mv.disabled) { const [y, m] = bk.month.split("-").map(Number); bk.month = iso(new Date(y, m - 1 + Number(mv.dataset.month), 1)).slice(0, 7); go("times", `[data-month="${mv.dataset.month}"]`); return; }
-    const when = t.closest("[data-when]"); if (when) { bk.when = when.dataset.when; go("callback", `[data-when="${bk.when}"]`); return; }
+    const day = t.closest("[data-day]"); if (day) { bk.day = day.dataset.day; bk.time = null; go("times", `[data-day="${bk.day}"]`); if (mobile.matches) $("#btimes").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+    const time = t.closest("[data-time]"); if (time) { bk.time = Number(time.dataset.time); go("details"); return; }
+    const mv = t.closest("[data-month]"); if (mv && !mv.disabled) { const [y, m] = bk.month.split("-").map(Number); bk.month = iso(new Date(y, m - 1 + Number(mv.dataset.month), 1)).slice(0, 7); go("times", `[data-month="${mv.dataset.month}"]:not([disabled]), [data-month]:not([disabled])`); return; }
+    const w = t.closest("[data-want]"); if (w) { const c = w.dataset.want, on = !bk.want.includes(c); bk.want = on ? [...bk.want, c] : bk.want.filter(x => x !== c); w.setAttribute("aria-pressed", String(on)); bkSave(); if (bk.want.length) wantErr(""); return; }
     const nav = t.closest("[data-bk]"); if (nav) go(nav.dataset.bk);
   });
-  modal.addEventListener("input", e => { const el = e.target; if (el.name === "name" || el.name === "mobile") { bk[el.name] = el.value; bkSave(); if (el.getAttribute("aria-invalid") === "true" && !bErr(el)) showErr(el, ""); } });
-  const bErr = (el) => { const v = el.value.trim(); if (el.name === "name") return v ? "" : "Enter your full name"; return /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a 10-digit Australian mobile, e.g. 0412 345 678"; };
+  modal.addEventListener("input", e => {
+    const el = e.target; if (!(el.name in bk)) return;
+    bk[el.name] = el.type === "checkbox" ? el.checked : el.value; bkSave();
+    if (el.name === "suburb") { const o = $(".bother", panel), on = el.value === ELSE; o.hidden = !on; $("input", o).disabled = !on; if (on) $("input", o).focus(); }
+    if (el.getAttribute("aria-invalid") === "true" && !bErr(el)) showErr(el, "");
+  });
+  const bErr = (el) => { const v = el.value.trim();
+    if (el.name === "name") return v ? "" : "Enter your full name";
+    if (el.name === "mobile") return /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a 10-digit mobile, e.g. 0412 345 678";
+    if (el.name === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email like name@example.com";
+    if (el.name === "address") return v ? "" : "Enter your street address";
+    if (el.name === "other") return v ? "" : "Enter your suburb";
+    return ""; };
   function showErr(el, msg) { el.setAttribute("aria-invalid", String(!!msg)); el.closest(".bfield").classList.toggle("is-bad", !!msg); const er = $(`#err-${el.name}`, panel); er.textContent = msg; if (msg) el.setAttribute("aria-describedby", er.id); else el.removeAttribute("aria-describedby"); }
+  function wantErr(msg) { $("#f-want", panel).classList.toggle("is-bad", !!msg); $("#err-want", panel).textContent = msg; }
   modal.addEventListener("submit", e => {
     e.preventDefault();
     let first = null;
-    $$("input[name]", e.target).forEach(el => { const msg = bErr(el); showErr(el, msg); if (msg && !first) first = el; });
-    if (first) { first.focus(); return; }
+    if (measures().length && !bk.want.length) { wantErr("Pick at least one"); first = $("[data-want]", panel); }
+    $$(".bgrid input", e.target).filter(el => !el.disabled).forEach(el => { const msg = bErr(el); showErr(el, msg); if (msg && !first) first = el; });
+    if (first) { first.focus({ preventScroll: true }); first.closest(".bfield").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     go(e.target.id === "bk-form" ? "booked" : "sent");
   });
   modal.addEventListener("keydown", e => {
     if (e.key !== "Tab") return;
-    const f = $$("button, a[href], input", modal).filter(el => !el.disabled && el.offsetParent !== null); const first = f[0], last = f[f.length - 1];
+    const f = $$("button, a[href], input, select, textarea", modal).filter(el => !el.disabled && el.offsetParent !== null); const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
@@ -630,7 +654,7 @@
     if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb }); }
     if (t.dataset.action === "close-book") closeBook();
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); range.focus({ preventScroll: true }); }
-    if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "callback" }); }
+    if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "request" }); }
     if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
     if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); const on = $('#suburbs .sub[aria-pressed="true"]'); if (on) setTimeout(() => on.focus({ preventScroll: true }), 400); }
   });
