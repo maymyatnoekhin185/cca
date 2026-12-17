@@ -552,3 +552,90 @@ Rule: no generated or stock images on store pages. Only each store's own staging
 | Wording | Removed the made-up staff names (Todd, Maayan, Kianne, Shaun) from reviews, booking, callback and chat. |
 
 The grey hero background shapes (d-hero-sections.png) are a design background, not a photo, so they stay.
+
+### Figma synced with the real data (4 Dec 2026)
+- **Locator screens (all 4 locator sections):**
+  - Cards show the real Melbourne list with real photos, ratings, services and earliest times: Eltham, Craigieburn, Moorabbin, South Melbourne, Abbotsford, then Brighton and Preston on mobile.
+  - Two example cards show the extra states (May chose neutral names): "Example Carpet Court" (Temporarily closed) and "New Example Carpet Court" (Coming soon), with grey photo boxes.
+  - Search screens use 3000 (Melbourne) and "23 stores within 50 km".
+  - The desktop map is a real Google map of Melbourne with pins at the real stores. The example cards have no pins.
+- **Store Details screens (South Melbourne):**
+  - Real team intro, 9 real services, 11 real areas + "+ 24 more", 2 real FAQs, real hours and phone (03) 9699 1066.
+  - All photos are South Melbourne's own staging photos.
+  - The team are placeholder profiles, and the area map is a real Google map.
+  - The made-up staff names are gone.
+
+## Mobile "See on map" (8 Dec 2026, Vic's Figma comment)
+- **Why:** Vic: removing the map entirely isn't the answer; at minimum offer a "see it on a map" view that can link to Google Maps (seeing where a store is, which is different to getting directions).
+- **What changed:** mobile store cards (open and compact) now say **"See on map"** with a pin icon, instead of "Get directions" / "Directions".
+- **Two options to compare.** Switch between them in the Prototype menu, under Mobile "See on map".
+
+| Option | What happens |
+|---|---|
+| **1. Map inside the site (default)** | A full-screen map opens over the page, with the store's pin (Google embed, zoom 15).<br>Top bar: ✕ and the store name.<br>Bottom card: name, km, address and open status, plus **Get directions** (Google Maps directions) and **View store page**.<br>It closes with ✕ or Esc, and focus goes back to the link. The page behind doesn't scroll, and the visitor stays on CCA. |
+| **2. Open Google Maps** | The link opens Google Maps at the store (the Maps app on a phone) in a new tab. Directions are one tap away there. |
+
+- Desktop is unchanged: it keeps the full map view.
+
+Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on map" with a pin icon. It needs publishing, then the Design-file cards get updated. New Design-file section "Mobile - See on map (Option 1 / Option 2)" holds 3 screens: the list with the new link; Option 1, a full-screen map inside the site with the store card and Get directions / View store page; and Option 2, the Google Maps page it opens.
+
+### Option 1 updated (8 Dec 2026): same map as desktop
+- "See on map" opens a **full-screen map of all the stores in the list**. It uses the same design as the desktop map view: grey pins for other stores, a big blue pin with a label for the chosen store, Map / Satellite and full screen.
+- The tapped store is selected. Its bar at the bottom shows name, km, address, Set as my store, View store page, and Book now (or Call store). The ✕ on the bar deselects.
+- **Tap another pin:** the selected store and its bar change, the same as on desktop. Drag to move the map.
+- **Close (✕ top left, or Esc):** you're back on the list, and the store chosen on the map is now the open card, scrolled into view and focused. If it was below "Show more", the full list opens.
+- The top bar reads "Map" plus the count, e.g. "23 stores within 50 km".
+
+### Directions from the selected store bar (9 Dec 2026)
+- The selected store bar (desktop map view and mobile Option 1, same component) now makes the **address itself the link**: "18.7 km · 2/23 Susan Street, Eltham ↗", in blue and underlined, with an open-in-new icon.
+- Tapping it opens Google Maps in a new tab with the route to that store already set (`maps/dir/?api=1&destination=<store name, street, suburb>`).
+- **Set as my store is removed from the bar.** The store card already has it, so the bar stays simple: name, km and address, then View store page and Book now.
+- The address wraps instead of being cut off when the bar is narrow.
+- **Desktop bar stays side by side** (pin badge, name and address, View store page and Book now, ✕), as before; only Set as my store is gone and the address is the link. The user asked to keep this layout (9 Dec 2026) after trying a stacked 440px bar. Fallback: when the map panel is under 560px wide (around a 1024px laptop) the bar stacks, because side by side leaves the name and address about 40px wide there. At 1440px the name and address may wrap to two lines each.
+- It follows the selection: tap another pin and the link points at that store.
+- Tried and dropped: a separate "Directions" line (too busy), Directions next to Set as my store, and an icon-only button next to ✕.
+
+### Decision (9 Dec 2026): Option 1
+- Going with **Option 1, the in-site map**. It keeps Book now and View store page one tap away, lets people compare nearby stores on one map, matches desktop, and still gives directions through the address link.
+- Option 2 (open Google Maps) and the Prototype menu toggle are removed. "See on map" always opens the in-site map.
+
+## Store Details, micro site look (ticket 1792, May, 16 Dec 2026)
+**Rule:** the wireframe decides the section order, the wording and the two columns (booking stays sticky on the right). The micro site decides how it looks, so a store's page and its micro site feel like one design.
+
+| Part | Before | Now |
+|---|---|---|
+| Hero | Text sat low on the left, 560px photo | Split like the micro site: text in the middle of the left half, the store's photo fills the right half to the edge (600px high). Name 56/64 Bold with the place in Primary Blue. Phone: photo first, then the text. |
+| Store intro | Always full length (1 to 14 lines) | 18/28. More than 4 lines fold behind "Read more", so the buttons stay on screen. |
+| Section headers | Grey label and 24px title, close together | Blue label (14 Bold, 1.5px tracking), 32/40 title, 32px before the content. |
+| Meet the team | One wide paragraph, round photos, 14/12px names | Title left, the store's words right: first sentence leads (20/30 Medium), the rest is body (16/26). Portrait cards 4:5, name 18, role 16. Video row is bigger, on light blue. |
+| Awards | 12–14px text | Icon in a light blue circle, title 18, text 16. |
+| Promotions | Three photo cards with small text | The offer is the biggest thing on the card. One lead offer in blue ("30% off" at 64px), two beside it on light blue, each with "View offer" or "View plans". Same words as the wireframe. Phone: stacked, not swiped, so none is missed. |
+| Reviews, Services | | Layout unchanged. Only the header and small text sizes follow the new scale. |
+| Why us | Text and video at different heights | First sentence leads, then body. Text and video share one height; the caption sits on the video. |
+| FAQs | 14px | Question 18/26, answer 16/26. First one open on arrival, as the wireframe. Bullet lists show one per line. |
+| Visit us | Photo and text at different heights | One block: photo left, blue panel right (address, status, hours, buttons), so the heights always match. Days with the same hours share a row, as the wireframe. Today in Bold. |
+| Booking panel | Month close to the weekdays, 10–12px text | Blue label, 24px above and below the weekdays, dates 14 in 36px circles (40 on phones), times 44px high. |
+| Active tab | "Why us" lit up "Reviews" | Follows the order on the page. |
+
+**Checked:** all 201 stores at 1440px (no overflow, text clears the breadcrumb, Visit heights match), every fifth store at 375px, plus 1024px and 1920px.
+
+**Photo quality:** staging photos are 560 to 720px wide, so the hero photo is slightly soft on large screens. The real site needs photos at least 1400px wide.
+
+**Figma (17 Dec 2026):** done. Style Guide components published; the 12 visible Store Details screens, the 4 store pages in Entry points and the Find a store cards (new pill) in the Design file use them. Not touched: LATEST wireframes, hidden screens, Micro Site screens. There's no screen yet for a team of more than 4 (the components exist). Text uses the Microsite styles plus 7 new "Store Pages/…" styles (Section Title, Lead, Offer, Offer Title). A few line heights in the prototype moved by 1 to 2px to match those styles. New components: Store Hero, Lead Text, Team Slide Nav, Store Visit Card. Team Member Card has Photo = Portrait / Compact for this page; Round stays for the micro site.
+
+### Round 2 (May, 16 Dec 2026)
+- **Second navigation (smart, May, 17 Dec):** a white bar under the hero (May's reference: Choices Flooring's blue bar). It sits 24px below the hero and doesn't overlap it. Not blue, because blue is kept for the main buttons. Tabs follow the page order (Reviews before Why us). Phone: the same bar, swipes sideways, starts with Book.
+
+| What the visitor does | What the bar does |
+|---|---|
+| Scrolls without using the bar | Stays under the hero, as any other block. |
+| Clicks a tab | The page moves to that section and the bar comes along, 12px from the top (8px on phones). The next section is one click away, with no scrolling back up. |
+| Keeps scrolling after that | The bar stays at the top. The tab of the section on screen is Primary Black. |
+| Scrolls back up to the hero | The bar is back under the hero and no tab is black. |
+| Opens another store or page | Starts again under the hero. |
+- **Team size:** up to 4 people sit in a row (2 × 2 on phones). More than 4: the row slides and shows part of the next person, with ‹ dots › under it. "See all 14 people" opens everyone in a compact grid, "Show fewer" closes it. Same rules as the micro site. Try 4, 7 and 14 in the Prototype menu.
+- **Promotions:** Carpet Court's own category photos (from the staging home page) instead of the store's photos, because 130 of the 201 stores have only one photo and all three cards would look the same. Lead offer: large photo with a white card over it. The other two: large photo, then label, title and link. Replaces the dark photo cards and the blue block.
+- **FAQ video:** kept because it's in the wireframe. The questions use the full width and the video is a row under them, labelled only "1-minute video" (May, 17 Dec: the client hasn't said what the video is about, so we don't describe it). **To ask the client:** what is the video?
+- **Visit us:** very light blue panel (as "Take a look inside") instead of solid blue. Get directions is Primary, Call is Secondary.
+- **Set as my store (updated 17 Dec, round 3):** a Tertiary button beside the store address (May's pick). Tertiary = the Style Guide's Button, Style "Text Button", Icon Left: black text, underline on hover, 16px (14px on phones), solid black map pin as in the My Store Pill. It wraps under the address when there's no room (always on phones). Once saved it reads "My store  Remove", with Undo in the toast. Tried and dropped: beside "Locally owned since 2001" (read as a label), under the main buttons with "Is this your local store?" (unclear wording, four buttons in one place), and a pill on the hero photo (nothing to do with the photo). The Find a store cards keep the pill. Checked on all 201 stores at 1440, 1024 and 375px.
+- **Checked:** all 201 stores at 1440px and 375px, plus 1024px and 320px. Team of 4, 7 and 14. Set, Remove and Undo for My store.
