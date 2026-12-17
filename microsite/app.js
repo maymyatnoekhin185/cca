@@ -415,46 +415,13 @@
   nom.addEventListener("input", e => { const fl = e.target.closest(".field"); if (fl && fl.classList.contains("is-bad") && e.target.checkValidity()) { fl.classList.remove("is-bad"); e.target.setAttribute("aria-invalid", "false"); } });
   $("#nominate-again").addEventListener("click", () => { nom.reset(); $("#nominate-done").hidden = true; $("#nominate-fields").hidden = false; $("input", nom).focus(); });
 
-  /* ---------- How to get started (Home, About us, Areas): numbered steps to a quote ---------- */
-  // Each step shows the real thing: the team's faces, the store's suburbs (a tap opens that suburb), the next free days (a tap opens the booking on that day).
-  // The page's own step is left out and the rest are renumbered; booking is always last
-  const START = {
-    home: { steps: ["team", "suburb", "book"], t: "Three easy steps to your free quote", d: "Get to know us, check we come to you, then pick a day that suits." },
-    about: { steps: ["suburb", "book"], t: "Met the team? Two steps to go", d: "Check we come to your suburb, then pick a day for your free quote." },
-    areas: { steps: ["team", "book"], t: "Found your suburb? Two steps to go", d: "Get to know who's coming, then pick a day for your free quote." },
-  };
-  function renderStart(page, st) {
+  /* ---------- Where would you like to start? (Home, About us, Areas): the page's own card is left out ---------- */
+  const START = { home: ["Where would you like to start?", ""], about: ["What's next?", "team"], areas: ["What's next?", "suburb"] };
+  function renderStart(page) {
     const p = START[page]; if (!p) return;
-    $("#start").dataset.n = p.steps.length;
-    $("#start-t").textContent = p.t; $("#start-d").textContent = p.d;
-    $$("#start .step").forEach(li => { const i = p.steps.indexOf(li.dataset.step); li.hidden = i < 0; $(".step__n", li).textContent = i + 1; });
-    $("#step-faces").innerHTML = FACES.slice(0, 3).map(f => `<img src="https://images.unsplash.com/photo-${f}?w=400&h=560&fit=crop&crop=faces&q=75&auto=format" alt="" loading="lazy" />`).join("");
-    // The store's own suburb and its neighbours first, then as many as fit in three lines, then "+ N more"
-    const subs = st.areas.length ? regionsOf(st).flatMap(([, s]) => s) : [st.suburb], to = `#/${st.id}/areas?to=finder`;
-    $("#step-subs").innerHTML = subs.slice(0, 12).map(s => `<li><a class="chip" href="${to}&suburb=${encodeURIComponent(s)}">${esc(s)}</a></li>`).join("") + `<li class="step__more"><a class="chip" href="${to}"></a></li>`;
-    const total = st.areas.length ? Math.max(st.areasTotal, subs.length) : 0; // big stores: staging lists the first 60 only, the total is the real one
-    $("#step-subs").dataset.total = total;
-    $("#step-subs-go").textContent = total ? "See all suburbs" : "Ask about your suburb"; // five stores list no suburbs on staging
-    $("#step-subs-d").textContent = total ? `We come to ${total} suburb${total === 1 ? "" : "s"} around ${st.suburb}. Is yours one of them?` : "Ask us whether we come to your suburb.";
-    const days = [], [from, end] = bkRange();
-    for (const d = new Date(from); d <= end && days.length < 4; d.setDate(d.getDate() + 1)) if (freeDay(d)) days.push(iso(d));
-    $("#step-days").innerHTML = days.map(s => { const d = fromIso(s); return `<li><button type="button" class="sday" data-action="book" data-day="${s}" aria-label="Book a visit on ${dLabel(s)}"><span>${WD3[dow(d)]}</span><b>${d.getDate()}</b><span>${MON3[d.getMonth()]}</span></button></li>`; }).join("");
-    // No opening hours on staging, so no days to show: offer the callback instead
-    if (!days.length) $("#step-days").innerHTML = `<li class="step__call"><button type="button" class="btn btn--secondary" data-action="request">Request a callback</button></li>`;
-    $("#step-days-d").textContent = days.length ? "Pick a day. We'll bring samples, measure up and give you a quote." : "We'll call you to find a day, then bring samples, measure up and give you a quote.";
-    fitSubs();
+    $("#start-t").textContent = p[0];
+    $$("#start .next").forEach(n => { n.hidden = n.dataset.next === p[1]; });
   }
-  function fitSubs() {
-    const ul = $("#step-subs"), total = Number(ul.dataset.total), more = $(".step__more", ul), items = $$("li:not(.step__more)", ul);
-    if (!ul.offsetParent) return;
-    items.forEach(li => { li.hidden = false; });
-    let n = items.length;
-    const label = () => { more.hidden = n >= total; more.firstChild.textContent = `+ ${total - n} more`; };
-    label();
-    while (n > 1 && ul.offsetHeight > 3 * 44 + 2 * 8 + 2) { items[--n].hidden = true; label(); }
-  }
-  window.addEventListener("resize", fitSubs);
-  if (document.fonts) document.fonts.ready.then(fitSubs);
 
   /* ---------- Routing (#/<store-id>/, #/<store-id>/about, /areas, /work) ---------- */
   const PAGES = { "": "home", about: "about", areas: "areas", work: "work" };
@@ -479,9 +446,9 @@
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}${a.dataset.q ? "?" + a.dataset.q : ""}`; });
     const view = page;
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
-    // Reviews (Home and About us), the steps (not on Our work) and Follow us (every page) are one section each: move them into the open page's slot
+    // Reviews (Home and About us), Start (not on Our work) and Follow us (every page) are one section each: move them into the open page's slot
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
-    renderStart(page, st);
+    renderStart(page);
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -492,7 +459,7 @@
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
     sliders.forEach(u => u());
-    // From a step: go straight to the team or the suburb finder instead of the top of the page
+    // From a start card: go straight to the team or the suburb finder instead of the top of the page
     const to = { team: ".team-sect", finder: "#finder" }[new URLSearchParams(query).get("to")];
     if (to && $(to).offsetParent) $(to).scrollIntoView({ behavior: "instant", block: "start" });
   }
@@ -602,7 +569,6 @@
     if (bk.step === "booked" || bk.step === "sent") bk = fresh(); // a finished booking: start a new one
     if (o.for) bk.for = o.for;
     if (o.suburb != null) bk.suburb = o.suburb;
-    if (o.day && freeDay(fromIso(o.day))) { if (bk.day !== o.day) bk.time = null; bk.day = o.day; bk.month = o.day.slice(0, 7); bk.step = "times"; } // a day picked on the page
     modal.hidden = false; document.body.style.overflow = "hidden";
     go(o.path === "callback" ? "callback" : bk.step);
   }
@@ -641,7 +607,7 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-action]");
     if (!t) return;
-    if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb, day: t.dataset.day }); }
+    if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb }); }
     if (t.dataset.action === "close-book") closeBook();
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); range.focus({ preventScroll: true }); }
     if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "callback" }); }

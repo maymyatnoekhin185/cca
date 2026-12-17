@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=75" />
+  <link rel="stylesheet" href="styles.css?v=76" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -153,48 +153,14 @@
       </section>
 
       <template data-slot="start"></template>
-      <!-- Getting started: the way to a quote as numbered steps, booking always last. Home has all three; About us leaves out the team, Areas leaves out the suburb (app.js, renderStart). Not on Our work -->
-      <section class="sect wrap start" id="start" aria-labelledby="start-t" data-shared="start">
-        <div class="sect-hd">
-          <p class="overline">How to get started</p>
-          <h2 class="h2" id="start-t"></h2>
-          <p class="sect-hd__sub" id="start-d"></p>
+      <!-- Where would you like to start? The wireframe's cards. Home has all three; About us leaves out the team, Areas leaves out the suburb (app.js, renderStart). Booking is always last. Not on Our work -->
+      <section class="sect wrap" id="start" aria-labelledby="start-t" data-shared="start">
+        <div class="sect-hd"><h2 class="h2" id="start-t"></h2></div>
+        <div class="nexts">
+          <a class="next" data-next="team" data-href="about" data-q="to=team"><span class="overline">About us</span><span class="next__t">Meet the team<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Our story, the people behind the store and how to find the showroom.</span></a>
+          <a class="next" data-next="suburb" data-href="areas" data-q="to=finder"><span class="overline">Areas we service</span><span class="next__t">Find your suburb<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d" data-s="areasLine"></span></a>
+          <button type="button" class="next next--blue" data-next="book" data-action="book"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit<svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></button>
         </div>
-        <ol class="steps" role="list">
-          <li class="step" data-step="team">
-            <span class="step__n" aria-hidden="true"></span>
-            <div class="step__card">
-              <a class="step__show step__faces" id="step-faces" data-href="about" data-q="to=team" tabindex="-1" aria-hidden="true"></a>
-              <div class="step__body">
-                <h3 class="step__t">Meet the team</h3>
-                <p class="step__d">See who'll measure, quote and install in your home.</p>
-                <a class="btn btn--secondary btn--block" data-href="about" data-q="to=team">See the team</a>
-              </div>
-            </div>
-          </li>
-          <li class="step" data-step="suburb">
-            <span class="step__n" aria-hidden="true"></span>
-            <div class="step__card">
-              <div class="step__show"><ul class="step__subs" id="step-subs" role="list"></ul></div>
-              <div class="step__body">
-                <h3 class="step__t">Find your suburb</h3>
-                <p class="step__d" id="step-subs-d"></p>
-                <a class="btn btn--secondary btn--block" id="step-subs-go" data-href="areas" data-q="to=finder"></a>
-              </div>
-            </div>
-          </li>
-          <li class="step" data-step="book">
-            <span class="step__n" aria-hidden="true"></span>
-            <div class="step__card">
-              <div class="step__show"><ul class="step__days" id="step-days" role="list" aria-label="Next free days"></ul></div>
-              <div class="step__body">
-                <h3 class="step__t">Book your free visit</h3>
-                <p class="step__d" id="step-days-d"></p>
-                <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free measure &amp; quote</button>
-              </div>
-            </div>
-          </li>
-        </ol>
       </section>
 
       <template data-slot="follow"></template>
@@ -525,6 +491,6 @@
   <script src="../store-pages/stores.js?v=2"></script>
   <script src="../store-pages/details.js?v=2"></script>
   <script src="ratings.js?v=2"></script>
-  <script src="app.js?v=55"></script>
+  <script src="app.js?v=56"></script>
 </body>
 </html>
