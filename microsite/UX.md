@@ -79,6 +79,11 @@ Same type, colours, spacing, header and footer as Home.
 - **Find your suburb:** with several regions each is a row with its number of suburbs that opens and closes; the picked suburb's region starts open. A region with more than 12 suburbs shows 12, then "Show all 60 suburbs". Picking a suburb scrolls to its map and card. Desktop shows everything, as before.
 - Owner photo is square, project photos are 16:10, and the buttons in the featured project are full width.
 
+**Figma (17 Dec): matches the prototype after round 14.**
+- **Design file**, page "Micro Site", section "Microsite - CC Design System (17 Dec, matches the prototype)": Home, About us, Areas we service and Our work (desktop 1680, mobile 360), the open mobile menu, Meet the team with more than four people (both widths) and the ten booking popup screens over the new Home. The 10 Dec screens are kept in "Microsite - earlier version (10 Dec, replaced)".
+- **Style Guide**, page "Microsite - New Components": 12 component sets updated in place (Header, Hero, Trust Strip, Start Card, Social Follow Card, Page Hero with one variant per page, Stat, Team Card, Visit Card, Footer, Area Card, Before After Slider) and 11 new ones (Team Member, Category Card, Reviews Summary, Review Card, Slider Control, Suburb Chip, Region, Major Partner, Partner Card, Nominate Form, Project Card), all desktop and mobile, plus 13 text styles.
+- **Next:** publish these in the Style Guide, then swap the matching blocks on the screens for the components. Until then the screens are editable layers with Carpet Court text styles, colours and Buttons.
+
 **Rule: no "these are samples" notes on the pages (May, 17 Dec).** Placeholders speak for themselves ("Team member", "Product name", "Reviewer name", 20XX); what is sample content is listed in this file and in the code.
 
 | Scenario | Behaviour |
