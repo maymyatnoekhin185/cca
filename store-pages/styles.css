@@ -1047,7 +1047,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
   .tab--mobile-only { display: flex; }
   .btn--tertiary, .hero__mystore { font-size: 14px; line-height: 21px; }
   .btn--tertiary img { width: 20px; height: 20px; }
-  /* Phones: fewer things. My store shares the breadcrumb line, the badge is a plain label, 2 lines of intro, rating and hours on one line, two small buttons side by side */
+  /* Phones: fewer things. My store shares the breadcrumb line, the badge is a plain label, 2 lines of intro, rating and hours on one line */
   .hero__top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; margin-bottom: 20px; }
   .hero__crumbs { position: static; white-space: nowrap; }
   .hero__mystore--d { display: none; }
@@ -1065,9 +1065,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
   .hero__desc { margin-top: 12px; font-size: 16px; line-height: 26px; }
   .hero__facts { margin-top: 16px; gap: 10px; }
   .hero__addr { font-size: 16px; }
-  .hero__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-self: stretch; margin-top: 24px; }
-  .hero__ctas .btn--primary { grid-column: 1 / -1; }
-  .hero__ctas .btn--secondary { padding: 9px 8px; font-size: 14px; line-height: 21px; }
+  .hero__ctas { flex-direction: column; align-self: stretch; margin-top: 24px; } /* three full-width buttons, one under the other (May, 17 Dec) */
   .details { display: flex; align-items: stretch; padding-top: 16px; } /* stretch: a sliding row must not widen the page */
   .section, .bpanel, .mapcard { padding: 28px 16px; gap: 24px; }
   .details .h2 { font-size: 26px; line-height: 34px; }
