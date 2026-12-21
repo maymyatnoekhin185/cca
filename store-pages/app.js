@@ -373,11 +373,11 @@
   function rowBookingHTML(s, featured) {
     const dir = isMobile() ? dirLink(s) : "";
     if (isMobile() && !featured) return `<div class="scard__booking scard__booking--dir">${dir}</div>`;
-    // Desktop (May, 21 Dec): three pill buttons, one under the other, all the same width (200), compact 40px / 14px.
+    // Desktop (May, 21 Dec): Book a consultation and View store page as pill buttons, one under the other (200 wide, 40px / 14px), then Contact this store as a Text Button (Tertiary).
     if (!s.status && !isMobile()) return `<div class="scard__booking scard__booking--stack">
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
-        <a class="btn btn--secondary btn--block" href="${contactHref(s)}">Contact this store</a>
+        <a class="btn btn--tertiary scard__contact" href="${contactHref(s)}">${icon("phone.svg", 20)}<span>Contact this store</span></a>
       </div>`;
     if (!s.status) return `<div class="scard__booking scard__booking--ctas">
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>

@@ -254,7 +254,9 @@ main { outline: none; }
 .scard__btnrow { display: flex; gap: 8px; }
 .scard__btnrow .btn { flex: 1 1 0; min-width: 0; padding-left: 12px; padding-right: 12px; }
 .scard__booking--stack { width: 200px; align-self: center; } /* desktop: Book a consultation, View store page, Contact this store stacked (#1528, May 21 Dec) */
-.scard__booking--stack .btn { min-height: 40px; padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 22px; }
+.scard__booking--stack .btn:not(.btn--tertiary) { min-height: 40px; padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 22px; }
+.scard__contact { align-self: center; margin-top: 4px; font-size: 14px; line-height: 20px; gap: 6px; } /* Contact this store: Text Button with the phone icon */
+.scard__contact img { width: 20px; height: 20px; }
 .scard--skel { cursor: default; padding: 16px; gap: 16px; }
 .scard--skel:hover { border-color: var(--grey-1); box-shadow: none; }
 
@@ -283,7 +285,7 @@ main { outline: none; }
   .loc-split .scard__booking .btn { flex: 1 1 150px; width: auto; }
   .loc-split .scard__booking--ctas .scard__btnrow { flex: 2 1 308px; }
   .loc-split .scard__booking.scard__booking--stack { flex-direction: column; align-items: stretch; width: 200px; }
-  .loc-split .scard__booking--stack .btn { flex: none; width: 100%; }
+  .loc-split .scard__booking--stack .btn:not(.btn--tertiary) { flex: none; width: 100%; }
 }
 .mapbox__layer { position: absolute; inset: -20%; cursor: grab; }
 .mapbox.is-dragging .mapbox__layer { cursor: grabbing; }
