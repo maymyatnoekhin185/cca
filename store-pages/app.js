@@ -373,6 +373,11 @@
   function rowBookingHTML(s, featured) {
     const dir = isMobile() ? dirLink(s) : "";
     if (isMobile() && !featured) return `<div class="scard__booking scard__booking--dir">${dir}</div>`;
+    // Desktop (May, 21 Dec, option B): one Primary button sized to its text, then two Tertiary links, so the card stays light.
+    if (!s.status && !isMobile()) return `<div class="scard__booking scard__booking--links">
+        <button type="button" class="btn btn--primary" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
+        <div class="scard__links"><a class="btn btn--tertiary" href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}<span>View store page</span></a><a class="btn btn--tertiary" href="${contactHref(s)}">${icon("phone.svg", 20)}<span>Contact this store</span></a></div>
+      </div>`;
     if (!s.status) return `<div class="scard__booking scard__booking--ctas">
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
         <div class="scard__btnrow"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a><a class="btn btn--secondary" href="${contactHref(s)}">Contact this store</a></div>
