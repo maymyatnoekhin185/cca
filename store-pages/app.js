@@ -22,6 +22,7 @@
     selectedId: "south-melbourne", loc: "idle", showAll: false, origin: null,
   }, load("cc-locator-v2", {}));
   if (L.status === "loading") L.status = "ready";
+  if (!D.SORTS.some((x) => x.id === L.sort)) L.sort = "rated"; // "Soonest available" was removed (no earliest times on cards, #1528)
   let failNext = false;
   let openDrop = null; // "services" | "states" | "weekends" | "all" | "sort"
   let draft = null;
@@ -153,6 +154,7 @@
     window.scrollTo({ top: 0, behavior: "instant" }); // a new page starts at the top, no gliding
     app.focus({ preventScroll: true });
     if (m && /#book$/.test(h)) setTimeout(() => scrollToId("book"), 60); // "More times" deep link
+    if (m && /#visit$/.test(h)) setTimeout(() => scrollToId("visit", { instant: true }), 60); // "Contact this store" from a store card or the map
   }
   window.addEventListener("hashchange", route);
 
@@ -210,7 +212,7 @@
       f.services.every((x) => s.services.includes(x)) &&
       (f.states.length === 0 || f.states.includes(s.state)) &&
       (!f.weekends.includes("sat") || s.sat) && (!f.weekends.includes("sun") || s.sun));
-    const by = { nearest: (a, b) => a.km - b.km, rated: (a, b) => b.rating - a.rating || b.reviews - a.reviews, soonest: (a, b) => (b.bookable - a.bookable) || (a.bookable ? a.slot - b.slot : 0) || a.km - b.km };
+    const by = { nearest: (a, b) => a.km - b.km, rated: (a, b) => b.rating - a.rating || b.reviews - a.reviews };
     return list.sort(by[L.sort]);
   }
   const filterCount = () => L.filters.services.length + L.filters.states.length + L.filters.weekends.length;
@@ -365,23 +367,17 @@
       ${rowBookingHTML(s, featured)}
     </article>`;
   }
+  // Store card actions (Matt's feedback, #1528, 17 Dec): not every store has a calendar, so no earliest measure time.
+  // Every open store gets the same three: Book a consultation (AI chat), View store page, Contact this store (store page, Visit us).
+  const contactHref = (s) => `#/store/${s.id}#visit`;
   function rowBookingHTML(s, featured) {
     const dir = isMobile() ? dirLink(s) : "";
-    if (s.bookable) return `<div class="scard__booking">
-        <p class="scard__next-label">Earliest measure</p>
-        <p class="scard__next">${esc(s.earliest)}</p>
-        <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book this time</button>
-        <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
-        ${dir}
-      </div>`;
-    if (!s.status) return `<div class="scard__booking">
-        <p class="scard__next-label">Free measure</p>
-        <p class="scard__next">Call the store to book</p>
-        <a class="btn btn--primary btn--block" href="#/store/${s.id}">View store page</a>
-        <a class="btn btn--secondary btn--block btn--icon-left" href="${"tel:" + s.phone.replace(/\s/g, "")}">${icon("phone.svg", 20)}Call store</a>
-        ${dir}
-      </div>`;
     if (isMobile() && !featured) return `<div class="scard__booking scard__booking--dir">${dir}</div>`;
+    if (!s.status) return `<div class="scard__booking scard__booking--ctas">
+        <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
+        <div class="scard__btnrow"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a><a class="btn btn--secondary" href="${contactHref(s)}">Contact this store</a></div>
+        ${dir}
+      </div>`;
     return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}</div>`;
   }
 
@@ -496,7 +492,7 @@
   function ssbarHTML(s) {
     return `<div class="ssbar" role="region" aria-label="Selected store">
       <div class="ssbar__store"><span class="ssbar__badge">${icon("d-map-pin.svg", 20)}</span><div class="ssbar__text"><p class="ssbar__name">${esc(s.name)}</p><p class="ssbar__meta ssbar__addr">${s.km.toFixed(1)} km · <a class="ssbar__dir" href="${dirURL(s)}" target="_blank" rel="noopener" aria-label="${esc(s.shortAddress)}. Get directions in Google Maps"><span class="ssbar__addrtext">${esc(s.shortAddress)}</span>${icon("arrow-square-out-blue.svg", 14)}</a></p>${s.status ? `<p class="ssbar__meta">${statusHTML(s)}</p>` : ""}</div></div>
-      <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${s.bookable ? `<button type="button" class="btn btn--primary" data-action="open-chat" data-context="book-store" data-id="${s.id}">Book now</button>` : !s.status ? `<a class="btn btn--primary btn--icon-left" href="${"tel:" + s.phone.replace(/s/g, "")}">${icon("phone-white.svg", 20)}Call store</a>` : ""}</div>
+      <div class="ssbar__actions"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a>${!s.status ? `<a class="btn btn--primary" href="${contactHref(s)}">Contact</a>` : ""}</div>
       <button type="button" class="ssbar__close" data-action="close-ssbar" aria-label="Close selected store">${icon("close.svg", 24)}</button></div>`;
   }
   // Drag to pan
@@ -963,6 +959,7 @@
     const sid = el?.dataset.id; const s = sid ? storeById(sid) : null;
     const msgs = {
       consultation: [["bot", "Hi! I'm the Carpet Court assistant. I can book a free in-home measure and quote. Which suburb are you in?"]],
+      "consult-store": [["me", `Book a consultation at ${s?.short}`], ["bot", `Happy to help. I'll book a free consultation with ${s?.name}. What's your name?`]],
       "book-store": (() => { const when = el?.dataset.when || s?.earliest; return [["me", `Book ${when} at ${s?.short}`], ["bot", `Great choice. I've held ${when} at ${s?.name} for 10 minutes. What's your name?`]]; })(),
       "book-panel": (() => { const when = `${WD[new Date(DS.year, DS.month, DS.day).getDay()]} ${DS.day} ${DS.month === 8 ? "Sept" : MONTHS[DS.month].slice(0, 3)}, ${DS.time}`; const st = detailStore(DS.storeId); return [["me", `Book ${when} at ${st.short}`], ["bot", `Lovely. I've held ${when} at ${st.name} for 10 minutes. What's your name?`]]; })(),
       callback: [["me", "Please call me back"], ["bot", "No problem. The store will ring you back today. What's the best number to reach you?"]],
@@ -1008,14 +1005,14 @@
     t.classList.toggle("has-action", !!action); t.classList.add("is-on");
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("is-on", "has-action"), action ? 6000 : 2600);
   }
-  function scrollToId(id) {
+  function scrollToId(id, opts = {}) {
     const el = document.getElementById(id); if (!el) return;
     if (id === "book" && !isMobile()) { // the booking panel sits in the sticky column: scroll to the top of the columns
       const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       setTimeout(() => ($("#book .day.is-selected") || el).focus({ preventScroll: true }), 400); return;
     }
-    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    el.setAttribute("tabindex", "-1"); setTimeout(() => el.focus({ preventScroll: true }), 400);
+    el.scrollIntoView({ behavior: opts.instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }); // a deep link from another page lands straight away, no long glide
+    el.setAttribute("tabindex", "-1"); setTimeout(() => el.focus({ preventScroll: true }), opts.instant ? 0 : 400);
   }
 
   /* ================= Events ================= */

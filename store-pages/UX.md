@@ -31,15 +31,15 @@ The wireframes are the layout reference and are not edited: "Locator - LATEST" a
 | L7 | Map view / Close map | Both | Toggles the map. Desktop splits list and map; mobile shows the map above the list. Filters and search are kept. | Existing Map view frames |
 | L8 | Filter chips: Services, State, Weekends | Desktop | Dropdown with checkboxes + Clear / Apply. Results change only on Apply. The chip then shows a summary, e.g. "Timber +1". | Filter Dropdown (done; mock-ups exist) |
 | L9 | "Filters (4)" chip | Mobile | Bottom sheet with Sort + all filters. "Show X stores" applies. | Filter Sheet (done; mock-up exists) |
-| L10 | Sort chips: Nearest, Top rated, Soonest available | Both | Single-select; the list re-sorts immediately. No new screen. | Filter Chip Option (existing) |
+| L10 | Sort chips: Top rated, Nearest | Both | Single-select; the list re-sorts immediately. No new screen. **18 Dec (#1528):** "Soonest available" removed, because cards no longer show a time. A saved "Soonest" sort falls back to Top rated. | Filter Chip Option (existing) |
 | L11 | Store card (anywhere outside the buttons) | Both | Selects the card (blue border) and highlights its map pin. On mobile, a compact card expands. | Store Card Selected (existing) |
-| L12 | **Book this time** | Both | **Updated 2026-11-26 (user):** no popup form. It opens the AI chat booking flow, as in the old flow, which isn't designed in the store pages. The Booking Modal screens were removed from the Design file; the Booking Modal component is still in the Style Guide. | AI chat (existing) |
+| L12 | **Book a consultation** (was "Book this time") | Both | **18 Dec (#1528):** renamed, same on every open store, with or without a calendar. Opens the AI chat: "Book a consultation at <store>". **Updated 2026-11-26 (user):** no popup form. It opens the AI chat booking flow, as in the old flow, which isn't designed in the store pages. The Booking Modal screens were removed from the Design file; the Booking Modal component is still in the Style Guide. | AI chat (existing) |
 | L13 | View store page / Store page | Both | Opens Store Details (#1792). Back returns to the same results, filters and scroll position. | – |
 | L14 | Rating "4.8 (84)" | Both | Not a link (avoids a third tap target on the card). | – |
 | L15 | Service tags | Both | Not clickable. | – |
 | L16 | Show more | Both | The button shows loading and 4 more cards are added below. The button hides when all stores are shown. | Button (existing) + skeleton |
 | L17 | Map pin | Both | Selects the store, scrolls its card into view, and shows the Map Popup. | Map Pin / Map Popup (existing) |
-| L18 | Map popup "Book now" | Both | Same as L12. | Booking Modal |
+| L18 | Map bar **Contact** (was "Book now" / "Call store") | Both | **18 Dec (#1528, #2290):** opens the store page at Visit us, the same as Contact this store. Not shown for Coming soon or Temporarily closed stores. | Selected Store Bar |
 | L19 | Map drag / zoom | Both | A "Search this area" button appears; clicking it updates the list and pins for the visible map. | **Search Area Button** (new) |
 | L20 | Zoom + / − | Both | Map zoom. | Map provider UI |
 | L21 | No results (search or filters) | Both | A message with "Clear filters" (keeps the search) and "Search another suburb". | **Results Message / No results** (new) |
@@ -640,3 +640,15 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 - **Set as my store (updated 17 Dec, round 3):** a Tertiary button beside the store address (May's pick). Tertiary = the Style Guide's Button, Style "Text Button", Icon Left: black text, underline on hover, 16px (14px on phones), solid black map pin as in the My Store Pill. It wraps under the address when there's no room (always on phones). Once saved it reads "My store  Remove", with Undo in the toast. Tried and dropped: beside "Locally owned since 2001" (read as a label), under the main buttons with "Is this your local store?" (unclear wording, four buttons in one place), and a pill on the hero photo (nothing to do with the photo). The Find a store cards keep the pill. Checked on all 201 stores at 1440, 1024 and 375px.
 - **Phone and tablet hero, simpler (May, 17 Dec):** "Set as my store" had its own line under the address and there was too much to read. Now: **Set as my store** sits opposite the breadcrumb, so it adds no line (saved: "My store ✕"); "Locally owned since 2001" is a plain blue label, not a pill; the intro shows 2 lines, then Read more; one star with the rating, and "Today 9:00 am – 5:00 pm ⌄" on the same line, where the whole text opens the hours; the three buttons are full width, one under the other, as before (May tried the last two side by side and preferred this). Same content as the wireframe. Desktop is unchanged. Checked on all 201 stores at 320, 360, 375, 768 and 1440px. **Figma:** not updated yet.
 - **Checked:** all 201 stores at 1440px and 375px, plus 1024px and 320px. Team of 4, 7 and 14. Set, Remove and Undo for My store.
+
+## Store card actions (ticket 1528, Matt's feedback 17 Dec, Michael's comment 18 Dec 2026)
+Not every store has an online calendar, so a card can't promise an earliest measure time. Every open store now gets the same three actions:
+- **Book a consultation** (Primary, full width). Opens the AI chat, as "Book this time" did.
+- **View store page** and **Contact this store** (Secondary, side by side under it). Contact this store opens the store page at **Visit us** (address, hours, Get directions, Call), landing straight there with no long scroll. When the store page gets the "Get in touch" section Matt asked for (stores without a calendar, #1792), this button should land there instead.
+- **Removed:** "Earliest measure" and its date and time, "Free measure · Call the store to book", the "Call store" button on cards, and the "Soonest available" sort.
+- **Map bar:** "Book now" / "Call store" becomes **Contact** (same target as Contact this store).
+- **Coming soon / Temporarily closed:** unchanged, only View store page.
+- **Phones:** the open card shows all three (the two secondaries side by side from about 340px wide, one under the other below that). Closed cards show only "See on map", as before; tapping the card opens it.
+- **Wording:** sentence case, like the rest of the site ("Book a consultation", "Contact this store").
+- **Checked:** 1440 (list and map view), 1024, 768, 375 and 320px. No text overflow, no sideways scroll, no console errors. Contact lands on Visit us. The chat opens with the store name. An old saved "Soonest" sort falls back to Top rated.
+- **Figma:** not updated yet.
