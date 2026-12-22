@@ -1134,12 +1134,12 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .projects-hd { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; }
 .projects-hd__n { flex: none; }
 @media (min-width: 1200px) { .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.wband-wrap { padding-bottom: 32px; box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); background: var(--soft); } /* light grey (May, 22 Dec): runs on from Find your suburb above into the follow band below */
+.wband-wrap { padding-bottom: 72px; box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); background: var(--soft); } /* light grey (May, 22 Dec): runs on from Find your suburb above into the follow band below */
 .wband { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; border-radius: var(--radius); background: radial-gradient(120% 140% at 0 -40%, #5b9bd6 0, rgba(91, 155, 214, 0) 60%), var(--blue); color: #fff; }
 .wband__t { font-weight: 700; font-size: 32px; line-height: 40px; }
 .wband__d { margin-top: 8px; font-size: 18px; line-height: 28px; color: rgba(255, 255, 255, .92); }
 .wband .btn { flex: none; }
-.fband { padding: 40px 0; background: var(--soft); }
+.fband { padding: 48px 0; background: #fff; } /* white (May, 22 Dec): sets it apart from the grey section with the quote band above; the footer's grey edge and white card follow */
 .fband__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .fband__t { font-weight: 700; font-size: 24px; line-height: 32px; }
 .fband__d { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--text-60); }
@@ -1149,7 +1149,7 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
   .wcats__in { padding-top: 12px; padding-bottom: 12px; }
   .wcats__l { display: none; }
   .wcats .filters { flex-wrap: nowrap; }
-  .wband-wrap { padding-bottom: 24px; }
+  .wband-wrap { padding-bottom: 48px; }
   .wband { flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 20px; }
   .wband__t { font-size: 24px; line-height: 32px; }
   .wband__d { font-size: 16px; line-height: 24px; }
@@ -1178,3 +1178,4 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .sect--soft .subs__g, .sect--soft .finder__none { background: #fff; }
 .welcome__txt > :last-child { margin-bottom: 0; }
 .visit-sect + template + #start { padding-top: 0; } /* two white sections in a row share one gap */
+[data-page="work"] .ms-ftr { background: #fff; } /* Our work ends on the white follow band, so the footer edge is white too; the card's rounded top and shadow still mark it */

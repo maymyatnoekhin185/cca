@@ -22,7 +22,7 @@ The client wants three pages: **Home** (the store, about us), **Our work** and *
 
 **Left out (May, 22 Dec):** Meet the team, the About us hero (store front photo with the card), the Areas hero (blue band with the moving suburb rows). The welcome's "Read our story" link goes too, because Our story is right under it.
 
-**Sections still alternate** white and light grey: Home: welcome grey, Our story white, What we do grey, Reviews white, Local partnerships grey, Visit the showroom white (blue band), start cards white, Follow us grey. Our work: featured grey, All projects white, then light grey from Find your suburb (its region boxes white) through the blue quote band to the follow band (May, 22 Dec: the band sat on white before).
+**Sections still alternate** white and light grey: Home: welcome grey, Our story white, What we do grey, Reviews white, Local partnerships grey, Visit the showroom white (blue band), start cards white, Follow us grey. Our work: featured grey, All projects white, then light grey from Find your suburb (its region boxes white) to the blue quote band, then the follow band on white, and the footer's edge white too (May, 22 Dec: with the band and the follow band both grey they ran together; the footer card's rounded top and shadow still mark where it starts).
 
 **Where would you like to start?** (Home, kept from Matt's frame): See our work (Our work), Find your suburb (the finder on Our work), Book a visit (booking page, solid blue, last).
 

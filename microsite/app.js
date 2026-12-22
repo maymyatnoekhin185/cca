@@ -448,6 +448,7 @@
     lastPage = page;
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}${a.dataset.q ? "?" + a.dataset.q : ""}`; });
     const view = page;
+    document.body.dataset.page = page; // CSS: the footer edge follows the section above it
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
