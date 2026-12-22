@@ -663,3 +663,5 @@ Not every store has an online calendar, so a card can't promise an earliest meas
 - The **Find us** map on the store page uses the same pin, so the two maps match.
 - **Map popup:** "Book now" is "Contact" (done with #1528).
 - **Checked:** desktop map view at 1024, the store page Find us map, the phone full-screen map at 375. The tip lines up with the store's position. No console errors.
+- **Other stores' pins (May, 22 Dec 2026, option B):** the grey round badges looked too dark next to the blue pin. Now they're small white pins in the same shape (desktop 20×26, phones 16×21), with a thin light grey edge and a pale blue-grey dot. Their tips sit on the stores, they grow a little on hover, and they keep a bigger invisible click area (about 34px). Tried: A (small white dots), C (pale blue pins).
+- **Store name label:** the dark-looking edge came from an inner shadow plus a mid-grey border (from the first wireframe). It now has a very light edge and a soft outer shadow.

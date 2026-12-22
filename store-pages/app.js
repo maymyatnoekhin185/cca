@@ -494,7 +494,7 @@
   function pinHTML(s, sel) {
     // The layer is 140% of the visible map (inset -20%), so map design % to layer %.
     const pos = "left:50%;top:50%"; // replaced by real positions in positionPins()
-    if (!sel) return `<button type="button" class="pin" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pin__badge">${icon("map-pin-grey.svg", 20)}</span></button>`; // other stores: grey, so the selected (blue) one stands out
+    if (!sel) return `<button type="button" class="pin" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pin__other">${icon("pin-other.svg", 20, 26)}</span></button>`; // other stores: small white pin, same shape as the blue one (May, 22 Dec, option B)
     return `<button type="button" class="pin is-selected" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}, selected" aria-pressed="true"><span class="pin__cc">${icon("pin-cc.svg", 40, 52)}</span><span class="pin__label">${esc(s.short)}</span></button>`; // selected: Carpet Court blue pin with a C (#2290, Matt 17 Dec)
   }
   function ssbarHTML(s) {

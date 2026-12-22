@@ -297,14 +297,15 @@ main { outline: none; }
 .mapbox__area { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border-radius: 50px; box-shadow: var(--shadow-md); font-weight: 500; font-size: 12px; }
 .mapbox__area img { width: 18px; height: 18px; }
 .pin { position: absolute; transform: translate(-50%, -50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.pin__badge { position: relative; width: 28px; height: 28px; border-radius: 999px; background: #fff; border: 1px solid var(--grey-2); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .15s; }
-/* Small pins keep a bigger invisible tap area (about 40px desktop, 36px mobile). */
-.pin:not(.is-selected) .pin__badge::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
-.pin__badge img { width: 16px; height: 16px; }
-.pin:hover .pin__badge { transform: scale(1.08); }
+/* Small pins keep a bigger invisible tap area (about 34px wide on desktop and phones). */
+.pin:not(.is-selected) { transform: translate(-50%, -26px); } /* other stores: small white pin, tip on the store (#2290, option B) */
+.pin__other { position: relative; display: block; transition: transform .15s; transform-origin: 50% 100%; }
+.pin__other::after { content: ""; position: absolute; inset: -7px; } /* bigger click area */
+.pin__other img { display: block; width: 20px; height: 26px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+.pin:hover .pin__other { transform: scale(1.12); }
 .pin.is-selected { z-index: 3; transform: translate(-50%, -52px); gap: 2px; } /* the pin tip sits on the store; the name hangs under it */
 .pin__cc img { display: block; width: 40px; height: 52px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); } /* Carpet Court blue pin with a C (#2290) */
-.pin__label { padding: 6px 10px; background: #fff; border: 1px solid var(--grey-2); border-radius: 6px; color: var(--blue); font-weight: 500; font-size: 14px; line-height: 16px; white-space: nowrap; box-shadow: inset 0 0 7px rgba(0,0,0,.25); }
+.pin__label { padding: 6px 10px; background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 6px; color: var(--blue); font-weight: 500; font-size: 14px; line-height: 16px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.12); } /* soft outer shadow; the old inset shadow made the edges look dark (May, 22 Dec) */
 .ssbar { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 16px; background: #fff; border: 1px solid var(--grey-1); border-radius: 12px; box-shadow: var(--shadow-md); max-width: 760px; }
 .ssbar__store { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; }
 .ssbar__badge { width: 40px; height: 40px; flex: none; border-radius: 999px; background: var(--blue); display: flex; align-items: center; justify-content: center; }
@@ -573,10 +574,10 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .ssbar__actions .btn { flex: 1 1 0; min-height: 44px; font-size: 14px; }
   .ssbar__close { position: absolute; right: 8px; top: 10px; }
   .ssbar__text { padding-right: 32px; }
-  .pin__badge { width: 20px; height: 20px; }
-  .pin__badge img { width: 12px; height: 12px; }
-  .pin:not(.is-selected) .pin__badge::after { inset: -8px; }
   .pin.is-selected, .gmap__pin.pin.is-selected { transform: translate(-50%, -42px); }
+  .pin:not(.is-selected) { transform: translate(-50%, -21px); }
+  .pin__other img { width: 16px; height: 21px; }
+  .pin__other::after { inset: -9px; }
   .pin__cc img { width: 32px; height: 42px; }
   .pin__label { font-size: 12px; line-height: 12px; padding: 5px 6px; }
   .mapbox__zoom { display: none; }
@@ -768,9 +769,7 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
 .vmodal__close img, .vmodal__exit img { width: 13px; height: 13px; } /* the SVGs are tight glyphs (no padding), so 13px reads like a 20px icon */
 .vmodal__close::before, .vmodal__exit::before { content: ""; position: absolute; inset: -4px; }
 @media (max-width: 1023px) { .vmodal__exit { width: 36px; height: 36px; } .vmodal__exit img { width: 13px; height: 13px; } }
-/* Map: other stores are grey, the selected store stays blue */
-.pin:not(.is-selected) .pin__badge { border-color: var(--grey-2, #d6d6d6); }
-.pin:not(.is-selected):hover .pin__badge { border-color: var(--blue); }
+/* Map: other stores are small white pins, the selected store is the blue C pin (#2290) */
 
 /* Real stores without a photo on carpetcourt.com.au */
 .scard__img--none { display: flex; align-items: center; justify-content: center; background: var(--soft); }
