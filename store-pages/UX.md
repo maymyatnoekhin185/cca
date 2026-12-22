@@ -702,3 +702,8 @@ May's review of the #1792 build. These changes apply to every page in the protot
   - Text → components: 40px.
   - Form fields: 24px apart, 8px between label and box.
   - Ways to connect: 12px apart, 16px inside.
+- **Gallery needs 3+ photos (May, 22 Dec 2026):**
+  - On staging, 130 of 201 stores have 1 photo, 18 have 2 and 53 have 3 or more. With 1–2 photos the gallery only repeated the hero photo, so it now shows only for stores with 3+ photos. The others still have the hero photo and the 360° card.
+  - "Gallery" and "View all N photos" (when there are more than 5) share one line above the photos.
+  - **To ask the client:** collect 6–12 photos per store before launch.
+- **360° badge:** a proper 360° orbit icon (`shared/icons/view-360.svg`). The old icon was stretched by the photo's own CSS rule, which is now scoped to the photo only.

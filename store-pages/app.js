@@ -752,11 +752,10 @@
           </section>
           <section class="card section showroom" id="about">${sh("OUR SHOWROOM", `Flooring and window furnishings in ${esc(st.short)}`)}
             <p class="copy showroom__text">Come in and see carpet, timber, hybrid, laminate and vinyl side by side, and talk through curtains and blinds for every room. Bring photos or rough measurements of your space and we'll help you narrow down the options before we come out to measure and quote, free of charge.</p>
-            <button type="button" class="tour" data-action="open-tour" aria-haspopup="dialog"><span class="tour__media">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" loading="lazy" />` : phPhoto("ph--dark")}<span class="tour__badge">${icon("arrow-clockwise.svg", 16)}360°</span></span>
+            <button type="button" class="tour" data-action="open-tour" aria-haspopup="dialog"><span class="tour__media">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" loading="lazy" />` : phPhoto("ph--dark")}<span class="tour__badge">${icon("view-360.svg", 20)}360°</span></span>
               <span class="tour__txt"><span class="overline">360° VIEW</span><span class="tour__t">Take a look inside</span><span class="tour__d">Look around the ${esc(st.short)} showroom before you visit. Drag to turn.</span><span class="tour__cta">Open the 360° view ${arrowIco}</span></span></button>
-            ${st.photos && st.photos.length ? `<div class="showroom__gallery" id="gallery"><h3 class="showroom__h">Gallery</h3>
-              <div class="gallery gallery--n${Math.min(st.photos.length, 5)}">${st.photos.slice(0, 5).map((p, i) => `<button type="button" class="gallery__item" data-action="open-gallery" data-i="${i}" aria-label="Open photo ${i + 1} of ${st.photos.length}"><img src="${p}" alt="" loading="lazy" /></button>`).join("")}</div>
-              ${st.photos.length > 5 ? `<button type="button" class="btn btn--secondary gallery__all" data-action="open-gallery" data-i="0">View all ${st.photos.length} photos</button>` : ""}</div>` : ""}
+            ${st.photos && st.photos.length >= 3 ? `<div class="showroom__gallery" id="gallery"><div class="showroom__ghead"><h3 class="showroom__h">Gallery</h3>${st.photos.length > 5 ? `<button type="button" class="link-btn showroom__all" data-action="open-gallery" data-i="0">View all ${st.photos.length} photos ${arrowIco}</button>` : ""}</div>
+              <div class="gallery gallery--n${Math.min(st.photos.length, 5)}">${st.photos.slice(0, 5).map((p, i) => `<button type="button" class="gallery__item" data-action="open-gallery" data-i="${i}" aria-label="Open photo ${i + 1} of ${st.photos.length}"><img src="${p}" alt="" loading="lazy" /></button>`).join("")}</div></div>` : ""}
           </section>
           <section class="card section" id="awards">${sh("AWARDS", "What we're recognised for")}
             <div class="awards">${[["Winner", "Best Performing New Member 2026"], ["Finalist", "State Member of the Year NSW/ACT 2026"], ["Finalist", "Window Furnishings Growth & Excellence 2026"]].map(([s, a]) => `<div class="award"><span class="award__ic">${icon("d-trophy.svg", 28)}</span><div><p class="award__t">${s}</p><p class="award__d">${esc(a)}</p></div></div>`).join("")}</div>
@@ -926,7 +925,7 @@
       <button type="button" class="vmodal__close" data-action="close-overlay" aria-label="Close 360° view">${icon("close-white.svg", 24)}</button>
       <div class="tourview" id="tourview" tabindex="0" role="img" aria-label="360° view of the ${esc(st.short)} showroom. Drag, or use the left and right arrow keys, to look around.">
         ${ph.length ? `<div class="tourview__strip" id="tourstrip">${strip}${strip}</div>` : phPhoto("ph--dark")}
-        <span class="tourview__hint" id="tourhint">${icon("arrow-clockwise.svg", 16)}Drag to look around</span>
+        <span class="tourview__hint" id="tourhint">${icon("view-360.svg", 18)}Drag to look around</span>
         <button type="button" class="tourview__btn tourview__btn--l" data-action="tour-turn" data-dir="-1" aria-label="Turn left">${caret(-1)}</button>
         <button type="button" class="tourview__btn tourview__btn--r" data-action="tour-turn" data-dir="1" aria-label="Turn right">${caret(1)}</button>
       </div>

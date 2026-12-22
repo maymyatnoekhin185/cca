@@ -1112,11 +1112,14 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 .showroom__text { max-width: 720px; margin-top: -16px; } /* sits with the title, then 40px to the 360° card */
 .showroom__gallery { display: flex; flex-direction: column; gap: 16px; }
 .showroom__h { margin: 0; font-weight: 500; font-size: 20px; line-height: 28px; }
+.showroom__ghead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; } /* Gallery shows only with 3+ photos (May, 22 Dec) */
+.showroom__all { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--blue); }
+.showroom__all svg { width: 18px; height: 18px; }
 /* 5. 360° view card */
 .tour { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; width: 100%; text-align: left; border-radius: 12px; }
 .tour__media { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #3a3a3c; }
-.tour__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.tour:hover .tour__media img { transform: scale(1.03); }
+.tour__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.tour:hover .tour__media > img { transform: scale(1.03); }
 .tour__badge { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--black); box-shadow: var(--shadow-sm); }
 .tour__txt { display: flex; flex-direction: column; gap: 8px; }
 .tour__t { font-weight: 500; font-size: 24px; line-height: 32px; color: var(--black); }
@@ -1208,3 +1211,4 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
   .snav { display: none; }
   .site-header { position: sticky; top: calc(-1 * var(--promo-h, 0px)); }
 }
+.tour__badge img { width: 20px; height: 20px; flex: none; }
