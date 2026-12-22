@@ -251,8 +251,6 @@ main { outline: none; }
 .scard__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .scard__booking { width: 200px; flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: right; }
 .scard__booking--ctas { width: 336px; } /* Book a consultation, then View store page + Contact this store side by side (#1528) */
-.scard__btnrow { display: flex; gap: 8px; }
-.scard__btnrow .btn { flex: 1 1 0; min-width: 0; padding-left: 12px; padding-right: 12px; }
 .scard__booking--stack { width: 200px; align-self: center; } /* desktop: Book a consultation, View store page, Contact this store stacked (#1528, May 21 Dec) */
 .scard__booking--stack .btn:not(.btn--tertiary) { min-height: 40px; padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 22px; }
 .scard__contact { align-self: center; margin-top: 4px; font-size: 14px; line-height: 20px; gap: 6px; } /* Contact this store: Text Button with the phone icon */
@@ -283,7 +281,6 @@ main { outline: none; }
   .loc-split .scard__details { flex: 1 1 260px; }
   .loc-split .scard__booking { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 8px; text-align: left; }
   .loc-split .scard__booking .btn { flex: 1 1 150px; width: auto; }
-  .loc-split .scard__booking--ctas .scard__btnrow { flex: 2 1 308px; }
   .loc-split .scard__booking.scard__booking--stack { flex-direction: column; align-items: stretch; width: 200px; }
   .loc-split .scard__booking--stack .btn:not(.btn--tertiary) { flex: none; width: 100%; }
 }
@@ -557,10 +554,12 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .scard__name { font-size: 16px; line-height: 20px; }
   .scard__tags { display: none; }
   .scard__booking .btn { min-height: 38px; font-size: 14px; padding-top: 8px; padding-bottom: 8px; }
+  .scard__booking .btn--secondary { padding-top: 7px; padding-bottom: 7px; } /* border included: same 40px as the blue button */
   .scard:not(.is-featured) .scard__media, .scard:not(.is-featured) .scard__booking .btn, .scard:not(.is-featured) .scard__addr { display: none; }
   .scard:not(.is-featured) .scard__booking { flex-direction: row; gap: 4px; border-top: 1px solid var(--grey-1); padding-top: 8px; }
-  .scard__btnrow { flex-wrap: wrap; }
-  .scard__btnrow .btn { flex: 1 1 130px; }
+  .scard__textrow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 24px; row-gap: 8px; margin-top: 4px; } /* Contact this store + See on map (#1528, 22 Dec) */
+  .scard__textrow .scard__contact { margin-top: 0; }
+  .scard__textrow .scard__dir { align-self: auto; padding: 4px 0; }
   .scard.is-featured .scard__booking { border-top: 0; }
   .scard.is-featured .scard__img { margin-bottom: 0; }
   .scard .meta-item > span[aria-hidden="true"] { display: none; }

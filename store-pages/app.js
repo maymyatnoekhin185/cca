@@ -379,10 +379,11 @@
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
         <a class="btn btn--tertiary scard__contact" href="${contactHref(s)}">${icon("phone.svg", 20)}<span>Contact this store</span></a>
       </div>`;
+    // Phones (May, 22 Dec): same as desktop. Two full-width pills, then Contact this store (Text Button) and See on map on one line.
     if (!s.status) return `<div class="scard__booking scard__booking--ctas">
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
-        <div class="scard__btnrow"><a class="btn btn--secondary" href="#/store/${s.id}">View store page</a><a class="btn btn--secondary" href="${contactHref(s)}">Contact this store</a></div>
-        ${dir}
+        <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
+        <div class="scard__textrow"><a class="btn btn--tertiary scard__contact" href="${contactHref(s)}">${icon("phone.svg", 20)}<span>Contact this store</span></a>${dir}</div>
       </div>`;
     return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}</div>`;
   }
