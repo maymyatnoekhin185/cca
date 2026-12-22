@@ -120,8 +120,8 @@
 .lp-card__text { font-size: 16px; line-height: 24px; color: var(--text-60); }
 
 /* ---------- Can't get to a store?: full-width Grey 1 band (wireframe) ---------- */
-.lp-band { background: var(--lp-section); border-bottom: 1px solid var(--grey-2); }
-.lp-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+.lp-band { background: #fff; padding-bottom: 72px; } /* the band is a card on white (May, 22 Dec) */
+.lp-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; background: var(--lp-section); border-radius: 16px; }
 .lp-band__btns { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* ---------- Tablet ---------- */
@@ -139,7 +139,8 @@
   .lp-why { padding: 48px 0; }
   .lp-why__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
   .lp-card { flex-direction: row; align-items: center; }   /* Award Card, Mobile: icon left */
-  .lp-band__inner { flex-direction: column; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
+  .lp-band { padding-bottom: 48px; }
+  .lp-band__inner { flex-direction: column; align-items: flex-start; padding: 32px; }
 }
 
 /* ---------- Phones: Style Guide Mobile sizes ---------- */
@@ -170,6 +171,7 @@
   .lp-near__go { flex-basis: 100%; }
   .lp-mapcard__all span { white-space: normal; }
   .lp-card { padding: 16px; }
+  .lp-band__inner { padding: 24px 16px; }
   .lp-band__btns { flex-direction: column; align-self: stretch; }
   .lp-band__btns .btn { width: 100%; white-space: normal; }
 }

@@ -87,12 +87,14 @@ window.CC_LANDING = (() => {
         </section>
 
         <section class="lp-band" aria-labelledby="lp-band-title">
-          <div class="lp-band__inner wrap">
+          <div class="wrap">
+          <div class="lp-band__inner"><!-- card (May, 22 Dec) -->
             <div class="lp-sh"><h2 class="lp-h2" id="lp-band-title">Can't get to a store?</h2><p class="lp-sub">We can come to you, or you can try floors in your own room online.</p></div>
             <div class="lp-band__btns">
               <button type="button" class="btn btn--primary lp-btn--icon-right" data-action="open-chat" data-context="consultation">Book a free consultation${icon("arrow-right-white.svg")}</button>
               <a class="btn btn--secondary lp-btn--icon-left" href="#" data-lp="visualiser">${icon("visualiser-grey.svg")}Use the Room Visualiser</a>
             </div>
+          </div>
           </div>
         </section>
       </div>`;
