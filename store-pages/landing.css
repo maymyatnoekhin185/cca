@@ -8,7 +8,8 @@
       --lp-grey-light: #f7f8f8;   /* Supplementary/Grey Light */
       --lp-blue-soft: #f0f5fb;    /* Primary Blue at 8%: icon circles, as Store Details and the micro site */
       --lp-text-20: #8c8b8e;      /* Text 20: Location Button, Off */
-      padding-bottom: 72px; }
+      --lp-section: #f5f5f5;      /* Grey Tints/Grey 1: the hero and the "Can't get to a store?" band, as the wireframe */
+      background: #fff; }
 
 /* ---------- Type: Store Section Header + Store Hero ---------- */
 .lp-over { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); }
@@ -38,15 +39,16 @@
 .lp-tbtn:active { color: var(--cool-grey); }
 .lp-tbtn img { flex: none; }
 
-/* ---------- Hero ---------- */
-.lp-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; padding-top: 48px; padding-bottom: 64px; }
+/* ---------- Hero: its own full-width section on Grey 1 (wireframe, #2391) ---------- */
+.lp-hero { background: var(--lp-section); }
+.lp-hero__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; padding-top: 64px; padding-bottom: 72px; }
 .lp-hero__main { display: flex; flex-direction: column; justify-content: center; }
 
-/* Search: Location Search Bar + Primary "Find stores" + Location Button, in one row like Find a store */
-.lp-search { margin-top: 32px; }
+/* Search card (wireframe): white card in the hero. Location Search Bar + Primary "Find stores", then the Location Button and the privacy line */
+.lp-search { margin-top: 32px; padding: 24px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-md); }
 .lp-search__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
 .lp-searchbar { position: relative; flex: 1 1 280px; min-width: 0; }
-.lp-searchbar__field { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px 0 16px; background: #fff; border: 1px solid var(--grey-1); border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
+.lp-searchbar__field { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px 0 16px; background: #fff; border: 1px solid var(--grey-2); border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
 .lp-searchbar__field:focus-within { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); } /* 2px blue, without the field moving */
 .lp-searchbar.is-invalid .lp-searchbar__field { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
 .lp-searchbar__field > img { width: 20px; height: 20px; flex: none; }
@@ -56,6 +58,7 @@
 .lp-searchbar__clear:hover { background: var(--lp-grey-light); }
 .lp-searchbar__clear img { width: 20px; height: 20px; }
 .lp .lp-search__go { flex: none; }
+.lp-search__loc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
 .lp-locslot { flex: none; display: flex; }
 /* Location Button: Default / Loading / Off */
 .lp-locbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: #fff; border: 1px solid var(--black); border-radius: 50px; font-weight: 500; font-size: 14px; line-height: 16px; letter-spacing: .07px; color: var(--black); white-space: nowrap; }
@@ -72,7 +75,7 @@
 .lp-msg--unknown > div { display: flex; flex-direction: column; gap: 10px; }
 .lp-dym { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-60); }
 .lp-dym > span { margin-right: 4px; }
-.lp-search__privacy { margin-top: 12px; font-size: 14px; line-height: 20px; letter-spacing: .07px; color: var(--text-60); }
+.lp-search__privacy { font-size: 14px; line-height: 20px; letter-spacing: .07px; color: var(--text-60); }
 
 /* States: Filter Chip, Type = Option */
 .lp-states { margin-top: 32px; }
@@ -84,7 +87,7 @@
 .lp-states__list .lp-chip { min-width: 60px; }
 
 /* ---------- Map panel ---------- */
-.lp-map { position: relative; min-height: 580px; background: #e8eaed; border: 1px solid var(--grey-1); border-radius: 16px; overflow: hidden; }
+.lp-map { position: relative; min-height: 580px; background: #e8eaed; border: 1px solid var(--grey-2); border-radius: 16px; overflow: hidden; }
 .lp-map__view { position: absolute; inset: 0; pointer-events: none; }
 .lp-map__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .lp-map__pins { position: absolute; inset: 0; }
@@ -109,36 +112,34 @@
 .lp-iconcircle { flex: none; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--lp-blue-soft); }
 .lp-iconcircle img { width: 28px; height: 28px; }
 
-/* ---------- Why visit: Award Card layout ---------- */
-.lp-why { padding-top: 16px; }
+/* ---------- Why visit: white section, Award Card layout ---------- */
+.lp-why { padding: 72px 0; background: #fff; }
 .lp-why__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
-.lp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; background: #fff; border: 1px solid var(--grey-1); border-radius: 12px; }
+.lp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; background: #fff; border: 1px solid var(--grey-2); border-radius: 12px; } /* Grey 2 edge: the cards sit on white here */
 .lp-card__txt { display: flex; flex-direction: column; gap: 4px; }
 .lp-card__text { font-size: 16px; line-height: 24px; color: var(--text-60); }
 
-/* ---------- Can't get to a store? ---------- */
-.lp-band { padding-top: 64px; }
-.lp-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; background: #fff; border: 1px solid var(--grey-1); border-radius: 16px; }
+/* ---------- Can't get to a store?: full-width Grey 1 band (wireframe) ---------- */
+.lp-band { background: var(--lp-section); border-bottom: 1px solid var(--grey-2); }
+.lp-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
 .lp-band__btns { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {
   .lp-h1 { font-size: 44px; line-height: 52px; }
-  .lp-hero { gap: 32px; }
+  .lp-hero__inner { gap: 32px; }
   .lp-states__list > li { flex: 1 0 calc(25% - 8px); display: flex; }   /* 4 + 4, no state left alone on a row */
   .lp-states__list .lp-chip { flex: 1 1 auto; min-width: 0; }
 }
 @media (max-width: 1023px) {
-  .lp { padding-bottom: 48px; }
-  .lp-hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 48px; }
+  .lp-hero__inner { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 48px; }
   .lp-map { min-height: 0; display: flex; flex-direction: column; }
   .lp-map__view { position: relative; inset: auto; height: 300px; flex: none; }
   .lp-mapcard { position: static; border-radius: 0; box-shadow: none; border-top: 1px solid var(--grey-1); }
-  .lp-why { padding-top: 0; }
+  .lp-why { padding: 48px 0; }
   .lp-why__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
   .lp-card { flex-direction: row; align-items: center; }   /* Award Card, Mobile: icon left */
-  .lp-band { padding-top: 48px; }
-  .lp-band__inner { flex-direction: column; align-items: flex-start; padding: 32px; }
+  .lp-band__inner { flex-direction: column; align-items: flex-start; padding-top: 40px; padding-bottom: 40px; }
 }
 
 /* ---------- Phones: Style Guide Mobile sizes ---------- */
@@ -149,20 +150,17 @@
   .lp-h2 { font-size: 26px; line-height: 34px; }
   .lp-sub { font-size: 16px; line-height: 24px; }
   .lp-h3 { font-size: 16px; line-height: 22px; }
-  .lp-search { margin-top: 24px; }
+  .lp-search { margin-top: 24px; padding: 20px 16px; }
   .lp .btn { min-height: 38px; padding: 7px 20px 8px; gap: 8px; font-size: 14px; line-height: 21px; }
   .lp .btn img { width: 20px; height: 20px; }
   .lp .btn--secondary { padding: 6px 19px 7px; }
   .lp .btn--secondary:hover, .lp .btn--secondary:active { padding: 5px 18px 6px; }
   .lp .btn--primary.lp-btn--icon-right { padding-right: 18px; }
   .lp-tbtn { font-size: 14px; line-height: 21px; }
-  /* Location Search Bar (Mobile 44px, Grey 2 edge) + icon-only Location Button in one row; Find stores full width under them */
-  .lp-searchbar { order: 1; flex: 1 1 0; }
-  .lp-searchbar__field { height: 44px; padding-right: 10px; border-color: var(--grey-2); }
-  .lp-locslot { order: 2; }
-  .lp .lp-search__go { order: 3; flex: 1 1 100%; }
-  .lp-locbtn { width: 40px; height: 40px; padding: 0; }
-  .lp-locbtn__txt { display: none; }
+  /* Location Search Bar (Mobile 44px) full width, Find stores full width under it; the Location Button keeps its label, as the wireframe */
+  .lp-searchbar { flex: 1 1 100%; }
+  .lp-searchbar__field { height: 44px; padding-right: 10px; }
+  .lp .lp-search__go { flex: 1 1 100%; }
   .lp-states { margin-top: 28px; }
   .lp-chip { padding: 10px 12px; font-size: 12px; line-height: 16px; }
   .lp-chip.is-selected { padding: 9px 11px; }
@@ -172,7 +170,6 @@
   .lp-near__go { flex-basis: 100%; }
   .lp-mapcard__all span { white-space: normal; }
   .lp-card { padding: 16px; }
-  .lp-band__inner { padding: 24px 16px; }
   .lp-band__btns { flex-direction: column; align-self: stretch; }
   .lp-band__btns .btn { width: 100%; white-space: normal; }
 }

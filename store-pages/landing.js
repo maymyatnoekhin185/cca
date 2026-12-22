@@ -1,5 +1,5 @@
 /* Store Locator landing page (#2391, Matt's feedback 17-18 Dec 2026): #/store-locator.
-   The header's "Find your local store" opens this page; a search, "Use my current location" or a state chip opens
+   The header's "Find your local store" opens this page; a search, "Use my location" or a state chip opens
    Find a store (#1528): #/stores?q=<suburb or postcode>, #/stores?loc=1, #/stores?state=NSW.
    app.js calls CC_LANDING.render(main) from its router. Scenarios: UX.md, "Store Locator landing page". */
 window.CC_LANDING = (() => {
@@ -37,11 +37,13 @@ window.CC_LANDING = (() => {
     if (F && F.query && F.region !== "state" && (S.q === S.sent || !S.q) && F.query !== S.q) { S.q = S.sent = F.query; save(); }
     app.innerHTML = `
       <div class="lp" id="lp">
-        <section class="lp-hero wrap" aria-labelledby="lp-title">
+        <section class="lp-hero" aria-labelledby="lp-title">
+          <div class="lp-hero__inner wrap">
           <div class="lp-hero__main">
             <p class="lp-over">Store locator</p>
             <h1 class="lp-h1" id="lp-title">Find your local store</h1>
             <p class="lp-intro">See and feel our flooring, blinds and rugs in person, get advice from a local expert and book your free measure and quote.</p>
+            <!-- Wireframe (#2391, Matt's mock): the search sits in a white card inside the hero -->
             <form class="lp-search" id="lp-form" role="search" autocomplete="off" novalidate>
               <label class="lp-label" for="lp-q">Where are you shopping from?</label>
               <div class="lp-search__row">
@@ -54,11 +56,13 @@ window.CC_LANDING = (() => {
                   <div id="lp-suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
                 </div>
                 <button type="submit" class="btn btn--primary lp-search__go">Find stores</button>
-                <span class="lp-locslot" id="lp-locbtn"></span>
               </div>
               <div id="lp-err" class="lp-msg-slot"></div>
+              <div class="lp-search__loc">
+                <span class="lp-locslot" id="lp-locbtn"></span>
+                <p class="lp-search__privacy">We only use your location to find stores near you.</p>
+              </div>
               <div id="lp-lochint" class="lp-msg-slot"></div>
-              <p class="lp-search__privacy">We only use your location to find stores near you.</p>
             </form>
             <div class="lp-states">
               <p class="lp-label" id="lp-states-label">Or browse stores by state</p>
@@ -66,10 +70,12 @@ window.CC_LANDING = (() => {
             </div>
           </div>
           <div class="lp-map" id="lp-map"></div>
+          </div>
         </section>
 
-        <section class="lp-why wrap" aria-labelledby="lp-why-title">
-          <div class="lp-sh"><p class="lp-over">Your local store</p><h2 class="lp-h2" id="lp-why-title">Why visit your local store?</h2><p class="lp-sub">Every Carpet Court store is locally owned, so you get personal service backed by Australia's largest flooring and blinds retailer.</p></div>
+        <section class="lp-why" aria-labelledby="lp-why-title">
+          <div class="wrap">
+          <div class="lp-sh"><h2 class="lp-h2" id="lp-why-title">Why visit your local store?</h2><p class="lp-sub">Every Carpet Court store is locally owned, so you get personal service backed by Australia's largest flooring and blinds retailer.</p></div>
           <ul class="lp-why__grid">
             ${[
               ["in-store-blue.svg", "See it in person", "Feel the texture, compare colours side by side and take samples home to see them in your own light."],
@@ -77,10 +83,11 @@ window.CC_LANDING = (() => {
               ["comments-blue.svg", "Local expert advice", "Talk through your rooms, budget and lifestyle with people who know the local homes and installers."],
             ].map(([ic, t, d]) => `<li class="lp-card"><span class="lp-iconcircle" aria-hidden="true">${icon(ic, 28)}</span><div class="lp-card__txt"><h3 class="lp-h3">${t}</h3><p class="lp-card__text">${d}</p></div></li>`).join("")}
           </ul>
+          </div>
         </section>
 
-        <section class="lp-band wrap" aria-labelledby="lp-band-title">
-          <div class="lp-band__inner">
+        <section class="lp-band" aria-labelledby="lp-band-title">
+          <div class="lp-band__inner wrap">
             <div class="lp-sh"><h2 class="lp-h2" id="lp-band-title">Can't get to a store?</h2><p class="lp-sub">We can come to you, or you can try floors in your own room online.</p></div>
             <div class="lp-band__btns">
               <button type="button" class="btn btn--primary lp-btn--icon-right" data-action="open-chat" data-context="consultation">Book a free consultation${icon("arrow-right-white.svg")}</button>
