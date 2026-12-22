@@ -31,15 +31,15 @@ The wireframes are the layout reference and are not edited: "Locator - LATEST" a
 | L7 | Map view / Close map | Both | Toggles the map. Desktop splits list and map; mobile shows the map above the list. Filters and search are kept. | Existing Map view frames |
 | L8 | Filter chips: Services, State, Weekends | Desktop | Dropdown with checkboxes + Clear / Apply. Results change only on Apply. The chip then shows a summary, e.g. "Timber +1". | Filter Dropdown (done; mock-ups exist) |
 | L9 | "Filters (4)" chip | Mobile | Bottom sheet with Sort + all filters. "Show X stores" applies. | Filter Sheet (done; mock-up exists) |
-| L10 | Sort chips: Nearest, Top rated, Soonest available | Both | Single-select; the list re-sorts immediately. No new screen. | Filter Chip Option (existing) |
+| L10 | Sort chips: Top rated, Nearest | Both | Single-select; the list re-sorts immediately. No new screen. **18 Dec (#1528):** "Soonest available" removed, because cards no longer show a time. A saved "Soonest" sort falls back to Top rated. | Filter Chip Option (existing) |
 | L11 | Store card (anywhere outside the buttons) | Both | Selects the card (blue border) and highlights its map pin. On mobile, a compact card expands. | Store Card Selected (existing) |
-| L12 | **Book this time** | Both | **Updated 2026-11-26 (user):** no popup form. It opens the AI chat booking flow, as in the old flow, which isn't designed in the store pages. The Booking Modal screens were removed from the Design file; the Booking Modal component is still in the Style Guide. | AI chat (existing) |
+| L12 | **Book a consultation** (was "Book this time") | Both | **18 Dec (#1528):** renamed, same on every open store, with or without a calendar. Opens the AI chat: "Book a consultation at <store>". **Updated 2026-11-26 (user):** no popup form. It opens the AI chat booking flow, as in the old flow, which isn't designed in the store pages. The Booking Modal screens were removed from the Design file; the Booking Modal component is still in the Style Guide. | AI chat (existing) |
 | L13 | View store page / Store page | Both | Opens Store Details (#1792). Back returns to the same results, filters and scroll position. | – |
 | L14 | Rating "4.8 (84)" | Both | Not a link (avoids a third tap target on the card). | – |
 | L15 | Service tags | Both | Not clickable. | – |
 | L16 | Show more | Both | The button shows loading and 4 more cards are added below. The button hides when all stores are shown. | Button (existing) + skeleton |
 | L17 | Map pin | Both | Selects the store, scrolls its card into view, and shows the Map Popup. | Map Pin / Map Popup (existing) |
-| L18 | Map popup "Book now" | Both | Same as L12. | Booking Modal |
+| L18 | Map bar **Contact** (was "Book now" / "Call store") | Both | **18 Dec (#1528, #2290):** opens the store page at Visit us, the same as Contact this store. Not shown for Coming soon or Temporarily closed stores. | Selected Store Bar |
 | L19 | Map drag / zoom | Both | A "Search this area" button appears; clicking it updates the list and pins for the visible map. | **Search Area Button** (new) |
 | L20 | Zoom + / − | Both | Map zoom. | Map provider UI |
 | L21 | No results (search or filters) | Both | A message with "Clear filters" (keeps the search) and "Search another suburb". | **Results Message / No results** (new) |
@@ -640,3 +640,70 @@ Figma (8 Dec 2026): the Style Guide Store Card (mobile) link now reads "See on m
 - **Set as my store (updated 17 Dec, round 3):** a Tertiary button beside the store address (May's pick). Tertiary = the Style Guide's Button, Style "Text Button", Icon Left: black text, underline on hover, 16px (14px on phones), solid black map pin as in the My Store Pill. It wraps under the address when there's no room (always on phones). Once saved it reads "My store  Remove", with Undo in the toast. Tried and dropped: beside "Locally owned since 2001" (read as a label), under the main buttons with "Is this your local store?" (unclear wording, four buttons in one place), and a pill on the hero photo (nothing to do with the photo). The Find a store cards keep the pill. Checked on all 201 stores at 1440, 1024 and 375px.
 - **Phone and tablet hero, simpler (May, 17 Dec):** "Set as my store" had its own line under the address and there was too much to read. Now: **Set as my store** sits opposite the breadcrumb, so it adds no line (saved: "My store ✕"); "Locally owned since 2001" is a plain blue label, not a pill; the intro shows 2 lines, then Read more; one star with the rating, and "Today 9:00 am – 5:00 pm ⌄" on the same line, where the whole text opens the hours; the three buttons are full width, one under the other, as before (May tried the last two side by side and preferred this). Same content as the wireframe. Desktop is unchanged. Checked on all 201 stores at 320, 360, 375, 768 and 1440px. **Figma:** not updated yet.
 - **Checked:** all 201 stores at 1440px and 375px, plus 1024px and 320px. Team of 4, 7 and 14. Set, Remove and Undo for My store.
+
+## Store card actions (ticket 1528, Matt's feedback 17 Dec, Michael's comment 18 Dec 2026)
+Not every store has an online calendar, so a card can't promise an earliest measure time. Every open store now gets the same three actions:
+- **Book a consultation** (Primary, full width). Opens the AI chat, as "Book this time" did.
+- **View store page** and **Contact this store** (Secondary, side by side under it). Contact this store opens the store page at **Visit us** (address, hours, Get directions, Call), landing straight there with no long scroll. When the store page gets the "Get in touch" section Matt asked for (stores without a calendar, #1792), this button should land there instead.
+- **Removed:** "Earliest measure" and its date and time, "Free measure · Call the store to book", the "Call store" button on cards, and the "Soonest available" sort.
+- **Map bar:** "Book now" / "Call store" becomes **Contact** (same target as Contact this store).
+- **Coming soon / Temporarily closed:** unchanged, only View store page.
+- **Phones:** the open card shows all three (the two secondaries side by side from about 340px wide, one under the other below that). Closed cards show only "See on map", as before; tapping the card opens it.
+- **Wording:** sentence case, like the rest of the site ("Book a consultation", "Contact this store").
+- **Checked:** 1440 (list and map view), 1024, 768, 375 and 320px. No text overflow, no sideways scroll, no console errors. Contact lands on Visit us. The chat opens with the store name. An old saved "Soonest" sort falls back to Top rated.
+- **Desktop layout, option B (May, 21 Dec 2026):** the first version had a full-width Book a consultation and two outline buttons under it, and the blue button looked long and big. Now: **Book a consultation** is a Primary button only as wide as its text, with **View store page** (store icon) and **Contact this store** (phone icon) under it as Tertiary links (black text, underline on hover, 14px, 20px icons), all right-aligned. Matt's three actions are all still there, but only one competes for attention. In the narrow map view (under 1440px) they sit under the store details, aligned left, on one line when there's room. Also tried: A (three buttons in one row) and C (two rows of equal buttons).
+- **Stacked (May, 21 Dec 2026):** the two links sit one under the other under Book a consultation, left edges lined up. The card stays the same height (146px at 1440), and in Figma the 830px row card fits "Set as my store" beside the name again.
+- **Final desktop layout (May, 21 Dec 2026): three pill buttons, one under the other**, all 200px wide, 40px tall, 14px text: Book a consultation (Primary), View store page and Contact this store (Secondary). This replaces the text-link version above (May: "pill buttons like before but vertically"). Cards are 170px tall at 1440 (146 before). In the narrow map view the stack sits under the store details, aligned left.
+- **Then (May, 21 Dec 2026): Contact this store is a Text Button** (Tertiary, phone icon, 14px), centred under the two pill buttons (Book a consultation, View store page). Cards are 154px tall at 1440. Same in the narrow map view, under the store details.
+- **Phones (May, 22 Dec 2026):** the open card shows three full-width pills, one under the other: Book a consultation (blue), View store page and Contact this store (outline, no icon), all 40px, then See on map centred under them. Closed cards still show only See on map. Desktop keeps Contact this store as a text button, with the phone icon now 16px (was 20).
+- **Figma:** desktop cards updated to option B in the Style Guide, waiting for the publish.
+
+## Selected map pin: Carpet Court blue with a C (ticket 2290, Matt's feedback 17 Dec 2026)
+- **Selected store pin** on the Find a store map (desktop map view and the phone full-screen map) is now a Carpet Court blue teardrop pin with a white **C** (`shared/icons/pin-cc.svg`), as in Matt's example. Its tip sits on the store, and the store name label hangs under it. Desktop 40×52, phones 32×42. The other stores keep the small grey pins.
+- The **Find us** map on the store page uses the same pin, so the two maps match.
+- **Map popup:** "Book now" is "Contact" (done with #1528).
+- **Checked:** desktop map view at 1024, the store page Find us map, the phone full-screen map at 375. The tip lines up with the store's position. No console errors.
+- **Other stores' pins (May, 22 Dec 2026, option B):** the grey round badges looked too dark next to the blue pin. Now they're small white pins in the same shape (desktop 20×26, phones 16×21), with a thin light grey edge and a pale blue-grey dot. Their tips sit on the stores, they grow a little on hover, and they keep a bigger invisible click area (about 34px). Tried: A (small white dots), C (pale blue pins).
+- **Store name label:** the dark-looking edge came from an inner shadow plus a mid-grey border (from the first wireframe). It now has a very light edge and a soft outer shadow.
+
+## Store Details: Matt's feedback (ticket 1792, Figma comments 17 Dec, summarised 22 Dec 2026)
+Built on branch `store-pages/1792-matt-feedback` (from the #1528 and #2290 work, so the new buttons and pins are included).
+
+| # | Feedback | What the page does now |
+|---|---|---|
+| 1 | The tab bar shouldn't stick to the top | The bar stays under the hero. Clicking a tab scrolls to that section; the bar scrolls away with the page. The right column (booking or contact panel) still stays in view on desktop. |
+| 2 | Version for stores without a calendar | Stores with no online diary (30 of 201, e.g. Knox) show **Get in touch with the store** instead of "Pick a time that suits": ways to connect (Call, Request a callback, Visit the showroom) and a **Book a free measure & quote** form. On phones the tab reads "Contact" and the sticky bar button reads "Get in touch". |
+| 3 | Meet the team: one photo and text | One team photo (placeholder until the store sends one) beside the team text. The individual member cards, the slider and "See all" are gone. |
+| 4 | Text module: heading and text | A plain section with a heading and paragraph, under Meet the team. The store fills it in; the prototype shows sample copy about the showroom. |
+| 5 | 360 view module that pops out | A "Take a look inside" card with a 360° badge. It opens a full-screen viewer: drag (or swipe, or use the arrow keys or the ‹ › buttons) to look around; it loops. The prototype builds it from the store's own photos and says so; the store's real 360° tour goes in its place. Google's free Street View embed was tried but opened a nearby café's photo, so it isn't used. |
+| 6 | Store gallery module | A Gallery section (and tab) with the store's photos: the first one large, up to 4 more beside it, "View all N photos" when there are more. Any photo opens a lightbox with ‹ ›, arrow keys, "3 of 8" and Esc to close. Stores with no photos don't show the section or the tab. |
+
+**BMQ form (no-calendar stores):**
+- Fields: full name, phone, email, suburb or postcode (all required); what you're interested in (Carpet, Timber, Hybrid, Laminate, Vinyl, Blinds & curtains, Rugs; optional, more than one); message (optional).
+- Checked when sending, not while typing. Each problem shows under its field in plain words, and the first one gets focus. What you typed is kept if the panel redraws (e.g. rotating a tablet).
+- Sent: the form is replaced by "Thanks, <first name>. <Store> will call you on <phone> to arrange a time, usually within one business day." with "Send another request". Prototype: nothing is actually sent.
+- **Hero button:** "Book a free consultation" now reads "Book a consultation", like the store cards (#1528).
+- **Prototype menu:** "Store without a calendar (Knox)", "360° view open", "Gallery open". The Team 4/7/14 options are gone with the team cards.
+
+## Sticky header, sticky tab bar, merged Showroom card (May, 22 Dec 2026)
+May's review of the #1792 build. These changes apply to every page in the prototype.
+- **Main header always reachable.**
+  - **Desktop:** the full header (promo, utility row, store links, main menu) scrolls away as before. Once it's gone, the CC **Sticky Nav** (Style Guide 38260:5158, "Closed") slides in at the top: menu button, logo, Book a free consultation, Call 1300 CARPET, search, account, collection, cart. The menu button opens it ("Open"): store link, Room Visualiser and the main menu. It closes with the ✕, Esc, or a click outside. Scrolling back to the top hides it again.
+  - **Phones:** the compact header (menu, logo, icons) stays at the top. Only the blue promo strip scrolls away.
+- **Store page tab bar: back to the earlier style, and it sticks again** (May overrides Matt's point 1).
+  - It's a full-width bar with tabs; the section you're in is blue with a blue underline. It sticks under the header (under the Sticky Nav on desktop).
+  - Once it's stuck, desktop also shows the store name on the left and "Book a consultation" on the right, as in the older design.
+  - As you scroll, the tab for the section on screen lights up. Clicking a tab scrolls so the section title sits just under the bar.
+- The right column (booking or contact panel and the map) sticks under the tab bar.
+- **One "Our showroom" card:** title, text, the 360° card and the gallery are now one section (tab "Showroom"), not three cards.
+- **Stores without a calendar:** "Get in touch with the store" (ways to connect) and "Book a free measure & quote" (the form) are two separate cards.
+- **More space:**
+  - Section label → title → text: 12px (was 8).
+  - Text → components: 40px.
+  - Form fields: 24px apart, 8px between label and box.
+  - Ways to connect: 12px apart, 16px inside.
+- **Gallery needs 3+ photos (May, 22 Dec 2026):**
+  - On staging, 130 of 201 stores have 1 photo, 18 have 2 and 53 have 3 or more. With 1–2 photos the gallery only repeated the hero photo, so it now shows only for stores with 3+ photos. The others still have the hero photo and the 360° card.
+  - "Gallery" and "View all N photos" (when there are more than 5) share one line above the photos.
+  - **To ask the client:** collect 6–12 photos per store before launch.
+- **360° badge:** a proper 360° orbit icon (`shared/icons/view-360.svg`). The old icon was stretched by the photo's own CSS rule, which is now scoped to the photo only.

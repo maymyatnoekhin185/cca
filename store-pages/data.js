@@ -15,7 +15,6 @@ window.CC_DATA = (() => {
   const SORTS = [
     { id: "rated", label: "Top rated", short: "Top rated" },
     { id: "nearest", label: "Nearest", short: "Nearest" },
-    { id: "soonest", label: "Soonest available", short: "Soonest" },
   ];
 
   // Real stores from stores.js (staging.carpetcourt.com.au/stores). Name, address, phone, hours, location and photo are real.
