@@ -11,14 +11,29 @@ Local homeowners looking for carpet, flooring, blinds, curtains or rugs. They ar
 ## Devices
 Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobile below. Tablet (1024–1199) keeps the desktop layout with tighter spacing.
 
-## Pages
-| Page | Purpose | Main action |
+## Pages: three (Matt's feedback via Michael, #2245; May, 22 Dec)
+The client wants three pages: **Home** (the store, about us), **Our work** and **Book a measure and quote**. About us and Areas we service are no longer pages; their content moved (May, 22 Dec):
+
+| Page | What's on it, top to bottom | Main action |
 |---|---|---|
-| Home | Introduce the store, build trust, point to the next step | Get a free measure & quote |
-| About us | Who runs the store, the team, the showroom | Visit the showroom / quote |
-| Areas we service | Does the store come to my suburb? Local community | Get a quote for my suburb |
-| Our work | Before and after of local jobs | Get a quote for something similar |
-| Book a measure and quote (own page, `#/<store>/book`) | Book a free measure and quote, or request a call back | Book my free measure |
+| Home | Hero · trust strip · welcome from the owner · **Our story** with the showroom photos and the four number cards (from About us) · What we do · Google reviews · **Local partnerships** with "Know a local group that needs support?" (from Areas) · **Visit the showroom** with address, hours and the Google map (from About us) · Where would you like to start? · Follow us | Get a free measure & quote |
+| Our work | Hero · category bar · featured before/after · All projects · **Areas we service: Find your suburb** with regions, map and suburb card (from Areas) · "Ready for your own before and after?" · follow band | Get a quote for something similar / in <suburb> |
+| Book a measure and quote (`#/<store>/book`) | See its section below | Book my free measure |
+
+**Left out (May, 22 Dec):** Meet the team, the About us hero (store front photo with the card), the Areas hero (blue band with the moving suburb rows). The welcome's "Read our story" link goes too, because Our story is right under it.
+
+**Sections still alternate** white and light grey: Home: welcome grey, Our story white, What we do grey, Reviews white, Local partnerships grey, Visit the showroom white (blue band), start cards white, Follow us grey. Our work: featured grey, All projects white, Find your suburb grey (its region boxes white), then the quote band and the grey follow band.
+
+**Where would you like to start?** (Home, kept from Matt's frame): See our work (Our work), Find your suburb (the finder on Our work), Book a visit (booking page, solid blue, last).
+
+| Scenario | Behaviour |
+|---|---|
+| Header and menu | Home · About us · Our work · Areas we service, then the phone and "Get a free measure & quote". "About us" scrolls Home to Our story; "Areas we service" opens Our work at Find your suburb. Only Home and Our work show as the current page. Pressing a shortcut while already there scrolls to the section again. |
+| An old link (`/about`, `/about?to=team`, `/areas`, `/areas?suburb=Albert Park`) | Opens Home at Our story, or Our work at Find your suburb with that suburb picked. Nothing breaks for Store Details, bookmarks or shared links. |
+| A partner's suburb or "See <suburb> on the service map" (Home) | Opens Our work at Find your suburb with that suburb picked (it used to be on the same page). |
+| Picks a suburb on Our work | The card and map show it; the suburb is kept in the address next to the category and project, so refresh or a shared link opens the same. |
+| Phone, long Home | Sections keep their phone layouts (stats 2 × 2, partnerships swipe, visit stacked). The menu's "About us" closes the menu and scrolls to Our story. |
+| Same photo twice on Home | Our story and Follow us now sit on one page, so Follow us leaves out the photos already in Our story (grey placeholders fill the rest). |
 
 ## Home: blocks (top to bottom)
 1. **Header** (sticky): logo · store name · Home / About us / Areas we service / Our work · Get a free quote. Mobile: menu button opens a full-width menu under the bar.
@@ -59,7 +74,7 @@ His frame has the same blocks in the same order as the prototype (hero, trust st
   - What we do hover, as carpetcourt.com.au: the photo zooms to 110% inside its rounded frame (0.3s), shadow 0 1px 10px. Only on devices with a mouse. The tiles still have no click (no product pages on the micro site).
   - Follow us: laid out as the wireframe (May): photos, then three social cards with "Follow on …" Secondary buttons. Handles are the real national accounts.
 
-## About us: blocks (top to bottom), #2246
+## About us: blocks (top to bottom), #2246 (no longer a page since 22 Dec: Our story and Visit the showroom are on Home; see Pages)
 Same type, colours, spacing, header and footer as Home.
 1. **Page hero** (its own layout, not Home's split; May, 15 Dec): the store's own front photo across the page (560px; May, 17 Dec: real photo instead of the sample team, people or not; the wireframe asks for "the showroom team", so it can change when a store sends one), and a white card (rounded 16, soft shadow) overlapping its bottom-left with the breadcrumb, "Your local flooring and window furnishing team", the line about the showroom and the team, "Get a free measure & quote" and "Get directions". Mobile: photo 4:3, the card overlaps it by 48px, full-width buttons.
 2. **Our story**: title on the left; on the right the store's intro (larger, 22px), the team text and the line built from its real ranges and service area.
@@ -112,7 +127,7 @@ Same type, colours, spacing, header and footer as Home.
 
 **About us round 2 (May, 8 Dec):** hero is light like Store Details; numbers are cards; "How we work" replaced by "Meet the team" (as in the wireframe); opening hours no longer turn today's row blue (it looked clickable), on Home and About us.
 
-## Areas we service: blocks (top to bottom), #2247
+## Areas we service: blocks (top to bottom), #2247 (no longer a page since 22 Dec: Find your suburb is on Our work, Local partnerships on Home; see Pages)
 1. **Page hero** (round 2, May, 16 Dec: unlike Home's split and About's photo + card): a full-width CC blue band, everything centred in white. Breadcrumb, "We come to homes all around <suburb>", "Free in-home measure and quote in 35 suburbs, from Melbourne to St Kilda West", "Get a free measure & quote" (white button) and "Find your suburb" (white outline; jumps to the finder). Underneath, two rows of the store's real suburbs (pin + name pills) moving slowly in opposite directions; hovering or tabbing into a row pauses it. Picking a suburb shows it in the finder. With "reduce motion" on, the rows stand still and wrap so every suburb shows. No rows for a store with no areas.
 2. **Find your suburb** (the wireframe layout; May chose it over a full-width map with a search, 16 Dec). Left: every suburb from staging as pills (CC Filter Chip) in white boxes, one per group, then "Not on the list? Ask us anyway" (opens Request a callback). The groups are regions, as the wireframe (not letters: May, 16 Dec). Staging has no regions, so South Melbourne's five are set in app.js by where its suburbs really are (Port Phillip, Melbourne City, Prahran and Windsor, Footscray, Yarraville and surrounds, Williamstown, Newport and surrounds); every other store shows one group, "<Suburb> and surrounds", until the regions are in the store data. The store's own suburb comes first in its group, the rest A–Z. A handshake icon (CC Style Guide, Fill) and a number on a pill show how many local partners are there. No note in the intro (May removed "= local partners", 16 Dec): the tooltip says "1 local partner" and the suburb's card names them. It replaces the wireframe's heart, which was not clear (May chose the handshake, 16 Dec). The picked pill has the CC Filter Chip's blue outline and blue text, not solid blue (May, 16 Dec). Right: one card that stays in view while the groups scroll, the Google map on top (240px), then the picked suburb: name and state, "We visit homes across <suburb> with samples of …" (the ranges the store sells), three ticks, its local partners (two at most, then "and N more below"; left out when there are none) and "Get a quote in <suburb>" (opens the booking popup). The map moves to the picked suburb. It starts on the store's own suburb. The suburb is kept in the address (`?suburb=`), so refresh or a shared link opens the same one. No search, as the wireframe. Mobile: groups, then the card.
 3. **Local partnerships**: filters (All, Sport, Schools, Events, Charity), then the **major partner** (as the wireframe, round 5): one wide block, photo left and story right, with a round seal on the join ("MAJOR PARTNER" turning slowly around a handshake; still with "reduce motion" on). May kept this layout over a wide photo with a blue facts bar (round 7, 16 Dec); never black. Light grey panel with dark text, and a Primary Blue seal with white words and handshake (May chose this over a blue panel with a white seal). "Major partner · <suburb>", title, story, three facts and "See <suburb> on the service map ↑" (picks it in the finder). Mobile: photo, then the text, the seal on the join at the right. Story and facts are the wireframe's placeholders (20XX, XX), not made up. It shows under All and its own group (Sport). It is in the store's own suburb and isn't repeated in the cards. Then the sliding cards (May chose these over a photo mosaic, 16 Dec): photo, with the words on a white card that overlaps it. The slider control under the cards (none when everything fits), swipe on mobile. The suburb under each one shows it in the finder. Staging has none, so names and details are the wireframe's examples in the store's real suburbs, with sample photos from Unsplash (free licence; photographers listed in app.js); a note under them says so. Then "Know a local group that needs support?": text left, fields 2 × 2 right with Send nomination as the fourth cell; inline errors and a thank-you; nothing is sent.

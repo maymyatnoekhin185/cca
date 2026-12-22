@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=93" />
+  <link rel="stylesheet" href="styles.css?v=94" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -53,9 +53,9 @@
       </a>
       <nav class="ms-nav" aria-label="Micro site">
         <a data-href="home" data-nav="home">Home</a>
-        <a data-href="about" data-nav="about">About us</a>
-        <a data-href="areas" data-nav="areas">Areas we service</a>
+        <a data-href="home" data-q="to=story">About us</a>
         <a data-href="work" data-nav="work">Our work</a>
+        <a data-href="work" data-q="to=finder">Areas we service</a>
       </nav>
       <div class="ms-hdr__actions">
         <a class="btn btn--secondary ms-hdr__call" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
@@ -69,9 +69,9 @@
     </div>
     <nav class="ms-menu" id="ms-menu" aria-label="Micro site" hidden>
       <a data-href="home" data-nav="home">Home</a>
-      <a data-href="about" data-nav="about">About us</a>
-      <a data-href="areas" data-nav="areas">Areas we service</a>
+      <a data-href="home" data-q="to=story">About us</a>
       <a data-href="work" data-nav="work">Our work</a>
+      <a data-href="work" data-q="to=finder">Areas we service</a>
       <a class="btn btn--primary btn--block" data-href="book">Get a free measure &amp; quote</a>
       <a class="btn btn--secondary btn--block" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
     </nav>
@@ -90,7 +90,7 @@
             <p class="hero__lead" data-s="heroLead"></p>
             <div class="hero__btns">
               <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
-              <a class="btn btn--secondary" data-href="areas">Check we service your suburb</a>
+              <a class="btn btn--secondary" data-href="work" data-q="to=finder">Check we service your suburb</a>
             </div>
           </div>
         </div>
@@ -116,11 +116,25 @@
           </div>
           <!-- Owner's name and photo come from the store; placeholders until then -->
           <div class="welcome__sign"><p class="welcome__name">Owner name</p><p class="welcome__role" data-s="ownerRole"></p></div>
-          <a class="text-link" data-href="about">Read our story<svg class="i20"><use href="#i-arrow-right"/></svg></a>
         </div>
       </section>
 
-      <section class="sect" aria-labelledby="what-t">
+      <!-- Our story (from About us, May 22 Dec): title left, the story right, then the store's photos and four number cards -->
+      <section class="sect story wrap" id="story" aria-labelledby="story-t">
+        <div class="story__hd sect-hd">
+          <p class="overline">Our story</p>
+          <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
+        </div>
+        <div class="story__txt">
+          <p class="story__lead" data-s="intro"></p>
+          <p class="body" data-s="team"></p>
+          <p class="body" data-s="storyRange"></p>
+        </div>
+        <div class="story__photos" id="story-photos"></div>
+        <ul class="stats" id="about-stats" role="list" aria-label="The store in numbers"></ul>
+      </section>
+
+      <section class="sect sect--soft" aria-labelledby="what-t">
         <div class="wrap">
           <div class="sect-hd"><p class="overline">What we do</p><h2 class="h2" id="what-t">Everything for your floors and windows</h2></div>
           <ul class="cats swipe" id="cats" role="list"></ul>
@@ -128,7 +142,7 @@
       </section>
 
       <template data-slot="reviews"></template>
-      <section class="sect sect--soft wrap" aria-labelledby="rev-t" data-shared="reviews">
+      <section class="sect wrap" aria-labelledby="rev-t" data-shared="reviews">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Google reviews</p><h2 class="h2" id="rev-t">What our customers say</h2></div>
         </div>
@@ -157,163 +171,8 @@
         </div>
       </section>
 
-      <template data-slot="start"></template>
-      <!-- Where would you like to start? The wireframe's cards. Home has all three; About us leaves out the team, Areas leaves out the suburb (app.js, renderStart). Booking is always last. Not on Our work -->
-      <section class="sect wrap" id="start" aria-labelledby="start-t" data-shared="start">
-        <div class="sect-hd"><h2 class="h2" id="start-t"></h2></div>
-        <div class="nexts">
-          <a class="next" data-next="team" data-href="about" data-q="to=team"><span class="next__txt"><span class="overline">About us</span><span class="next__t">Meet the team</span><span class="next__d">Our story, the people behind the store and how to find the showroom.</span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
-          <a class="next" data-next="suburb" data-href="areas" data-q="to=finder"><span class="next__txt"><span class="overline">Areas we service</span><span class="next__t">Find your suburb</span><span class="next__d" data-s="areasLine"></span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
-          <a class="next next--main" data-next="book" data-href="book"><span class="next__txt"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit</span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
-        </div>
-      </section>
-
-      <template data-slot="follow"></template>
-      <section class="sect sect--soft follow" aria-labelledby="follow-t" data-shared="follow">
-        <div class="wrap">
-          <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
-          <ul class="posts" id="posts" role="list"></ul>
-          <!-- As the wireframe: three social cards under the photos. Real links from the staging store page: they go to the national Carpet Court accounts. -->
-          <ul class="socials" role="list">
-              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><div><p class="social__name">Facebook</p><p class="social__handle"><span class="social__on">facebook.com</span>/CarpetCourt</p></div></div><p class="social__line">Store news, offers and local community updates.</p><a class="btn btn--secondary btn--block" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><span>Follow<span class="social__on"> on Facebook</span></span></a></li>
-              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><div><p class="social__name">Instagram</p><p class="social__handle">@carpetcourtau</p></div></div><p class="social__line">Before-and-after installs and styling ideas.</p><a class="btn btn--secondary btn--block" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><span>Follow<span class="social__on"> on Instagram</span></span></a></li>
-              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><div><p class="social__name">LinkedIn</p><p class="social__handle">Carpet Court Australia</p></div></div><p class="social__line">Commercial projects, careers and business news.</p><a class="btn btn--secondary btn--block" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><span>Follow<span class="social__on"> on LinkedIn</span></span></a></li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- ===== ABOUT US (#2246), same style as Home, filled from the store's real data ===== -->
-    <div class="view" data-view="about" hidden>
-      <!-- About hero: the store's own front photo across the page, the text on a white card that overlaps its bottom (Home uses a split hero) -->
-      <section class="ahero" aria-labelledby="about-t">
-        <span class="ahero__media" id="about-hero-media"></span>
-        <div class="wrap ahero__wrap">
-          <div class="ahero__card">
-            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
-            <h1 class="phero__title" id="about-t">Your local flooring and window furnishing team</h1>
-            <p class="phero__lead" data-s="aboutLead"></p>
-            <div class="hero__btns">
-              <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
-              <a class="btn btn--secondary" id="about-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Our story: title left, the story right, then the store's photos, then a row of four number cards (as the wireframe) -->
-      <section class="sect story wrap" aria-labelledby="story-t">
-        <div class="story__hd sect-hd">
-          <p class="overline">Our story</p>
-          <h2 class="h2" id="story-t">A local store, backed by Australia's largest flooring and blinds retailer</h2>
-        </div>
-        <div class="story__txt">
-          <p class="story__lead" data-s="intro"></p>
-          <p class="body" data-s="team"></p>
-          <p class="body" data-s="storyRange"></p>
-        </div>
-        <div class="story__photos" id="story-photos"></div>
-        <ul class="stats" id="about-stats" role="list" aria-label="The store in numbers"></ul>
-      </section>
-
-      <!-- Meet the team: the title on the left, four people on the right. More than four: ‹ › and "See all" sit under the title; "See all" continues the same cards in rows of four.
-           Staging has no names or photos yet, so sample portraits until the store sends them -->
-      <section class="sect sect--soft wrap team-sect" aria-labelledby="team-t">
-        <div class="team-side">
-          <div class="sect-hd">
-            <p class="overline">Meet the team</p>
-            <h2 class="h2" id="team-t">Get to know the showroom</h2>
-            <p class="sect-hd__sub">The people who'll measure, quote and install in your home.</p>
-          </div>
-          <div class="team-ctl" id="team-ctl">
-            <div class="slide-nav" id="team-nav">
-              <button type="button" class="round-btn" data-dir="-1" aria-label="Previous team members"><svg class="i20"><use href="#i-caret-left"/></svg></button>
-              <span class="dots" aria-hidden="true"></span>
-              <button type="button" class="round-btn" data-dir="1" aria-label="More team members"><svg class="i20"><use href="#i-caret-right"/></svg></button>
-            </div>
-            <button type="button" class="btn btn--secondary" id="team-all" aria-expanded="false" aria-controls="team"></button>
-          </div>
-        </div>
-        <ul class="team" id="team" role="list"></ul>
-      </section>
-
-      <!-- Visit the showroom: one blue band with the address, opening hours and a map -->
-      <section class="sect wrap visit-sect" aria-labelledby="visit-t">
-        <div class="visit">
-          <div class="visit__info">
-            <p class="overline">Visit the showroom</p>
-            <h3 class="visit__t" id="visit-t" data-s="street"></h3>
-            <p class="visit__addr" data-s="address"></p>
-            <p class="visit__phone">Phone <a data-tel data-s="phone"></a></p>
-            <a class="btn btn--white" id="visit-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
-          </div>
-          <div class="visit__hours"><p class="visit__h">Opening hours</p><div class="hours" data-hours></div></div>
-          <div class="visit__map" id="visit-map"></div>
-        </div>
-      </section>
-
-      <template data-slot="reviews"></template>
-
-      <template data-slot="start"></template>
-
-      <template data-slot="follow"></template>
-
-    </div>
-
-    <!-- ===== AREAS WE SERVICE (#2247): the store's real service areas from staging ===== -->
-    <div class="view" data-view="areas" hidden>
-      <!-- Hero: CC blue band, centred, with the store's real suburbs moving slowly underneath (pick one to jump to the finder) -->
-      <section class="zhero" aria-labelledby="areas-t">
-        <div class="wrap zhero__txt">
-          <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Areas we service</span></nav>
-          <h1 class="phero__title" id="areas-t" data-s="areasTitle"></h1>
-          <p class="phero__lead" data-s="areasLead"></p>
-          <div class="hero__btns">
-            <a class="btn btn--white" data-href="book">Get a free measure &amp; quote</a>
-            <a class="btn btn--line-w" href="#finder" data-action="to-finder">Find your suburb</a>
-          </div>
-        </div>
-        <div class="zhero__rows" id="zhero-rows" role="group" aria-label="Suburbs we come to"></div>
-      </section>
-
-      <section class="sect" id="finder" aria-labelledby="finder-t">
-        <div class="wrap">
-          <div class="sect-hd">
-            <p class="overline">Service areas</p>
-            <h2 class="h2" id="finder-t">Find your suburb</h2>
-            <p class="sect-hd__sub"><span data-s="finderSub"></span></p>
-          </div>
-          <!-- As the wireframe: suburbs grouped by region on the left; one card on the right with the map and the picked suburb -->
-          <div class="finder">
-            <div class="finder__pick">
-              <div class="subs" id="suburbs"></div>
-              <div class="finder__none" id="suburb-none" hidden>
-                <p class="h4">Ask us whether we come to you</p>
-                <p class="body">We often travel further. Send us your details and the team will let you know.</p>
-                <a class="btn btn--primary" data-href="book" data-q="tab=callback">Ask us anyway</a>
-              </div>
-              <p class="finder__more">Not on the list? <a class="link" data-href="book" data-q="tab=callback">Ask us anyway</a>, we often travel further.</p>
-            </div>
-            <div class="finder__side">
-            <div class="finder__map" id="area-map"></div>
-            <aside class="area-card" id="area-card" aria-live="polite" tabindex="-1">
-              <div class="area-card__hd"><h3 class="area-card__t" id="area-name"></h3><span class="area-card__st" data-s="state"></span></div>
-              <p class="area-card__d" id="area-line"></p>
-              <ul class="area-card__list" role="list">
-                <li><svg class="i20"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
-                <li><svg class="i20"><use href="#i-check"/></svg>Samples brought to your door</li>
-                <li><svg class="i20"><use href="#i-check"/></svg>Installed by our local team</li>
-              </ul>
-              <div class="area-card__pt" id="area-partners"></div>
-              <a class="btn btn--primary btn--block" id="area-book" data-href="book"></a>
-            </aside>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Local partnerships: staging has none, so names, details and photos are samples until the store sends its real ones. Cards slide sideways -->
-      <section class="sect sect--soft wrap" aria-labelledby="community-t">
+      <!-- Local partnerships (from Areas we service, May 22 Dec), with the nomination form. Staging has none, so names, details and photos are samples until the store sends its real ones. Cards slide sideways -->
+      <section class="sect sect--soft wrap" id="community" aria-labelledby="community-t">
         <div class="sect-hd sect-hd--row">
           <div><p class="overline">Local partnerships</p><h2 class="h2" id="community-t">Proud to back our local community</h2><p class="sect-hd__sub" data-s="communitySub"></p></div>
           <div class="filters" role="group" aria-label="Filter partnerships" id="community-filters">
@@ -336,7 +195,7 @@
               <div><dt>Players supported</dt><dd>XX</dd></div>
               <div><dt>&amp; ground signage</dt><dd>Jerseys</dd></div>
             </dl>
-            <button type="button" class="major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+            <button type="button" class="major__see" id="major-see" data-action="pick-suburb"><span></span><svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
           <span class="seal" aria-hidden="true">
             <svg class="seal__ring" viewBox="0 0 144 144"><defs><path id="seal-p" d="M72 72m-55 0a55 55 0 1 1 110 0a55 55 0 1 1 -110 0"/></defs><text><textPath href="#seal-p" textLength="340">MAJOR PARTNER • MAJOR PARTNER •</textPath></text></svg>
@@ -370,10 +229,45 @@
         </form>
       </section>
 
+      <!-- Visit the showroom (from About us, May 22 Dec): one blue band with the address, opening hours and the Google map -->
+      <section class="sect wrap visit-sect" id="visit" aria-labelledby="visit-t">
+        <div class="visit">
+          <div class="visit__info">
+            <p class="overline">Visit the showroom</p>
+            <h3 class="visit__t" id="visit-t" data-s="street"></h3>
+            <p class="visit__addr" data-s="address"></p>
+            <p class="visit__phone">Phone <a data-tel data-s="phone"></a></p>
+            <a class="btn btn--white" id="visit-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="visit__hours"><p class="visit__h">Opening hours</p><div class="hours" data-hours></div></div>
+          <div class="visit__map" id="visit-map"></div>
+        </div>
+      </section>
+
       <template data-slot="start"></template>
+      <!-- Where would you like to start? The wireframe's cards (Matt's Home frame): See our work, Find your suburb (on Our work), Book a visit (always last). Home only -->
+      <section class="sect wrap" id="start" aria-labelledby="start-t" data-shared="start">
+        <div class="sect-hd"><h2 class="h2" id="start-t">Where would you like to start?</h2></div>
+        <div class="nexts">
+          <a class="next" data-next="work" data-href="work"><span class="next__txt"><span class="overline">Our work</span><span class="next__t">See our work</span><span class="next__d" data-s="workLine"></span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+          <a class="next" data-next="suburb" data-href="work" data-q="to=finder"><span class="next__txt"><span class="overline">Areas we service</span><span class="next__t">Find your suburb</span><span class="next__d" data-s="areasLine"></span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+          <a class="next next--main" data-next="book" data-href="book"><span class="next__txt"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit</span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+        </div>
+      </section>
 
       <template data-slot="follow"></template>
-
+      <section class="sect sect--soft follow" aria-labelledby="follow-t" data-shared="follow">
+        <div class="wrap">
+          <div class="sect-hd"><p class="overline">Follow us</p><h2 class="h2" id="follow-t">See our latest local projects</h2><p class="sect-hd__sub" data-s="followSub"></p></div>
+          <ul class="posts" id="posts" role="list"></ul>
+          <!-- As the wireframe: three social cards under the photos. Real links from the staging store page: they go to the national Carpet Court accounts. -->
+          <ul class="socials" role="list">
+              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-facebook"/></svg></span><div><p class="social__name">Facebook</p><p class="social__handle"><span class="social__on">facebook.com</span>/CarpetCourt</p></div></div><p class="social__line">Store news, offers and local community updates.</p><a class="btn btn--secondary btn--block" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><span>Follow<span class="social__on"> on Facebook</span></span></a></li>
+              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-instagram"/></svg></span><div><p class="social__name">Instagram</p><p class="social__handle">@carpetcourtau</p></div></div><p class="social__line">Before-and-after installs and styling ideas.</p><a class="btn btn--secondary btn--block" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><span>Follow<span class="social__on"> on Instagram</span></span></a></li>
+              <li class="social"><div class="social__top"><span class="social__ic"><svg class="i24"><use href="#i-linkedin"/></svg></span><div><p class="social__name">LinkedIn</p><p class="social__handle">Carpet Court Australia</p></div></div><p class="social__line">Commercial projects, careers and business news.</p><a class="btn btn--secondary btn--block" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><span>Follow<span class="social__on"> on LinkedIn</span></span></a></li>
+          </ul>
+        </div>
+      </section>
     </div>
 
     <!-- ===== OUR WORK (#2248): staging has no project photos yet, so sample projects with sample photos until stores send theirs ===== -->
@@ -436,6 +330,43 @@
           </div>
           <ul class="projects" id="projects" role="list"></ul>
           <button type="button" class="btn btn--secondary projects-more" id="projects-more" aria-controls="projects" aria-expanded="false"></button>
+        </div>
+      </section>
+
+      <!-- Areas we service: Find your suburb (from the Areas page, May 22 Dec) -->
+      <section class="sect sect--soft" id="finder" aria-labelledby="finder-t">
+        <div class="wrap">
+          <div class="sect-hd">
+            <p class="overline">Areas we service</p>
+            <h2 class="h2" id="finder-t">Find your suburb</h2>
+            <p class="sect-hd__sub"><span data-s="finderSub"></span></p>
+          </div>
+          <!-- As the wireframe: suburbs grouped by region on the left; one card on the right with the map and the picked suburb -->
+          <div class="finder">
+            <div class="finder__pick">
+              <div class="subs" id="suburbs"></div>
+              <div class="finder__none" id="suburb-none" hidden>
+                <p class="h4">Ask us whether we come to you</p>
+                <p class="body">We often travel further. Send us your details and the team will let you know.</p>
+                <a class="btn btn--primary" data-href="book" data-q="tab=callback">Ask us anyway</a>
+              </div>
+              <p class="finder__more">Not on the list? <a class="link" data-href="book" data-q="tab=callback">Ask us anyway</a>, we often travel further.</p>
+            </div>
+            <div class="finder__side">
+            <div class="finder__map" id="area-map"></div>
+            <aside class="area-card" id="area-card" aria-live="polite" tabindex="-1">
+              <div class="area-card__hd"><h3 class="area-card__t" id="area-name"></h3><span class="area-card__st" data-s="state"></span></div>
+              <p class="area-card__d" id="area-line"></p>
+              <ul class="area-card__list" role="list">
+                <li><svg class="i20"><use href="#i-check"/></svg>Free in-home measure &amp; quote</li>
+                <li><svg class="i20"><use href="#i-check"/></svg>Samples brought to your door</li>
+                <li><svg class="i20"><use href="#i-check"/></svg>Installed by our local team</li>
+              </ul>
+              <div class="area-card__pt" id="area-partners"></div>
+              <a class="btn btn--primary btn--block" id="area-book" data-href="book"></a>
+            </aside>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -546,7 +477,7 @@
         </div>
         <nav class="ms-ftr__col" aria-label="Micro site pages">
           <p class="ms-ftr__h">Our store</p>
-          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><a data-href="book">Get a free measure &amp; quote</a>
+          <a data-href="home">Home</a><a data-href="home" data-q="to=story">About us</a><a data-href="work">Our work</a><a data-href="work" data-q="to=finder">Areas we service</a><a data-href="book">Get a free measure &amp; quote</a>
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
@@ -562,6 +493,6 @@
   <script src="../store-pages/details.js?v=62"></script>
   <script src="ratings.js?v=2"></script>
   <script src="fronts.js?v=1"></script>
-  <script src="app.js?v=64"></script>
+  <script src="app.js?v=65"></script>
 </body>
 </html>

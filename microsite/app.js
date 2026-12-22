@@ -46,6 +46,7 @@
     const front = F.big.includes(id) ? `assets/img/fronts/${id}.jpg` : sameAsFront[0] || storefront || photos[0] || null;
     const rest = photos.filter(p => p !== front && !sameAsFront.includes(p)), others = rest.filter(p => p !== hero);
     const story = [others[2] || (others.length < 3 && rest.includes(hero) ? hero : null), others[0], others[1]].filter(Boolean);
+    const afterHero = [...photos.slice(photos.indexOf(hero) + 1), ...photos.slice(0, Math.max(0, photos.indexOf(hero)))];
     const ranges = services.filter(v => v !== "Qantas Points");
     const lc = (v) => v.toLowerCase();
     const daysOpen = hours.filter(h => h !== "Closed").length;
@@ -99,7 +100,9 @@
       copyright: `© ${new Date().getFullYear()} ${name} · Part of Carpet Court Australia`,
       heroImg: hero, ownerImg: null, // no owner photos on staging yet: placeholder
       // the photos after the hero first, then the earlier ones (gallery photo 1 or 2 is often the storefront)
-      posts: [...photos.slice(photos.indexOf(hero) + 1), ...photos.slice(0, Math.max(0, photos.indexOf(hero)))].slice(0, 6),
+      // Follow us: the photos after the hero, without the ones already in Our story on the same page (22 Dec); grey placeholders fill the rest
+      posts: afterHero.filter(p => !story.includes(p)).slice(0, 6),
+      workLine: `Before and after photos from homes around ${suburb}.`,
     };
   }
 
@@ -118,30 +121,6 @@
     return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
-  // Team: up to four sit in a row; more than four: arrows and "See all" under the title, and "See all" goes on in rows of four. No names or photos on staging, so everyone has the grey placeholder (no sample portraits: May, 17 Dec); ?team=14 shows a bigger team
-  const ROLES = ["Store owner", "Flooring consultant", "Window furnishings", "Installer"];
-  function renderTeam(n) {
-    $("#team").dataset.n = n;
-    setTeamAll(false);
-    $("#team").innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__ph" role="img" aria-label="Team member photo coming soon"><svg class="i48"><use href="#i-person"/></svg></span><p class="member__n">Team member</p><p class="member__r">${i < 4 ? ROLES[i] : ROLES[1 + (i - 4) % 3]}</p></li>`).join("");
-  }
-
-  function setTeamAll(all) {
-    const n = Number($("#team").dataset.n), b = $("#team-all");
-    $("#team").classList.toggle("is-slide", n > 4 && !all);
-    $("#team").classList.toggle("is-all", all);
-    $(".team-sect").classList.toggle("is-all", all);
-    $("#team").scrollLeft = 0;
-    $(".team-sect").classList.toggle("is-more", n > 4);
-    $("#team-ctl").hidden = n <= 4; b.setAttribute("aria-expanded", String(all));
-    b.textContent = all ? "Show fewer" : `See all ${n} people`;
-  }
-  $("#team-all").addEventListener("click", e => {
-    const all = e.currentTarget.getAttribute("aria-expanded") !== "true", s = $(".team-sect");
-    setTeamAll(all); sliders.forEach(u => u());
-    if (!all && s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: "start" }); // the page got shorter: stay with the team
-  });
-
   // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots › (the team's sits under its title, with See all). One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
   const sliders = [];
   function slider(trackSel, navSel) {
@@ -169,7 +148,7 @@
     window.addEventListener("resize", update);
     sliders.push(update);
   }
-  slider("#reviews", "#reviews-nav"); slider("#team", "#team-nav"); slider("#partners", "#partners-nav");
+  slider("#reviews", "#reviews-nav"); slider("#partners", "#partners-nav");
 
 
   let current = null;
@@ -194,8 +173,7 @@
     $("#posts").innerHTML = Array.from({ length: 6 }, (_, i) => st.posts[i]
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
-    // About us
-    $("#about-hero-media").innerHTML = st.frontImg ? `<img class="phero__img" src="${st.frontImg}" alt="The front of ${esc(st.name)}" />` : phHTML();
+    // Our story (on Home since 22 Dec)
     // The store's photos, then a row of number cards (as the wireframe: number, label, a star beside the rating)
     $("#story-photos").hidden = !st.mosaic.length;
     $("#story-photos").innerHTML = st.mosaic.map(m => m ? `<img src="${m}" alt="" loading="lazy" />` : phHTML()).join("");
@@ -206,13 +184,14 @@
     $("#visit-map").innerHTML = `<iframe title="Map of ${esc(st.ccName)}" src="https://maps.google.com/maps?q=${st.lat},${st.lng}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     $$("[data-hours]").forEach(el => { el.innerHTML = hoursListHTML(st); });
     $$("[data-tel]").forEach(a => { a.href = `tel:${st.phone.replace(/[^\d+]/g, "")}`; a.setAttribute("aria-label", "Call the store, " + st.phone); });
-    ["#ftr-directions", "#about-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
+    ["#ftr-directions", "#visit-directions"].forEach(sel => { $(sel).href = `https://www.google.com/maps/search/?api=1&query=${st.lat},${st.lng}`; });
     $("#reviews").scrollLeft = 0;
     renderAreas(st);
     renderWork(st);
     renderBooking(st);
   }
 
+  function setQuery(o) { const [base, qs = ""] = location.hash.split("?"), p = new URLSearchParams(qs); Object.entries(o).forEach(([k, v]) => v == null ? p.delete(k) : p.set(k, v)); const q = p.toString(); history.replaceState(null, "", base + (q ? "?" + q : "")); }
   const bookLink = (a, q) => { a.dataset.q = q; if (current) a.href = `#/${current}/book?${q}`; };
 
   /* ---------- Our work (#2248) ---------- */
@@ -284,7 +263,7 @@
     [["before", "Before"], ["after", "After"]].forEach(([k, l]) => { const im = $(`.compare__${k}`); im.src = p.img; im.alt = `${l}: ${p.t.toLowerCase()} (sample photo)`; });
     setPos(50);
     const base = location.hash.split("?")[0];
-    if (base.endsWith("/work")) history.replaceState(null, "", `${base}?cat=${encodeURIComponent(workCat)}&project=${p.id}`);
+    if (base.endsWith("/work")) setQuery({ cat: workCat, project: p.id });
     if (scroll) $("#compare").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   // Before/after slider: drag the image, use the arrow keys on the slider, or the three view buttons
@@ -355,14 +334,6 @@
   }
   function renderAreas(st) {
     areaStore = st;
-    // Two rows of real suburbs moving in opposite directions; each row is doubled so the loop is seamless (the copy is hidden from screen readers and the keyboard)
-    const rows = [st.areas.filter((_, i) => i % 2 === 0), st.areas.filter((_, i) => i % 2 === 1)].filter(r => r.length);
-    $("#zhero-rows").hidden = !rows.length;
-    $("#zhero-rows").innerHTML = rows.map((r, ri) => {
-      let set = r; while (set.length < 12) set = set.concat(r);
-      const chip = (a, copy) => `<li${copy ? ' aria-hidden="true"' : ""}><button type="button" class="zchip" data-action="pick-suburb" data-suburb="${esc(a)}"${copy ? ' tabindex="-1"' : ""}><svg class="i20"><use href="#i-pin"/></svg>${esc(a)}</button></li>`;
-      return `<div class="zrow${ri ? " zrow--rev" : ""}" style="--dur:${set.length * 4}s"><div class="zrow__track"><ul class="zrow__set" role="list">${set.map((a, i) => chip(a, i >= r.length)).join("")}</ul><ul class="zrow__set" role="list" aria-hidden="true">${set.map(a => chip(a, true)).join("")}</ul></div></div>`;
-    }).join("");
     const has = st.areas.length > 0;
     $(".finder").classList.toggle("is-empty", !has);
     $("#suburb-none").hidden = has;
@@ -385,7 +356,7 @@
     $("#partners").innerHTML = PARTNERS.map((p, i) => p.major ? "" : `<li class="partner" data-c="${p.c}"><img class="partner__img" src="${unsplash(p.img)}" alt="Sample photo: ${p.t.toLowerCase()}" loading="lazy" /><span class="partner__cat">${p.c}</span><div class="partner__body"><h3 class="partner__t">${p.t}</h3><p class="partner__d">${p.d}</p><button type="button" class="partner__pin" data-action="pick-suburb" data-suburb="${esc(pick(i))}" aria-label="Show ${esc(pick(i))} on the map"><svg class="i20"><use href="#i-pin"/></svg>${esc(pick(i))}</button></div></li>`).join("");
     const home = st.areas.includes(st.suburb) ? st.suburb : st.areas[0];
     setPartnerFilter("all");
-    selectSuburb(home || null, false);
+    selectSuburb(home || null, false, false);
   }
   function openRegion(g, open) {
     const b = $(".subs__tg", g); if (!b) return;
@@ -394,7 +365,7 @@
   // Desktop: every region is open and its name is not a button to tab to
   function regionsForScreen() { $$("#suburbs .subs__tg").forEach(b => { b.disabled = !mobile.matches; b.setAttribute("aria-expanded", String(!mobile.matches || !b.closest(".subs__g").classList.contains("is-closed"))); }); }
   mobile.addEventListener("change", regionsForScreen);
-  function selectSuburb(name, scroll) {
+  function selectSuburb(name, scroll, keep = true) {
     const st = areaStore; if (!st) return;
     if (name && !st.areas.includes(name)) name = null;
     areaSel = name;
@@ -414,7 +385,7 @@
     if (map.dataset.src !== src) { map.dataset.src = src; map.innerHTML = `<iframe src="${src}" title="Map of ${esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`; }
     // Keep the suburb in the address so a refresh or a shared link opens the same suburb
     const base = location.hash.split("?")[0];
-    if (base.endsWith("/areas")) history.replaceState(null, "", `${base}?suburb=${encodeURIComponent(name)}`);
+    if (keep && base.endsWith("/work")) setQuery({ suburb: name });
     if (scroll) (mobile.matches ? $(".finder__side") : card).scrollIntoView({ behavior: "smooth", block: mobile.matches ? "start" : "nearest" });
   }
   function setPartnerFilter(f) {
@@ -445,17 +416,12 @@
   nom.addEventListener("input", e => { const fl = e.target.closest(".field"); if (fl && fl.classList.contains("is-bad") && e.target.checkValidity()) { fl.classList.remove("is-bad"); e.target.setAttribute("aria-invalid", "false"); } });
   $("#nominate-again").addEventListener("click", () => { nom.reset(); $("#nominate-done").hidden = true; $("#nominate-fields").hidden = false; $("input", nom).focus(); });
 
-  /* ---------- Where would you like to start? (Home, About us, Areas): the page's own card is left out ---------- */
-  const START = { home: ["Where would you like to start?", ""], about: ["What's next?", "team"], areas: ["What's next?", "suburb"] };
-  function renderStart(page) {
-    const p = START[page]; if (!p) return;
-    $("#start-t").textContent = p[0];
-    $$("#start .next").forEach(n => { n.hidden = n.dataset.next === p[1]; });
-  }
-
-  /* ---------- Routing (#/<store-id>/, #/<store-id>/about, /areas, /work) ---------- */
-  const PAGES = { "": "home", about: "about", areas: "areas", work: "work", book: "book" };
-  const TITLES = { home: "Home", about: "About us", areas: "Areas we service", work: "Our work", book: "Book a measure and quote" };
+  /* ---------- Routing: three pages (May, 22 Dec): #/<store-id>/ (Home), /work, /book ----------
+     The old /about and /areas links still work: Home at Our story, Our work at Find your suburb */
+  const PAGES = { "": "home", work: "work", book: "book" };
+  const OLD = { about: ["", "story"], areas: ["work", "finder"] };
+  const TITLES = { home: "Home", work: "Our work", book: "Book a measure and quote" };
+  const TO = { story: "#story", team: "#story", finder: "#finder", community: "#community", visit: "#visit" }; // ?to= : the section to open the page at
   let lastPage = null;
   function route() {
     const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
@@ -474,30 +440,29 @@
       document.title = "Store not found: Carpet Court";
       return;
     }
+    if (OLD[key]) { const q = new URLSearchParams(query); q.set("to", OLD[key][1]); history.replaceState(null, "", `#/${id}/${OLD[key][0]}?${q}`); route(); return; } // replaceState fires no hashchange, so route the new address now
     renderStore(st);
-    const page = PAGES[key] || "home";
+    const page = PAGES[key] || "home", samePage = page === lastPage && route.ran;
     // Left the booking page after a booking or request was sent: the next visit starts a new one (a refresh keeps the thank-you)
     if (lastPage === "book" && page !== "book" && bk.done) { bk = fresh(); bkSave(); }
     lastPage = page;
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}${a.dataset.q ? "?" + a.dataset.q : ""}`; });
     const view = page;
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
-    // Reviews (Home and About us), Start (not on Our work) and Follow us (every page) are one section each: move them into the open page's slot
-    $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
-    renderStart(page);
     $$("[data-nav]").forEach(a => {
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = `${TITLES[page]}: ${st.name}`;
     if (page === "book") openBookPage(new URLSearchParams(query));
     if (page === "work") { const q = new URLSearchParams(query); setWorkCat(q.get("cat") || workCat, q.get("project")); }
-    if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 4)));
-    if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
+    if (page === "work") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false, false); } // again now the page is visible, so the list scrolls to it
+    const to = TO[new URLSearchParams(query).get("to")];
+    // A shortcut to the page you are on (About us on Home, Areas we service on Our work) scrolls there; a new page starts at the top
+    if (to && samePage) { $(to).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (route.ran) { window.scrollTo(0, 0); $("#app").focus({ preventScroll: true }); }
     route.ran = true;
     sliders.forEach(u => u());
-    // From a start card: go straight to the team or the suburb finder instead of the top of the page
-    const to = { team: ".team-sect", finder: "#finder" }[new URLSearchParams(query).get("to")];
+    // From a shortcut or a start card: straight to the section instead of the top of the page
     if (to && $(to).offsetParent) $(to).scrollIntoView({ behavior: "instant", block: "start" });
   }
   window.addEventListener("hashchange", route);
@@ -706,12 +671,11 @@
 
   document.addEventListener("click", e => {
     const same = e.target.closest("a[href^=\"#/\"]");
-    if (same && same.getAttribute("href") === location.hash) { e.preventDefault(); closeMenu(false); window.scrollTo({ top: 0, behavior: "smooth" }); $("#app").focus({ preventScroll: true }); return; }
+    if (same && same.getAttribute("href") === location.hash) { e.preventDefault(); closeMenu(false); const to = TO[new URLSearchParams(location.hash.split("?")[1] || "").get("to")]; if (to) $(to).scrollIntoView({ behavior: "smooth", block: "start" }); else { window.scrollTo({ top: 0, behavior: "smooth" }); $("#app").focus({ preventScroll: true }); } return; }
     const t = e.target.closest("[data-action]");
     if (!t) return;
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); range.focus({ preventScroll: true }); }
-    if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
-    if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); const on = $('#suburbs .sub[aria-pressed="true"]'); if (on) setTimeout(() => on.focus({ preventScroll: true }), 400); }
+    if (t.dataset.action === "pick-suburb") { e.preventDefault(); if ($("#finder").offsetParent) { selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); } else location.hash = `#/${current}/work?to=finder&suburb=${encodeURIComponent(t.dataset.suburb)}`; }
   });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;

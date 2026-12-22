@@ -1178,3 +1178,8 @@ button.acard__go:hover { text-decoration: underline; text-underline-offset: 3px;
 .review__when { font-size: 14px; line-height: 20px; color: var(--text-60); }
 .review__ft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 10px; border-top: 1px solid var(--grey-1); font-size: 14px; line-height: 20px; color: var(--text-60); }
 .review__buy { color: var(--blue); font-weight: 500; }
+
+/* ===== Three pages (May, 22 Dec): Find your suburb sits on light grey on Our work, so its region boxes are white ===== */
+.sect--soft .subs__g, .sect--soft .finder__none { background: #fff; }
+.welcome__txt > :last-child { margin-bottom: 0; }
+.visit-sect + template + #start { padding-top: 0; } /* two white sections in a row share one gap */
