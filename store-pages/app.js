@@ -633,7 +633,7 @@
     }
     return { ...D.DETAIL_ONLY, fullAddress: D.DETAIL_ONLY.address, rating: 4.8, reviews: 84 };
   }
-  const TABS = [["team", "Team"], ["promotions", "Promotions"], ["services", "Services"], ["reviews", "Reviews"], ["why-us", "Why us"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
+  const TABS = [["team", "Team"], ["gallery", "Gallery"], ["promotions", "Promotions"], ["services", "Services"], ["reviews", "Reviews"], ["why-us", "Why us"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
 
   const todayIdx = () => (new Date().getDay() + 6) % 7; // Monday = 0
   const weekOf = (st) => (st && st.hours) || D.HOURS;
@@ -656,33 +656,9 @@
   const photoAt = (st, k) => (st && st.photos && st.photos.length ? st.photos[k % st.photos.length] : null); // cycles the store's photos
   const arrowIco = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const caret = (dir) => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${dir < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  // Team, same rules as the micro site. Staging has no team data, so the size comes from the Prototype menu (4, 7 or 14).
-  const ROLES = ["Store owner", "Flooring consultant", "Interior designer", "Installer"];
-  let teamSize = 4;
-  function renderTeam(n = teamSize) {
-    const ul = $("#team-list"); if (!ul) return;
-    teamSize = n;
-    ul.innerHTML = Array.from({ length: n }, (_, i) => `<li class="member"><span class="ph member__photo" role="img" aria-label="Team member photo coming soon">${PH_PERSON}</span><p class="member__name">Team member</p><p class="member__role">${i < 4 ? ROLES[i] : ROLES[1 + ((i - 4) % 3)]}</p></li>`).join("");
-    setTeamAll(false);
-  }
-  function setTeamAll(all) {
-    const ul = $("#team-list"), b = $("#team-all");
-    ul.classList.toggle("is-slide", teamSize > 4 && !all); ul.classList.toggle("is-all", all); ul.scrollLeft = 0;
-    b.hidden = teamSize <= 4; b.setAttribute("aria-expanded", String(all)); b.textContent = all ? "Show fewer" : `See all ${teamSize} people`;
-    updateTeamNav();
-  }
-  const teamStep = (ul) => { const [a, b] = ul.children, one = b.offsetLeft - a.offsetLeft; return Math.max(1, Math.floor((ul.clientWidth + 24) / one)) * one; };
-  function updateTeamNav() {
-    const ul = $("#team-list"), nav = $("#team-nav"); if (!ul || !nav) return;
-    const max = ul.scrollWidth - ul.clientWidth, on = ul.classList.contains("is-slide") && max > 4;
-    nav.hidden = !on; if (!on) return;
-    const step = teamStep(ul), n = Math.ceil((max - 4) / step) + 1, page = ul.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, Math.round(ul.scrollLeft / step));
-    nav.dataset.page = page;
-    const [prev, next] = $$(".round-btn", nav); prev.disabled = page === 0; next.disabled = page === n - 1;
-    $(".dots", nav).innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i === page ? "on" : ""}"></span>`).join("");
-  }
-  window.addEventListener("resize", updateTeamNav);
-  document.addEventListener("scroll", (e) => { if (e.target.id === "team-list") updateTeamNav(); }, { capture: true, passive: true });
+  // Meet the team (Matt, 17 Dec, #1792): one team photo and the team text, instead of a card per person.
+  // Staging has no team photos, so the photo is a neutral placeholder until the store sends one.
+  const PH_TEAM = `<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="16" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 19c.6-2.6 2.6-4.2 5-4.2M21 19c-.6-2.6-2.6-4.2-5-4.2M6.5 20c.9-3.2 3-5 5.5-5s4.6 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
   // Long store text: the first sentence leads (bigger, black), the rest follows as body text. No words are added or changed.
   function leadHTML(text) {
     const m = text.match(/^([\s\S]{40,260}?[.!?])\s+(?=[A-Z\u2018\u201c])([\s\S]+)$/);
@@ -733,7 +709,7 @@
   function renderDetails(id) {
     const st = detailStore(id);
     document.title = `${st.name} | Carpet Court`;
-    DS.time = DS.time && DS.storeId === id ? DS.time : null; DS.storeId = id;
+    DS.time = DS.time && DS.storeId === id ? DS.time : null; if (DS.storeId !== id) DS.bmqErrs = null; DS.storeId = id;
     const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.name + " " + st.fullAddress)}`;
     app.innerHTML = `
       <section class="hero">
@@ -753,7 +729,7 @@
               </div>
             </div>
             <div class="hero__ctas" id="hero-ctas">
-              <button type="button" class="btn btn--primary" data-action="open-chat" data-context="consultation">Book a free consultation</button>
+              <button type="button" class="btn btn--primary" data-action="open-chat" data-context="consultation">Book a consultation</button>
               <a class="btn btn--secondary" href="../microsite/#/${st.id}/">Full store details</a>
               <a class="btn btn--secondary" href="${dir}" target="_blank" rel="noopener">Get directions</a>
             </div>
@@ -762,17 +738,25 @@
         <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
       </section>
       <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__bar">
-        <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">Book</a>${TABS.filter(([k]) => k !== "areas" || (st.areas && st.areas.length)).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
+        <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">${st.calendar ? "Book" : "Contact"}</a>${TABS.filter(([k]) => (k !== "areas" || (st.areas && st.areas.length)) && (k !== "gallery" || (st.photos && st.photos.length))).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
       </div></nav>
       <div class="details wrap">
         <div class="details__main">
           <section class="card section" id="team">
             <div class="team-hd">${sh("MEET THE TEAM", "Get to know the showroom")}<div class="team-hd__txt">${leadHTML(st.teamText || "The people who'll measure, quote and lay your floor.")}</div></div>
-            <div class="team-box"><ul class="team" id="team-list" role="list"></ul>
-              <div class="slide-nav" id="team-nav" hidden><button type="button" class="round-btn" data-action="team-slide" data-dir="-1" aria-label="Previous team members">${caret(-1)}</button><span class="dots" aria-hidden="true"></span><button type="button" class="round-btn" data-action="team-slide" data-dir="1" aria-label="More team members">${caret(1)}</button></div>
-              <button type="button" class="btn btn--secondary team-all" id="team-all" data-action="team-all" aria-expanded="false" aria-controls="team-list" hidden></button></div>
-            <button type="button" class="vcard" data-action="video-full" data-video="tour" data-caption="Take a look inside - ${esc(st.name)}"><span class="vthumb">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" />` : phPhoto("ph--dark")}<span class="playbtn playbtn--lg">${icon("d-play-circle1.svg", 28)}</span></span><span class="vcard__txt"><span class="vcard__t">Take a look inside</span><span class="vcard__d">A 90-second walkthrough of the showroom before you visit.</span></span></button>
+            <span class="ph teamfeat__img" role="img" aria-label="Team photo coming soon">${PH_TEAM}<span class="teamfeat__ph-t">Team photo coming soon</span></span>
           </section>
+          <section class="card section textmod" id="about">${sh("OUR SHOWROOM", `Flooring and window furnishings in ${esc(st.short)}`)}
+            <p class="copy">Come in and see carpet, timber, hybrid, laminate and vinyl side by side, and talk through curtains and blinds for every room. Bring photos or rough measurements of your space and we'll help you narrow down the options before we come out to measure and quote, free of charge.</p>
+          </section>
+          <section class="card section" id="look-inside">
+            <button type="button" class="tour" data-action="open-tour" aria-haspopup="dialog"><span class="tour__media">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" loading="lazy" />` : phPhoto("ph--dark")}<span class="tour__badge">${icon("arrow-clockwise.svg", 16)}360°</span></span>
+              <span class="tour__txt"><span class="overline">360° VIEW</span><span class="tour__t">Take a look inside</span><span class="tour__d">Look around the ${esc(st.short)} showroom before you visit. Drag to turn.</span><span class="tour__cta">Open the 360° view ${arrowIco}</span></span></button>
+          </section>
+          ${st.photos && st.photos.length ? `<section class="card section" id="gallery">${sh("GALLERY", `Inside ${esc(st.short)}`)}
+            <div class="gallery gallery--n${Math.min(st.photos.length, 5)}">${st.photos.slice(0, 5).map((p, i) => `<button type="button" class="gallery__item" data-action="open-gallery" data-i="${i}" aria-label="Open photo ${i + 1} of ${st.photos.length}"><img src="${p}" alt="" loading="lazy" /></button>`).join("")}</div>
+            ${st.photos.length > 5 ? `<button type="button" class="btn btn--secondary gallery__all" data-action="open-gallery" data-i="0">View all ${st.photos.length} photos</button>` : ""}
+          </section>` : ""}
           <section class="card section" id="awards">${sh("AWARDS", "What we're recognised for")}
             <div class="awards">${[["Winner", "Best Performing New Member 2026"], ["Finalist", "State Member of the Year NSW/ACT 2026"], ["Finalist", "Window Furnishings Growth & Excellence 2026"]].map(([s, a]) => `<div class="award"><span class="award__ic">${icon("d-trophy.svg", 28)}</span><div><p class="award__t">${s}</p><p class="award__d">${esc(a)}</p></div></div>`).join("")}</div>
           </section>
@@ -821,9 +805,9 @@
       <div class="mcta" id="mcta" aria-hidden="true">
         <div class="mcta__text"><p class="p-xs muted">${esc(st.short)}</p><p class="h6" style="line-height:16px">Free Measure &amp; Quote</p></div>
         <a class="mcta__call" href="tel:${st.phone.replace(/\s/g, "")}" aria-label="Call ${esc(st.phone)}" tabindex="-1">${icon("phone-call.svg", 20)}</a>
-        <button type="button" class="btn btn--primary btn--sm" data-action="scroll-to" data-target="book" tabindex="-1">Book measure</button>
+        <button type="button" class="btn btn--primary btn--sm" data-action="scroll-to" data-target="book" tabindex="-1">${st.calendar ? "Book measure" : "Get in touch"}</button>
       </div>`;
-    renderTeam(); renderBooking();
+    renderBooking();
     setupSticky();
     fitHeroText(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroText);
   }
@@ -841,6 +825,9 @@
   const slotsFor = (d) => ["9:00am", "10:30am", "1:00pm", "2:30pm"].map((t, i) => ({ t, off: (d % 3 === 0 && i === 2) || (d % 4 === 1 && i === 0) }));
   function renderBooking() {
     const el = $("#book"); if (!el) return;
+    const st = detailStore(DS.storeId);
+    el.classList.toggle("bpanel--contact", !st.calendar);
+    if (!st.calendar) { renderContact(el, st); return; } // no online diary at this store (Matt, #1792)
     const { year: y, month: m } = DS;
     const first = (new Date(y, m, 1).getDay() + 6) % 7; // Monday first
     const days = new Date(y, m + 1, 0).getDate();
@@ -875,6 +862,108 @@
       <p class="note">Rather we called you? The store will ring back the same day.</p>
       <button type="button" class="btn btn--secondary btn--block" data-action="open-chat" data-context="callback">Request a callback</button>`;
   }
+
+  /* ----- Get in touch (stores without an online calendar, Matt 17 Dec, #1792) ----- */
+  // Ways to connect, then the BMQ (book a measure & quote) form. What's typed is kept in DS.bmq, so a redraw never loses it.
+  const INTERESTS = ["Carpet", "Timber", "Hybrid", "Laminate", "Vinyl", "Blinds & curtains", "Rugs"];
+  function renderContact(el, st) {
+    const f = DS.bmq || (DS.bmq = { name: "", phone: "", email: "", postcode: "", interests: [], message: "" });
+    const errs = DS.bmqErrs || {};
+    const tel = st.phone.replace(/\s/g, ""), today = weekOf(st)[todayIdx()][1];
+    const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.name + " " + st.fullAddress)}`;
+    const field = (k, label, type, auto, ph) => `<div class="fld ${errs[k] ? "has-error" : ""}"><label class="fld__label" for="bmq-${k}">${label}</label>
+      <input class="fld__input" id="bmq-${k}" name="${k}" type="${type}" autocomplete="${auto}" ${ph ? `placeholder="${ph}"` : ""} value="${esc(f[k])}" ${errs[k] ? `aria-invalid="true" aria-describedby="bmq-${k}-err"` : ""} />
+      ${errs[k] ? `<p class="fld__err" id="bmq-${k}-err">${errs[k]}</p>` : ""}</div>`;
+    const sent = DS.bmqSent && DS.bmqSent.store === st.id ? DS.bmqSent : null;
+    el.innerHTML = `
+      <div class="sh"><p class="overline">GET IN TOUCH</p><h2 class="h2" id="book-title">Get in touch with the store</h2><p class="sh__sub">${esc(st.short)} doesn't take online bookings yet. Pick the way that suits you.</p></div>
+      <ul class="ways" role="list">
+        <li><a class="way" href="tel:${tel}"><span class="way__ic">${icon("phone-call.svg", 20)}</span><span class="way__txt"><span class="way__t">Call the store</span><span class="way__d">${esc(st.phone)}</span></span></a></li>
+        <li><button type="button" class="way" data-action="open-chat" data-context="callback"><span class="way__ic">${icon("phone.svg", 20)}</span><span class="way__txt"><span class="way__t">Request a callback</span><span class="way__d">The store rings you back, usually the same day</span></span></button></li>
+        <li><a class="way" href="${dir}" target="_blank" rel="noopener"><span class="way__ic">${icon("d-store-locator1.svg", 20)}</span><span class="way__txt"><span class="way__t">Visit the showroom</span><span class="way__d">${esc(st.fullAddress)} · Today ${esc(today.replace(" - ", " – "))}</span></span></a></li>
+      </ul>
+      <hr class="divider" />
+      ${sent ? `<div class="bmq-done" role="status"><span class="bmq-done__ic">${icon("d-check-circle.svg", 28)}</span><p class="h4">Thanks, ${esc(sent.first)}.</p><p class="copy">Your request is with ${esc(st.name)}. They'll call you on ${esc(sent.phone)} to arrange a time, usually within one business day.</p><p class="note">Prototype: nothing was actually sent.</p><button type="button" class="btn btn--secondary btn--block" data-action="bmq-again">Send another request</button></div>`
+      : `<form class="bmq" id="bmq" novalidate aria-labelledby="bmq-title">
+        <div><h3 class="h4" id="bmq-title">Book a free measure &amp; quote</h3><p class="note">Leave your details and the store will call to arrange a time.</p></div>
+        ${field("name", "Full name", "text", "name")}
+        ${field("phone", "Phone", "tel", "tel")}
+        ${field("email", "Email", "email", "email")}
+        ${field("postcode", "Suburb or postcode", "text", "postal-code")}
+        <fieldset class="fld fld--chips"><legend class="fld__label">What are you interested in? <span class="fld__opt">(optional)</span></legend>
+          <div class="chips">${INTERESTS.map((t) => `<label class="ichip"><input type="checkbox" name="interests" value="${esc(t)}" ${f.interests.includes(t) ? "checked" : ""} /><span>${esc(t)}</span></label>`).join("")}</div></fieldset>
+        <div class="fld"><label class="fld__label" for="bmq-message">Message <span class="fld__opt">(optional)</span></label><textarea class="fld__input fld__input--area" id="bmq-message" name="message" rows="3" placeholder="Rooms, timing, anything we should know">${esc(f.message)}</textarea></div>
+        <button type="submit" class="btn btn--primary btn--block">Send request</button>
+        <p class="note">We'll only use your details to arrange your measure and quote.</p>
+      </form>`}`;
+  }
+  function submitBmq(form) {
+    const f = DS.bmq, errs = {};
+    if (!f.name.trim()) errs.name = "Enter your name.";
+    if (f.phone.replace(/\D/g, "").length < 8) errs.phone = "Enter a phone number with at least 8 digits, like 0412 345 678.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) errs.email = "Enter an email address, like name@example.com.";
+    if (!f.postcode.trim()) errs.postcode = "Enter your suburb or postcode.";
+    DS.bmqErrs = Object.keys(errs).length ? errs : null;
+    if (DS.bmqErrs) { renderBooking(); $(`#bmq-${Object.keys(errs)[0]}`)?.focus(); return; }
+    DS.bmqSent = { store: DS.storeId, first: f.name.trim().split(/\s+/)[0], phone: f.phone.trim() };
+    DS.bmq = null; renderBooking();
+    $("#book .bmq-done")?.setAttribute("tabindex", "-1"); $("#book .bmq-done")?.focus();
+  }
+
+  /* ----- 360° view (Matt, #1792): pops out, drag / swipe / arrow keys to look around, loops ----- */
+  // Prototype: a look-around built from the store's own photos. The store's real 360° tour goes here.
+  const TOUR = { x: 0, w: 0, drag: null };
+  function openTour() {
+    const st = detailStore(DS.storeId), ph = st.photos && st.photos.length ? st.photos : st.img ? [st.img] : [];
+    closeOverlays(); lastFocus = document.activeElement; overlayKind = "tour";
+    const strip = ph.length ? ph.map((p) => `<img src="${p}" alt="" draggable="false" />`).join("") : "";
+    overlayRoot.innerHTML = `<div class="vmodal tourmodal" role="dialog" aria-modal="true" aria-label="360° view of ${esc(st.name)}">
+      <button type="button" class="vmodal__close" data-action="close-overlay" aria-label="Close 360° view">${icon("close-white.svg", 24)}</button>
+      <div class="tourview" id="tourview" tabindex="0" role="img" aria-label="360° view of the ${esc(st.short)} showroom. Drag, or use the left and right arrow keys, to look around.">
+        ${ph.length ? `<div class="tourview__strip" id="tourstrip">${strip}${strip}</div>` : phPhoto("ph--dark")}
+        <span class="tourview__hint" id="tourhint">${icon("arrow-clockwise.svg", 16)}Drag to look around</span>
+        <button type="button" class="tourview__btn tourview__btn--l" data-action="tour-turn" data-dir="-1" aria-label="Turn left">${caret(-1)}</button>
+        <button type="button" class="tourview__btn tourview__btn--r" data-action="tour-turn" data-dir="1" aria-label="Turn right">${caret(1)}</button>
+      </div>
+      <p class="vmodal__cap">${esc(st.name)} · Sample 360° view made from the store's photos. The store's own 360° tour goes here.</p></div>`;
+    document.body.style.overflow = "hidden";
+    TOUR.x = 0; TOUR.w = 0;
+    const view = $("#tourview"), s = $("#tourstrip");
+    const measure = () => { if (s) TOUR.w = s.scrollWidth / 2; };
+    const place = () => { if (!s || !TOUR.w) return; TOUR.x = ((TOUR.x % TOUR.w) + TOUR.w) % TOUR.w; s.style.transform = `translateX(${-TOUR.x}px)`; };
+    TOUR.place = place;
+    $$("img", s || view).forEach((im) => im.addEventListener("load", () => { measure(); place(); }));
+    measure(); place();
+    const hideHint = () => $("#tourhint")?.classList.add("is-gone");
+    view.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; TOUR.drag = { x: e.clientX, start: TOUR.x }; view.setPointerCapture(e.pointerId); view.classList.add("is-dragging"); hideHint(); });
+    view.addEventListener("pointermove", (e) => { if (!TOUR.drag) return; measure(); TOUR.x = TOUR.drag.start - (e.clientX - TOUR.drag.x); place(); });
+    const end = () => { TOUR.drag = null; view.classList.remove("is-dragging"); };
+    view.addEventListener("pointerup", end); view.addEventListener("pointercancel", end);
+    view.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); tourTurn(e.key === "ArrowLeft" ? -0.25 : 0.25); } });
+    setTimeout(() => view.focus(), 30);
+  }
+  function tourTurn(dir) {
+    const view = $("#tourview"), s = $("#tourstrip"); if (!view || !s) return;
+    $("#tourhint")?.classList.add("is-gone");
+    TOUR.w = s.scrollWidth / 2; TOUR.x += dir * view.clientWidth * (Math.abs(dir) < 1 ? 1 : 0.5);
+    s.classList.add("is-easing"); TOUR.place(); setTimeout(() => s.classList.remove("is-easing"), 320);
+  }
+
+  /* ----- Store gallery lightbox (Matt, #1792) ----- */
+  let galleryIdx = 0;
+  function openGallery(i) {
+    const st = detailStore(DS.storeId); if (!st.photos || !st.photos.length) return;
+    if (overlayKind !== "gallery") { closeOverlays(); lastFocus = document.activeElement; overlayKind = "gallery"; document.body.style.overflow = "hidden"; }
+    galleryIdx = (i + st.photos.length) % st.photos.length;
+    const n = st.photos.length, one = n === 1;
+    overlayRoot.innerHTML = `<div class="vmodal galmodal" role="dialog" aria-modal="true" aria-label="${esc(st.name)} photos">
+      <button type="button" class="vmodal__close" data-action="close-overlay" aria-label="Close photos">${icon("close-white.svg", 24)}</button>
+      <div class="galview"><img src="${st.photos[galleryIdx]}" alt="${esc(st.short)} showroom, photo ${galleryIdx + 1} of ${n}" />
+        ${one ? "" : `<button type="button" class="tourview__btn tourview__btn--l" data-action="gallery-step" data-dir="-1" aria-label="Previous photo">${caret(-1)}</button><button type="button" class="tourview__btn tourview__btn--r" data-action="gallery-step" data-dir="1" aria-label="Next photo">${caret(1)}</button>`}</div>
+      <p class="vmodal__cap" aria-live="polite">${galleryIdx + 1} of ${n}</p></div>`;
+    setTimeout(() => (one ? $(".vmodal__close", overlayRoot) : $(".galview [data-dir='1']", overlayRoot))?.focus(), 30);
+  }
+  function galleryStep(dir) { if (overlayKind === "gallery") { const keep = document.activeElement?.dataset?.dir; openGallery(galleryIdx + dir); if (keep) $(`.galview [data-dir='${keep}']`, overlayRoot)?.focus(); } }
 
   /* ----- Second navigation, sticky states ----- */
   // Smart navigation. The bar rests under the hero and normal scrolling leaves it there. Picking a tab pins it to the top,
@@ -1088,15 +1177,18 @@
       case "map-type": { const g = a.closest(".gmap"); g.querySelector("iframe").src = gmapSrc(g.dataset.q, a.dataset.t); g.querySelectorAll(".gmap__type button").forEach((b) => b.setAttribute("aria-pressed", String(b === a))); g.classList.add("is-live"); break; }
       case "map-full": { const g = a.closest(".gmap"); g.classList.add("is-live"); if (document.fullscreenElement) document.exitFullscreen(); else if (g.requestFullscreen) g.requestFullscreen(); break; }
       case "hours": openHours(a); break;
-      case "scroll-to": e.preventDefault(); if (a.closest("#tabs")) pinNav(a); scrollToId(a.dataset.target); break;
+      case "scroll-to": e.preventDefault(); scrollToId(a.dataset.target); break; // the tab bar no longer pins to the top (Matt, #1792)
       case "faq": {
         const item = a.closest(".faq"), open = a.getAttribute("aria-expanded") === "true";
         a.setAttribute("aria-expanded", String(!open)); item.classList.toggle("is-open", !open); $(".faq__a", item).hidden = open; break;
       }
       case "video-play": setPlaying(a.dataset.video, true); break;
       case "video-pause": setPlaying(a.dataset.video, false); break;
-      case "team-slide": { const ul = $("#team-list"); ul.scrollTo({ left: (Number($("#team-nav").dataset.page) + Number(a.dataset.dir)) * teamStep(ul), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); break; }
-      case "team-all": { const all = a.getAttribute("aria-expanded") !== "true"; setTeamAll(all); if (!all && $("#team").getBoundingClientRect().top < 0) $("#team").scrollIntoView({ block: "start" }); break; } // the page got shorter: stay with the team
+      case "open-tour": openTour(); break;
+      case "open-gallery": openGallery(Number(a.dataset.i) || 0); break;
+      case "gallery-step": galleryStep(Number(a.dataset.dir)); break;
+      case "tour-turn": tourTurn(Number(a.dataset.dir)); break;
+      case "bmq-again": DS.bmqSent = null; renderBooking(); $("#bmq-name")?.focus(); break;
       case "promo": e.preventDefault(); toast("Prototype: this opens the promotion page."); break;
       case "hero-more": { const on = a.getAttribute("aria-expanded") !== "true"; a.setAttribute("aria-expanded", String(on)); $("#hero-desc").classList.toggle("is-open", on); a.textContent = on ? "Read less" : "Read more"; break; }
       case "video-full": openVideo(a.dataset.video, a.dataset.caption); break;
@@ -1118,6 +1210,7 @@
   });
 
   document.addEventListener("submit", (e) => {
+    if (e.target.id === "bmq") { e.preventDefault(); submitBmq(e.target); return; }
     if (e.target.id === "md-search") { e.preventDefault(); toast("Product search isn't part of this prototype"); return; }
     if (e.target.id === "loc-form") {
       e.preventDefault();
@@ -1135,6 +1228,14 @@
   });
 
   document.addEventListener("input", (e) => {
+    const bmq = e.target.closest && e.target.closest("#bmq");
+    if (bmq && DS.bmq) { // keep what is typed; an edited field drops its error straight away
+      const t = e.target;
+      if (t.name === "interests") DS.bmq.interests = $$("input[name=interests]:checked", bmq).map((c) => c.value);
+      else if (t.name in DS.bmq) DS.bmq[t.name] = t.value;
+      if (DS.bmqErrs && DS.bmqErrs[t.name]) { delete DS.bmqErrs[t.name]; const fld = t.closest(".fld"); fld?.classList.remove("has-error"); fld?.querySelector(".fld__err")?.remove(); t.removeAttribute("aria-invalid"); t.removeAttribute("aria-describedby"); }
+      return;
+    }
     if (e.target.id === "loc-q") { if (L.loc === "success") e.target.value = e.data || ""; leaveLocation(); L.query = e.target.value; $(".searchbox__clear").hidden = !e.target.value; suggestIdx = -1; renderSuggest(true); saveL(); }
   });
   document.addEventListener("focusin", (e) => {
@@ -1151,6 +1252,7 @@
       else if (e.key === "Tab") renderSuggest(false);
       return;
     }
+    if (overlayKind === "gallery" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); galleryStep(e.key === "ArrowLeft" ? -1 : 1); return; }
     if (e.key === "Escape" && drawer) { openDrawer(false); return; }
     if (e.key === "Escape" && hdrMenu) { hdrMenu = false; renderHeaderStore(); $(".hdr-store--mine")?.focus(); return; }
     if (e.key === "Escape") {
@@ -1159,7 +1261,7 @@
       else if (!$("#proto-panel").hidden) { $("#proto-panel").hidden = true; $(".proto__toggle").setAttribute("aria-expanded", "false"); }
     }
     // Keep focus inside modal dialogs
-    if (e.key === "Tab" && (overlayKind === "sheet" || overlayKind === "video" || overlayKind === "fmap" || (overlayKind === "hours" && isMobile()))) {
+    if (e.key === "Tab" && (overlayKind === "sheet" || overlayKind === "video" || overlayKind === "tour" || overlayKind === "gallery" || overlayKind === "fmap" || (overlayKind === "hours" && isMobile()))) {
       const f = $$("button:not([disabled]), a[href], input:not([disabled])", overlayRoot).filter((x) => x.offsetParent !== null);
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -1191,7 +1293,9 @@
       case "loc-blocked": reset(); toLocator(); after(() => useLocation("blocked")); break;
       case "filters": reset(); toLocator(); after(() => { if (isMobile()) openFilterSheet(); else openDropdown("services"); }); break;
       case "details": location.hash = "#/store/south-melbourne"; break;
-      case "team-4": case "team-7": case "team-14": teamSize = Number(k.slice(5)); if (!$("#team-list")) location.hash = "#/store/south-melbourne"; else renderTeam(); after(() => $("#team").scrollIntoView({ block: "start" })); break;
+      case "nocal": location.hash = "#/store/knox"; after(() => scrollToId("book")); break; // a store without an online calendar (Matt, #1792)
+      case "tour": location.hash = "#/store/south-melbourne"; after(openTour); break;
+      case "gallery": location.hash = "#/store/south-melbourne"; after(() => openGallery(2)); break;
       case "hours": location.hash = "#/store/south-melbourne"; after(() => { const l = $('[data-action="hours"]'); l?.scrollIntoView({ block: "center" }); setTimeout(() => openHours(l), 80); }); break;
       case "video": location.hash = "#/store/south-melbourne"; after(() => openVideo("whyus", "2 minutes with the team")); break;
       case "book": location.hash = "#/store/south-melbourne"; after(() => { DS.day = 10; DS.time = "10:30am"; renderBooking(); scrollToId("book"); }); break;

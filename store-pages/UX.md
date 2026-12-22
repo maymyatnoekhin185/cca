@@ -665,3 +665,22 @@ Not every store has an online calendar, so a card can't promise an earliest meas
 - **Checked:** desktop map view at 1024, the store page Find us map, the phone full-screen map at 375. The tip lines up with the store's position. No console errors.
 - **Other stores' pins (May, 22 Dec 2026, option B):** the grey round badges looked too dark next to the blue pin. Now they're small white pins in the same shape (desktop 20×26, phones 16×21), with a thin light grey edge and a pale blue-grey dot. Their tips sit on the stores, they grow a little on hover, and they keep a bigger invisible click area (about 34px). Tried: A (small white dots), C (pale blue pins).
 - **Store name label:** the dark-looking edge came from an inner shadow plus a mid-grey border (from the first wireframe). It now has a very light edge and a soft outer shadow.
+
+## Store Details: Matt's feedback (ticket 1792, Figma comments 17 Dec, summarised 22 Dec 2026)
+Built on branch `store-pages/1792-matt-feedback` (from the #1528 and #2290 work, so the new buttons and pins are included).
+
+| # | Feedback | What the page does now |
+|---|---|---|
+| 1 | The tab bar shouldn't stick to the top | The bar stays under the hero. Clicking a tab scrolls to that section; the bar scrolls away with the page. The right column (booking or contact panel) still stays in view on desktop. |
+| 2 | Version for stores without a calendar | Stores with no online diary (30 of 201, e.g. Knox) show **Get in touch with the store** instead of "Pick a time that suits": ways to connect (Call, Request a callback, Visit the showroom) and a **Book a free measure & quote** form. On phones the tab reads "Contact" and the sticky bar button reads "Get in touch". |
+| 3 | Meet the team: one photo and text | One team photo (placeholder until the store sends one) beside the team text. The individual member cards, the slider and "See all" are gone. |
+| 4 | Text module: heading and text | A plain section with a heading and paragraph, under Meet the team. The store fills it in; the prototype shows sample copy about the showroom. |
+| 5 | 360 view module that pops out | A "Take a look inside" card with a 360° badge. It opens a full-screen viewer: drag (or swipe, or use the arrow keys or the ‹ › buttons) to look around; it loops. The prototype builds it from the store's own photos and says so; the store's real 360° tour goes in its place. Google's free Street View embed was tried but opened a nearby café's photo, so it isn't used. |
+| 6 | Store gallery module | A Gallery section (and tab) with the store's photos: the first one large, up to 4 more beside it, "View all N photos" when there are more. Any photo opens a lightbox with ‹ ›, arrow keys, "3 of 8" and Esc to close. Stores with no photos don't show the section or the tab. |
+
+**BMQ form (no-calendar stores):**
+- Fields: full name, phone, email, suburb or postcode (all required); what you're interested in (Carpet, Timber, Hybrid, Laminate, Vinyl, Blinds & curtains, Rugs; optional, more than one); message (optional).
+- Checked when sending, not while typing. Each problem shows under its field in plain words, and the first one gets focus. What you typed is kept if the panel redraws (e.g. rotating a tablet).
+- Sent: the form is replaced by "Thanks, <first name>. <Store> will call you on <phone> to arrange a time, usually within one business day." with "Send another request". Prototype: nothing is actually sent.
+- **Hero button:** "Book a free consultation" now reads "Book a consultation", like the store cards (#1528).
+- **Prototype menu:** "Store without a calendar (Knox)", "360° view open", "Gallery open". The Team 4/7/14 options are gone with the team cards.

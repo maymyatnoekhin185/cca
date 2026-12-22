@@ -851,7 +851,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 .hero__media { position: relative; background: var(--grey-1); }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* Second navigation: a white bar under the hero, in the page flow. Picking a tab pins it to the top (body.nav-pinned) until you're back at the hero. White, with Primary Black for the section you're in, so it never competes with the blue buttons */
+/* Second navigation: a white bar under the hero, in the page flow. It does not stick to the top (Matt, #1792, 22 Dec); picking a tab just scrolls to the section. White, with Primary Black for the section you're in, so it never competes with the blue buttons */
 .subnav { display: flex; justify-content: center; max-width: var(--wrap); margin: 24px auto 0; padding: 0 16px; }
 .subnav__bar { min-width: 0; max-width: 100%; padding: 8px; border-radius: 999px; background: #fff; box-shadow: 0 2px 12px rgba(56, 46, 44, .1); }
 .nav-pinned .subnav { position: sticky; top: 12px; z-index: 20; pointer-events: none; }
@@ -1098,4 +1098,95 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
   .bcard { padding: 16px 12px; }
   .cal__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; }
   .day { width: 40px; height: 40px; max-width: 100%; }
+}
+
+/* ---------- Store Details: Matt's feedback (#1792, 22 Dec 2026) ---------- */
+/* 3. Meet the team: one team photo and the team text */
+.teamfeat__img { position: relative; width: 100%; aspect-ratio: 21 / 9; border-radius: 12px; flex-direction: column; gap: 8px; }
+.teamfeat__ph-t { font-size: 14px; line-height: 20px; color: var(--text-20); }
+/* 4. Text module: heading and text */
+.textmod { gap: 16px; }
+.textmod .copy { max-width: 720px; }
+/* 5. 360° view card */
+#look-inside { padding: 24px; }
+.tour { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; width: 100%; text-align: left; border-radius: 12px; }
+.tour__media { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #3a3a3c; }
+.tour__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.tour:hover .tour__media img { transform: scale(1.03); }
+.tour__badge { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--black); box-shadow: var(--shadow-sm); }
+.tour__txt { display: flex; flex-direction: column; gap: 8px; }
+.tour__t { font-weight: 500; font-size: 24px; line-height: 32px; color: var(--black); }
+.tour__d { font-size: 16px; line-height: 24px; color: var(--text-60); }
+.tour__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--blue); }
+.tour:hover .tour__cta { text-decoration: underline; text-underline-offset: 3px; }
+.tour:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+/* 6. Gallery: first photo large, up to 5 beside it */
+.gallery { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 140px; }
+.gallery__item { position: relative; overflow: hidden; border-radius: 8px; background: var(--soft); }
+.gallery__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.gallery__item:hover img { transform: scale(1.04); }
+.gallery__item:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.gallery__item:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery--n1 { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 320px; }
+.gallery--n1 .gallery__item:first-child { grid-column: auto; grid-row: auto; }
+.gallery--n2 .gallery__item:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+.gallery--n3 .gallery__item:nth-child(n+2) { grid-column: span 2; }
+.gallery--n4 .gallery__item:nth-child(2) { grid-column: span 2; }
+.gallery__all { align-self: flex-start; }
+/* 2. Get in touch (no online calendar) */
+.ways { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.way { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 1px solid var(--grey-2); border-radius: 12px; background: #fff; text-align: left; color: var(--black); text-decoration: none; transition: border-color .15s, background-color .15s; }
+.way:hover { border-color: var(--blue); background: #f7fbff; }
+.way__ic { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; }
+.way__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.way__t { font-weight: 500; font-size: 16px; line-height: 20px; }
+.way__d { font-size: 14px; line-height: 20px; color: var(--text-60); }
+.bmq { display: flex; flex-direction: column; gap: 16px; }
+.bmq .note { margin-top: 4px; text-align: left; }
+.fld { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.fld__label { font-weight: 500; font-size: 14px; line-height: 20px; color: var(--black); padding: 0; }
+.fld__opt { font-weight: 400; color: var(--text-30); }
+.fld__input { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--grey-2); border-radius: 8px; background: #fff; font: inherit; font-size: 16px; line-height: 22px; color: var(--black); }
+.fld__input::placeholder { color: var(--text-20); }
+.fld__input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(62,135,203,.18); }
+.fld__input--area { min-height: 88px; resize: vertical; }
+.fld.has-error .fld__input { border-color: var(--error); }
+.fld__err { font-size: 14px; line-height: 20px; color: var(--error); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ichip { position: relative; cursor: pointer; }
+.ichip input { position: absolute; opacity: 0; pointer-events: none; }
+.ichip span { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid var(--grey-2); border-radius: 999px; font-size: 14px; line-height: 20px; color: var(--black); background: #fff; }
+.ichip input:checked + span { border-color: var(--blue); background: var(--blue-tint); color: #1f5f99; }
+.ichip input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.bmq-done { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; outline: none; }
+.bmq-done .btn { margin-top: 8px; }
+/* 360° viewer and gallery lightbox (pop-outs) */
+.tourview, .galview { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; max-height: calc(100vh - 160px); border-radius: 8px; overflow: hidden; background: #111; }
+.tourview { cursor: grab; touch-action: pan-y; user-select: none; outline: none; }
+.tourview:focus-visible { box-shadow: 0 0 0 3px #fff; }
+.tourview.is-dragging { cursor: grabbing; }
+.tourview__strip { position: absolute; inset: 0 auto 0 0; display: flex; height: 100%; will-change: transform; }
+.tourview__strip.is-easing { transition: transform .3s ease-out; }
+.tourview__strip img { height: 100%; width: auto; max-width: none; flex: none; pointer-events: none; }
+.tourview__hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; line-height: 20px; pointer-events: none; transition: opacity .3s; }
+.tourview__hint img { filter: invert(1); }
+.tourview__hint.is-gone { opacity: 0; }
+.tourview__btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--black); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); }
+.tourview__btn--l { left: 12px; }
+.tourview__btn--r { right: 12px; }
+.galview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 1023px) {
+  .tour { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .teamfeat__img { aspect-ratio: 4 / 3; }
+  #look-inside { padding: 16px; }
+  .tour__t { font-size: 20px; line-height: 28px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 120px; }
+  .gallery__item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery--n1 { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 220px; }
+  .gallery--n2 .gallery__item:nth-child(2), .gallery--n3 .gallery__item:nth-child(n+2), .gallery--n4 .gallery__item:nth-child(2) { grid-column: auto; grid-row: auto; }
+  .gallery--n2 { grid-auto-rows: 160px; }
+  .gallery--n2 .gallery__item:first-child { grid-row: auto; }
+  .gallery__all { align-self: stretch; }
+  .tourview, .galview { aspect-ratio: 3 / 4; max-height: calc(100vh - 140px); }
+  .tourview__btn { width: 40px; height: 40px; }
 }
