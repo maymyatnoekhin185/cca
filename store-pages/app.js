@@ -377,13 +377,14 @@
     if (!s.status && !isMobile()) return `<div class="scard__booking scard__booking--stack">
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
-        <a class="btn btn--tertiary scard__contact" href="${contactHref(s)}">${icon("phone.svg", 20)}<span>Contact this store</span></a>
+        <a class="btn btn--tertiary scard__contact" href="${contactHref(s)}">${icon("phone.svg", 16)}<span>Contact this store</span></a>
       </div>`;
-    // Phones (May, 22 Dec): same as desktop. Two full-width pills, then Contact this store (Text Button) and See on map on one line.
+    // Phones (May, 22 Dec): three full-width pills (Book a consultation, View store page, Contact this store), then See on map.
     if (!s.status) return `<div class="scard__booking scard__booking--ctas">
         <button type="button" class="btn btn--primary btn--block" data-action="open-chat" data-context="consult-store" data-id="${s.id}">Book a consultation</button>
         <a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>
-        <div class="scard__textrow"><a class="btn btn--tertiary scard__contact" href="${contactHref(s)}">${icon("phone.svg", 20)}<span>Contact this store</span></a>${dir}</div>
+        <a class="btn btn--secondary btn--block" href="${contactHref(s)}">Contact this store</a>
+        ${dir}
       </div>`;
     return `<div class="scard__booking"><a class="btn btn--secondary btn--block" href="#/store/${s.id}">View store page</a>${dir}</div>`;
   }
