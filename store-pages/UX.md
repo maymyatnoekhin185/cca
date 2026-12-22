@@ -657,3 +657,9 @@ Not every store has an online calendar, so a card can't promise an earliest meas
 - **Then (May, 21 Dec 2026): Contact this store is a Text Button** (Tertiary, phone icon, 14px), centred under the two pill buttons (Book a consultation, View store page). Cards are 154px tall at 1440. Same in the narrow map view, under the store details.
 - **Phones (May, 22 Dec 2026):** the open card shows three full-width pills, one under the other: Book a consultation (blue), View store page and Contact this store (outline, no icon), all 40px, then See on map centred under them. Closed cards still show only See on map. Desktop keeps Contact this store as a text button, with the phone icon now 16px (was 20).
 - **Figma:** desktop cards updated to option B in the Style Guide, waiting for the publish.
+
+## Selected map pin: Carpet Court blue with a C (ticket 2290, Matt's feedback 17 Dec 2026)
+- **Selected store pin** on the Find a store map (desktop map view and the phone full-screen map) is now a Carpet Court blue teardrop pin with a white **C** (`shared/icons/pin-cc.svg`), as in Matt's example. Its tip sits on the store, and the store name label hangs under it. Desktop 40×52, phones 32×42. The other stores keep the small grey pins.
+- The **Find us** map on the store page uses the same pin, so the two maps match.
+- **Map popup:** "Book now" is "Contact" (done with #1528).
+- **Checked:** desktop map view at 1024, the store page Find us map, the phone full-screen map at 375. The tip lines up with the store's position. No console errors.

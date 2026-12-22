@@ -495,7 +495,7 @@
     // The layer is 140% of the visible map (inset -20%), so map design % to layer %.
     const pos = "left:50%;top:50%"; // replaced by real positions in positionPins()
     if (!sel) return `<button type="button" class="pin" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pin__badge">${icon("map-pin-grey.svg", 20)}</span></button>`; // other stores: grey, so the selected (blue) one stands out
-    return `<button type="button" class="pin is-selected" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}, selected" aria-pressed="true"><span class="pin__halo"><span class="pin__badge">${icon("d-map-pin.svg", 26)}</span></span><span class="pin__label">${esc(s.short)}</span></button>`;
+    return `<button type="button" class="pin is-selected" style="${pos}" data-action="select-pin" data-id="${s.id}" aria-label="${esc(s.name)}, selected" aria-pressed="true"><span class="pin__cc">${icon("pin-cc.svg", 40, 52)}</span><span class="pin__label">${esc(s.short)}</span></button>`; // selected: Carpet Court blue pin with a C (#2290, Matt 17 Dec)
   }
   function ssbarHTML(s) {
     return `<div class="ssbar" role="region" aria-label="Selected store">
@@ -717,7 +717,7 @@
     return `<section class="card mapcard ${extra}" aria-labelledby="map-title-${extra || "d"}">${sh("MAP", `<span id="map-title-${extra || "d"}">Find us</span>`)}
       <div class="gmap" data-q="${q}">
         <iframe class="gmap__frame" title="Map of ${esc(st.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${gmapSrc(q, "m")}"></iframe>
-        <button type="button" class="gmap__cover" data-action="map-activate" aria-label="Explore the map of ${esc(st.name)}"><span class="pin is-selected gmap__pin" aria-hidden="true"><span class="pin__halo"><span class="pin__badge">${icon("d-map-pin.svg", 26)}</span></span><span class="pin__label">${esc(st.short)}</span></span></button>
+        <button type="button" class="gmap__cover" data-action="map-activate" aria-label="Explore the map of ${esc(st.name)}"><span class="pin is-selected gmap__pin" aria-hidden="true"><span class="pin__cc">${icon("pin-cc.svg", 40, 52)}</span><span class="pin__label">${esc(st.short)}</span></span></button>
         <div class="gmap__type" role="group" aria-label="Map type"><button type="button" data-action="map-type" data-t="m" aria-pressed="true">Map</button><button type="button" data-action="map-type" data-t="k" aria-pressed="false">Satellite</button></div>
         <button type="button" class="gmap__fs" data-action="map-full" aria-label="View map full screen">${fsIcon}</button>
         <a class="gmap__review" href="${reviews}" target="_blank" rel="noopener" aria-label="Review us on Google"><span class="gmap__review-t">Review us on</span><span class="gmap__g" aria-hidden="true"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span></a>

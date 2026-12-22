@@ -302,10 +302,8 @@ main { outline: none; }
 .pin:not(.is-selected) .pin__badge::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
 .pin__badge img { width: 16px; height: 16px; }
 .pin:hover .pin__badge { transform: scale(1.08); }
-.pin.is-selected { z-index: 3; transform: translate(-50%, -32px); }
-.pin.is-selected .pin__halo { width: 64px; height: 64px; border-radius: 50%; background: rgba(62,135,203,.2); display: flex; align-items: center; justify-content: center; }
-.pin.is-selected .pin__badge { width: 48px; height: 48px; background: var(--blue); border: 3px solid #fff; box-shadow: var(--shadow-md); }
-.pin.is-selected .pin__badge img { width: 26px; height: 26px; }
+.pin.is-selected { z-index: 3; transform: translate(-50%, -52px); gap: 2px; } /* the pin tip sits on the store; the name hangs under it */
+.pin__cc img { display: block; width: 40px; height: 52px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); } /* Carpet Court blue pin with a C (#2290) */
 .pin__label { padding: 6px 10px; background: #fff; border: 1px solid var(--grey-2); border-radius: 6px; color: var(--blue); font-weight: 500; font-size: 14px; line-height: 16px; white-space: nowrap; box-shadow: inset 0 0 7px rgba(0,0,0,.25); }
 .ssbar { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 16px; background: #fff; border: 1px solid var(--grey-1); border-radius: 12px; box-shadow: var(--shadow-md); max-width: 760px; }
 .ssbar__store { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; }
@@ -578,10 +576,8 @@ body:has(#overlay-root:not(:empty)) .proto { display: none; }
   .pin__badge { width: 20px; height: 20px; }
   .pin__badge img { width: 12px; height: 12px; }
   .pin:not(.is-selected) .pin__badge::after { inset: -8px; }
-  .pin.is-selected { transform: translate(-50%, -25px); }
-  .pin.is-selected .pin__halo { width: 50px; height: 50px; }
-  .pin.is-selected .pin__badge { width: 38px; height: 38px; }
-  .pin.is-selected .pin__badge img { width: 16px; height: 16px; }
+  .pin.is-selected, .gmap__pin.pin.is-selected { transform: translate(-50%, -42px); }
+  .pin__cc img { width: 32px; height: 42px; }
   .pin__label { font-size: 12px; line-height: 12px; padding: 5px 6px; }
   .mapbox__zoom { display: none; }
 
