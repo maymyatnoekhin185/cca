@@ -28,7 +28,7 @@ The client wants three pages: **Home** (the store, about us), **Our work** and *
 
 | Scenario | Behaviour |
 |---|---|
-| Header and menu | Home · About us · Our work · Areas we service, then the phone and "Get a free measure & quote". "About us" scrolls Home to Our story; "Areas we service" opens Our work at Find your suburb. Only Home and Our work show as the current page. Pressing a shortcut while already there scrolls to the section again. |
+| Header, menu and footer | Only the pages: Home · Our work, then the phone and "Get a free measure & quote" (May, 22 Dec: the About us and Areas we service shortcuts were taken out, so the site reads as three pages). The suburb finder is still one tap away from Home: "Check we service your suburb" in the hero and the "Find your suburb" start card open Our work at Find your suburb. |
 | An old link (`/about`, `/about?to=team`, `/areas`, `/areas?suburb=Albert Park`) | Opens Home at Our story, or Our work at Find your suburb with that suburb picked. Nothing breaks for Store Details, bookmarks or shared links. |
 | A partner's suburb or "See <suburb> on the service map" (Home) | Opens Our work at Find your suburb with that suburb picked (it used to be on the same page). |
 | Picks a suburb on Our work | The card and map show it; the suburb is kept in the address next to the category and project, so refresh or a shared link opens the same. |
