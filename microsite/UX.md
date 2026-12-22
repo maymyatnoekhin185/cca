@@ -137,12 +137,12 @@ Same type, colours, spacing, header and footer as Home.
 | Scenario | Behaviour |
 |---|---|
 | Is my suburb covered? | Look under its region (A–Z inside each group). Pick it to see the card. |
-| Not on the list | "Not on the list? Ask us anyway" under the groups: the booking page opens on Request a call back. |
+| Not on the list | "Not on the list? Ask us anyway" under the groups (Our work) opens the booking page; it says "We often travel further" and has the store's phone number at the top. |
 | Phone | Picking a suburb scrolls to its card. Partnerships swipe sideways; filters scroll sideways. |
 | Store with no areas on staging (5 stores) | No groups or card, just "Ask us whether we come to you" and the request button. |
 
 ## Our work: blocks (top to bottom), #2248
-1. **Page hero** (round 4, May, 16 Dec: the big two-tone title felt like a different website): the same family as the other pages. white with the soft shape (light grey until 17 Dec), breadcrumb, title 56/64 in one colour, grey 20/32 intro, two buttons ("Get a free measure & quote", and "Compare with slider", which opens that project in the slider). Its own touch is the photo pair on the right: a large After with a smaller Before over its bottom-left corner, both labelled. Mobile: photos first, then the text and full-width buttons, like Home and About us. **Rule for all page heroes:** same title style (56/64 Bold in one colour; 52/60 in the About us card), 20/32 Regular intro and two buttons side by side; only the picture part changes from page to page.
+1. **Page hero** (May, 22 Dec: now Home's split hero, as the booking page: text on the light grey left with the soft shape, the photo to the right edge; the photo is one project, its left half faded as Before, a white line and the Before / After labels; breadcrumb, title, intro and the two buttons as before. Mobile: photo first, then the text, as Home). Before that (round 4, May, 16 Dec): the same family as the other pages, white with the soft shape, the title in one colour, and a large After with a smaller Before over its corner.
 2. **Category**: no longer a line of its own under the hero (May, 17 Dec: it read as a separate section). It sits in All projects, right above the cards it filters.
 3. **Featured project** (light grey section; the detail cards are white): the before/after slider (drag anywhere on the image, or arrow keys on it) and one light grey control: Show before, Side by side, Show after. Show before shows only the before photo and its label; Show after only the after. Labels are light grey with dark text. Beside it: category, title, story, the wireframe's four detail cards (Suburb, Rooms, Product, Completed) and "Get a quote for something similar".
 4. **All projects** (round 5, May, 16 Dec: no more mixed sizes or words over photos): same-size cards in three columns, as the wireframe. Photo on top, a small before and after with a round handle on the line; under it, smallest to largest importance made clear: category and suburb (small grey), title (Bold), rooms (grey), then "Compare with slider ↑" (blue). The line follows the pointer over the photo only, so the link underneath never moves it; leaving the photo puts the line back in the middle. Touch: drag sideways on the photo. The link, or a click on the photo, loads the project into the slider above and scrolls up. The one in the slider has a blue outline and "✓ Showing above". Category and project are kept in the address. **17 Dec:** a white section. Title and count ("6 of 9 projects"), then one CC Filter Chip per range the store sells, plus All (picked = blue outline; mobile: swipe sideways). Six projects first, then "Show 3 more projects"; opened, "Show fewer". Filtering goes back to the first six and leaves the featured project above as it is; only picking a project changes it.
@@ -159,7 +159,14 @@ Same type, colours, spacing, header and footer as Home.
 **Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs (no note on the page: May, 17 Dec). Photos are samples (carpetcourt.com.au and the Design file). There are no real "before" photos, so Before is the same photo, faded. Product and Completed keep the wireframe's placeholders ("Product name", "Month 20XX"), not made up.
 
 ## Book a measure and quote: its own page (#2245, Matt's feedback 18 Dec; May, 22 Dec)
-**Replaces the #2249 booking popup.** Matt's frame "Book your free measure and quote" (Figma `RVmDN652myUir0RtXjAIEL`, node 27825:627) as a full page at `#/<store>/book`. Every "Get a free measure & quote", "Book a visit", "Get a quote in <suburb>" and "Get a quote for something similar" button goes here. "Ask us anyway" (Areas) and anything about a call goes to the second tab, `#/<store>/book?tab=callback`. The page isn't in the nav (it is the main button in the header); it has the header and the footer, but no Follow us or start cards.
+**Round 2 (May, 22 Dec), replaces the parts of this section about the blue hero, the tabs and the light blue:**
+- **Hero:** Home's split hero, light grey with the soft shape on the left (breadcrumb, "FREE, NO OBLIGATION", title, intro, three ticks) and the store's own front photo to the right edge (its hero photo, or a grey placeholder, if there is none). No blue band.
+- **One form, no tabs.** "Request a call back" is gone (May: two tabs didn't make sense). Its place is one line at the top of the form: "Rather talk it through first? Call the <store> team on <phone>". "Ask us anyway" and old `?tab=callback` links open the same form.
+- **Fields are the CC Style Guide's** (Forms & Dropdowns): Text Input and Select Field, light grey (Supplementary/Grey Light #F7F8F8) with no border, 48px, Brother 1816 Book 16px, Cool Grey placeholder, the Style Guide's red inner glow for errors; the Select Field's solid caret; the Style Guide Checkbox (16px square, Primary Blue when ticked). A Medium 14px label above each field (the Style Guide has no label component).
+- **Layout:** two fields a row. Step 2: street address (full width); suburb and postcode; number of rooms and property type; when (full width). Step 4: first name and last name; mobile and email; anything we should know (full width); the tick box.
+- **No light blue anywhere** (May: not used on carpetcourt.com.au): picked chips, days and parts of the day are white with a 2px blue outline; step numbers and What happens next numbers are solid Primary Blue; the store card, What happens next and Qantas are white cards. Across the micro site the light blue tint (#F0F5FB) is now the Style Guide's light grey (Grey Light Active #F4F5F5): the start cards, the icon circles (trust strip, Follow us), the review initials, the project tag.
+
+**Replaces the #2249 booking popup.**
 
 **Colours (May's rule: no dark panels).** Matt's navy isn't in the CC Style Guide (Brand Colours: Primary Blue, Primary Black, Base Grey, Cool Grey, Sale Red, Feature Red, Qantas Red). So the hero is a Primary Blue band (as the Areas hero), the "Your local store" card is Primary Blue with white text, the step numbers are blue circles, and picked chips, days and times use the CC Filter Chip's blue outline on a light blue tint (not solid blue). No new colour.
 
@@ -172,19 +179,15 @@ Same type, colours, spacing, header and footer as Home.
    3. Pick a day and time: the next six days the store is open (from its real hours, without Christmas Day, Boxing Day, New Year's Day and Australia Day), then Morning 8am to 12pm / Afternoon 12pm to 4pm / Late afternoon 4pm to 6pm. "Later days" and "Earlier days" move by six, about a month ahead. **No exact calendar times**: a part of the day, and the store calls or emails to confirm the time.
    4. Your details: first name, last name, mobile, email, anything we should know (optional), offers tick box (off).
    Then the privacy line and "Book my free measure →".
-4. **Request a call back tab:** what it's about (chips, optional), first name, last name, mobile, suburb, best time to call (Any time, Morning, Afternoon), anything we should know (optional), privacy line, "Request a call back".
 
 | Scenario | Behaviour |
 |---|---|
-| Arrives from any quote button | The page opens at the top on the Book tab. From a project or a suburb, that product or suburb is already filled in. |
-| Arrives from "Ask us anyway" or "Request a call back" | The page opens on the Request a call back tab. |
-| Switches tabs | Nothing typed is lost; both tabs share name, mobile, suburb and notes, so they don't have to type them twice. The tab is kept in the address, so Back, refresh and a shared link open the same tab. Arrow keys move between tabs (WAI tabs). |
+| Arrives from any quote button | The page opens at the top. From a project or a suburb, that product or suburb is already filled in. |
 | Presses Book with something missing or wrong | Nothing is sent. A message under each field (and under the step for chips, day and time), the first one gets the focus and scrolls into view. A message goes as soon as it's right. No errors while typing for the first time. |
 | Leaves half way (another page, another app, reload) | Everything typed or picked is kept for that store until the browser tab closes (session storage). Coming back shows it again. |
 | A picked day has passed when they come back | The day is cleared (with its message on Book), the rest stays. |
 | After "Book my free measure" | The form is replaced by "Thanks, we've got your booking": the day and part of the day, the address, "We'll call or email to confirm the exact time", what happens next, and "Back to Home" and "Change my booking" (brings back the form with everything in it). Leaving the page and coming back later starts a new booking. |
-| After "Request a call back" | "Thanks, we'll call you soon", with the best time to call, "Back to Home" and "Edit my request". |
-| Phone | One column: hero, the tabs card, then the store card, What happens next and Qantas under it. The tabs fill the width (short labels on 320px). The tabs read "Book a measure" and "Request a call back" below 480px. Chips wrap, the six days sit 3 × 2, the parts of the day stack, fields are one per row, the Book button is full width. Everything to tap is at least 44px. |
+| Phone | Home's phone hero (the store front photo first, then the text), then the form card, then the store card, What happens next and Qantas. Chips wrap, the six days sit 3 × 2, the parts of the day stack, fields are one a row below 480px (two a row from 480px), the Book button is full width. Everything to tap is at least 44px. |
 | Store has no opening hours on staging (Belrose) | No days to pick: step 3 says "We'll call you to arrange a day and time" and isn't required. |
 | Keyboard / screen reader | Each step is a fieldset with a legend; chips, days and parts of the day are toggle buttons with aria-pressed; errors are linked to their field; the thank-you gets the focus. |
 | Nothing is sent | It's a prototype: no booking or request leaves the browser. |
@@ -211,7 +214,7 @@ Same type, colours, spacing, header and footer as Home.
 | Phone, one hand | Main buttons are full width; rows of cards swipe sideways; menu and quote reachable from the sticky header. |
 | Open the menu, then change your mind | X, tapping outside or Esc closes it. Choosing a page closes it. The page behind doesn't scroll while it's open. |
 | Social or Google links | Open in a new tab so the micro site stays open. |
-| Interrupted (switch away, come back) | Nothing typed is lost: the booking page keeps its answers and tab for that store until the browser tab closes. |
+| Interrupted (switch away, come back) | Nothing typed is lost: the booking page keeps its answers for that store until the browser tab closes. |
 | Slow load | Images load lazily below the hero; grey placeholders hold their space so nothing jumps. |
 | Reduced motion | Smooth scrolling and hover movement are turned off. |
 | Mistake and undo | The menu closes with X, Esc or tapping outside, and focus goes back to where you were. Every booking answer can be changed before sending, and "Change my booking" brings it all back after. |

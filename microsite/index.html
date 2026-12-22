@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=96" />
+  <link rel="stylesheet" href="styles.css?v=97" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -268,21 +268,21 @@
 
     <!-- ===== OUR WORK (#2248): staging has no project photos yet, so sample projects with sample photos until stores send theirs ===== -->
     <div class="view" data-view="work" hidden>
-      <!-- Hero: same type, grey band and two buttons as the other pages; its own touch is the before and after photo pair -->
-      <section class="phero whero" aria-labelledby="work-t">
-        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
-        <div class="wrap phero__inner">
-          <div class="phero__txt">
+      <!-- Hero: the same split hero as Home (May, 22 Dec): text on the light grey left, the photo to the right edge, here a before and after -->
+      <section class="hero hero--page" aria-labelledby="work-t">
+        <div class="hero__txt">
+          <img class="hero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+          <div class="hero__inner">
             <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
-            <h1 class="phero__title" id="work-t">Before and after: homes we've transformed</h1>
-            <p class="phero__lead" data-s="workLead"></p>
+            <h1 class="hero__title" id="work-t">Before and after: homes we've transformed</h1>
+            <p class="hero__lead" data-s="workLead"></p>
             <div class="hero__btns">
               <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
               <button type="button" class="btn btn--secondary" id="whero-go" data-action="show-project">Compare with slider</button>
             </div>
           </div>
-          <div class="whero__pair" id="whero-pair"></div>
         </div>
+        <span class="hero__media whero__media" id="whero-pair"></span>
       </section>
 
       <!-- Category bar right under the hero, as Matt's frame (18 Dec): one CC Filter Chip per range the store sells, with its number of projects. It picks the project in the slider and filters All projects -->
@@ -344,9 +344,9 @@
               <div class="finder__none" id="suburb-none" hidden>
                 <p class="h4">Ask us whether we come to you</p>
                 <p class="body">We often travel further. Send us your details and the team will let you know.</p>
-                <a class="btn btn--primary" data-href="book" data-q="tab=callback">Ask us anyway</a>
+                <a class="btn btn--primary" data-href="book">Ask us anyway</a>
               </div>
-              <p class="finder__more">Not on the list? <a class="link" data-href="book" data-q="tab=callback">Ask us anyway</a>, we often travel further.</p>
+              <p class="finder__more">Not on the list? <a class="link" data-href="book">Ask us anyway</a>, we often travel further.</p>
             </div>
             <div class="finder__side">
             <div class="finder__map" id="area-map"></div>
@@ -390,31 +390,29 @@
     <!-- ===== BOOK A MEASURE AND QUOTE (#2245, Matt's frame, 18 Dec): its own page, replaces the #2249 popup. Every quote button comes here.
          Two tabs; app.js fills the forms from the store's real data (what it sells, its opening hours). Nothing is sent ===== -->
     <div class="view" data-view="book" hidden>
-      <!-- Hero: Matt's navy isn't in the CC Style Guide, so Primary Blue, as the Areas hero -->
-      <section class="bhero" aria-labelledby="book-t">
-        <div class="wrap bhero__in">
-          <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a measure and quote</span></nav>
-          <p class="overline bhero__over">Free, no obligation</p>
-          <h1 class="phero__title" id="book-t">Book your free measure and quote</h1>
-          <p class="phero__lead" data-s="bookLead"></p>
-          <ul class="bhero__ticks" role="list">
-            <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Free in-home measure</li>
-            <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Samples brought to your door</li>
-            <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Installed by our local team</li>
-          </ul>
+      <!-- Hero: the same split hero as Home (May, 22 Dec: no blue band): text on the light grey left, the store's front photo to the right edge -->
+      <section class="hero hero--page" aria-labelledby="book-t">
+        <div class="hero__txt">
+          <img class="hero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+          <div class="hero__inner">
+            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a measure and quote</span></nav>
+            <p class="overline bhero__over">Free, no obligation</p>
+            <h1 class="hero__title" id="book-t">Book your free measure and quote</h1>
+            <p class="hero__lead" data-s="bookLead"></p>
+            <ul class="bhero__ticks" role="list">
+              <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Free in-home measure</li>
+              <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Samples brought to your door</li>
+              <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Installed by our local team</li>
+            </ul>
+          </div>
         </div>
+        <span class="hero__media" id="book-media"></span>
       </section>
 
-      <section class="bbody" aria-label="Book or request a call back">
+      <section class="bbody" aria-label="Book a measure and quote">
         <div class="wrap bbody__in">
-          <div class="bcard" id="bcard">
-            <div class="btabs" role="tablist" aria-label="How would you like to go ahead?">
-              <button type="button" role="tab" class="btab" id="tab-book" aria-controls="pane-book" data-tab="book"><svg class="i24" aria-hidden="true"><use href="#i-ruler"/></svg><span>Book a measure<span class="btab__long"> and quote</span></span></button>
-              <button type="button" role="tab" class="btab" id="tab-callback" aria-controls="pane-callback" data-tab="callback"><svg class="i24" aria-hidden="true"><use href="#i-phone"/></svg><span>Request a call back</span></button>
-            </div>
-            <div class="bpane" role="tabpanel" id="pane-book" aria-labelledby="tab-book"></div>
-            <div class="bpane" role="tabpanel" id="pane-callback" aria-labelledby="tab-callback" hidden></div>
-          </div>
+          <!-- One form (May, 22 Dec: no Request a call back tab). Rather talk first: the store's phone number at the top -->
+          <div class="bcard" id="bcard"><div class="bpane" id="pane-book"></div></div>
 
           <aside class="baside" aria-label="Your store and what happens next">
             <div class="bstore">
@@ -489,6 +487,6 @@
   <script src="../store-pages/details.js?v=62"></script>
   <script src="ratings.js?v=2"></script>
   <script src="fronts.js?v=1"></script>
-  <script src="app.js?v=66"></script>
+  <script src="app.js?v=67"></script>
 </body>
 </html>
