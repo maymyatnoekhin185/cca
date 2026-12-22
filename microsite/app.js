@@ -118,7 +118,9 @@
   }
   function hoursListHTML(st) {
     const today = (new Date().getDay() + 6) % 7, [open, status] = openStatus(st.hours);
-    return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
+    // Days in a row with the same hours share one line, e.g. "Mon – Fri", single days in full (May, 23 Dec); the line with today is in Medium
+    const groups = []; st.hours.forEach((h, i) => { const g = groups[groups.length - 1]; if (g && g.h === h) g.to = i; else groups.push({ h, from: i, to: i }); });
+    return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${groups.map(({ h, from, to }) => `<div class="hours__row${today >= from && today <= to ? " is-today" : ""}"><span>${to > from ? `${DAYS[from]} – ${DAYS[to]}` : DAY_FULL[from]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
   // Sliding rows (reviews, team, partnerships): one control under the row, in the middle: ‹ dots › (the team's sits under its title, with See all). One click moves on by as many cards as fit, and there is one dot per click. It shows only when there is more to see (phones: swipe, dots only)
