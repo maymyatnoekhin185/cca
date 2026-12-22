@@ -114,6 +114,12 @@ window.CC_LANDING = (() => {
   const project = (lat, lng, z) => { const sc = 256 * 2 ** z, sin = Math.sin((lat * Math.PI) / 180); return [((lng + 180) / 360) * sc, (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * sc]; };
   const unprojectY = (y, z) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / (256 * 2 ** z)))) * 180) / Math.PI;
   let mapPts = [], mapKey = "";
+  // The finder map's controls (May, 23 Dec: the same map as Find a store): Map / Satellite, full screen, zoom. Google's own buttons sit outside the view.
+  let mapType = "m", mapZoom = 0;
+  const FS_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const mapControls = () => `<div class="gmap__type mapbox__type" role="group" aria-label="Map type"><button type="button" data-lp="map-type" data-t="m" aria-pressed="${mapType === "m"}">Map</button><button type="button" data-lp="map-type" data-t="k" aria-pressed="${mapType === "k"}">Satellite</button></div>
+      <button type="button" class="gmap__fs mapbox__fs" data-lp="map-full" aria-label="View map full screen">${FS_ICON}</button>
+      <div class="mapbox__zoom"><button type="button" data-lp="map-zoom" data-z="1" aria-label="Zoom in">+</button><button type="button" data-lp="map-zoom" data-z="-1" aria-label="Zoom out">−</button></div>`;
 
   function renderMap() {
     const box = $("#lp-map"); if (!box) return;
@@ -134,9 +140,9 @@ window.CC_LANDING = (() => {
         <ul class="lp-near">${near.map((n) => `<li><div class="lp-near__txt"><p class="lp-near__name">${esc(n.s.name)}</p><p class="lp-near__meta">${n.km.toFixed(1)} km · ${esc(n.s.open)}</p></div><a class="lp-tbtn lp-near__go" href="#/store/${n.s.id}" aria-label="View store page: ${esc(n.s.name)}"><span>View store page</span></a></li>`).join("")}</ul>
         <a class="lp-tbtn lp-mapcard__all" href="${w.all}"><span>${esc(w.allLabel)}</span>${icon("arrow-right-alt.svg", 16, 11)}</a></div>`;
     }
-    box.innerHTML = `<div class="lp-map__view" aria-hidden="true"><iframe class="lp-map__frame" title="Map" tabindex="-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="lp-map__pins">${pins}</div></div>${card}`;
+    box.innerHTML = `<div class="lp-map__view" aria-hidden="true"><iframe class="lp-map__frame" title="Map" tabindex="-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="lp-map__pins">${pins}</div></div>${mapControls()}${card}`;
     box.classList.toggle("is-near", !!w);
-    mapKey = ""; placeMap();
+    mapKey = ""; mapZoom = 0; placeMap(); // a new place starts at the fitted zoom
   }
   // Fit the points into the part of the map the card doesn't cover, then place the pins with Web Mercator.
   function placeMap() {
@@ -152,18 +158,20 @@ window.CC_LANDING = (() => {
       const w = Math.max(...xs.map((x) => x[0])) - Math.min(...xs.map((x) => x[0])), h = Math.max(...xs.map((x) => x[1])) - Math.min(...xs.map((x) => x[1]));
       if (w <= W * (all ? 0.94 : 0.75) && h <= (usableH - top - bottom) * (all ? 1 : 0.8)) break;
     }
+    z = Math.max(3, Math.min(18, z + mapZoom)); // + and − step from the fitted zoom, around the same centre
     const xs = mapPts.map((p) => project(p.geo[0], p.geo[1], z));
     const cx = (Math.min(...xs.map((x) => x[0])) + Math.max(...xs.map((x) => x[0]))) / 2;
     const cyPts = (Math.min(...xs.map((x) => x[1])) + Math.max(...xs.map((x) => x[1]))) / 2;
     const cy = cyPts + H / 2 - (top + usableH - bottom) / 2; // the points sit in the middle of the visible part, above the card
     const lat = unprojectY(cy, z), lng = (cx / (256 * 2 ** z)) * 360 - 180;
-    const key = `${lat.toFixed(4)},${lng.toFixed(4)},${z}`;
+    const key = `${lat.toFixed(4)},${lng.toFixed(4)},${z},${mapType}`;
     const frame = $(".lp-map__frame", view);
-    if (key !== mapKey) { mapKey = key; frame.src = `https://www.google.com/maps?ll=${lat.toFixed(5)},${lng.toFixed(5)}&z=${z}&t=m&output=embed`; }
+    if (key !== mapKey) { mapKey = key; frame.src = `https://www.google.com/maps?ll=${lat.toFixed(5)},${lng.toFixed(5)}&z=${z}&t=${mapType}&output=embed`; }
     $$(".lp-map__pins > .lp-pin", view).forEach((el, i) => { const [x, y] = xs[i]; el.style.left = W / 2 + (x - cx) + "px"; el.style.top = H / 2 + (y - cy) + "px"; });
   }
   let resizeT;
   window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => onPage() && placeMap(), 150); });
+  document.addEventListener("fullscreenchange", () => { if (onPage()) setTimeout(placeMap, 50); });
 
   /* ---------- Use my current location ---------- */
   function renderLoc() {
@@ -275,6 +283,9 @@ window.CC_LANDING = (() => {
       case "clear": { const i = $("#lp-q"); i.value = ""; S.q = ""; save(); a.hidden = true; err = null; renderErr(); i.focus(); renderSuggest(); break; }
       case "locate": e.preventDefault(); locate(); break;
       case "visualiser": e.preventDefault(); toast("Prototype: this opens the Room Visualiser."); break;
+      case "map-type": mapType = a.dataset.t; $$('#lp-map [data-lp="map-type"]').forEach((b) => b.setAttribute("aria-pressed", String(b === a))); placeMap(); break;
+      case "map-zoom": mapZoom = Math.max(-3, Math.min(8, mapZoom + Number(a.dataset.z))); placeMap(); break;
+      case "map-full": { const m = $("#lp-map"); if (document.fullscreenElement) document.exitFullscreen(); else if (m && m.requestFullscreen) m.requestFullscreen(); break; }
     }
   });
   document.addEventListener("submit", (e) => { if (e.target.id === "lp-form") { e.preventDefault(); submit(); } });
