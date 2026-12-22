@@ -684,3 +684,21 @@ Built on branch `store-pages/1792-matt-feedback` (from the #1528 and #2290 work,
 - Sent: the form is replaced by "Thanks, <first name>. <Store> will call you on <phone> to arrange a time, usually within one business day." with "Send another request". Prototype: nothing is actually sent.
 - **Hero button:** "Book a free consultation" now reads "Book a consultation", like the store cards (#1528).
 - **Prototype menu:** "Store without a calendar (Knox)", "360° view open", "Gallery open". The Team 4/7/14 options are gone with the team cards.
+
+## Sticky header, sticky tab bar, merged Showroom card (May, 22 Dec 2026)
+May's review of the #1792 build. These changes apply to every page in the prototype.
+- **Main header always reachable.**
+  - **Desktop:** the full header (promo, utility row, store links, main menu) scrolls away as before. Once it's gone, the CC **Sticky Nav** (Style Guide 38260:5158, "Closed") slides in at the top: menu button, logo, Book a free consultation, Call 1300 CARPET, search, account, collection, cart. The menu button opens it ("Open"): store link, Room Visualiser and the main menu. It closes with the ✕, Esc, or a click outside. Scrolling back to the top hides it again.
+  - **Phones:** the compact header (menu, logo, icons) stays at the top. Only the blue promo strip scrolls away.
+- **Store page tab bar: back to the earlier style, and it sticks again** (May overrides Matt's point 1).
+  - It's a full-width bar with tabs; the section you're in is blue with a blue underline. It sticks under the header (under the Sticky Nav on desktop).
+  - Once it's stuck, desktop also shows the store name on the left and "Book a consultation" on the right, as in the older design.
+  - As you scroll, the tab for the section on screen lights up. Clicking a tab scrolls so the section title sits just under the bar.
+- The right column (booking or contact panel and the map) sticks under the tab bar.
+- **One "Our showroom" card:** title, text, the 360° card and the gallery are now one section (tab "Showroom"), not three cards.
+- **Stores without a calendar:** "Get in touch with the store" (ways to connect) and "Book a free measure & quote" (the form) are two separate cards.
+- **More space:**
+  - Section label → title → text: 12px (was 8).
+  - Text → components: 40px.
+  - Form fields: 24px apart, 8px between label and box.
+  - Ways to connect: 12px apart, 16px inside.

@@ -67,6 +67,8 @@
     $("#hdr-storelinks").innerHTML = s
       ? `<div class="hdr-mine">${btn("d", `${icon("store-locator.svg")}<span>${esc(s.name)}</span>${icon("chevron.svg", 14)}`, "hdr-store hdr-store--mine")}${hdrMenu ? menu("d") : ""}</div>`
       : `<a class="hdr-store" href="#/stores"${cur(onFind)}>${icon("store-locator.svg")}<span>Find your local store</span></a>`;
+    const ss = $("#snav-store"); // the Sticky Nav's menu has the same store link, as a plain link
+    if (ss) ss.innerHTML = s ? `<a class="hdr-store hdr-store--mine" href="#/store/${s.id}">${icon("store-locator.svg")}<span>${esc(s.name)}</span></a>` : `<a class="hdr-store" href="#/stores"${cur(onFind)}>${icon("store-locator.svg")}<span>Find your local store</span></a>`;
     if (drawer) renderDrawer();
   }
 
@@ -633,7 +635,7 @@
     }
     return { ...D.DETAIL_ONLY, fullAddress: D.DETAIL_ONLY.address, rating: 4.8, reviews: 84 };
   }
-  const TABS = [["team", "Team"], ["gallery", "Gallery"], ["promotions", "Promotions"], ["services", "Services"], ["reviews", "Reviews"], ["why-us", "Why us"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
+  const TABS = [["team", "Team"], ["about", "Showroom"], ["promotions", "Promotions"], ["services", "Services"], ["reviews", "Reviews"], ["why-us", "Why us"], ["areas", "Areas"], ["socials", "Socials"], ["faqs", "FAQs"], ["visit", "Visit"]];
 
   const todayIdx = () => (new Date().getDay() + 6) % 7; // Monday = 0
   const weekOf = (st) => (st && st.hours) || D.HOURS;
@@ -737,8 +739,10 @@
         </div>
         <div class="hero__media">${(st.photos && st.photos[0]) || st.img ? `<img class="hero__img" src="${(st.photos && st.photos[0]) || st.img}" alt="${esc(st.short)} showroom" />` : phPhoto("hero__img")}</div>
       </section>
-      <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__bar">
-        <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">${st.calendar ? "Book" : "Contact"}</a>${TABS.filter(([k]) => (k !== "areas" || (st.areas && st.areas.length)) && (k !== "gallery" || (st.photos && st.photos.length))).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
+      <nav class="subnav" id="subnav" aria-label="On this page"><div class="subnav__inner wrap">
+        <span class="subnav__brand">${esc(st.name)}</span>
+        <div class="subnav__tabs" id="tabs"><a class="tab tab--mobile-only" href="#book" data-action="scroll-to" data-target="book">${st.calendar ? "Book" : "Contact"}</a>${TABS.filter(([k]) => (k !== "areas" || (st.areas && st.areas.length))).map(([k, l]) => `<a class="tab" href="#${k}" data-action="scroll-to" data-target="${k}">${l}</a>`).join("")}</div>
+        <button type="button" class="btn btn--primary subnav__cta" data-action="open-chat" data-context="consultation" tabindex="-1">Book a consultation</button>
       </div></nav>
       <div class="details wrap">
         <div class="details__main">
@@ -746,17 +750,14 @@
             <div class="team-hd">${sh("MEET THE TEAM", "Get to know the showroom")}<div class="team-hd__txt">${leadHTML(st.teamText || "The people who'll measure, quote and lay your floor.")}</div></div>
             <span class="ph teamfeat__img" role="img" aria-label="Team photo coming soon">${PH_TEAM}<span class="teamfeat__ph-t">Team photo coming soon</span></span>
           </section>
-          <section class="card section textmod" id="about">${sh("OUR SHOWROOM", `Flooring and window furnishings in ${esc(st.short)}`)}
-            <p class="copy">Come in and see carpet, timber, hybrid, laminate and vinyl side by side, and talk through curtains and blinds for every room. Bring photos or rough measurements of your space and we'll help you narrow down the options before we come out to measure and quote, free of charge.</p>
-          </section>
-          <section class="card section" id="look-inside">
+          <section class="card section showroom" id="about">${sh("OUR SHOWROOM", `Flooring and window furnishings in ${esc(st.short)}`)}
+            <p class="copy showroom__text">Come in and see carpet, timber, hybrid, laminate and vinyl side by side, and talk through curtains and blinds for every room. Bring photos or rough measurements of your space and we'll help you narrow down the options before we come out to measure and quote, free of charge.</p>
             <button type="button" class="tour" data-action="open-tour" aria-haspopup="dialog"><span class="tour__media">${photoAt(st, 1) ? `<img src="${photoAt(st, 1)}" alt="" loading="lazy" />` : phPhoto("ph--dark")}<span class="tour__badge">${icon("arrow-clockwise.svg", 16)}360°</span></span>
               <span class="tour__txt"><span class="overline">360° VIEW</span><span class="tour__t">Take a look inside</span><span class="tour__d">Look around the ${esc(st.short)} showroom before you visit. Drag to turn.</span><span class="tour__cta">Open the 360° view ${arrowIco}</span></span></button>
+            ${st.photos && st.photos.length ? `<div class="showroom__gallery" id="gallery"><h3 class="showroom__h">Gallery</h3>
+              <div class="gallery gallery--n${Math.min(st.photos.length, 5)}">${st.photos.slice(0, 5).map((p, i) => `<button type="button" class="gallery__item" data-action="open-gallery" data-i="${i}" aria-label="Open photo ${i + 1} of ${st.photos.length}"><img src="${p}" alt="" loading="lazy" /></button>`).join("")}</div>
+              ${st.photos.length > 5 ? `<button type="button" class="btn btn--secondary gallery__all" data-action="open-gallery" data-i="0">View all ${st.photos.length} photos</button>` : ""}</div>` : ""}
           </section>
-          ${st.photos && st.photos.length ? `<section class="card section" id="gallery">${sh("GALLERY", `Inside ${esc(st.short)}`)}
-            <div class="gallery gallery--n${Math.min(st.photos.length, 5)}">${st.photos.slice(0, 5).map((p, i) => `<button type="button" class="gallery__item" data-action="open-gallery" data-i="${i}" aria-label="Open photo ${i + 1} of ${st.photos.length}"><img src="${p}" alt="" loading="lazy" /></button>`).join("")}</div>
-            ${st.photos.length > 5 ? `<button type="button" class="btn btn--secondary gallery__all" data-action="open-gallery" data-i="0">View all ${st.photos.length} photos</button>` : ""}
-          </section>` : ""}
           <section class="card section" id="awards">${sh("AWARDS", "What we're recognised for")}
             <div class="awards">${[["Winner", "Best Performing New Member 2026"], ["Finalist", "State Member of the Year NSW/ACT 2026"], ["Finalist", "Window Furnishings Growth & Excellence 2026"]].map(([s, a]) => `<div class="award"><span class="award__ic">${icon("d-trophy.svg", 28)}</span><div><p class="award__t">${s}</p><p class="award__d">${esc(a)}</p></div></div>`).join("")}</div>
           </section>
@@ -799,6 +800,7 @@
         </div>
         <aside class="details__side">
           <section class="card bpanel" id="book" aria-labelledby="book-title"></section>
+          <section class="card bpanel bmqcard" id="bmq-card" aria-labelledby="bmq-title" hidden></section>
           ${mapCardHTML(st)}
         </aside>
       </div>
@@ -828,6 +830,7 @@
     const st = detailStore(DS.storeId);
     el.classList.toggle("bpanel--contact", !st.calendar);
     if (!st.calendar) { renderContact(el, st); return; } // no online diary at this store (Matt, #1792)
+    const bc = $("#bmq-card"); if (bc) { bc.hidden = true; bc.innerHTML = ""; }
     const { year: y, month: m } = DS;
     const first = (new Date(y, m, 1).getDay() + 6) % 7; // Monday first
     const days = new Date(y, m + 1, 0).getDate();
@@ -881,11 +884,13 @@
         <li><a class="way" href="tel:${tel}"><span class="way__ic">${icon("phone-call.svg", 20)}</span><span class="way__txt"><span class="way__t">Call the store</span><span class="way__d">${esc(st.phone)}</span></span></a></li>
         <li><button type="button" class="way" data-action="open-chat" data-context="callback"><span class="way__ic">${icon("phone.svg", 20)}</span><span class="way__txt"><span class="way__t">Request a callback</span><span class="way__d">The store rings you back, usually the same day</span></span></button></li>
         <li><a class="way" href="${dir}" target="_blank" rel="noopener"><span class="way__ic">${icon("d-store-locator1.svg", 20)}</span><span class="way__txt"><span class="way__t">Visit the showroom</span><span class="way__d">${esc(st.fullAddress)} · Today ${esc(today.replace(" - ", " – "))}</span></span></a></li>
-      </ul>
-      <hr class="divider" />
+      </ul>`;
+    // Book a free measure & quote: its own card (May, 22 Dec)
+    const bc = $("#bmq-card"); if (!bc) return;
+    bc.hidden = false;
+    bc.innerHTML = `<div class="sh"><p class="overline">MEASURE &amp; QUOTE</p><h2 class="h2" id="bmq-title">Book a free measure &amp; quote</h2><p class="sh__sub">Leave your details and the store will call to arrange a time.</p></div>
       ${sent ? `<div class="bmq-done" role="status"><span class="bmq-done__ic">${icon("d-check-circle.svg", 28)}</span><p class="h4">Thanks, ${esc(sent.first)}.</p><p class="copy">Your request is with ${esc(st.name)}. They'll call you on ${esc(sent.phone)} to arrange a time, usually within one business day.</p><p class="note">Prototype: nothing was actually sent.</p><button type="button" class="btn btn--secondary btn--block" data-action="bmq-again">Send another request</button></div>`
       : `<form class="bmq" id="bmq" novalidate aria-labelledby="bmq-title">
-        <div><h3 class="h4" id="bmq-title">Book a free measure &amp; quote</h3><p class="note">Leave your details and the store will call to arrange a time.</p></div>
         ${field("name", "Full name", "text", "name")}
         ${field("phone", "Phone", "tel", "tel")}
         ${field("email", "Email", "email", "email")}
@@ -907,7 +912,7 @@
     if (DS.bmqErrs) { renderBooking(); $(`#bmq-${Object.keys(errs)[0]}`)?.focus(); return; }
     DS.bmqSent = { store: DS.storeId, first: f.name.trim().split(/\s+/)[0], phone: f.phone.trim() };
     DS.bmq = null; renderBooking();
-    $("#book .bmq-done")?.setAttribute("tabindex", "-1"); $("#book .bmq-done")?.focus();
+    $("#bmq-card .bmq-done")?.setAttribute("tabindex", "-1"); $("#bmq-card .bmq-done")?.focus();
   }
 
   /* ----- 360° view (Matt, #1792): pops out, drag / swipe / arrow keys to look around, loops ----- */
@@ -966,48 +971,37 @@
   function galleryStep(dir) { if (overlayKind === "gallery") { const keep = document.activeElement?.dataset?.dir; openGallery(galleryIdx + dir); if (keep) $(`.galview [data-dir='${keep}']`, overlayRoot)?.focus(); } }
 
   /* ----- Second navigation, sticky states ----- */
-  // Smart navigation. The bar rests under the hero and normal scrolling leaves it there. Picking a tab pins it to the top,
-  // so the next section is one click away. Scrolling back up to the hero puts it back.
-  let navGoing = 0; // moving to the picked section: don't light up the sections passed on the way
+  // The tab bar sticks under the main header (May, 22 Dec 2026). Once it's stuck, desktop also shows the store name and
+  // "Book a consultation", as in the earlier design. The tab of the section on screen is blue with an underline.
+  const stickyH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sticky-h")) || 0;
   function markTab(id) {
     $$("#tabs .tab").forEach((t) => {
       const on = t.dataset.target === id; if (on === t.classList.contains("is-active")) return;
       t.classList.toggle("is-active", on);
       if (!on) return t.removeAttribute("aria-current");
       t.setAttribute("aria-current", "true");
-      const bar = $("#tabs"); bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: "smooth" }); // phones: keep the next tabs in view
+      const bar = $("#tabs"); bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: "smooth" }); // keep the next tabs in view
     });
   }
-  function pinNav(tab) {
-    document.body.classList.add("nav-pinned"); markTab(tab.dataset.target);
-    clearTimeout(navGoing); navGoing = setTimeout(navArrived, 1500); // fallback where "scrollend" is missing
-    window.__ccSpy();
-  }
-  function navArrived() { if (!navGoing) return; clearTimeout(navGoing); navGoing = 0; window.__ccSpy(); }
-  window.addEventListener("scrollend", (e) => { if (e.target === document) navArrived(); });
-  ["wheel", "touchmove"].forEach((ev) => window.addEventListener(ev, navArrived, { passive: true })); // the visitor took over the scroll
-  const navPinned = () => document.body.classList.contains("nav-pinned");
   let heroObs;
   function setupSticky() {
     if (heroObs) heroObs.disconnect();
-    clearTimeout(navGoing); navGoing = 0; document.body.classList.remove("nav-pinned");
     const ids = ["book", ...TABS.map((t) => t[0])];
     let raf = 0;
     const spy = () => {
       raf = 0;
-      const sub = $("#subnav"), hero = $(".hero"); if (!sub || !hero) return;
-      if (navPinned() && !navGoing) {
-        const css = getComputedStyle(sub), home = hero.getBoundingClientRect().bottom + parseFloat(css.marginTop) > parseFloat(css.top) + 8; // back at its place under the hero
-        if (home) { document.body.classList.remove("nav-pinned"); markTab(null); }
-        else {
-          let id = null, best = -Infinity; // the section at the top of the screen, by its place on the page
-          for (const k of ids) { if (k === "book" && !isMobile()) continue; const el = document.getElementById(k), top = el ? el.getBoundingClientRect().top : Infinity; if (top <= 160 && top > best) { best = top; id = k; } }
-          if (id) markTab(id);
-        }
-      }
-      // Sticky right column: stick at the top (under the bar when it's pinned), or at the bottom when it's taller than the screen.
+      const sub = $("#subnav"); if (!sub) return;
+      const top = stickyH(), subH = sub.offsetHeight;
+      document.documentElement.style.setProperty("--subnav-h", subH + "px");
+      const stuck = sub.getBoundingClientRect().top <= top + 1;
+      sub.classList.toggle("is-stuck", stuck);
+      const cta = $(".subnav__cta", sub); if (cta) cta.tabIndex = stuck && !isMobile() ? 0 : -1;
+      let id = null, best = -Infinity; // the section at the top of the screen, under the bar
+      for (const k of ids) { if (k === "book" && !isMobile()) continue; const el = document.getElementById(k), t = el ? el.getBoundingClientRect().top : Infinity; if (t <= top + subH + 48 && t > best) { best = t; id = k; } }
+      markTab(stuck ? id : null);
+      // Sticky right column: under the tab bar, or held at the bottom when it's taller than the screen.
       const side = $(".details__side");
-      if (side && !isMobile()) side.style.top = Math.min(navPinned() ? 88 : 16, innerHeight - side.offsetHeight - 16) + "px";
+      if (side && !isMobile()) side.style.top = Math.min(top + subH + 16, innerHeight - side.offsetHeight - 16) + "px";
     };
     window.removeEventListener("scroll", window.__ccSpy || (() => {}));
     window.removeEventListener("resize", window.__ccSpy || (() => {}));
@@ -1105,7 +1099,7 @@
   function scrollToId(id, opts = {}) {
     const el = document.getElementById(id); if (!el) return;
     if (id === "book" && !isMobile()) { // the booking panel sits in the sticky column: scroll to the top of the columns
-      const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const d = $(".details"); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - stickyH() - ($("#subnav")?.offsetHeight || 0) - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       setTimeout(() => ($("#book .day.is-selected") || el).focus({ preventScroll: true }), 400); return;
     }
     el.scrollIntoView({ behavior: opts.instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }); // a deep link from another page lands straight away, no long glide
@@ -1124,7 +1118,7 @@
     if (!a) return;
     const act = a.dataset.action;
     switch (act) {
-      case "close-promo": $("#promo").hidden = true; try { sessionStorage.setItem("cc-promo-closed", "1"); } catch {} break;
+      case "close-promo": $("#promo").hidden = true; try { sessionStorage.setItem("cc-promo-closed", "1"); } catch {} updateHeaderSticky(); break;
       case "toggle-view": e.preventDefault(); location.hash = L.view === "map" ? "#/stores" : "#/stores/map"; break;
       case "clear-q": { leaveLocation(); const i = $("#loc-q"); i.value = ""; L.query = ""; a.hidden = true; i.focus(); suggestIdx = -1; renderSuggest(true); saveL(); break; }
       case "pick": { const v = a.dataset.value; $("#loc-q").value = v; $(".searchbox__clear").hidden = false; renderSuggest(false); runSearch(v); break; }
@@ -1302,8 +1296,37 @@
     }
   });
 
+  /* ================= Sticky header (May, 22 Dec 2026) ================= */
+  // Desktop: once the full header has scrolled away, the CC Sticky Nav (Style Guide 38260:5158) slides in; its menu button
+  // opens the store link, Room Visualiser and the main menu. Phones: the compact header stays; only the promo strip scrolls away.
+  const snav = $("#snav"), snavMore = $("#snav-more"), snavBtn = $("#snav-menu");
+  function setSnavOpen(open) {
+    if (!snav || snav.classList.contains("is-open") === open) return;
+    snav.classList.toggle("is-open", open); snavMore.hidden = !open;
+    snavBtn.setAttribute("aria-expanded", String(open)); snavBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    snavBtn.innerHTML = open ? icon("close.svg", 24) : icon("menu.svg", 18, 12);
+  }
+  function setSnavShown(on) {
+    if (!snav || snav.classList.contains("is-on") === on) return;
+    snav.classList.toggle("is-on", on); snav.setAttribute("aria-hidden", String(!on)); snav.inert = !on;
+    if (!on) setSnavOpen(false);
+  }
+  function updateHeaderSticky() {
+    const root = document.documentElement.style, promo = $("#promo"), ph = promo && !promo.hidden ? promo.offsetHeight : 0;
+    if (isMobile()) { root.setProperty("--promo-h", ph + "px"); root.setProperty("--sticky-h", (($(".hdr-mobile") || {}).offsetHeight || 64) + "px"); setSnavShown(false); }
+    else { root.setProperty("--sticky-h", "80px"); setSnavShown($("#site-header").getBoundingClientRect().bottom <= 80); }
+  }
+  window.addEventListener("scroll", updateHeaderSticky, { passive: true });
+  window.addEventListener("resize", updateHeaderSticky);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#snav-menu")) { setSnavOpen(!snav.classList.contains("is-open")); return; }
+    if (snav && snav.classList.contains("is-open") && (!e.target.closest("#snav") || e.target.closest("#snav-more a"))) setSnavOpen(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && snav && snav.classList.contains("is-open")) { setSnavOpen(false); snavBtn.focus(); } });
+
   /* ================= Boot ================= */
   try { if (sessionStorage.getItem("cc-promo-closed")) $("#promo").hidden = true; } catch {}
   renderHeaderStore();
   route();
+  updateHeaderSticky();
 })();

@@ -7,7 +7,7 @@
   <meta name="description" content="Clickable prototype of the Carpet Court Store Locator and Store Details pages." />
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=76" />
+  <link rel="stylesheet" href="styles.css?v=77" />
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
@@ -57,6 +57,30 @@
     <!-- Mobile menu (opens from the burger, like carpetcourt.com.au). "Find your local store" lives here, not in a strip under the header. -->
     <nav class="mdrawer" id="mdrawer" aria-label="Menu" hidden></nav>
   </header>
+
+  <!-- Sticky Nav (CC Style Guide 38260:5158): desktop, once the full header has scrolled away (May, 22 Dec 2026) -->
+  <div class="snav" id="snav" aria-hidden="true" inert>
+    <div class="snav__bar wrap">
+      <div class="snav__left">
+        <button type="button" class="icon-btn" id="snav-menu" aria-expanded="false" aria-controls="snav-more" aria-label="Open menu"><img src="../shared/icons/menu.svg" alt="" width="18" height="12" /></button>
+        <a href="#/" class="snav__logo" aria-label="Carpet Court home"><img src="../shared/icons/group.svg" alt="Carpet Court" width="280" height="27" /></a>
+      </div>
+      <div class="hdr-utility__right">
+        <button type="button" class="btn btn--outline-blue btn--icon-left" data-action="open-chat" data-context="consultation"><img src="../shared/icons/consultation.svg" alt="" width="24" height="24" />Book a free consultation</button>
+        <a class="hdr-phone" href="tel:1300227738">Call 1300 CARPET</a>
+        <div class="hdr-icons">
+          <button type="button" class="icon-btn" aria-label="Search"><img src="../shared/icons/search.svg" alt="" width="24" height="24" /></button>
+          <button type="button" class="icon-btn" aria-label="My account"><img src="../shared/icons/my-account-logged-out.svg" alt="" width="24" height="24" /></button>
+          <button type="button" class="icon-btn" aria-label="My collection"><img src="../shared/icons/my-collection.svg" alt="" width="24" height="24" /></button>
+          <button type="button" class="icon-btn" aria-label="Cart"><img src="../shared/icons/shopping-cart.svg" alt="" width="24" height="24" /></button>
+        </div>
+      </div>
+    </div>
+    <div class="snav__more wrap" id="snav-more" hidden>
+      <div class="hdr-aux"><div class="hdr-storelinks" id="snav-store"></div><a class="hdr-aux__btn" href="#"><img src="../shared/icons/visualiser1.svg" alt="" width="24" height="24" />Room Visualiser</a></div>
+      <nav class="hdr-primary" aria-label="Main menu"><a href="#">Carpet</a><a href="#">Flooring</a><a href="#">Curtains &amp; Blinds</a><a href="#">Rugs</a><a href="#">Commercial</a><a href="#">Promotions</a><a href="#">Inspiration</a></nav>
+    </div>
+  </div>
 
   <main id="app" tabindex="-1"></main>
 
@@ -140,9 +164,9 @@
     </div>
   </div>
 
-  <script src="stores.js?v=76"></script>
-  <script src="details.js?v=76"></script>
-  <script src="data.js?v=76"></script>
-  <script src="app.js?v=76"></script>
+  <script src="stores.js?v=77"></script>
+  <script src="details.js?v=77"></script>
+  <script src="data.js?v=77"></script>
+  <script src="app.js?v=77"></script>
 </body>
 </html>
