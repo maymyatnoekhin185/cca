@@ -1,6 +1,6 @@
 # UX: micro site prototype
 
-OpenProject: epic #1527. Tickets: #2245 Home (with the micro site header and footer), #2246 About us, #2247 Areas we service, #2248 Our work, #2249 Booking popup.
+OpenProject: epic #1527. Tickets: #2245 Home (with the micro site header and footer), #2246 About us, #2247 Areas we service, #2248 Our work, #2249 Booking popup (replaced by the booking page, 22 Dec). Matt Owen's feedback (OpenProject #2245, 18 Dec) is applied on branch `microsite/2245-matt-feedback`.
 
 ## What it is
 Each store's own small website. **Every store has one** in the prototype, built from its real staging content. South Melbourne is the example store (Figma and the default link). It shows only that store: the Carpet Court logo, but **no Carpet Court top nav, menu, search, account, cart or site footer**, on desktop and mobile. Its own header has the store's pages and "Get a free quote".
@@ -18,11 +18,11 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 | About us | Who runs the store, the team, the showroom | Visit the showroom / quote |
 | Areas we service | Does the store come to my suburb? Local community | Get a quote for my suburb |
 | Our work | Before and after of local jobs | Get a quote for something similar |
-| Booking popup | Book a free measure and quote, or request a visit | Book |
+| Book a measure and quote (own page, `#/<store>/book`) | Book a free measure and quote, or request a call back | Book my free measure |
 
 ## Home: blocks (top to bottom)
 1. **Header** (sticky): logo · store name · Home / About us / Areas we service / Our work · Get a free quote. Mobile: menu button opens a full-width menu under the bar.
-2. **Hero**: welcome line, headline, one-line intro, "Get a free measure & quote" (booking popup) and "Check we service your suburb" (Areas page).
+2. **Hero**: welcome line, headline, one-line intro, "Get a free measure & quote" (booking page) and "Check we service your suburb" (Areas page).
 3. **Trust strip**: four promises with check marks.
 4. **Welcome from the team** (as in the wireframe): portrait of the store owner (neutral placeholder until the store sends one), the quote "Thanks for stopping by. We'd love to help with your home.", the store's team paragraph, "Drop into the showroom at <street> …", a signature (Store owner, <store name>) and "Read our story" (About us). Address and hours are in the footer and on About us.
 5. **What we do**: a card for each Carpet Court category the store offers (Carpet, Hard flooring, Blinds & curtains, Rugs), then "Also at this store: …" for its other services. Not clickable on Home. Mobile: swipe sideways.
@@ -30,6 +30,12 @@ Both. Mostly phone (arriving from Google or socials). Desktop from 1024px, mobil
 7. **Where would you like to start?**: three cards, see below.
 8. **Follow us** (as the wireframe): title and line, six of the store's own photos, then three social cards (Facebook, Instagram, LinkedIn: icon, name, handle, the wireframe line and a Secondary "Follow on …" button that opens the profile in a new tab). Mobile: the cards stack.
 9. **Footer** (carpetcourt.com.au style): light grey page, white card with rounded top. Left: "VISIT OUR <STORE> SHOWROOM", address, phone, Get a free quote, Get directions, social icons. Columns with blue uppercase headings: Our store (page links), Opening hours (today in bold). Blue credits bar at the bottom.
+
+## Matt's Home frame (node 27700:5084, applied 22 Dec on `microsite/2245-matt-feedback`)
+His frame has the same blocks in the same order as the prototype (hero, trust strip, welcome, What we do, Google reviews, Where would you like to start?, Follow us, footer). What changed:
+- **Google reviews**, as his cards: the summary says "Rated on Google", the score large "3.9 / 5", stars, "Based on 73 Google reviews" (real staging numbers), then "Read all reviews on Google" (Primary) and "Leave us a review" (Secondary); both open the store on Google in a new tab (staging has no Google place id for a direct review link). Each review card: an initial in a light blue circle, "Reviewer name", how long ago, stars, the quote, then "Purchased: Carpet" (blue) and "Posted on Google". Review texts are still samples.
+- Every quote button now goes to the booking page.
+- **Kept, different from his frame:** the light split hero (his is navy), the summary card light (his is navy; May: no dark panels), the slider control under the cards (May's rule: one slider control), "Get a free measure & quote" on the buttons (his header says "Get a free quote"), the CC footer. About us and Areas we service stay their own pages (May, 22 Dec), though Michael's summary puts about us and the team on Home.
 
 ## Home uplift (May, 15 Dec)
 **Rule: one slider control** (May, 16 Dec): every sliding row (reviews, team, partnerships) has the same control in the middle under it: ‹ dots ›, round white buttons with caret icons; one click moves on by as many cards as fit, one dot per click, greyed out at the ends, gone when everything fits. Mobile: swipe, dots only. Exception: the team's arrows sit under its title on the left, next to "See all". The before and after handles use the same carets.
@@ -68,13 +74,13 @@ Same type, colours, spacing, header and footer as Home.
 - A card is a small blue label, a bold title and one line on light blue (`--blue-tint`), with a round arrow button at the right; the whole card is clickable. Booking is always last and is the solid blue card, on desktop and mobile, because it is the main action (May, 17 Dec). Its label is a white tag with blue words, the title is Bold and the arrow is a white button, so label, title and line are easy to tell apart.
 - **Home (3), "Where would you like to start?":** Meet the team, Find your suburb, Book a visit. **About us (2), "What's next?":** Find your suburb, Book a visit. **Areas (2), "What's next?":** Meet the team, Book a visit.
 - Differs from the wireframe: the two-card pages have a title (May: two cards without one feel empty) and use the same cards as Home instead of "Next"; Areas has booking last.
-- Meet the team goes straight to the team (`about?to=team`), Find your suburb to the finder (`areas?to=finder`). Book a visit opens the booking popup. Mobile: one under the other.
+- Meet the team goes straight to the team (`about?to=team`), Find your suburb to the finder (`areas?to=finder`). Book a visit opens the booking page. Mobile: one under the other.
 - Tried and turned down: photo cards, a large photo with type rows, icon links, a split panel, a sentence to finish, "At your place or in our showroom", one blue closing band, numbered steps with faces, suburbs and days.
 
 **Rule: sections alternate (May, 17 Dec).** Every page alternates light grey (#F4F5F5, `--soft` in styles.css) and white, so each section is clearly its own. Counted back from the bottom: Follow us is light grey, so it runs straight into the grey behind the footer's rounded top, as on carpetcourt.com.au; the start cards sit on white, Reviews light grey. Home: welcome grey, What we do white, Reviews grey. About us: hero and story white, team grey, visit white, Reviews grey. Areas: finder white, partnerships grey. Our work: white hero, featured project grey, All projects white. Panels inside a light grey section are white, and the other way round.
 
 **Mobile pass (round 13, May, 17 Dec), below 1024px:**
-- Everything to tap is at least 44px high (menu, footer links and icons, suburb names in the hero, breadcrumb, days in the booking popup). Text is 14px or more, except the small labels and the credits line.
+- Everything to tap is at least 44px high (menu, footer links and icons, suburb names in the hero, breadcrumb, days on the booking page). Text is 14px or more, except the small labels and the credits line.
 - **Follow us** is about half as tall: photos three in a row, and each account is one row (icon, name, "Follow"). The line about each account shows on desktop only.
 - **Find your suburb:** with several regions each is a row with its number of suburbs that opens and closes; the picked suburb's region starts open. A region with more than 12 suburbs shows 12, then "Show all 60 suburbs". Picking a suburb scrolls to its map and card. Desktop shows everything, as before.
 - Owner photo is square, project photos are 16:10, and the buttons in the featured project are full width.
@@ -116,7 +122,7 @@ Same type, colours, spacing, header and footer as Home.
 | Scenario | Behaviour |
 |---|---|
 | Is my suburb covered? | Look under its region (A–Z inside each group). Pick it to see the card. |
-| Not on the list | "Not on the list? Ask us anyway" under the groups: the booking popup opens on Request a callback. |
+| Not on the list | "Not on the list? Ask us anyway" under the groups: the booking page opens on Request a call back. |
 | Phone | Picking a suburb scrolls to its card. Partnerships swipe sideways; filters scroll sideways. |
 | Store with no areas on staging (5 stores) | No groups or card, just "Ask us whether we come to you" and the request button. |
 
@@ -127,31 +133,50 @@ Same type, colours, spacing, header and footer as Home.
 4. **All projects** (round 5, May, 16 Dec: no more mixed sizes or words over photos): same-size cards in three columns, as the wireframe. Photo on top, a small before and after with a round handle on the line; under it, smallest to largest importance made clear: category and suburb (small grey), title (Bold), rooms (grey), then "Compare with slider ↑" (blue). The line follows the pointer over the photo only, so the link underneath never moves it; leaving the photo puts the line back in the middle. Touch: drag sideways on the photo. The link, or a click on the photo, loads the project into the slider above and scrolls up. The one in the slider has a blue outline and "✓ Showing above". Category and project are kept in the address. **17 Dec:** a white section. Title and count ("6 of 9 projects"), then one CC Filter Chip per range the store sells, plus All (picked = blue outline; mobile: swipe sideways). Six projects first, then "Show 3 more projects"; opened, "Show fewer". Filtering goes back to the first six and leaves the featured project above as it is; only picking a project changes it.
 5. **Follow us**: the same section as Home, last on the page. Then the footer. No start cards and no quote banner on this page (May, 17 Dec).
 
+**Matt's Our work frame (node 27700:5083, applied 22 Dec on `microsite/2245-matt-feedback`).** Changes:
+- **Category bar under the hero** again, "Category" and one CC Filter Chip per range with its number of projects (All 9, Carpet 2 …). It filters All projects and shows that category's first project in the slider (unless the one showing is already in it). This undoes May's 17 Dec move of the chips into All projects, because Matt's frame and his intro ("Pick a category, then drag the slider") have the bar first. Phone: the chips scroll sideways, no label.
+- **All projects**: four in a row from 1200px (three on tablet, one on phones), the number of projects on the right of the title, twelve before "Show more".
+- **"Ready for your own before and after?"**: a Primary Blue band (rounded 16) with the line and a white "Get a free measure & quote". This brings back a quote band May took off on 17 Dec, because Matt's frame has it.
+- **Follow band**: Our work has Matt's short band ("Follow Carpet Court <suburb>", one line, Facebook / Instagram / LinkedIn buttons) instead of the full Follow us with photos. Light grey, so it runs into the footer.
+- Hero intro uses Matt's line: "Projects from homes around <suburb>. Pick a category, then drag the slider to compare before and after."
+- **Kept, different from his frame:** the light hero with buttons and the before/after pair (his is navy with no buttons; navy isn't a CC colour), the slider without a visible range bar under it (drag the photo, arrow keys, or the three buttons), the cards' before/after with a handle (his are two halves), the CC footer (his is navy).
+
 **Samples:** staging has no project photos or jobs, so projects are the wireframe's examples, only for ranges the store sells, in its real suburbs (no note on the page: May, 17 Dec). Photos are samples (carpetcourt.com.au and the Design file). There are no real "before" photos, so Before is the same photo, faded. Product and Completed keep the wireframe's placeholders ("Product name", "Month 20XX"), not made up.
 
-## Booking popup, #2249
-**As the client's wireframe (May, 17 Dec; replaces the small 520px Store Pages booking popup).** Opens from every "Get a free measure & quote" / "Book a visit" button. Desktop: 1080 wide, two parts, the same height on every step. Left, always there: the label "Free in-home measure & quote", "We bring the showroom to you.", the consultant (photo, name, quote) and two promises. Right: the steps. Mobile and tablet: a sheet from the bottom with the label and the close button fixed on top; the step comes first and the consultant under it (not on the forms, so they stay short).
-1. **When suits you?** (steps 1 and 2 of 3 on one screen): month calendar on the left, that day's free times on the right, split into Morning and Afternoon. The first free day is already picked, so times show at once. Only free times are listed. Picking a time goes straight to step 3 (no Continue, as the wireframe). "All times shown in VIC time". "None of these suit? Request a visit".
-2. **Your details** (step 3 of 3): the picked day and time with Change, what to measure (only what the store sells, more than one is fine), name, mobile, email, street address, suburb, notes (optional), offers and news tick box (off). Confirm my measure & quote, Back.
-3. **You're booked in**: day and time, where the consultant will visit, Done, Change booking.
-- **Request a visit** (from "Request a visit", and "Ask us anyway" on Areas): "Tell us about your project", the same fields plus Best time to call, then "Thanks, we've got your request" with Done and Edit my request.
+## Book a measure and quote: its own page (#2245, Matt's feedback 18 Dec; May, 22 Dec)
+**Replaces the #2249 booking popup.** Matt's frame "Book your free measure and quote" (Figma `RVmDN652myUir0RtXjAIEL`, node 27825:627) as a full page at `#/<store>/book`. Every "Get a free measure & quote", "Book a visit", "Get a quote in <suburb>" and "Get a quote for something similar" button goes here. "Ask us anyway" (Areas) and anything about a call goes to the second tab, `#/<store>/book?tab=callback`. The page isn't in the nav (it is the main button in the header); it has the header and the footer, but no Follow us or start cards.
+
+**Colours (May's rule: no dark panels).** Matt's navy isn't in the CC Style Guide (Brand Colours: Primary Blue, Primary Black, Base Grey, Cool Grey, Sale Red, Feature Red, Qantas Red). So the hero is a Primary Blue band (as the Areas hero), the "Your local store" card is Primary Blue with white text, the step numbers are blue circles, and picked chips, days and times use the CC Filter Chip's blue outline on a light blue tint (not solid blue). No new colour.
+
+**Blocks (top to bottom).**
+1. **Hero** (Primary Blue band): breadcrumb Home / Book a measure and quote, "FREE, NO OBLIGATION", "Book your free measure and quote" (page title style, 56/64 Bold), intro naming the store's suburb, three ticks: Free in-home measure, Samples brought to your door, Installed by our local team.
+2. **Two columns** on light grey. Left: the main card with two tabs, **Book a measure and quote** (ruler icon) and **Request a call back** (phone icon). Right: "Your local store" card (store name, address, opening hours, phone, "View store page", "Not your store? Change store" to the store finder), "What happens next" (We confirm your time · We visit and measure · You get your quote) and "Earn Qantas Points" (only for stores that offer Qantas Points on staging).
+3. **Book tab, four numbered steps on one form:**
+   1. What would you like quoted? Chips, more than one: Carpet, Hybrid, Timber, Laminate, Vinyl, Blinds, Curtains and shutters, Rugs (only what the store sells).
+   2. About your property: street address, suburb (suggests the store's own suburbs as you type), postcode, number of rooms, property type, when do you want it done.
+   3. Pick a day and time: the next six days the store is open (from its real hours, without Christmas Day, Boxing Day, New Year's Day and Australia Day), then Morning 8am to 12pm / Afternoon 12pm to 4pm / Late afternoon 4pm to 6pm. "Later days" and "Earlier days" move by six, about a month ahead. **No exact calendar times**: a part of the day, and the store calls or emails to confirm the time.
+   4. Your details: first name, last name, mobile, email, anything we should know (optional), offers tick box (off).
+   Then the privacy line and "Book my free measure →".
+4. **Request a call back tab:** what it's about (chips, optional), first name, last name, mobile, suburb, best time to call (Any time, Morning, Afternoon), anything we should know (optional), privacy line, "Request a call back".
 
 | Scenario | Behaviour |
 |---|---|
-| Closes it half way (X, Esc, click outside) or reloads | Everything typed or picked is kept for that store until the browser tab closes. |
-| Presses Back, Change, Change booking or Edit my request | Nothing typed is lost; the picked time stays marked. |
-| Opened from a project ("Get a quote for something similar") | That product is already picked under "What would you like measured?". |
-| Opened from a suburb ("Get a quote in Albert Park") | That suburb is already picked. |
-| Suburb isn't in the list (big stores list only their first 60) | "Another suburb" opens a field to type it. |
-| Store has no opening hours in the data (Belrose) | Opens on Request a visit, because there are no times to pick. |
-| Something is missing or wrong | A message under each field; the first one gets the focus. The message goes as soon as it's right. |
-| After "You're booked in" or the thank-you | The next open starts a new booking. |
-| Keyboard / screen reader | Focus moves to each step's heading, stays inside the popup, and goes back to the button that opened it. |
+| Arrives from any quote button | The page opens at the top on the Book tab. From a project or a suburb, that product or suburb is already filled in. |
+| Arrives from "Ask us anyway" or "Request a call back" | The page opens on the Request a call back tab. |
+| Switches tabs | Nothing typed is lost; both tabs share name, mobile, suburb and notes, so they don't have to type them twice. The tab is kept in the address, so Back, refresh and a shared link open the same tab. Arrow keys move between tabs (WAI tabs). |
+| Presses Book with something missing or wrong | Nothing is sent. A message under each field (and under the step for chips, day and time), the first one gets the focus and scrolls into view. A message goes as soon as it's right. No errors while typing for the first time. |
+| Leaves half way (another page, another app, reload) | Everything typed or picked is kept for that store until the browser tab closes (session storage). Coming back shows it again. |
+| A picked day has passed when they come back | The day is cleared (with its message on Book), the rest stays. |
+| After "Book my free measure" | The form is replaced by "Thanks, we've got your booking": the day and part of the day, the address, "We'll call or email to confirm the exact time", what happens next, and "Back to Home" and "Change my booking" (brings back the form with everything in it). Leaving the page and coming back later starts a new booking. |
+| After "Request a call back" | "Thanks, we'll call you soon", with the best time to call, "Back to Home" and "Edit my request". |
+| Phone | One column: hero, the tabs card, then the store card, What happens next and Qantas under it. The tabs fill the width (short labels on 320px). The tabs read "Book a measure" and "Request a call back" below 480px. Chips wrap, the six days sit 3 × 2, the parts of the day stack, fields are one per row, the Book button is full width. Everything to tap is at least 44px. |
+| Store has no opening hours on staging (Belrose) | No days to pick: step 3 says "We'll call you to arrange a day and time" and isn't required. |
+| Keyboard / screen reader | Each step is a fieldset with a legend; chips, days and parts of the day are toggle buttons with aria-pressed; errors are linked to their field; the thank-you gets the focus. |
 | Nothing is sent | It's a prototype: no booking or request leaves the browser. |
 
-**Different from the wireframe:** Carpet Court blue and light tints instead of navy (the label, the picked day); street address and suburb share a row. **Our words, not the wireframe's:** "None of these suit? Request a visit", "Rather pick a time now? See available times", "Another suburb", "See our Privacy Policy", "Pick at least one" and the other error messages. Placeholders kept: Consultant name, Consultant first name, XX minutes; the photo is a person icon until the store sends one (no sample portraits: May, 17 Dec).
+**Different from Matt's frame:** CC Primary Blue instead of navy (above); picked states are blue outlines, not solid blue; the header keeps the micro site's pages and "Get a free measure & quote" (his frame has Store home, Products, Reviews, Contact, which the micro site doesn't have); nothing is picked to start with (his frame shows Carpet, Sat 19 and Morning picked as an example); "View store page" added to the store card (store pages wording); the Qantas card shows only for stores with Qantas Points.
 
-**Not live and not in Figma yet (May, 17 Dec):** on branch `microsite/2249-booking-popup`. The Store Details page still has its own booking panel. The Figma notes below are about the earlier popup.
+**Earlier: the booking popup (#2249, 17 Dec), replaced 22 Dec.** It was a 1080px popup with the consultant on the left, a month calendar with exact times, then details and "You're booked in". Matt's page drops the consultant panel, the month calendar and the exact times; it adds the number of rooms, property type, when, postcode, first and last name, and the Request a call back tab. It is still on branch `microsite/2249-booking-popup`.
 
 **Needs the store's input:** real availability, partner details and photos, project photos and details.
 
@@ -171,14 +196,14 @@ Same type, colours, spacing, header and footer as Home.
 | Phone, one hand | Main buttons are full width; rows of cards swipe sideways; menu and quote reachable from the sticky header. |
 | Open the menu, then change your mind | X, tapping outside or Esc closes it. Choosing a page closes it. The page behind doesn't scroll while it's open. |
 | Social or Google links | Open in a new tab so the micro site stays open. |
-| Interrupted (switch away, come back) | Nothing typed is lost: the booking popup keeps its answers and step (see #2249). |
+| Interrupted (switch away, come back) | Nothing typed is lost: the booking page keeps its answers and tab for that store until the browser tab closes. |
 | Slow load | Images load lazily below the hero; grey placeholders hold their space so nothing jumps. |
 | Reduced motion | Smooth scrolling and hover movement are turned off. |
-| Mistake and undo | Every popup and menu closes with X, Esc or tapping outside, and focus goes back to where you were. |
+| Mistake and undo | The menu closes with X, Esc or tapping outside, and focus goes back to where you were. Every booking answer can be changed before sending, and "Change my booking" brings it all back after. |
 
 ## Prototype notes
 - **One micro site per store:** `microsite/#/<store-id>/` (for example `#/south-melbourne/`, `#/abbotsford/about`). No store in the address opens South Melbourne. An unknown id shows "We couldn't find that store" with a link to South Melbourne, and hides the store's nav, quote button and footer. How customers reach a micro site (entry points) comes later.
-- All five parts are in the prototype: Home, About us, Areas we service, Our work and the booking popup (14 Dec).
+- All five parts are in the prototype: Home, About us, Areas we service, Our work and the booking page (popup until 22 Dec).
 
 ## Real data (4 Dec 2026)
 Shared with Store Details: `../store-pages/stores.js`, `details.js` and the store photos in `store-pages/assets/img/`.
@@ -216,7 +241,7 @@ Shared with Store Details: `../store-pages/stores.js`, `details.js` and the stor
 - **Figma (7 Dec):** Style Guide has "Microsite/…" text styles and the redesigned components (Microsite Hero, Microsite Section Header, Social Link, Category Card with Hover, Start Card, Trust Strip, Header, and the carpetcourt.com.au-style Microsite Footer). The South Melbourne Home screens in the Design file were rebuilt from them (desktop 1680, mobile 360).
 
 ## Decisions
-- **Booking is a form, not the AI chat.** "Get a free quote" opens a popup: pick a day, pick a time, fill in details, then "You're booked in". The alternative path is "Request a visit": a details form, then "Thanks, we've got your request". (Store Details uses the AI chat. The micro site does not.)
+- **Booking is a form, not the AI chat.** Since 22 Dec it is its own page (Matt's feedback, #2245): what to quote, the property, a day and part of the day, your details, then "Thanks, we've got your booking". The other tab is "Request a call back". Before that it was a popup (#2249). (Store Details uses the AI chat. The micro site does not.)
 - **Micro site header and footer are its own** (Microsite Header, Microsite Footer in the CC Style Guide), not the Carpet Court site ones.
 - **Reuses store-pages components** where they fit: Reviews Summary, Review Card, Social Tile, section headers, Button.
 - **Dark colour is Primary Black** (#382E2C) from the CC Style Guide, for the hero overlay. The wireframe's navy is not in the CC palette.
