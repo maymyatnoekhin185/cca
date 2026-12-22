@@ -1134,29 +1134,36 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .projects-hd { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; }
 .projects-hd__n { flex: none; }
 @media (min-width: 1200px) { .projects { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.wband-wrap { padding-bottom: 72px; box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); background: var(--soft); } /* light grey (May, 22 Dec): runs on from Find your suburb above into the follow band below */
-.wband { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; border-radius: var(--radius); background: radial-gradient(120% 140% at 0 -40%, #5b9bd6 0, rgba(91, 155, 214, 0) 60%), var(--blue); color: #fff; }
+/* The bottom of Our work as the Store Locator landing page (May, 23 Dec): the quote band is a light grey card on white,
+   then the follow band is a light grey section of white link cards that runs into the footer's grey edge */
+.wband-wrap { padding-top: 72px; padding-bottom: 72px; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); background: #fff; }
+.wband { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; border-radius: 16px; background: var(--soft); }
 .wband__t { font-weight: 700; font-size: 32px; line-height: 40px; }
-.wband__d { margin-top: 8px; font-size: 18px; line-height: 28px; color: rgba(255, 255, 255, .92); }
+.wband__d { margin-top: 8px; font-size: 18px; line-height: 28px; color: var(--text-60); }
 .wband .btn { flex: none; }
-.fband { padding: 48px 0; background: #fff; } /* white (May, 22 Dec): sets it apart from the grey section with the quote band above; the footer's grey edge and white card follow */
-.fband__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.fband { padding: 40px 0 8px; background: var(--soft); }
+.fband__in { display: flex; flex-direction: column; gap: 20px; }
 .fband__t { font-weight: 700; font-size: 24px; line-height: 32px; }
 .fband__d { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--text-60); }
-.fband__l { display: flex; flex-wrap: wrap; gap: 12px; }
-.fband__l .btn svg { color: var(--blue); }
+.fband__l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fband__card { display: flex; align-items: center; gap: 12px; min-height: 92px; padding: 16px 24px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); text-decoration: none; font-size: 16px; line-height: 24px; transition: box-shadow .15s; }
+.fband__card:hover { box-shadow: 0 2px 14px rgba(0, 0, 0, .14); }
+.fband__card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.fband__card > .i24 { flex: none; color: var(--blue); }
+.fband__name { flex: 1; }
+.fband__out { flex: none; color: var(--cool-grey); }
 @media (max-width: 1023px) {
   .wcats__in { padding-top: 12px; padding-bottom: 12px; }
   .wcats__l { display: none; }
   .wcats .filters { flex-wrap: nowrap; }
-  .wband-wrap { padding-bottom: 48px; }
-  .wband { flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 20px; }
+  .wband-wrap { padding-top: 48px; padding-bottom: 48px; }
+  .wband { flex-direction: column; align-items: stretch; gap: 20px; padding: 24px 20px; } /* full-width button, as the footer buttons on phones and tablets */
   .wband__t { font-size: 24px; line-height: 32px; }
   .wband__d { font-size: 16px; line-height: 24px; }
-  .fband { padding: 32px 0; }
-  .fband__in { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .fband__l { gap: 8px; }
-  .fband__l .btn { min-height: 44px; }
+  .fband { padding: 32px 0 0; }
+  .fband__in { gap: 16px; }
+  .fband__l { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .fband__card { min-height: 72px; padding: 16px 20px; }
 }
 
 /* ===== Google reviews, Matt's Home frame (18 Dec): score out of 5, two buttons; cards with an initial, when, what they bought ===== */
@@ -1178,4 +1185,4 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .sect--soft .subs__g, .sect--soft .finder__none { background: #fff; }
 .welcome__txt > :last-child { margin-bottom: 0; }
 .visit-sect + template + #start { padding-top: 0; } /* two white sections in a row share one gap */
-[data-page="work"] .ms-ftr { background: #fff; } /* Our work ends on the white follow band, so the footer edge is white too; the card's rounded top and shadow still mark it */
+/* Our work ends on the light grey follow band (May, 23 Dec), so the footer keeps its grey edge */
