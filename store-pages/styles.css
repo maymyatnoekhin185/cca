@@ -1159,7 +1159,7 @@ span.hero__img.ph, span.visit__img.ph { display: flex; }
 .fld__input--area { min-height: 88px; resize: vertical; }
 .fld.has-error .fld__input { border-color: var(--error); }
 .fld__err { font-size: 14px; line-height: 20px; color: var(--error); }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; } /* the legend of a fieldset ignores the flex gap, so the chips set their own space (May, 22 Dec) */
 .ichip { position: relative; cursor: pointer; }
 .ichip input { position: absolute; opacity: 0; pointer-events: none; }
 .ichip span { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid var(--grey-2); border-radius: 999px; font-size: 14px; line-height: 20px; color: var(--black); background: #fff; }
