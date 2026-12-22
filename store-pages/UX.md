@@ -473,6 +473,43 @@ Design file (published and applied 3 Dec 2026):
   - If Sticky Nav is published later, swap the frames for it.
 - The mobile search area has even spacing (8 / 12) and 44px controls on all 18 mobile locator screens.
 
+## Store Locator landing page (#2391, Matt's feedback 17–18 Dec 2026)
+Matt: the entry point is underdone. "Find your local store" becomes a click-through to a landing page (his mock: Figma `RVmDN652myUir0RtXjAIEL`, node `27825:614`), and the landing page leads into Find a store (#1528). The mock is the starting point; the page uses the store pages' CC Style Guide look (Brother 1816, Primary Blue, white and light grey, no navy).
+
+| Page | Address | Job |
+|---|---|---|
+| Store Locator (landing) | `#/store-locator` | The front door: say why a local store is worth a visit, and get people into Find a store with a suburb, a postcode, their location or a state. |
+| Find a store, by state | `#/stores?state=NSW` | Every store in that state (no 50 km limit), the State filter set to that state. |
+| Find a store, searched | `#/stores?q=Bondi` (already there) | As before. |
+| Find a store, my location | `#/stores?loc=1` (already there) | As before. |
+
+What the page has (top to bottom): overline "Store locator", H1 "Find your local store", a short intro; the search card ("Where are you shopping from?", suburb or postcode field, Find stores, Use my current location and the privacy line); "Or browse stores by state" chips (NSW, VIC, QLD, WA, SA, TAS, ACT, NT); the map panel; "Why visit your local store?" with three cards (See it in person, Free measure and quote, Local expert advice); the "Can't get to a store?" band (Book a free consultation opens the AI chat as everywhere else; Use the Room Visualiser).
+
+| Scenario | Behaviour |
+|---|---|
+| Ways in | Header "Find your local store" (desktop), the burger menu's "Find your local store" card (phones), the home page link, footer "Use the Store Locator" and "Store Locator". With a store saved, the header name still opens its menu; "Find another store" in that menu goes straight to Find a store (the person has been through the front door already). On the landing page and in Find a store the header link is blue. |
+| First visit | Nothing is pre-filled, no state is picked. The map shows Australia with every store as a small dot, and the card says "Your nearest stores will show here". No location prompt until the person asks for it. |
+| Types a suburb or postcode | Suggestions open under the field from 3 letters or 2 digits (same list and look as Find a store; arrows, Enter and Esc work). Picking one opens Find a store with that search. On focus with an empty field: recent searches, if any. |
+| Find stores with a known suburb or postcode | Opens Find a store with that search (`?q=`). The field keeps the text for when they come back. |
+| Find stores with an empty field | Stays on the page. Red line under the field: "Enter a suburb or postcode to find stores near you." Focus goes to the field. The line goes as soon as they type. |
+| Unknown suburb or postcode | Stays on the page, keeps the text. "We couldn't find "Bondy". Check the spelling, or try a postcode." If some suburbs come close, they show as "Did you mean" chips that open Find a store. Never an empty results page. |
+| Known suburb, no store within 50 km | Opens Find a store, which already says so and names the nearest store. |
+| Use my current location | The button reads "Finding your location…" with a spinner. Allowed: opens Find a store with "My location" (`?loc=1`). |
+| Location slow | After 4 seconds a quiet line: "Still looking. You can type your suburb or postcode instead." After 10 seconds it gives up: "We couldn't find your location. Type your suburb or postcode instead." Focus is not moved. |
+| Location blocked | "Location is off. Allow it in your browser, or type your suburb or postcode." The button reads "Location off. Try again". Focus is not moved. |
+| Starts typing while locating | The typing wins: a late location answer is ignored, so the page never jumps away while they type. |
+| Picks a state chip | Opens Find a store with every store in that state (Top rated first, as the default sort). The count reads "76 stores in NSW · distance from Sydney" because km are measured from the state's capital. The State filter shows the state, so they can change or clear it. A new search or "Use my location" there drops that state filter. |
+| Back from Find a store | Browser Back returns to the landing page with the typed text still in the field and the last state chip outlined in blue (picked state). Refreshing either page keeps its state. |
+| Map panel after a search | Once they've searched this session (or have a saved store), the map centres there and the card lists the 3 nearest stores with distance, today's hours and "View store page", plus "See all stores near Bondi". |
+| Room Visualiser | Not part of this prototype: a toast says so (no page jump). |
+| Phones (under 1024px) | One column: intro, search card, state chips (wrap onto two lines), map panel (300px tall), the three cards stacked, then the band with full-width buttons. Find stores sits under the field at full width. No sideways scrolling at 320px. |
+| Tablet 768 | Same one-column order; the cards sit icon-left in one column, so text lines stay readable. |
+| Keyboard and screen reader | The field is a combobox with a listbox; errors are tied to the field (`aria-describedby`) and read out (`role="alert"`); the state chips are links with "Stores in New South Wales" names; the map is decorative, the store list in its card is real links. |
+
+Prototype menu: "Store Locator landing" jumps to the page, empty search, unknown suburb, location slow and location blocked.
+
+**Not done yet:** Figma (comes later, only when May asks). The Sticky Nav from #1792 (on its own branch) also has a "Find your local store" link; the landing branch points every header "Find your local store" link at the landing page, so it picks that one up after the merge.
+
 
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.
