@@ -37,61 +37,54 @@ window.CC_LANDING = (() => {
     if (F && F.query && F.region !== "state" && (S.q === S.sent || !S.q) && F.query !== S.q) { S.q = S.sent = F.query; save(); }
     app.innerHTML = `
       <div class="lp" id="lp">
-        <section class="lp-hero" aria-labelledby="lp-title">
-          <div class="lp-hero__inner wrap">
-            <div class="lp-hero__main">
-              <p class="lp-over">Store locator</p>
-              <h1 class="lp-h1" id="lp-title">Find your local store</h1>
-              <p class="lp-intro">See and feel our flooring, blinds and rugs in person, get advice from a local expert and book your free measure and quote.</p>
-              <form class="lp-search card" id="lp-form" role="search" autocomplete="off" novalidate>
-                <label class="lp-search__label" for="lp-q">Where are you shopping from?</label>
-                <div class="lp-search__row">
-                  <div class="searchbox lp-searchbox" id="lp-searchbox">
-                    <div class="searchbox__field">
-                      ${icon("magnifying-glass.svg", 20)}
-                      <input id="lp-q" type="text" enterkeyhint="search" placeholder="Enter your suburb or postcode" value="${esc(S.q)}" role="combobox" aria-expanded="false" aria-controls="lp-suggest" aria-autocomplete="list" aria-describedby="lp-err" />
-                      <button type="button" class="searchbox__clear" data-lp="clear" aria-label="Clear search" ${S.q ? "" : "hidden"}>${icon("close.svg", 20)}</button>
-                    </div>
-                    <div id="lp-suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+        <section class="lp-hero wrap" aria-labelledby="lp-title">
+          <div class="lp-hero__main">
+            <p class="lp-over">Store locator</p>
+            <h1 class="lp-h1" id="lp-title">Find your local store</h1>
+            <p class="lp-intro">See and feel our flooring, blinds and rugs in person, get advice from a local expert and book your free measure and quote.</p>
+            <form class="lp-search" id="lp-form" role="search" autocomplete="off" novalidate>
+              <label class="lp-label" for="lp-q">Where are you shopping from?</label>
+              <div class="lp-search__row">
+                <div class="lp-searchbar" id="lp-searchbox">
+                  <div class="lp-searchbar__field">
+                    ${icon("magnifying-glass.svg", 20)}
+                    <input id="lp-q" type="text" enterkeyhint="search" placeholder="Enter your suburb or postcode" value="${esc(S.q)}" role="combobox" aria-expanded="false" aria-controls="lp-suggest" aria-autocomplete="list" aria-describedby="lp-err" />
+                    <button type="button" class="lp-searchbar__clear" data-lp="clear" aria-label="Clear search" ${S.q ? "" : "hidden"}>${icon("close.svg", 20)}</button>
                   </div>
-                  <button type="submit" class="btn btn--primary lp-search__go">Find stores</button>
+                  <div id="lp-suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></div>
                 </div>
-                <div id="lp-err" class="lp-msg-slot"></div>
-                <div class="lp-search__loc">
-                  <span id="lp-locbtn"></span>
-                  <p class="lp-search__privacy">We only use your location to find stores near you.</p>
-                </div>
-                <div id="lp-lochint" class="lp-msg-slot"></div>
-              </form>
-              <div class="lp-states">
-                <p class="lp-states__label" id="lp-states-label">Or browse stores by state</p>
-                <ul class="lp-states__list" aria-labelledby="lp-states-label">${STATES.map(([code, name]) => `<li><a class="chip lp-state ${picked === code ? "is-selected" : ""}" href="#/stores?state=${code}" data-lp-state="${code}" aria-label="Stores in ${name}"${picked === code ? ' aria-current="true"' : ""}>${code}</a></li>`).join("")}</ul>
+                <button type="submit" class="btn btn--primary lp-search__go">Find stores</button>
+                <span class="lp-locslot" id="lp-locbtn"></span>
               </div>
+              <div id="lp-err" class="lp-msg-slot"></div>
+              <div id="lp-lochint" class="lp-msg-slot"></div>
+              <p class="lp-search__privacy">We only use your location to find stores near you.</p>
+            </form>
+            <div class="lp-states">
+              <p class="lp-label" id="lp-states-label">Or browse stores by state</p>
+              <ul class="lp-states__list" aria-labelledby="lp-states-label">${STATES.map(([code, name]) => `<li><a class="lp-chip ${picked === code ? "is-selected" : ""}" href="#/stores?state=${code}" data-lp-state="${code}" aria-label="Stores in ${name}"${picked === code ? ' aria-current="true"' : ""}>${code}</a></li>`).join("")}</ul>
             </div>
-            <div class="lp-map" id="lp-map"></div>
           </div>
+          <div class="lp-map" id="lp-map"></div>
         </section>
 
-        <section class="lp-why" aria-labelledby="lp-why-title">
-          <div class="wrap">
-            <h2 class="lp-h2" id="lp-why-title">Why visit your local store?</h2>
-            <p class="lp-sub">Every Carpet Court store is locally owned, so you get personal service backed by Australia's largest flooring and blinds retailer.</p>
-            <ul class="lp-why__grid">
-              ${[
-                [ICONS.layers, "See it in person", "Feel the texture, compare colours side by side and take samples home to see them in your own light."],
-                [ICONS.ruler, "Free measure and quote", "Book a time that suits you and your local team will measure up at home and give you a quote."],
-                [ICONS.chat, "Local expert advice", "Talk through your rooms, budget and lifestyle with people who know the local homes and installers."],
-              ].map(([svg, t, d]) => `<li class="card lp-why__card"><span class="lp-why__ic" aria-hidden="true">${svg}</span><div><h3 class="lp-h3">${t}</h3><p class="lp-why__text">${d}</p></div></li>`).join("")}
-            </ul>
-          </div>
+        <section class="lp-why wrap" aria-labelledby="lp-why-title">
+          <div class="lp-sh"><p class="lp-over">Your local store</p><h2 class="lp-h2" id="lp-why-title">Why visit your local store?</h2><p class="lp-sub">Every Carpet Court store is locally owned, so you get personal service backed by Australia's largest flooring and blinds retailer.</p></div>
+          <ul class="lp-why__grid">
+            ${[
+              ["in-store-blue.svg", "See it in person", "Feel the texture, compare colours side by side and take samples home to see them in your own light."],
+              ["consultation.svg", "Free measure and quote", "Book a time that suits you and your local team will measure up at home and give you a quote."],
+              ["comments-blue.svg", "Local expert advice", "Talk through your rooms, budget and lifestyle with people who know the local homes and installers."],
+            ].map(([ic, t, d]) => `<li class="lp-card"><span class="lp-iconcircle" aria-hidden="true">${icon(ic, 28)}</span><div class="lp-card__txt"><h3 class="lp-h3">${t}</h3><p class="lp-card__text">${d}</p></div></li>`).join("")}
+          </ul>
         </section>
 
-        <section class="lp-band" aria-labelledby="lp-band-title">
-          <div class="lp-band__inner wrap">
-            <div><h2 class="lp-h2" id="lp-band-title">Can't get to a store?</h2><p class="lp-sub">We can come to you, or you can try floors in your own room online.</p></div>
+        <section class="lp-band wrap" aria-labelledby="lp-band-title">
+          <div class="lp-band__inner">
+            <div class="lp-sh"><h2 class="lp-h2" id="lp-band-title">Can't get to a store?</h2><p class="lp-sub">We can come to you, or you can try floors in your own room online.</p></div>
             <div class="lp-band__btns">
-              <button type="button" class="btn btn--primary btn--icon-right" data-action="open-chat" data-context="consultation">Book a free consultation ${ICONS.arrow}</button>
-              <a class="btn btn--outline-blue btn--icon-left" href="#" data-lp="visualiser">${icon("visualiser1.svg")}Use the Room Visualiser</a>
+              <button type="button" class="btn btn--primary lp-btn--icon-right" data-action="open-chat" data-context="consultation">Book a free consultation${icon("arrow-right-white.svg")}</button>
+              <a class="btn btn--secondary lp-btn--icon-left" href="#" data-lp="visualiser">${icon("visualiser-grey.svg")}Use the Room Visualiser</a>
             </div>
           </div>
         </section>
@@ -118,16 +111,19 @@ window.CC_LANDING = (() => {
     const d = D(), w = where();
     let pins, card;
     if (!w) {
-      mapPts = d.STORES.map((s) => ({ geo: s.geo, cls: "lp-dot" }));
-      pins = mapPts.map(() => `<span class="lp-dot"></span>`).join("");
-      card = `<div class="lp-mapcard lp-mapcard--empty"><span class="lp-mapcard__ic">${icon("map-pin-blue.svg", 22)}</span><div><p class="lp-mapcard__title">Your nearest stores will show here</p><p class="lp-mapcard__text">Search by suburb or postcode, or use your location, to see the stores near you and their opening hours.</p></div></div>`;
+      mapPts = d.STORES.map((s) => ({ geo: s.geo }));
+      pins = mapPts.map(() => `<span class="lp-pin">${icon("pin-other.svg", 16, 21)}</span>`).join(""); // Store Map Pin, Default (mobile size)
+      card = `<div class="lp-mapcard lp-mapcard--empty"><span class="lp-iconcircle" aria-hidden="true">${icon("map-pin-blue.svg", 28)}</span><div><p class="lp-h3">Your nearest stores will show here</p><p class="lp-mapcard__text">Search by suburb or postcode, or use your location, to see the stores near you and their opening hours.</p></div></div>`;
     } else {
       const near = d.STORES.map((s) => ({ s, km: kmBetween(w.geo, s.geo) })).sort((a, b) => a.km - b.km).slice(0, 3);
-      mapPts = [{ geo: w.geo, cls: "lp-here" }, ...near.map((n) => ({ geo: n.s.geo }))];
-      pins = `<span class="lp-here"></span>` + near.map((n, i) => `<span class="lp-pin">${i + 1}</span>`).join("");
-      card = `<div class="lp-mapcard"><p class="lp-mapcard__title">${esc(w.title)}</p>
-        <ol class="lp-near">${near.map((n, i) => `<li><span class="lp-near__n" aria-hidden="true">${i + 1}</span><div class="lp-near__txt"><p class="lp-near__name">${esc(n.s.name)}</p><p class="lp-near__meta">${n.km.toFixed(1)} km · ${esc(n.s.open)}</p></div><a class="lp-near__go" href="#/store/${n.s.id}" aria-label="View store page: ${esc(n.s.name)}">View store page</a></li>`).join("")}</ol>
-        <a class="lp-mapcard__all" href="${w.all}">${esc(w.allLabel)} ${ICONS.arrow}</a></div>`;
+      // Store Map Pin: the nearest store is Selected (CC pin + label), the next two are Default.
+      mapPts = near.map((n) => ({ geo: n.s.geo }));
+      pins = near.map((n, i) => i === 0
+        ? `<span class="lp-pin lp-pin--sel">${icon("pin-cc.svg", 40, 52)}<span class="lp-pin__label">${esc(n.s.short)}</span></span>`
+        : `<span class="lp-pin">${icon("pin-other.svg", 20, 26)}</span>`).join("");
+      card = `<div class="lp-mapcard"><p class="lp-h3">${esc(w.title)}</p>
+        <ul class="lp-near">${near.map((n) => `<li><div class="lp-near__txt"><p class="lp-near__name">${esc(n.s.name)}</p><p class="lp-near__meta">${n.km.toFixed(1)} km · ${esc(n.s.open)}</p></div><a class="lp-tbtn lp-near__go" href="#/store/${n.s.id}" aria-label="View store page: ${esc(n.s.name)}"><span>View store page</span></a></li>`).join("")}</ul>
+        <a class="lp-tbtn lp-mapcard__all" href="${w.all}"><span>${esc(w.allLabel)}</span>${icon("arrow-right-alt.svg", 16, 11)}</a></div>`;
     }
     box.innerHTML = `<div class="lp-map__view" aria-hidden="true"><iframe class="lp-map__frame" title="Map" tabindex="-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="lp-map__pins">${pins}</div></div>${card}`;
     box.classList.toggle("is-near", !!w);
@@ -138,23 +134,24 @@ window.CC_LANDING = (() => {
     const view = $("#lp-map .lp-map__view"); if (!view) return;
     const W = view.offsetWidth, H = view.offsetHeight; if (!W || !H) return;
     const card = $("#lp-map .lp-mapcard"), overlay = card && getComputedStyle(card).position === "absolute";
-    const reserve = overlay ? card.offsetHeight + 32 : 0, usableH = Math.max(80, H - reserve);
-    const single = mapPts.length === 1;
-    let z = mapPts.length > 20 ? 5 : 12;
+    const reserve = overlay ? card.offsetHeight + 24 : 0, usableH = Math.max(80, H - reserve);
+    // Pins hang above their point (tip at the store); the selected pin's label sits under it. Keep room for both.
+    const all = mapPts.length > 20, top = all ? 26 : 60, bottom = all ? 6 : 34;
+    let z = all ? 5 : 12;
     for (; z > 2; z--) {
       const xs = mapPts.map((p) => project(p.geo[0], p.geo[1], z));
       const w = Math.max(...xs.map((x) => x[0])) - Math.min(...xs.map((x) => x[0])), h = Math.max(...xs.map((x) => x[1])) - Math.min(...xs.map((x) => x[1]));
-      if (single || (w <= W * (mapPts.length > 20 ? 0.92 : 0.8) && h <= (mapPts.length > 20 ? usableH - 8 : usableH * 0.7))) break;
+      if (w <= W * (all ? 0.94 : 0.75) && h <= (usableH - top - bottom) * (all ? 1 : 0.8)) break;
     }
     const xs = mapPts.map((p) => project(p.geo[0], p.geo[1], z));
     const cx = (Math.min(...xs.map((x) => x[0])) + Math.max(...xs.map((x) => x[0]))) / 2;
     const cyPts = (Math.min(...xs.map((x) => x[1])) + Math.max(...xs.map((x) => x[1]))) / 2;
-    const cy = cyPts + reserve / 2; // the points sit in the middle of the visible part, above the card
+    const cy = cyPts + H / 2 - (top + usableH - bottom) / 2; // the points sit in the middle of the visible part, above the card
     const lat = unprojectY(cy, z), lng = (cx / (256 * 2 ** z)) * 360 - 180;
     const key = `${lat.toFixed(4)},${lng.toFixed(4)},${z}`;
     const frame = $(".lp-map__frame", view);
     if (key !== mapKey) { mapKey = key; frame.src = `https://www.google.com/maps?ll=${lat.toFixed(5)},${lng.toFixed(5)}&z=${z}&t=m&output=embed`; }
-    $$(".lp-map__pins > span", view).forEach((el, i) => { const [x, y] = xs[i]; el.style.left = W / 2 + (x - cx) + "px"; el.style.top = H / 2 + (y - cy) + "px"; });
+    $$(".lp-map__pins > .lp-pin", view).forEach((el, i) => { const [x, y] = xs[i]; el.style.left = W / 2 + (x - cx) + "px"; el.style.top = H / 2 + (y - cy) + "px"; });
   }
   let resizeT;
   window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => onPage() && placeMap(), 150); });
@@ -163,15 +160,16 @@ window.CC_LANDING = (() => {
   function renderLoc() {
     const slot = $("#lp-locbtn"), hint = $("#lp-lochint"); if (!slot) return;
     const busy = loc === "locating" || loc === "slow", off = loc === "blocked";
-    const ic = busy ? `<img class="spin" src="../shared/icons/spinner.svg" alt="" width="20" height="20" />` : icon("navigation-arrow.svg", 20);
-    const txt = busy ? "Finding your location…" : off ? "Location off. Try again" : "Use my current location";
-    slot.innerHTML = `<button type="button" class="btn btn--outline-blue btn--sm btn--icon-left lp-locbtn ${busy ? "is-loading" : ""} ${off ? "is-off" : ""}" data-lp="locate" ${busy ? 'aria-busy="true"' : ""}>${ic}<span>${txt}</span></button>`;
+    const ic = busy ? `<img class="spin" src="../shared/icons/spinner.svg" alt="" width="18" height="18" />` : icon(off ? "location-btn-off.svg" : "location-btn.svg", 18);
+    const txt = busy ? "Locating…" : off ? "Location off" : "Use my location";
+    slot.innerHTML = `<button type="button" class="lp-locbtn ${busy ? "is-loading" : ""} ${off ? "is-off" : ""}" data-lp="locate" aria-label="${off ? "Location off. Try again" : busy ? "Finding your location" : "Use my location"}" ${busy ? 'aria-busy="true"' : ""}>${ic}<span class="lp-locbtn__txt" aria-hidden="true">${txt}</span></button>`;
+    const input = $("#lp-q"); if (input) input.placeholder = busy ? "Finding your location…" : "Enter your suburb or postcode"; // Location Search Bar while locating
     const msg = {
       slow: ["info", "Still looking. You can type your suburb or postcode instead."],
       failed: ["error", "We couldn't find your location. Type your suburb or postcode instead."],
       blocked: ["error", "Location is off. Allow it in your browser, or type your suburb or postcode."],
     }[loc];
-    hint.innerHTML = msg ? `<p class="lp-msg lp-msg--${msg[0]}" role="${msg[0] === "error" ? "alert" : "status"}">${ICONS.info}<span>${msg[1]}</span></p>` : "";
+    hint.innerHTML = msg ? `<p class="lp-msg lp-msg--${msg[0]}" role="${msg[0] === "error" ? "alert" : "status"}">${icon(msg[0] === "error" ? "info-error.svg" : "info-muted.svg", 18)}<span>${msg[1]}</span></p>` : ""; // Location Notice
   }
   const clearLocTimers = () => { locTimers.forEach(clearTimeout); locTimers = []; };
   function stopLocating() { if (loc === "idle") return; locToken++; clearLocTimers(); loc = "idle"; renderLoc(); }
@@ -214,8 +212,8 @@ window.CC_LANDING = (() => {
     input.setAttribute("aria-invalid", String(!!err));
     $("#lp-searchbox").classList.toggle("is-invalid", !!err);
     if (!err) { slot.innerHTML = ""; return; }
-    if (err.kind === "empty") { slot.innerHTML = `<p class="lp-msg lp-msg--error" role="alert">${ICONS.info}<span>Enter a suburb or postcode to find stores near you.</span></p>`; return; }
-    slot.innerHTML = `<div class="lp-msg lp-msg--error lp-msg--unknown" role="alert">${ICONS.info}<div><p>We couldn't find “${esc(err.q)}”. Check the spelling, or try a postcode.</p>${err.near.length ? `<p class="lp-dym"><span>Did you mean</span>${err.near.map((s) => `<a class="chip lp-dym__chip" href="#/stores?q=${encodeURIComponent(s.name)}" data-lp-pick="${esc(s.name)}">${esc(s.name)} <small>${esc(s.rest)}</small></a>`).join("")}</p>` : ""}</div></div>`;
+    if (err.kind === "empty") { slot.innerHTML = `<p class="lp-msg lp-msg--error" role="alert">${icon("info-error.svg", 18)}<span>Enter a suburb or postcode to find stores near you.</span></p>`; return; }
+    slot.innerHTML = `<div class="lp-msg lp-msg--error lp-msg--unknown" role="alert">${icon("info-error.svg", 18)}<div><p>We couldn't find “${esc(err.q)}”. Check the spelling, or try a postcode.</p>${err.near.length ? `<p class="lp-dym"><span>Did you mean</span>${err.near.map((s) => `<a class="lp-chip lp-dym__chip" href="#/stores?q=${encodeURIComponent(s.name)}" data-lp-pick="${esc(s.name)}">${esc(s.name)} <small>${esc(s.rest)}</small></a>`).join("")}</p>` : ""}</div></div>`;
   }
   function submit() {
     const input = $("#lp-q"), q = input.value.trim();
@@ -274,7 +272,7 @@ window.CC_LANDING = (() => {
   document.addEventListener("input", (e) => {
     if (e.target.id !== "lp-q") return;
     S.q = e.target.value; save();
-    $("#lp-form .searchbox__clear").hidden = !e.target.value;
+    $("#lp-form .lp-searchbar__clear").hidden = !e.target.value;
     if (err) { err = null; renderErr(); }
     if (loc !== "idle") stopLocating(); // typing wins over a pending or failed location
     sIdx = -1; renderSuggest();
@@ -305,19 +303,15 @@ window.CC_LANDING = (() => {
     setTimeout(() => {
       const i = $("#lp-q"); if (!i) return;
       if (k === "lp-empty") submit();
-      if (k === "lp-unknown") { i.value = S.q = "Bondy"; save(); $("#lp-form .searchbox__clear").hidden = false; submit(); }
+      if (k === "lp-unknown") { i.value = S.q = "Bondy"; save(); $("#lp-form .lp-searchbar__clear").hidden = false; submit(); }
       if (k === "lp-slow") locate("slow");
       if (k === "lp-blocked") locate("blocked");
     }, 80);
   });
 
+  // Every other icon is a Style Guide file in ../shared/icons. The clock is the same one Find a store's recent searches use.
   const ICONS = {
-    arrow: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    info: `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg>`,
     clock: `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#382E2C" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="#382E2C" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-    layers: `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 3 8l9 4.5L21 8l-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg>`,
-    ruler: `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5 15.5 3.5l5 5-12 12-5-5Z"/><path d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2"/></svg>`,
-    chat: `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4v-11Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>`,
   };
 
   return { render, ROUTE };
