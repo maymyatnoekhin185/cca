@@ -59,7 +59,7 @@
   function renderHeaderStore() {
     const s = MY.id && anyStore(MY.id);
     const h = location.hash.replace(/^#/, "").split("?")[0] || "/";
-    const onFind = h.startsWith("/stores"), onMine = s && h.startsWith(`/store/${s.id}`);
+    const onFind = h.startsWith("/stores") || h.startsWith("/store-locator"), onMine = s && h.startsWith(`/store/${s.id}`);
     const cur = (on) => (on ? ' aria-current="page"' : "");
     // No store saved: one link to Find a store. Store saved: the name opens a small menu (store page, find another, remove).
     const menu = (k) => `<div class="hdr-menu" id="hdr-menu-${k}" role="menu"><a role="menuitem" href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}View store page</a><a role="menuitem" href="#/stores">${icon("magnifying-glass.svg", 20)}Find another store</a><button type="button" role="menuitem" data-action="clear-store">${icon("close.svg", 20)}Remove my store</button></div>`;
@@ -70,7 +70,9 @@
     const ss = $("#snav-store"); // the Sticky Nav's menu has the same store link, as a plain link
     if (ss) ss.innerHTML = s ? `<a class="hdr-store hdr-store--mine" href="#/store/${s.id}">${icon("store-locator.svg")}<span>${esc(s.name)}</span></a>` : `<a class="hdr-store" href="#/stores"${cur(onFind)}>${icon("store-locator.svg")}<span>Find your local store</span></a>`;
     if (drawer) renderDrawer();
+    $$('.hdr-store[href="#/stores"]').forEach((a) => a.setAttribute("href", LANDING)); // #2391: "Find your local store" opens the Store Locator landing page (also any copy of the link, e.g. a sticky nav)
   }
+  const LANDING = "#/store-locator";
 
   /* Mobile menu (burger). Same layout as carpetcourt.com.au: consultation button, product search, store card,
      Room Visualiser, category list, call link. The store card is the mobile entry point to Find a store. */
@@ -86,7 +88,7 @@
     const s = MY.id && anyStore(MY.id);
     const storeCard = s
       ? `<div class="mdcard mdcard--mine"><button type="button" class="mdcard__row" data-action="drawer-store" aria-expanded="${drawerStore}" aria-controls="md-store-menu">${icon("store-locator.svg", 24)}<span class="mdcard__txt"><span class="sr-only">My store: </span><span class="mdcard__name">${esc(s.name)}</span></span><img class="mdcard__chev" src="../shared/icons/chevron.svg" alt="" width="16" height="16" /></button>${drawerStore ? `<div class="mdcard__menu" id="md-store-menu"><a href="#/store/${s.id}">${icon("d-store-locator1.svg", 20)}View store page</a><a href="#/stores">${icon("magnifying-glass.svg", 20)}Find another store</a><button type="button" data-action="clear-store">${icon("close.svg", 20)}Remove my store</button></div>` : ""}</div>`
-      : `<a class="mdcard mdcard__row" href="#/stores">${icon("store-locator.svg", 24)}<span class="mdcard__txt"><span class="mdcard__name">Find your local store</span></span></a>`;
+      : `<a class="mdcard mdcard__row" href="${LANDING}">${icon("store-locator.svg", 24)}<span class="mdcard__txt"><span class="mdcard__name">Find your local store</span></span></a>`;
     const nav = NAV.map(([label, subs], i) => subs
       ? `<li><button type="button" class="mdnav__row" data-action="drawer-sub" data-i="${i}" aria-expanded="${drawerOpenSubs.has(i)}" aria-controls="md-sub-${i}">${esc(label)}<img class="mdnav__chev" src="../shared/icons/chevron.svg" alt="" width="18" height="18" /></button>${drawerOpenSubs.has(i) ? `<ul class="mdnav__sub" id="md-sub-${i}">${subs.map((x) => `<li><a href="#">${esc(x)}</a></li>`).join("")}</ul>` : ""}</li>`
       : `<li><a class="mdnav__row" href="#">${esc(label)}</a></li>`).join("");
@@ -135,7 +137,9 @@
   /* ================= Router =================
      #/                 Home page (like staging.carpetcourt.com.au)
      #/stores           Find a store (list)         #/stores/map   map view (desktop only)
-     #/stores?q=3205    Find a store with a search  #/store/<id>   Store page */
+     #/stores?q=3205    Find a store with a search  #/store/<id>   Store page
+     #/store-locator    Store Locator landing page (landing.js, #2391)
+     #/stores?state=NSW Find a store, every store in a state   #/stores?loc=1  Find a store near my location */
   function route() {
     closeOverlays(); hdrMenu = false; openDrawer(false, { focus: false });
     $$(".ftr__col").forEach((d) => (d.open = !isMobile())); // footer link groups fold away on mobile
@@ -152,7 +156,9 @@
       L.view = map && !isMobile() ? "map" : "list"; saveL(); renderLocator();
       if (params.get("q")) { const q = params.get("q"); $("#loc-q").value = q; $(".searchbox__clear").hidden = false; runSearch(q); }
       else if (params.get("loc")) useLocation();
-    } else renderHome();
+      else if (params.get("state")) browseState(params.get("state"));
+    } else if (h.startsWith("/store-locator") && window.CC_LANDING) window.CC_LANDING.render(app);
+    else renderHome();
     window.scrollTo({ top: 0, behavior: "instant" }); // a new page starts at the top, no gliding
     app.focus({ preventScroll: true });
     if (m && /#book$/.test(h)) setTimeout(() => scrollToId("book"), 60); // "More times" deep link
@@ -188,7 +194,7 @@
         <div class="hintro__text">
           <p>Carpet Court has a growing network of over 200 stores across every state and territory. Each location is proudly Australian, as well as locally owned and operated.</p>
           <p>In many cases, the people who own the store are the same people who work in the store. This means that our people work hard to give you exactly what you want at the best possible price.</p>
-          <a class="hintro__link" href="#/stores">${icon("store-locator.svg", 20)}Find your local store</a>
+          <a class="hintro__link" href="${LANDING}">${icon("store-locator.svg", 20)}Find your local store</a>
         </div>
       </section>
       <section class="hcats wrap" aria-label="Shop by category">${[["cat-carpet", "Carpet"], ["cat-flooring", "Flooring"], ["cat-curtains", "Curtains &amp; Blinds"], ["cat-rugs", "Rugs"]].map(([img, l]) => `<a class="hcat" href="#"><img src="${H}${img}.webp" alt="" loading="lazy" /><span>${l}</span></a>`).join("")}</section>
@@ -210,7 +216,7 @@
   function resultsList() {
     if (L.region === "none") return [];
     const f = L.filters;
-    let list = D.STORES.filter((s) => s.km <= RADIUS &&
+    let list = D.STORES.filter((s) => (s.km <= RADIUS || (L.region === "state" && f.states.length > 0)) &&
       f.services.every((x) => s.services.includes(x)) &&
       (f.states.length === 0 || f.states.includes(s.state)) &&
       (!f.weekends.includes("sat") || s.sat) && (!f.weekends.includes("sun") || s.sun));
@@ -319,7 +325,7 @@
   function renderRH() {
     const el = $("#rh"); if (!el) return;
     const list = resultsList();
-    const count = L.status === "ready" && L.region !== "none" ? `<p class="rh__count">${plural(list.length, "store", "stores")} ${L.loc === "success" ? "near you" : "within 50 km"}</p>` : "";
+    const count = L.status === "ready" && L.region !== "none" ? `<p class="rh__count">${plural(list.length, "store", "stores")} ${countWhere()}</p>` : "";
     const split = L.view === "map" && !isMobile();
     const f = L.filters;
     const sortLabel = D.SORTS.find((s) => s.id === L.sort).label;
@@ -467,7 +473,7 @@
     const list = L.status === "ready" ? resultsList() : [];
     const sel = list.find((s) => s.id === L.selectedId);
     target.innerHTML = mapboxHTML(list, sel, "mapbox--full");
-    const c = $("#fmap-count"); if (c) c.textContent = `${plural(list.length, "store", "stores")} ${L.loc === "success" ? "near you" : "within 50 km"}`;
+    const c = $("#fmap-count"); if (c) c.textContent = `${plural(list.length, "store", "stores")} ${countWhere()}`;
     fitView(); positionPins();
   }
   function mapboxHTML(list, sel, extra) {
@@ -563,6 +569,7 @@
   }
   function runSearch(q, opts = {}) {
     const r = resolveQuery(q);
+    leaveState();
     L.query = q.trim(); L.searchedLabel = r.label; L.region = r.region; L.showAll = false;
     if (r.origin) { L.origin = r.origin; setDistances(); }
     if (!opts.fromLocation) L.loc = "idle";
@@ -571,6 +578,28 @@
       try { localStorage.setItem("cc-recent-v2", JSON.stringify(recent)); } catch {}
     }
     fetchStores();
+  }
+  /* Browse by state, from the Store Locator landing page (#2391): every store in the state, no 50 km limit.
+     km are measured from the state's capital, and the count line says so. The State filter shows the state;
+     a new search or "Use my location" drops it again. */
+  const CAPITALS = { NSW: ["Sydney", -33.8688, 151.2093], VIC: ["Melbourne", -37.8136, 144.9631], QLD: ["Brisbane", -27.4698, 153.0251], WA: ["Perth", -31.9523, 115.8613], SA: ["Adelaide", -34.9285, 138.6007], TAS: ["Hobart", -42.8821, 147.3272], ACT: ["Canberra", -35.2809, 149.13], NT: ["Darwin", -12.4634, 130.8456] };
+  function browseState(code) {
+    const st = String(code).toUpperCase(), cap = CAPITALS[st]; if (!cap) return;
+    L.query = ""; L.searchedLabel = st; L.region = "state"; L.showAll = false; L.loc = "idle";
+    L.filters = { ...L.filters, states: [st] };
+    L.origin = { lat: cap[1], lng: cap[2] }; setDistances();
+    const i = $("#loc-q"); if (i) { i.value = ""; $(".searchbox__clear").hidden = true; }
+    fetchStores(500);
+  }
+  function leaveState() {
+    if (L.region !== "state") return;
+    L.region = "all"; L.filters = { ...L.filters, states: [] };
+    if (/[?&]state=/.test(location.hash)) history.replaceState(null, "", location.hash.split("?")[0]); // a refresh keeps the new search, not the state
+  }
+  function countWhere() {
+    const f = L.filters.states;
+    if (L.region === "state" && f.length) return `in ${f.join(" and ")}${f.length === 1 && CAPITALS[f[0]] ? ` · distance from ${CAPITALS[f[0]][0]}` : ""}`;
+    return L.loc === "success" ? "near you" : "within 50 km";
   }
   let fetchTimer;
   function fetchStores(delay = 900) {
@@ -589,7 +618,7 @@
     L.loc = "locating"; updateLocator();
     const done = (ok) => {
       L.loc = ok ? "success" : "blocked";
-      if (ok) { L.query = ""; L.region = "all"; L.searchedLabel = "your location"; L.origin = null; setDistances(); fetchStores(600); }
+      if (ok) { leaveState(); L.query = ""; L.region = "all"; L.searchedLabel = "your location"; L.origin = null; setDistances(); fetchStores(600); }
       else updateLocator();
     };
     if (force) return setTimeout(() => done(force === "success"), 900);

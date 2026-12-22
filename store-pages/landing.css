@@ -1,0 +1,184 @@
+/* Store Locator landing page (#2391): #/store-locator.
+   Matt's mock (Figma 27825:614) in the CC Style Guide (Figma YHQ7wXojE9Xgpv5bgX8gEC), May 22 Dec 2026:
+   Button (Primary / Secondary / Text Button), Location Search Bar, Location Button, Location Notice, Filter Chip (Option),
+   Store Section Header, Award Card (icon circle), Store Map Pin, CC icons. Colours are Style Guide variables only.
+   Everything starts with .lp so it can't change the other store pages (this file loads before styles.css). */
+
+.lp { --lp-blue-hover: #66a0d6;   /* Supplementary/Blue Hover */
+      --lp-grey-light: #f7f8f8;   /* Supplementary/Grey Light */
+      --lp-blue-soft: #f0f5fb;    /* Primary Blue at 8%: icon circles, as Store Details and the micro site */
+      --lp-text-20: #8c8b8e;      /* Text 20: Location Button, Off */
+      --lp-section: #f5f5f5;      /* Grey Tints/Grey 1: the hero and the "Can't get to a store?" band, as the wireframe */
+      background: #fff; }
+
+/* ---------- Type: Store Section Header + Store Hero ---------- */
+.lp-over { font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); }
+.lp-h1 { margin-top: 12px; font-weight: 700; font-size: 56px; line-height: 64px; letter-spacing: -.4px; color: var(--black); text-wrap: balance; }
+.lp-intro { margin-top: 16px; max-width: 600px; font-size: 18px; line-height: 28px; color: var(--text-60); }
+.lp-sh { display: flex; flex-direction: column; gap: 8px; }
+.lp-h2 { font-weight: 500; font-size: 32px; line-height: 40px; letter-spacing: -.1px; color: var(--black); }
+.lp-sub { max-width: 720px; font-size: 18px; line-height: 28px; color: var(--text-60); }
+.lp-h3 { font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: .09px; color: var(--black); }
+.lp-label { display: block; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: .08px; color: var(--black); }
+
+/* ---------- Button (Style Guide): Desktop 44px / 16px, Mobile 38px / 14px ---------- */
+.lp .btn { min-height: 44px; padding: 10px 20px; gap: 10px; font-weight: 500; font-size: 16px; line-height: 24px; }
+.lp .btn img { width: 24px; height: 24px; }
+.lp .btn--primary { background: var(--blue); color: #fff; box-shadow: var(--shadow-sm); }
+.lp .btn--primary:hover { background: var(--lp-blue-hover); }
+.lp .btn--primary:active { background: var(--blue); }
+.lp .btn--secondary { background: #fff; color: var(--cool-grey); border: 1px solid var(--cool-grey); padding: 9px 19px; }
+.lp .btn--secondary:hover { color: var(--cool-grey); border-width: 2px; padding: 8px 18px; }
+.lp .btn--secondary:active { background: var(--lp-grey-light); border-width: 2px; padding: 8px 18px; }
+.lp .btn--primary.lp-btn--icon-right { padding-right: 18px; }
+.lp .btn--secondary.lp-btn--icon-left { padding-left: 17px; }
+.lp .btn--secondary.lp-btn--icon-left:hover, .lp .btn--secondary.lp-btn--icon-left:active { padding-left: 16px; }
+/* Text Button: black, underline on hover, Cool Grey when pressed */
+.lp-tbtn { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--black); text-decoration: none; }
+.lp-tbtn:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.lp-tbtn:active { color: var(--cool-grey); }
+.lp-tbtn img { flex: none; }
+
+/* ---------- Hero: its own full-width section on Grey 1 (wireframe, #2391) ---------- */
+.lp-hero { background: var(--lp-section); }
+.lp-hero__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; padding-top: 64px; padding-bottom: 72px; }
+.lp-hero__main { display: flex; flex-direction: column; justify-content: center; }
+
+/* Search card (wireframe): white card in the hero. Location Search Bar + Primary "Find stores", then the Location Button and the privacy line */
+.lp-search { margin-top: 32px; padding: 24px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-md); }
+.lp-search__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.lp-searchbar { position: relative; flex: 1 1 280px; min-width: 0; }
+.lp-searchbar__field { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px 0 16px; background: #fff; border: 1px solid var(--grey-2); border-radius: 999px; transition: border-color .15s, box-shadow .15s; }
+.lp-searchbar__field:focus-within { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); } /* 2px blue, without the field moving */
+.lp-searchbar.is-invalid .lp-searchbar__field { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.lp-searchbar__field > img { width: 20px; height: 20px; flex: none; }
+.lp-searchbar input { flex: 1 1 auto; min-width: 0; text-overflow: ellipsis; border: 0; outline: none; background: transparent; font-size: 16px; line-height: 20px; letter-spacing: .08px; color: var(--black); }
+.lp-searchbar input::placeholder { color: var(--text-60); }
+.lp-searchbar__clear { flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.lp-searchbar__clear:hover { background: var(--lp-grey-light); }
+.lp-searchbar__clear img { width: 20px; height: 20px; }
+.lp .lp-search__go { flex: none; }
+.lp-search__loc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+.lp-locslot { flex: none; display: flex; }
+/* Location Button: Default / Loading / Off */
+.lp-locbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: #fff; border: 1px solid var(--black); border-radius: 50px; font-weight: 500; font-size: 14px; line-height: 16px; letter-spacing: .07px; color: var(--black); white-space: nowrap; }
+.lp-locbtn img { width: 18px; height: 18px; flex: none; }
+.lp-locbtn:hover { background: var(--lp-grey-light); }
+.lp-locbtn.is-off { border-color: var(--grey-2); color: var(--lp-text-20); }
+.lp-locbtn.is-off:hover { border-color: var(--cool-grey); }
+/* Location Notice: Info icon + one quiet line, no box */
+.lp-msg-slot:empty { display: none; }
+.lp-msg { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 14px; line-height: 20px; letter-spacing: .07px; }
+.lp-msg img { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.lp-msg--error { color: var(--error); }
+.lp-msg--info { color: var(--text-60); }
+.lp-msg--unknown > div { display: flex; flex-direction: column; gap: 10px; }
+.lp-dym { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-60); }
+.lp-dym > span { margin-right: 4px; }
+.lp-search__privacy { font-size: 14px; line-height: 20px; letter-spacing: .07px; color: var(--text-60); }
+
+/* States: Filter Chip, Type = Option */
+.lp-states { margin-top: 32px; }
+.lp-states__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.lp-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; background: #fff; border: 1px solid var(--grey-2); border-radius: 50px; font-weight: 400; font-size: 14px; line-height: 20px; letter-spacing: .07px; color: var(--black); text-decoration: none; white-space: nowrap; }
+.lp-chip:hover { background: var(--lp-grey-light); border-color: var(--cool-grey); }
+.lp-chip.is-selected { padding: 9px 15px; border: 2px solid var(--blue); background: #fff; color: var(--blue); }
+.lp-chip small { font-size: 12px; color: var(--text-60); }
+.lp-states__list .lp-chip { min-width: 60px; }
+
+/* ---------- Map panel ---------- */
+.lp-map { position: relative; min-height: 580px; background: #e8eaed; border: 1px solid var(--grey-2); border-radius: 16px; overflow: hidden; }
+.lp-map__view { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lp-map__frame { position: absolute; inset: -20%; width: 140%; height: 140%; border: 0; } /* bigger than the view, as the finder map, so Google's own buttons and footer sit outside it; the centre stays the same */
+.lp-map .mapbox__zoom button:hover { background: #ebebeb; }
+.lp-map:fullscreen { border: 0; border-radius: 0; }
+.lp-map:fullscreen .lp-map__view { position: absolute; inset: 0; height: auto; }
+.lp-map:fullscreen .lp-mapcard { position: absolute; left: 20px; right: auto; bottom: 20px; width: min(480px, calc(100% - 40px)); border: 0; border-radius: 12px; box-shadow: var(--shadow-md); }
+.lp-map__pins { position: absolute; inset: 0; }
+/* Store Map Pin: the tip marks the store */
+.lp-pin { position: absolute; left: -99px; top: -99px; transform: translate(-50%, -100%); line-height: 0; }
+.lp-pin img { display: block; }
+.lp-pin--sel { z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; transform: translate(-50%, -52px); }
+.lp-pin__label { padding: 6px 10px; background: #fff; border: 1px solid rgba(0,0,0,.06); border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-weight: 500; font-size: 14px; line-height: 16px; letter-spacing: .07px; color: var(--blue); white-space: nowrap; }
+.lp-mapcard { position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-md); }
+.lp-mapcard--empty { display: flex; align-items: center; gap: 16px; }
+.lp-mapcard__text { margin-top: 4px; font-size: 14px; line-height: 20px; letter-spacing: .07px; color: var(--text-60); }
+.lp-near { margin: 8px 0 0; padding: 0; list-style: none; }
+.lp-near li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--grey-1); }
+.lp-near li:first-child { border-top: 0; }
+.lp-near__txt { flex: 1 1 0; min-width: 0; }
+.lp-near__name { font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: .08px; color: var(--black); }
+.lp-near__meta { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--text-60); }
+.lp-near__go { flex: none; font-size: 14px; line-height: 21px; }
+.lp-mapcard__all { margin-top: 8px; }
+
+/* Award Card's icon circle (52px, Primary Blue at 8%, 28px icon) */
+.lp-iconcircle { flex: none; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--lp-blue-soft); }
+.lp-iconcircle img { width: 28px; height: 28px; }
+
+/* ---------- Why visit: white section, Award Card layout ---------- */
+.lp-why { padding: 72px 0; background: #fff; }
+.lp-why__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+.lp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; background: #fff; border: 1px solid var(--grey-2); border-radius: 12px; } /* Grey 2 edge: the cards sit on white here */
+.lp-card__txt { display: flex; flex-direction: column; gap: 4px; }
+.lp-card__text { font-size: 16px; line-height: 24px; color: var(--text-60); }
+
+/* ---------- Can't get to a store?: full-width Grey 1 band (wireframe) ---------- */
+.lp-band { background: #fff; padding-bottom: 72px; } /* the band is a card on white (May, 22 Dec) */
+.lp-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 48px; background: var(--lp-section); border-radius: 16px; }
+.lp-band__btns { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .lp-h1 { font-size: 44px; line-height: 52px; }
+  .lp-hero__inner { gap: 32px; }
+  .lp-states__list > li { flex: 1 0 calc(25% - 8px); display: flex; }   /* 4 + 4, no state left alone on a row */
+  .lp-states__list .lp-chip { flex: 1 1 auto; min-width: 0; }
+}
+@media (max-width: 1023px) {
+  .lp-hero__inner { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 48px; }
+  .lp-map { min-height: 0; display: flex; flex-direction: column; }
+  .lp-map__view { position: relative; inset: auto; height: 300px; flex: none; }
+  .lp-mapcard { position: static; border-radius: 0; box-shadow: none; border-top: 1px solid var(--grey-1); }
+  .lp-why { padding: 48px 0; }
+  .lp-why__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+  .lp-card { flex-direction: row; align-items: center; }   /* Award Card, Mobile: icon left */
+  .lp-band { padding-bottom: 48px; }
+  .lp-band__inner { flex-direction: column; align-items: flex-start; padding: 32px; }
+}
+
+/* ---------- Phones: Style Guide Mobile sizes ---------- */
+@media (max-width: 767px) {
+  .lp-over { font-size: 12px; line-height: 16px; letter-spacing: 1.2px; }
+  .lp-h1 { margin-top: 8px; font-size: 36px; line-height: 44px; letter-spacing: -.2px; }
+  .lp-intro { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  .lp-h2 { font-size: 26px; line-height: 34px; }
+  .lp-sub { font-size: 16px; line-height: 24px; }
+  .lp-h3 { font-size: 16px; line-height: 22px; }
+  .lp-search { margin-top: 24px; padding: 20px 16px; }
+  .lp .btn { min-height: 38px; padding: 7px 20px 8px; gap: 8px; font-size: 14px; line-height: 21px; }
+  .lp .btn img { width: 20px; height: 20px; }
+  .lp .btn--secondary { padding: 6px 19px 7px; }
+  .lp .btn--secondary:hover, .lp .btn--secondary:active { padding: 5px 18px 6px; }
+  .lp .btn--primary.lp-btn--icon-right { padding-right: 18px; }
+  .lp-tbtn { font-size: 14px; line-height: 21px; }
+  /* Location Search Bar (Mobile 44px) full width, Find stores full width under it; the Location Button keeps its label, as the wireframe */
+  .lp-searchbar { flex: 1 1 100%; }
+  .lp-searchbar__field { height: 44px; padding-right: 10px; }
+  .lp .lp-search__go { flex: 1 1 100%; }
+  .lp-states { margin-top: 28px; }
+  .lp-chip { padding: 10px 12px; font-size: 12px; line-height: 16px; }
+  .lp-chip.is-selected { padding: 9px 11px; }
+  .lp-mapcard { padding: 16px; }
+  .lp-mapcard--empty { gap: 12px; }
+  .lp-near li { flex-wrap: wrap; align-items: flex-start; row-gap: 4px; }
+  .lp-near__go { flex-basis: 100%; }
+  .lp-mapcard__all span { white-space: normal; }
+  .lp-card { padding: 16px; }
+  .lp-band__inner { padding: 24px 16px; }
+  .lp-band__btns { flex-direction: column; align-self: stretch; }
+  .lp-band__btns .btn { width: 100%; white-space: normal; }
+}
+@media (max-width: 359px) {
+  .lp-h1 { font-size: 32px; line-height: 40px; }
+}

@@ -473,6 +473,54 @@ Design file (published and applied 3 Dec 2026):
   - If Sticky Nav is published later, swap the frames for it.
 - The mobile search area has even spacing (8 / 12) and 44px controls on all 18 mobile locator screens.
 
+## Store Locator landing page (#2391, Matt's feedback 17–18 Dec 2026)
+Matt: the entry point is underdone. "Find your local store" becomes a click-through to a landing page (his mock: Figma `RVmDN652myUir0RtXjAIEL`, node `27825:614`), and the landing page leads into Find a store (#1528). The mock is the starting point; the page uses the store pages' CC Style Guide look (Brother 1816, Primary Blue, white and light grey, no navy).
+
+| Page | Address | Job |
+|---|---|---|
+| Store Locator (landing) | `#/store-locator` | The front door: say why a local store is worth a visit, and get people into Find a store with a suburb, a postcode, their location or a state. |
+| Find a store, by state | `#/stores?state=NSW` | Every store in that state (no 50 km limit), the State filter set to that state. |
+| Find a store, searched | `#/stores?q=Bondi` (already there) | As before. |
+| Find a store, my location | `#/stores?loc=1` (already there) | As before. |
+
+What the page has (top to bottom): overline "Store locator", H1 "Find your local store", a short intro; the search ("Where are you shopping from?", suburb or postcode field, Find stores, Use my location and the privacy line); "Or browse stores by state" chips (NSW, VIC, QLD, WA, SA, TAS, ACT, NT); the map panel; "Why visit your local store?" with three cards (See it in person, Free measure and quote, Local expert advice); the "Can't get to a store?" band (Book a free consultation opens the AI chat as everywhere else; Use the Room Visualiser).
+
+| Scenario | Behaviour |
+|---|---|
+| Ways in | Header "Find your local store" (desktop), the burger menu's "Find your local store" card (phones), the home page link, footer "Use the Store Locator" and "Store Locator". With a store saved, the header name still opens its menu; "Find another store" in that menu goes straight to Find a store (the person has been through the front door already). On the landing page and in Find a store the header link is blue. |
+| First visit | Nothing is pre-filled, no state is picked. The map shows Australia with every store as a small white Store Map Pin, and the card says "Your nearest stores will show here". No location prompt until the person asks for it. |
+| Types a suburb or postcode | Suggestions open under the field from 3 letters or 2 digits (same list and look as Find a store; arrows, Enter and Esc work). Picking one opens Find a store with that search. On focus with an empty field: recent searches, if any. |
+| Find stores with a known suburb or postcode | Opens Find a store with that search (`?q=`). The field keeps the text for when they come back. |
+| Find stores with an empty field | Stays on the page. Red line under the field: "Enter a suburb or postcode to find stores near you." Focus goes to the field. The line goes as soon as they type. |
+| Unknown suburb or postcode | Stays on the page, keeps the text. "We couldn't find "Bondy". Check the spelling, or try a postcode." If some suburbs come close, they show as "Did you mean" chips that open Find a store. Never an empty results page. |
+| Known suburb, no store within 50 km | Opens Find a store, which already says so and names the nearest store. |
+| Use my location | The Location Button reads "Locating…" with a spinner and the field reads "Finding your location…". Allowed: opens Find a store with "My location" (`?loc=1`). |
+| Location slow | After 4 seconds a quiet line: "Still looking. You can type your suburb or postcode instead." After 10 seconds it gives up: "We couldn't find your location. Type your suburb or postcode instead." Focus is not moved. |
+| Location blocked | "Location is off. Allow it in your browser, or type your suburb or postcode." The Location Button reads "Location off" (screen readers: "Location off. Try again"). Focus is not moved. |
+| Starts typing while locating | The typing wins: a late location answer is ignored, so the page never jumps away while they type. |
+| Picks a state chip | Opens Find a store with every store in that state (Top rated first, as the default sort). The count reads "76 stores in NSW · distance from Sydney" because km are measured from the state's capital. The State filter shows the state, so they can change or clear it. A new search or "Use my location" there drops that state filter. |
+| Back from Find a store | Browser Back returns to the landing page with the typed text still in the field and the last state chip outlined in blue (picked state). Refreshing either page keeps its state. |
+| Map panel after a search | Once they've searched this session (or have a saved store), the map centres there: the nearest store is the Selected Store Map Pin (Carpet Court blue pin with its name), the next two are white pins. The card lists the 3 with distance, today's hours and "View store page", plus "See all stores near Bondi". |
+| Room Visualiser | Not part of this prototype: a toast says so (no page jump). |
+| Phones (under 1024px) | One column: intro, search card, state chips (4 + 4), map panel (300px tall), the three cards stacked, then the band with full-width buttons. Under 768px: field and Find stores full width, then Use my location and the privacy line. No sideways scrolling at 320px. |
+| Tablet 768 | Same one-column order; the cards sit icon-left in one column, so text lines stay readable. |
+| Keyboard and screen reader | The field is a combobox with a listbox; errors are tied to the field (`aria-describedby`) and read out (`role="alert"`); the state chips are links with "Stores in New South Wales" names; the map is decorative, the store list in its card is real links. |
+
+Prototype menu: "Store Locator landing" jumps to the page, empty search, unknown suburb, location slow and location blocked.
+
+**CC Style Guide pass (May, 22 Dec 2026).** May: the buttons, colours and icons must follow the Style Guide (Figma `YHQ7wXojE9Xgpv5bgX8gEC`). Matt's mock is the layout; every piece is now a Style Guide component:
+- **Buttons:** Button component. Primary hover is Blue Hover #66A0D6 (not darker), Secondary is Cool Grey with a 2px edge on hover and Grey Light when pressed, 44px / 16px on desktop and 38px / 14px on phones. No blue-outline buttons (that style isn't in the Style Guide). "Book a free consultation" is Primary with Arrow Right; "Use the Room Visualiser" is Secondary with Visualiser 1. "View store page" and "See all stores near …" in the map card are Text Buttons (black, underline on hover).
+- **Search:** Location Search Bar (48px desktop, 44px phones, 2px blue when focused) in a white search card, as the wireframe (Grey 2 edge on the field, because Grey 1 doesn't show on white). "Use my location" is the Location Button (Default / Loading / Off), under the field with the privacy line as the wireframe, labelled on phones too; same words as Find a store (Matt's mock said "Use my current location"). Errors and location hints are the Location Notice (Info icon + one red line).
+- **States:** Filter Chip, Type = Option (14px Regular; 12px on phones; picked = 2px blue edge, blue text).
+- **Headings:** Store Section Header (blue Bold overline, sentence-case title 32/40, 26/34 on phones) and the Store Hero title size for the H1. Matt's mock used capitals; the Style Guide doesn't. **Decided (May, 22 Dec 2026): keep sentence case.**
+- **Cards:** "Why visit" cards are Award Cards (white, 12px corners, Grey 1 edge, 52px icon circle in Primary Blue at 8%, icon left on phones). Icons are the CC icon set: In Store, Consultation (set square = measure), Comments, in Primary Blue.
+- **Map:** Store Map Pin (white Default pins, Carpet Court blue Selected pin with label). The dots and numbered pins are gone. Since 23 Dec (May) the map looks and works like the Find a store map: Map / Satellite at the top left, full screen at the top right, + and − under it (hidden on phones and tablets, as in the finder). Google's own "Open in Maps", satellite thumbnail and bottom bar sit outside the view. + and − step from the fitted zoom around the same centre, and a new search or location starts at the fitted zoom again. Map or Satellite stays as picked. Full screen shows the map with the card over it.
+- **Colours:** only Style Guide colours and the store pages' Primary Blue at 8% (#F0F5FB); the #D8EDFF tint is gone.
+- **Sections (May, 22 Dec, from the #2391 wireframe):** the hero is its own full-width section on Grey 1 (#F5F5F5) with the search in a white card (12px corners, Shadow Medium); "Why visit your local store?" is a white section (cards with a Grey 2 edge so they show on white); "Can't get to a store?" is a Grey 1 card (16px corners) on the white section (May, 22 Dec: card style instead of a full-width band). No overline above "Why visit" (the wireframe has none).
+- Still not Style Guide: the shared `.btn` hover in styles.css (darker blue) and the finder's chips (Medium weight) are used by the other store pages; the landing page overrides them inside `.lp` only.
+
+**Not done yet:** Figma (comes later, only when May asks). The Sticky Nav from #1792 (on its own branch) also has a "Find your local store" link; the landing branch points every header "Find your local store" link at the landing page, so it picks that one up after the merge.
+
 
 ## Principles
 - Never lose input: the typed search survives closing suggestions, errors and refreshes.
