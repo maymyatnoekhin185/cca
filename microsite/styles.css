@@ -1141,17 +1141,12 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .wband__t { font-weight: 700; font-size: 32px; line-height: 40px; }
 .wband__d { margin-top: 8px; font-size: 18px; line-height: 28px; color: var(--text-60); }
 .wband .btn { flex: none; }
-.fband { padding: 40px 0 8px; background: var(--soft); }
-.fband__in { display: flex; flex-direction: column; gap: 20px; }
+.fband { padding: 48px 0; background: var(--soft); } /* light grey, running into the footer's grey edge (May, 23 Dec) */
+.fband__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .fband__t { font-weight: 700; font-size: 24px; line-height: 32px; }
 .fband__d { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--text-60); }
-.fband__l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.fband__card { display: flex; align-items: center; gap: 12px; min-height: 92px; padding: 16px 24px; background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); text-decoration: none; font-size: 16px; line-height: 24px; transition: box-shadow .15s; }
-.fband__card:hover { box-shadow: 0 2px 14px rgba(0, 0, 0, .14); }
-.fband__card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.fband__card > .i24 { flex: none; color: var(--blue); }
-.fband__name { flex: 1; }
-.fband__out { flex: none; color: var(--cool-grey); }
+.fband__l { display: flex; flex-wrap: wrap; gap: 12px; }
+.fband__l .btn svg { color: var(--blue); }
 @media (max-width: 1023px) {
   .wcats__in { padding-top: 12px; padding-bottom: 12px; }
   .wcats__l { display: none; }
@@ -1160,10 +1155,10 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
   .wband { flex-direction: column; align-items: stretch; gap: 20px; padding: 24px 20px; } /* full-width button, as the footer buttons on phones and tablets */
   .wband__t { font-size: 24px; line-height: 32px; }
   .wband__d { font-size: 16px; line-height: 24px; }
-  .fband { padding: 32px 0 0; }
-  .fband__in { gap: 16px; }
-  .fband__l { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .fband__card { min-height: 72px; padding: 16px 20px; }
+  .fband { padding: 32px 0; }
+  .fband__in { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .fband__l { gap: 8px; }
+  .fband__l .btn { min-height: 44px; }
 }
 
 /* ===== Google reviews, Matt's Home frame (18 Dec): score out of 5, two buttons; cards with an initial, when, what they bought ===== */
