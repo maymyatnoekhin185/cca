@@ -548,7 +548,7 @@
   const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }; // as store-pages/data.js
   const fmtTime = (m) => { const h = Math.floor(m / 60), h12 = ((h + 11) % 12) + 1; return `${h12}:${String(m % 60).padStart(2, "0")}${h < 12 ? "am" : "pm"}`; };
   let bk = null, bkStore = null, dayPage = 0, dayGone = false;
-  const fresh = () => ({ v: 6, done: false, want: [], address: "", suburb: "", postcode: "", rooms: ROOMS[0], ptype: PTYPES[0], whenDone: WHEN[0], mode: "book", doneMode: "book", day: null, time: null, callTime: CALL[0], first: "", last: "", mobile: "", email: "", notes: "", news: false });
+  const fresh = () => ({ v: 6, done: false, want: [], address: "", suburb: "", postcode: "", rooms: ROOMS[0], ptype: PTYPES[0], whenDone: WHEN[0], mode: "book", doneMode: "book", day: null, time: null, callTime: CALL[0], cbDay: "Any day", first: "", last: "", mobile: "", email: "", notes: "", news: false });
   const bkKey = () => "cc-book-" + bkStore.id;
   function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: kept in memory only */ } }
   function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 6) bk = fresh(); }
@@ -566,13 +566,20 @@
   }
   // Book a measure / Request a call back (May, 23 Dec): tabs switch only the form card; a store without a diary has only the request
   const reqMode = () => !diaryOn() || bk.mode === "request";
+  const cbMode = () => diaryOn() && bk.mode === "request"; // the short call back form (stores without a diary keep the longer request)
+  // Best day to call: the store's next six open days, whatever its diary says
+  function callDays() {
+    const out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    for (let k = 1; k <= 30 && out.length < DAYS_SHOWN; k++) { d.setDate(d.getDate() + 1); const h = bkStore.hours[dow(d)]; if (h && h !== "Closed" && !HOLIDAYS.includes(iso(d).slice(5))) out.push(dLong(iso(d))); }
+    return ["Any day", ...out];
+  }
   function renderTabs() {
     const show = diaryOn() && !bk.done, req = reqMode(), el = $("#bk-tabs");
     el.hidden = !show;
     el.innerHTML = show ? [["book", "Book a measure", "i-ruler"], ["request", "Request a call back", "i-phone"]].map(([m, l, ic]) => { const on = (m === "request") === req; return `<button type="button" class="btab" role="tab" id="bk-tab-${m}" data-mode="${m}" aria-selected="${on}" aria-controls="pane-book" tabindex="${on ? 0 : -1}">${icon(ic)}<span>${l}</span></button>`; }).join("") : "";
-    const book = bk.done ? bk.doneMode === "book" : !req;
-    $("#bnext1-t").textContent = book ? "You're booked in" : "We call you";
-    $("#bnext1-d").textContent = book ? "We send a confirmation by SMS and email, and a reminder the day before." : "Usually within one business day, to arrange a day and time.";
+    const kind = bk.done ? bk.doneMode : cbMode() ? "callback" : req ? "request" : "book";
+    $("#bnext1-t").textContent = kind === "book" ? "You're booked in" : "We call you";
+    $("#bnext1-d").textContent = kind === "book" ? "We send a confirmation by SMS and email, and a reminder the day before." : kind === "callback" ? "At the time you picked, to answer your questions and book a visit if you'd like one." : "Usually within one business day, to arrange a day and time.";
   }
   // SAMPLE: about 6 in 7 stores have an online diary, as on Store Details; a store with no opening hours can't
   const hasDiary = () => bkStore.hours.some(h => h && h !== "Closed") && hashStr(bkStore.id) % 7 !== 0;
@@ -594,7 +601,7 @@
   const opt = ` <span class="bfield__opt">(optional)</span>`;
   const fieldHTML = (name, label, o = {}) => `<div class="bfield ${o.cls || ""}"><label class="bfield__l" for="bk-${name}">${label}${o.opt ? opt : ""}</label><input class="sg-input" id="bk-${name}" name="${name}" type="${o.type || "text"}"${o.ph ? ` placeholder="${o.ph}"` : ""}${o.ac ? ` autocomplete="${o.ac}"` : ""}${o.im ? ` inputmode="${o.im}"` : ""}${o.list ? ` list="${o.list}"` : ""}${o.max ? ` maxlength="${o.max}"` : ""} value="${esc(bk[name] || "")}" /><p class="bfield__err" id="bk-${name}-err"></p></div>`;
   const selectHTML = (name, label, opts, o = {}) => `<div class="bfield ${o.cls || ""}"><label class="bfield__l" for="bk-${name}">${label}</label><select class="sg-input sg-select" id="bk-${name}" name="${name}">${opts.map(v => `<option${v === bk[name] ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></div>`;
-  const stepHd = (n, t, sub) => `<legend class="bstep__h"><span class="bstep__n" aria-hidden="true">${n}</span><span><span class="sr">Step ${n} of 4: </span>${t}</span></legend>${sub ? `<p class="bstep__sub">${sub}</p>` : ""}`;
+  const stepHd = (n, t, sub, of = 4) => `<legend class="bstep__h"><span class="bstep__n" aria-hidden="true">${n}</span><span><span class="sr">Step ${n} of ${of}: </span>${t}</span></legend>${sub ? `<p class="bstep__sub">${sub}</p>` : ""}`;
   function daysHTML() {
     const all = openDays(), page = all.slice(dayPage * DAYS_SHOWN, dayPage * DAYS_SHOWN + DAYS_SHOWN), last = Math.ceil(all.length / DAYS_SHOWN) - 1;
     return `<div class="bdays" role="group" aria-label="Day">${page.map(v => { const d = fromIso(v), on = bk.day === v; return `<button type="button" class="bday" data-day="${v}" aria-pressed="${on}" aria-label="${dLong(v)}"><span class="bday__w">${DAYS[dow(d)]}</span><span class="bday__d">${d.getDate()}</span><span class="bday__m">${MONTHS[d.getMonth()].slice(0, 3)}</span></button>`; }).join("")}</div>
@@ -605,7 +612,28 @@
     const ts = timesFor(bk.day), groups = [["Morning", ts.filter(t => t < 720)], ["Afternoon", ts.filter(t => t >= 720)]].filter(g => g[1].length);
     return `<div class="btimes" role="group" aria-label="Free times on ${dLong(bk.day)}">${groups.map(([l, list]) => `<div class="btimes__g"><p class="btimes__l">${l}</p><div class="btimes__row">${list.map(t => `<button type="button" class="btime" data-time="${t}" aria-pressed="${bk.time === t}">${fmtTime(t)}</button>`).join("")}</div></div>`).join("")}</div>`;
   }
+  // Request a call back (May, 23 Dec): only what the team needs to call back; the home's details are asked on the call or at the visit
+  function callbackFormHTML() {
+    const tel = bkStore.phone.replace(/[^\d+]/g, "");
+    return `<form class="bform" id="bk-form" novalidate>
+      <p class="bform__call">Can't wait? Call the ${esc(bkStore.short)} team now on <a href="tel:${tel}">${esc(bkStore.phone)}</a>.</p>
+      <fieldset class="bstep" id="bk-want">${stepHd(1, `<span id="bk-want-l">What would you like to talk about?</span>${opt}`, "Pick anything you're thinking about, so the team can be ready.", 3)}
+        <div class="bchips" role="group" aria-labelledby="bk-want-l">${quoteCats().map(c => `<button type="button" class="chip bchip" data-chip="want" data-v="${c}" aria-pressed="${bk.want.includes(c)}">${c}</button>`).join("")}</div></fieldset>
+      <fieldset class="bstep">${stepHd(2, "Your details", "", 3)}
+        <div class="bgrid">${fieldHTML("first", "First name", { ph: "First name", ac: "given-name" })}${fieldHTML("last", "Last name", { ph: "Last name", ac: "family-name" })}${fieldHTML("mobile", "Mobile", { type: "tel", ph: "04XX XXX XXX", ac: "tel", im: "tel" })}${fieldHTML("email", "Email", { type: "email", ph: "you@example.com", ac: "email", opt: true })}
+          ${fieldHTML("suburb", "Suburb", { ph: `e.g. ${esc(bkStore.suburb)}`, ac: "address-level2", list: "bk-suburbs" })}${fieldHTML("postcode", "Postcode", { ph: "e.g. 3205", ac: "postal-code", im: "numeric", max: 4 })}</div>
+      </fieldset>
+      <fieldset class="bstep" id="bk-when">${stepHd(3, "When's best to call?", `The ${esc(bkStore.short)} team will call you then to answer your questions, and book a visit if you'd like one.`, 3)}
+        <div class="bgrid">${selectHTML("cbDay", "Best day", callDays())}${selectHTML("callTime", "Best time", CALL)}
+          <div class="bfield span2"><label class="bfield__l" for="bk-notes">Anything we should know?${opt}</label><textarea class="sg-input" id="bk-notes" name="notes" rows="3" placeholder="e.g. the look you're after, or questions you have">${esc(bk.notes)}</textarea></div>
+        </div>
+        <label class="sg-check" for="bk-news"><input id="bk-news" type="checkbox" name="news"${bk.news ? " checked" : ""} /><span>Keep me up to date with Carpet Court offers and inspiration. You can unsubscribe at any time.</span></label>
+      </fieldset>
+      <div class="bfoot"><p class="bfoot__p">By sending this request you agree to our Privacy Policy. We'll only use your details to call you back.</p><button type="submit" class="btn btn--primary bsend">Request a call back${icon("i-arrow-right")}</button></div>
+    </form><datalist id="bk-suburbs">${(bkStore.areas.length ? bkStore.areas : [bkStore.suburb]).map(a => `<option value="${esc(a)}"></option>`).join("")}</datalist>`;
+  }
   function bookFormHTML() {
+    if (cbMode()) return callbackFormHTML();
     const diary = !reqMode(), tel = bkStore.phone.replace(/[^\d+]/g, "");
     return `<form class="bform" id="bk-form" novalidate>
       <p class="bform__call">Rather talk it through first? Call the ${esc(bkStore.short)} team on <a href="tel:${tel}">${esc(bkStore.phone)}</a>.</p>
@@ -635,6 +663,14 @@
     </form><datalist id="bk-suburbs">${(bkStore.areas.length ? bkStore.areas : [bkStore.suburb]).map(a => `<option value="${esc(a)}"></option>`).join("")}</datalist>`;
   }
   function doneHTML() {
+    if (bk.doneMode === "callback") {
+      const [part, hrs] = bk.callTime.split(", "), when = [bk.cbDay !== "Any day" && `on ${bk.cbDay}`, hrs && `in the ${part.toLowerCase()} (${hrs})`].filter(Boolean).join(" ");
+      const rows = [["Best time to call", `${bk.cbDay} · ${bk.callTime}`], ["Suburb", `${bk.suburb} ${bk.postcode}`], bk.want.length && ["To talk about", list(bk.want)]].filter(Boolean);
+      return `<div class="bdone" id="bk-done" tabindex="-1">${icon("i-check-ring", "i48")}<h2 class="bdone__t">Thanks ${esc(bk.first)}, we'll call you soon</h2>
+      <p class="bdone__d">The ${esc(bkStore.short)} team will call you on ${esc(bk.mobile)} ${when ? esc(when) : "within one business day"}.${bk.email ? " We'll also send a confirmation by email." : ""}</p>
+      <dl class="bdone__l">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <div class="bacts"><a class="btn btn--primary" href="#/${bkStore.id}/">Back to Home</a><button type="button" class="btn btn--secondary" data-bk="edit">Edit my request</button></div></div>`;
+    }
     const booked = bk.doneMode === "book" && !!(bk.day && bk.time != null), where = `${bk.address}, ${bk.suburb} ${bk.postcode}`;
     const rows = [!booked && ["Best time to call", bk.callTime], ["Where", where], bk.want.length && ["To quote", list(bk.want)]].filter(Boolean);
     const dl = `<dl class="bdone__l">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
@@ -658,6 +694,7 @@
     dayGone = !!bk.day && !all.includes(bk.day) && !bk.done;
     if (dayGone) { bk.day = null; bk.time = null; }
     if (bk.day && bk.time != null && !timesFor(bk.day).includes(bk.time) && !bk.done) bk.time = null;
+    if (!bk.done && !callDays().includes(bk.cbDay)) bk.cbDay = "Any day";
     dayPage = bk.day ? Math.floor(all.indexOf(bk.day) / DAYS_SHOWN) : 0;
     bkSave(); renderPane();
     const base = location.hash.split("?")[0]; if (q.toString()) history.replaceState(null, "", base); // the product or suburb is filled in now
@@ -681,8 +718,9 @@
   bookView.addEventListener("submit", e => {
     e.preventDefault();
     const form = e.target, bad = [];
-    if (quoteCats().length && !bk.want.length) { groupErr("bk-want", "Pick at least one"); bad.push($("[data-chip]", form)); }
-    $$("input[id]", form).filter(el => RULES[el.name]).forEach(el => { const msg = RULES[el.name](el.value.trim()); showErr(el, msg); if (msg) bad.push(el); });
+    const cb = cbMode();
+    if (!cb && quoteCats().length && !bk.want.length) { groupErr("bk-want", "Pick at least one"); bad.push($("[data-chip]", form)); }
+    $$("input[id]", form).filter(el => RULES[el.name]).forEach(el => { const v = el.value.trim(), msg = cb && el.name === "email" && !v ? "" : RULES[el.name](v); showErr(el, msg); if (msg) bad.push(el); });
     if ($("#bk-days", form)) { // the day and time sit between the address and the details, so they go in that order
       const at = bad.findIndex(el => ["first", "last", "mobile", "email"].includes(el.name)), add = [];
       if (!bk.day) { groupErr("bk-day", "Pick a day"); add.push($("[data-day]", form)); }
@@ -690,7 +728,7 @@
       bad.splice(at < 0 ? bad.length : at, 0, ...add);
     }
     if (bad.length) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    bk.done = true; bk.doneMode = reqMode() ? "request" : "book"; dayGone = false; bkSave(); renderPane();
+    bk.done = true; bk.doneMode = cb ? "callback" : reqMode() ? "request" : "book"; dayGone = false; bkSave(); renderPane();
     $("#bk-done").focus({ preventScroll: true });
     $("#bcard").scrollIntoView({ behavior: "smooth", block: "start" });
   });

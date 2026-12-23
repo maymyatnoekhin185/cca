@@ -988,6 +988,7 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .bfield { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .bfield__l { padding: 0; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--black); }
 .bfield__opt { font-weight: 400; color: var(--text-60); }
+.bstep__h .bfield__opt { font-size: 16px; } /* "(optional)" after a step title stays small */
 .bfield__err { font-size: 14px; line-height: 20px; color: var(--error); }
 .bfield__err:empty { display: none; }
 /* Checkbox (Style Guide): a 16px square, Primary Black outline; ticked = Primary Blue with a white tick */
