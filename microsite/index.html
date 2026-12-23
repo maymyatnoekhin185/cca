@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=104" />
+  <link rel="stylesheet" href="styles.css?v=105" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -484,8 +484,8 @@
 
       <section class="bbody" aria-label="Book a measure and quote">
         <div class="wrap bbody__in">
-          <!-- One form (May, 22 Dec: no Request a call back tab). Rather talk first: the store's phone number at the top -->
-          <div class="bcard" id="bcard"><div class="bpane" id="pane-book"></div></div>
+          <!-- Two tabs at the top of the card (May, 23 Dec): Book a measure / Request a call back; they switch only the card. Stores without a diary: the request only, no tabs -->
+          <div class="bcard" id="bcard"><div class="btabs" id="bk-tabs" role="tablist" aria-label="How would you like to arrange it?" hidden></div><div class="bpane" id="pane-book" role="tabpanel"></div></div>
 
           <aside class="baside" aria-label="Your store and what happens next">
             <div class="bstore">
@@ -560,6 +560,6 @@
   <script src="../store-pages/details.js?v=62"></script>
   <script src="ratings.js?v=2"></script>
   <script src="fronts.js?v=1"></script>
-  <script src="app.js?v=72"></script>
+  <script src="app.js?v=73"></script>
 </body>
 </html>

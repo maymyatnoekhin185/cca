@@ -1000,6 +1000,14 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .bbody__in { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
 .bcard { border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); scroll-margin-top: calc(var(--hdr-h) + 16px); }
 .bpane { padding: 40px 48px 48px; }
+/* Book a measure / Request a call back (May, 23 Dec): the store pages' tab bar style, picked = Primary Blue text with a 2px blue underline, no fills */
+.btabs { display: flex; gap: 32px; padding: 0 48px; border-bottom: 1px solid var(--grey-1); }
+.btabs[hidden] { display: none; }
+.btab { position: relative; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 2px; border: 0; background: none; font-weight: 500; font-size: 16px; line-height: 24px; color: var(--text-60); transition: color .15s; }
+.btab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; transition: background-color .15s; }
+.btab:hover, .btab[aria-selected="true"] { color: var(--blue); }
+.btab[aria-selected="true"]::after { background: var(--blue); }
+.btab:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .bform { display: flex; flex-direction: column; gap: 32px; }
 .bform__call { margin-bottom: -8px; font-size: 16px; line-height: 24px; color: var(--text-60); }
 .bform__call a { color: var(--blue); font-weight: 500; white-space: nowrap; }
@@ -1079,6 +1087,7 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 @media (max-width: 1199px) {
   .bbody__in { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
   .bpane { padding: 32px; }
+  .btabs { padding: 0 32px; }
   .bdays { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bfoot { flex-direction: column; align-items: stretch; }
   .bfoot__p { max-width: none; }
@@ -1089,6 +1098,8 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
   .bbody__in { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .baside { position: static; }
   .bpane { padding: 24px 16px 32px; }
+  .btabs { gap: 0; padding: 0 16px; }
+  .btab { flex: 1 1 0; justify-content: center; min-height: 56px; font-size: 15px; line-height: 20px; text-align: center; }
   .bform { gap: 24px; }
   .bstep { gap: 14px; padding-bottom: 24px; }
   .bstep__h { gap: 10px; font-size: 20px; line-height: 26px; }
