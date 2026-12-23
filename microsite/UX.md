@@ -153,6 +153,28 @@ Same type, colours, spacing, header and footer as Home.
 - **Layout:** two fields a row. Step 2: street address (full width); suburb and postcode; number of rooms and property type; when (full width). Step 4: first name and last name; mobile and email; anything we should know (full width); the tick box.
 - **No light blue anywhere** (May: not used on carpetcourt.com.au): picked chips, days and parts of the day are white with a 2px blue outline; step numbers and What happens next numbers are solid Primary Blue; the store card, What happens next and Qantas are white cards. Across the micro site the light blue tint (#F0F5FB) is now the Style Guide's light grey (Grey Light Active #F4F5F5): the start cards, the icon circles (trust strip, Follow us), the review initials, the project tag.
 
+**Two versions of the page: with an online diary, or a request (May, 23 Dec 2026).** The 17 Dec popup had these screens (pick a day and time, your details, you're booked in; and for stores without a diary, request a visit and thanks). They are now full-page states of this page, in its design (hero, form card, store card, What happens next). Which version a store gets follows the same sample "online diary" flag as Store Details (#1792): most stores have one, about 1 in 7 don't (e.g. Knox), and a store with no opening hours on staging (Belrose) can't have one.
+
+| | Store with an online diary (e.g. South Melbourne) | Store without one (e.g. Knox, Belrose) |
+|---|---|---|
+| Hero title | Book your free measure and quote | Request your free measure and quote |
+| Hero intro | Tell us about your project and pick a time that suits… | Tell us about your project and the <suburb> team will call you to arrange a time that suits… |
+| Step 3 | **Pick a day and time**: the next six days with free times (days with none are left out), then the free times for the picked day as buttons, under Morning and Afternoon (sample times from 8am, inside the store's hours, never past closing). "Each visit takes about an hour." A day must be picked first; changing the day clears the time. | **When's best to call?**: one line, "There's no online diary at <store> yet, so the team will call you to arrange a day and time", and a Best time to call field (Any time · Morning, 8am to 12pm · Afternoon, 12pm to 4pm · Late afternoon, 4pm to 6pm), optional. |
+| Send button | Book my free measure → | Request my free measure & quote → |
+| Thank-you (replaces the form; the page scrolls to it) | **You're booked in, <first>**: the visit as a line with a calendar icon ("Thursday 12 November, 1:00pm"), "Your consultant will visit you in <suburb> with samples. We'll send a confirmation by SMS and email, plus a reminder the day before.", then Where and To quote; Back to Home, Change my booking. | **Thanks <first>, we've got your request**: "The <store> team will call you on <mobile> to arrange a time to visit you in <suburb> with samples, usually within one business day. We'll also send a confirmation by email.", then Best time to call, Where and To quote; Back to Home, Edit my request. |
+| What happens next, first step | You're booked in: a confirmation by SMS and email, and a reminder the day before | We call you: usually within one business day, to arrange a day and time |
+
+| Scenario | Behaviour |
+|---|---|
+| Picks a day, then another day | The time is cleared and the new day's times show; "Pick a time" shows on Book if none is picked. |
+| Presses Book with no day or time | "Pick a day" under the days, or "Pick a time" under the times, in the form's order with the other messages; the first one gets the focus. |
+| The picked day or time has passed when they come back | Day and time are cleared, with "The day you picked has passed. Pick another day." Everything else stays. |
+| Change my booking / Edit my request | The form comes back with everything in it, including the day and time. |
+| Saved answers from the earlier version of the page | Start again (the saved answers changed shape). |
+| Phone | Days 3 × 2, times two a row (three from 480px), everything at least 44px. |
+
+Earlier (22 Dec) every store had Matt's parts of the day (Morning, Afternoon, Late afternoon) and "We'll confirm the exact time"; those now serve as the Best time to call for stores without a diary.
+
 **Replaces the #2249 booking popup.**
 
 **Colours (May's rule: no dark panels).** Matt's navy isn't in the CC Style Guide (Brand Colours: Primary Blue, Primary Black, Base Grey, Cool Grey, Sale Red, Feature Red, Qantas Red). So the hero is a Primary Blue band (as the Areas hero), the "Your local store" card is Primary Blue with white text, the step numbers are blue circles, and picked chips, days and times use the CC Filter Chip's blue outline on a light blue tint (not solid blue). No new colour.

@@ -1031,6 +1031,16 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .bpart__t { font-weight: 500; font-size: 16px; line-height: 24px; }
 .bpart__h { font-size: 14px; line-height: 20px; color: var(--text-60); }
 .bpart[aria-pressed="true"] .bpart__t { color: var(--blue); }
+/* Free times for the picked day (stores with an online diary, May 23 Dec): white buttons, picked = 2px Primary Blue outline */
+.btimes { display: flex; flex-direction: column; gap: 16px; }
+.btimes__l { margin-bottom: 8px; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-60); }
+.btimes__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.btime { min-height: 48px; padding: 0 8px; border: 1px solid var(--grey-2); border-radius: 8px; background: #fff; font-weight: 500; font-size: 16px; line-height: 24px; transition: border-color .15s; }
+.btime:hover { border-color: var(--cool-grey); }
+.btime[aria-pressed="true"] { border: 2px solid var(--blue); color: var(--blue); }
+.btimes__hint { padding: 14px 16px; border-radius: 8px; background: #f7f8f8; font-size: 16px; line-height: 24px; color: var(--text-60); }
+.bdone__when { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 2px solid var(--blue); border-radius: 8px; font-weight: 500; font-size: 18px; line-height: 26px; color: var(--blue); }
+.bdone__when svg { flex: none; }
 .bfoot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .bfoot__p { max-width: 440px; font-size: 14px; line-height: 20px; color: var(--text-60); }
 .bsend { flex: none; }
@@ -1042,7 +1052,7 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 .bdone:focus { outline: none; }
 .bdone__t { font-weight: 700; font-size: 32px; line-height: 40px; }
 .bdone__l { display: grid; gap: 1px; align-self: stretch; overflow: hidden; border-radius: 8px; background: var(--grey-1); }
-.bdone__l > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 20px; background: #f7f8f8; }
+.bdone__l > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 20px; background: #f7f8f8; }
 .bdone__l dt { font-weight: 500; color: var(--text-60); }
 .bdone__l dd { font-weight: 500; }
 .bdone__d { font-size: 18px; line-height: 28px; color: var(--text-60); }
@@ -1093,6 +1103,8 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
   .bday[aria-pressed="true"] { padding: 9px 3px; }
   .bday__d { font-size: 24px; line-height: 30px; }
   .bparts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .btimes__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bdone__when { font-size: 16px; line-height: 24px; }
   .bpart { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 16px; }
   .bpart[aria-pressed="true"] { padding: 13px 15px; }
   .bsend { width: 100%; }
@@ -1107,6 +1119,7 @@ textarea.sg-input { min-height: 112px; resize: vertical; }
 @media (min-width: 600px) and (max-width: 1023px) {
   .bdays { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .bparts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .btimes__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bpart { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 359px) { .bday__w { font-size: 12px; letter-spacing: .5px; } }
