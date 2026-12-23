@@ -8,7 +8,7 @@
   <link rel="preload" href="../shared/fonts/Brother1816-Medium.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="../shared/fonts/Brother1816-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="../shared/brand.css" />
-  <link rel="stylesheet" href="styles.css?v=91" />
+  <link rel="stylesheet" href="styles.css?v=106" />
 </head>
 <body>
   <!-- Icons (Phosphor style, as in the CC Style Guide) -->
@@ -30,6 +30,7 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-caret-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-caret-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -37,7 +38,8 @@
     <symbol id="i-swatch" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 4.2a5 5 0 0 0-6 6.4L3.8 15.3a2 2 0 0 0 2.9 2.9l4.7-4.7a5 5 0 0 0 6.4-6l-3 3-2.8-.6-.6-2.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3.5 16.5L16.5 3.5l4 4-13 13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-photo"viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 18l5.5-5.5 4 4L17 13l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </svg>
 
   <a class="skip-link" href="#app">Skip to content</a>
@@ -57,7 +59,7 @@
       </nav>
       <div class="ms-hdr__actions">
         <a class="btn btn--secondary ms-hdr__call" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
-        <button type="button" class="btn btn--primary ms-hdr__cta" data-action="book">Get a free measure &amp; quote</button>
+        <a class="btn btn--primary ms-hdr__cta" data-href="book">Get a free measure &amp; quote</a>
       </div>
       <a class="ms-icon-btn ms-hdr__call-m" data-tel aria-label="Call the store"><svg class="i24"><use href="#i-phone"/></svg></a>
       <button type="button" class="ms-icon-btn ms-menu-btn" id="ms-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="ms-menu">
@@ -70,7 +72,7 @@
       <a data-href="about" data-nav="about">About us</a>
       <a data-href="areas" data-nav="areas">Areas we service</a>
       <a data-href="work" data-nav="work">Our work</a>
-      <button type="button" class="btn btn--primary btn--block" data-action="book">Get a free measure &amp; quote</button>
+      <a class="btn btn--primary btn--block" data-href="book">Get a free measure &amp; quote</a>
       <a class="btn btn--secondary btn--block" data-tel><svg class="i20"><use href="#i-phone"/></svg><span data-s="phone"></span></a>
     </nav>
   </header>
@@ -87,7 +89,7 @@
             <h1 class="hero__title" data-s="heroTitle"></h1>
             <p class="hero__lead" data-s="heroLead"></p>
             <div class="hero__btns">
-              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+              <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
               <a class="btn btn--secondary" data-href="areas">Check we service your suburb</a>
             </div>
           </div>
@@ -132,18 +134,21 @@
         </div>
         <div class="reviews swipe" id="reviews" tabindex="0" aria-label="Google reviews, scroll sideways for more">
           <div class="rsum">
-            <p class="overline">Reviews</p>
-            <p class="rsum__score" data-s="ratingText"></p>
+            <p class="overline">Rated on Google</p>
+            <p class="rsum__score" id="rsum-score"></p>
             <span class="stars stars--lg" id="rsum-stars"></span>
-            <p class="p-xs muted">Pulled live from the store's Google Business Profile.</p>
-            <a class="btn btn--secondary btn--sm btn--icon-right" id="google-link" href="#" target="_blank" rel="noopener">Read them on Google<svg class="i20"><use href="#i-out"/></svg></a>
+            <p class="rsum__n" data-s="ratingCount"></p>
+            <div class="rsum__btns">
+              <a class="btn btn--primary btn--sm btn--icon-right" id="google-link" href="#" target="_blank" rel="noopener">Read all reviews on Google<svg class="i20"><use href="#i-out"/></svg></a>
+              <a class="btn btn--secondary btn--sm btn--icon-right" id="google-review" href="#" target="_blank" rel="noopener">Leave us a review<svg class="i20"><use href="#i-out"/></svg></a>
+            </div>
           </div>
           <!-- Sample reviews: staging has the rating and count, but not the review text. -->
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"They brought the samples to us, measured the same afternoon and the carpet looks beautiful. Easy from start to finish."</p><p class="p-xs muted">Reviewer name · Carpet · Google</p></article>
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Hybrid floors through the whole house. Great advice on what suits a busy family and the install team were spotless."</p><p class="p-xs muted">Reviewer name · Hard flooring · Google</p></article>
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Block-out blinds for the kids' rooms, fitted within two weeks. Friendly local team who actually call you back."</p><p class="p-xs muted">Reviewer name · Blinds · Google</p></article>
-          <article class="review"><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Sheer curtains for the living room. The colour matching was spot on and they hung them perfectly."</p><p class="p-xs muted">Reviewer name · Curtains · Google</p></article>
-          <article class="review"><span class="stars" aria-label="4 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><p class="review__quote">"Good range of rugs in the showroom and they let us take two home to try. Happy with the one we kept."</p><p class="p-xs muted">Reviewer name · Rugs · Google</p></article>
+          <article class="review"><div class="review__hd"><span class="review__av" aria-hidden="true">R</span><div><p class="review__n">Reviewer name</p><p class="review__when">2 weeks ago</p></div></div><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"They brought the samples to us, measured the same afternoon and the carpet looks beautiful. Easy from start to finish."</p><p class="review__ft"><span class="review__buy">Purchased: Carpet</span><span>Posted on Google</span></p></article>
+          <article class="review"><div class="review__hd"><span class="review__av" aria-hidden="true">R</span><div><p class="review__n">Reviewer name</p><p class="review__when">3 weeks ago</p></div></div><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Hybrid floors through the whole house. Great advice on what suits a busy family and the install team were spotless."</p><p class="review__ft"><span class="review__buy">Purchased: Hard flooring</span><span>Posted on Google</span></p></article>
+          <article class="review"><div class="review__hd"><span class="review__av" aria-hidden="true">R</span><div><p class="review__n">Reviewer name</p><p class="review__when">1 month ago</p></div></div><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Block-out blinds for the kids' rooms, fitted within two weeks. Friendly local team who actually call you back."</p><p class="review__ft"><span class="review__buy">Purchased: Blinds</span><span>Posted on Google</span></p></article>
+          <article class="review"><div class="review__hd"><span class="review__av" aria-hidden="true">R</span><div><p class="review__n">Reviewer name</p><p class="review__when">2 months ago</p></div></div><span class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p class="review__quote">"Sheer curtains for the living room. The colour matching was spot on and they hung them perfectly."</p><p class="review__ft"><span class="review__buy">Purchased: Curtains</span><span>Posted on Google</span></p></article>
+          <article class="review"><div class="review__hd"><span class="review__av" aria-hidden="true">R</span><div><p class="review__n">Reviewer name</p><p class="review__when">3 months ago</p></div></div><span class="stars" aria-label="4 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span><p class="review__quote">"Good range of rugs in the showroom and they let us take two home to try. Happy with the one we kept."</p><p class="review__ft"><span class="review__buy">Purchased: Rugs</span><span>Posted on Google</span></p></article>
         </div>
         <div class="slide-nav" id="reviews-nav">
           <button type="button" class="round-btn" data-dir="-1" aria-label="Previous reviews"><svg class="i20"><use href="#i-caret-left"/></svg></button>
@@ -159,7 +164,7 @@
         <div class="nexts">
           <a class="next" data-next="team" data-href="about" data-q="to=team"><span class="next__txt"><span class="overline">About us</span><span class="next__t">Meet the team</span><span class="next__d">Our story, the people behind the store and how to find the showroom.</span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
           <a class="next" data-next="suburb" data-href="areas" data-q="to=finder"><span class="next__txt"><span class="overline">Areas we service</span><span class="next__t">Find your suburb</span><span class="next__d" data-s="areasLine"></span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
-          <button type="button" class="next next--main" data-next="book" data-action="book"><span class="next__txt"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit</span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></button>
+          <a class="next next--main" data-next="book" data-href="book"><span class="next__txt"><span class="overline">Get a free measure &amp; quote</span><span class="next__t">Book a visit</span><span class="next__d">Send a few details and we'll arrange a free measure and quote.</span></span><span class="next__go"><svg class="i24" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
         </div>
       </section>
 
@@ -189,7 +194,7 @@
             <h1 class="phero__title" id="about-t">Your local flooring and window furnishing team</h1>
             <p class="phero__lead" data-s="aboutLead"></p>
             <div class="hero__btns">
-              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+              <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
               <a class="btn btn--secondary" id="about-directions" target="_blank" rel="noopener">Get directions<svg class="i20"><use href="#i-out"/></svg></a>
             </div>
           </div>
@@ -264,7 +269,7 @@
           <h1 class="phero__title" id="areas-t" data-s="areasTitle"></h1>
           <p class="phero__lead" data-s="areasLead"></p>
           <div class="hero__btns">
-            <button type="button" class="btn btn--white" data-action="book">Get a free measure &amp; quote</button>
+            <a class="btn btn--white" data-href="book">Get a free measure &amp; quote</a>
             <a class="btn btn--line-w" href="#finder" data-action="to-finder">Find your suburb</a>
           </div>
         </div>
@@ -285,9 +290,9 @@
               <div class="finder__none" id="suburb-none" hidden>
                 <p class="h4">Ask us whether we come to you</p>
                 <p class="body">We often travel further. Send us your details and the team will let you know.</p>
-                <button type="button" class="btn btn--primary" data-action="request">Ask us anyway</button>
+                <a class="btn btn--primary" data-href="book" data-q="tab=callback">Ask us anyway</a>
               </div>
-              <p class="finder__more">Not on the list? <button type="button" class="link" data-action="request">Ask us anyway</button>, we often travel further.</p>
+              <p class="finder__more">Not on the list? <a class="link" data-href="book" data-q="tab=callback">Ask us anyway</a>, we often travel further.</p>
             </div>
             <div class="finder__side">
             <div class="finder__map" id="area-map"></div>
@@ -300,7 +305,7 @@
                 <li><svg class="i20"><use href="#i-check"/></svg>Installed by our local team</li>
               </ul>
               <div class="area-card__pt" id="area-partners"></div>
-              <button type="button" class="btn btn--primary btn--block" id="area-book" data-action="book"></button>
+              <a class="btn btn--primary btn--block" id="area-book" data-href="book"></a>
             </aside>
             </div>
           </div>
@@ -373,22 +378,27 @@
 
     <!-- ===== OUR WORK (#2248): staging has no project photos yet, so sample projects with sample photos until stores send theirs ===== -->
     <div class="view" data-view="work" hidden>
-      <!-- Hero: same type, grey band and two buttons as the other pages; its own touch is the before and after photo pair -->
-      <section class="phero whero" aria-labelledby="work-t">
-        <img class="phero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
-        <div class="wrap phero__inner">
-          <div class="phero__txt">
+      <!-- Hero: the same split hero as Home (May, 22 Dec): text on the light grey left, the photo to the right edge, here a before and after -->
+      <section class="hero hero--page" aria-labelledby="work-t">
+        <div class="hero__txt">
+          <img class="hero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+          <div class="hero__inner">
             <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our work</span></nav>
-            <h1 class="phero__title" id="work-t">Before and after: homes we've transformed</h1>
-            <p class="phero__lead" data-s="workLead"></p>
+            <h1 class="hero__title" id="work-t">Before and after: homes we've transformed</h1>
+            <p class="hero__lead" data-s="workLead"></p>
             <div class="hero__btns">
-              <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+              <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
               <button type="button" class="btn btn--secondary" id="whero-go" data-action="show-project">Compare with slider</button>
             </div>
           </div>
-          <div class="whero__pair" id="whero-pair"></div>
         </div>
+        <span class="hero__media whero__media" id="whero-pair"></span>
       </section>
+
+      <!-- Category bar right under the hero, as Matt's frame (18 Dec): one CC Filter Chip per range the store sells, with its number of projects. It picks the project in the slider and filters All projects -->
+      <div class="wcats">
+        <div class="wrap wcats__in"><span class="wcats__l" id="wcats-l">Category</span><div class="filters" role="group" aria-labelledby="wcats-l" id="work-filters"></div></div>
+      </div>
 
       <section class="sect sect--soft" aria-labelledby="proj-t">
         <div class="wrap feature">
@@ -413,25 +423,94 @@
             <p class="body" id="proj-story"></p>
             <!-- Four detail cards, as the wireframe. Product and Completed stay placeholders until stores send real jobs -->
             <dl class="facts" id="proj-facts"></dl>
-            <button type="button" class="btn btn--primary" id="proj-book" data-action="book">Get a quote for something similar</button>
+            <a class="btn btn--primary" id="proj-book" data-href="book">Get a quote for something similar</a>
           </div>
         </div>
       </section>
 
-      <!-- All projects: the category filter belongs to this grid (not a line of its own); six projects first, then Show more -->
+      <!-- All projects: four in a row on wide screens (Matt's frame), the number of projects on the right; twelve first, then Show more -->
       <section class="sect" id="all-projects" aria-labelledby="all-t">
         <div class="wrap">
           <div class="sect-hd projects-hd">
-            <div><h2 class="h2" id="all-t">All projects</h2><p class="muted" id="proj-count" aria-live="polite"></p></div>
-            <div class="filters" role="group" aria-label="Category" id="work-filters"></div>
+            <h2 class="h2" id="all-t">All projects</h2><p class="muted projects-hd__n" id="proj-count" aria-live="polite"></p>
           </div>
           <ul class="projects" id="projects" role="list"></ul>
           <button type="button" class="btn btn--secondary projects-more" id="projects-more" aria-controls="projects" aria-expanded="false"></button>
         </div>
       </section>
 
-      <template data-slot="follow"></template>
+      <!-- Ready for your own before and after? (Matt's frame, 18 Dec). As the Store Locator landing page (May, 23 Dec): a light grey card on white with the Primary button -->
+      <section class="wrap wband-wrap" aria-labelledby="wband-t">
+        <div class="wband">
+          <div><h2 class="wband__t" id="wband-t">Ready for your own before and after?</h2><p class="wband__d">Book a free measure and quote and we'll bring samples to your home.</p></div>
+          <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote<svg class="i20" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </section>
 
+      <!-- Follow band (Matt's frame): a short version of Follow us for this page. small Secondary buttons beside the title (May, 23 Dec: back to these, on light grey running into the footer) -->
+      <section class="fband" aria-labelledby="fband-t">
+        <div class="wrap fband__in">
+          <div><h2 class="fband__t" id="fband-t" data-s="followName"></h2><p class="fband__d">New installs, offers and ideas for your home.</p></div>
+          <ul class="fband__l" role="list">
+            <li><a class="btn btn--secondary btn--sm" href="https://www.facebook.com/CarpetCourt/" target="_blank" rel="noopener"><svg class="i20" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a></li>
+            <li><a class="btn btn--secondary btn--sm" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener"><svg class="i20" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+            <li><a class="btn btn--secondary btn--sm" href="https://www.linkedin.com/company/carpet-court-australia/" target="_blank" rel="noopener"><svg class="i20" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== BOOK A MEASURE AND QUOTE (#2245, Matt's frame, 18 Dec): its own page, replaces the #2249 popup. Every quote button comes here.
+         Two tabs; app.js fills the forms from the store's real data (what it sells, its opening hours). Nothing is sent ===== -->
+    <div class="view" data-view="book" hidden>
+      <!-- Hero: the same split hero as Home (May, 22 Dec: no blue band): text on the light grey left, the store's front photo to the right edge -->
+      <section class="hero hero--page" aria-labelledby="book-t">
+        <div class="hero__txt">
+          <img class="hero__bg" src="../store-pages/assets/img/d-hero-sections.png" alt="" />
+          <div class="hero__inner">
+            <nav class="crumbs" aria-label="Breadcrumb"><a data-href="home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a measure and quote</span></nav>
+            <p class="overline bhero__over">Free, no obligation</p>
+            <h1 class="hero__title" id="book-t">Book your free measure and quote</h1>
+            <p class="hero__lead" id="book-lead"></p>
+            <ul class="bhero__ticks" role="list">
+              <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Free in-home measure</li>
+              <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Samples brought to your door</li>
+              <li><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Installed by our local team</li>
+            </ul>
+          </div>
+        </div>
+        <span class="hero__media" id="book-media"></span>
+      </section>
+
+      <section class="bbody" aria-label="Book a measure and quote">
+        <div class="wrap bbody__in">
+          <!-- Two tabs at the top of the card (May, 23 Dec): Book a measure / Request a call back; they switch only the card. Stores without a diary: the request only, no tabs -->
+          <div class="bcard" id="bcard"><div class="btabs" id="bk-tabs" role="tablist" aria-label="How would you like to arrange it?" hidden></div><div class="bpane" id="pane-book" role="tabpanel"></div></div>
+
+          <aside class="baside" aria-label="Your store and what happens next">
+            <div class="bstore">
+              <p class="overline">Your local store</p>
+              <h2 class="bstore__t" data-s="ccName"></h2>
+              <ul class="bstore__l" role="list">
+                <li><svg class="i20" aria-hidden="true"><use href="#i-pin"/></svg><span data-s="address"></span></li>
+                <li><svg class="i20" aria-hidden="true"><use href="#i-clock"/></svg><span data-s="hoursShort"></span></li>
+                <li><svg class="i20" aria-hidden="true"><use href="#i-phone"/></svg><a data-tel data-s="phone"></a></li>
+              </ul>
+              <div class="bstore__links"><a id="bstore-page">View store page</a><a href="../store-pages/#/stores">Not your store? Change store</a></div>
+            </div>
+            <div class="bnext">
+              <h2 class="overline bnext__h">What happens next</h2>
+              <ol class="bnext__l">
+                <li><span class="bnext__n" aria-hidden="true">1</span><div><p class="bnext__t" id="bnext1-t">You're booked in</p><p class="bnext__d" id="bnext1-d">We send a confirmation by SMS and email, and a reminder the day before.</p></div></li>
+                <li><span class="bnext__n" aria-hidden="true">2</span><div><p class="bnext__t">We visit and measure</p><p class="bnext__d">We bring samples, measure each room and talk through options.</p></div></li>
+                <li><span class="bnext__n" aria-hidden="true">3</span><div><p class="bnext__t">You get your quote</p><p class="bnext__d">A clear written quote, with no obligation to go ahead.</p></div></li>
+              </ol>
+            </div>
+            <!-- Only for stores that offer Qantas Points on staging -->
+            <div class="bqantas" id="bqantas"><p class="bqantas__t">Earn Qantas Points</p><p class="bqantas__d">Earn 1 Qantas Point per $1 spent on eligible flooring and window furnishings.*</p></div>
+          </aside>
+        </div>
+      </section>
     </div>
 
     <!-- Unknown store id in the address -->
@@ -454,7 +533,7 @@
           <h2 class="ms-ftr__title" data-s="footTitle"></h2>
           <p class="ms-ftr__details"><span data-s="address"></span><br /><a id="ftr-phone" data-tel data-s="phone"></a></p>
           <div class="ms-ftr__btns">
-            <button type="button" class="btn btn--primary" data-action="book">Get a free measure &amp; quote</button>
+            <a class="btn btn--primary" data-href="book">Get a free measure &amp; quote</a>
             <a class="btn btn--secondary" id="ftr-directions" target="_blank" rel="noopener">Get directions</a>
           </div>
           <div class="ms-ftr__socials">
@@ -465,7 +544,7 @@
         </div>
         <nav class="ms-ftr__col" aria-label="Micro site pages">
           <p class="ms-ftr__h">Our store</p>
-          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><button type="button" data-action="book">Get a free measure &amp; quote</button>
+          <a data-href="home">Home</a><a data-href="about">About us</a><a data-href="areas">Areas we service</a><a data-href="work">Our work</a><a data-href="book">Get a free measure &amp; quote</a>
         </nav>
         <div class="ms-ftr__col">
           <p class="ms-ftr__h">Opening hours</p>
@@ -476,22 +555,11 @@
     </div>
   </footer>
 
-  <!-- Booking popup (#2249): the Store Pages Booking Modal + Booking Panel (pick a time, your details, booked in; or request a callback). Answers are kept if it's closed. -->
-  <div class="modal" id="book-modal" hidden>
-    <div class="bmodal" role="dialog" aria-modal="true" aria-labelledby="bm-title">
-      <div class="bmodal__hd">
-        <div class="bmodal__store"><p class="bmodal__name" data-s="name"></p><p class="bmodal__meta" data-s="address"></p></div>
-        <button type="button" class="bmodal__close" data-action="close-book" aria-label="Close"><svg class="i24"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="bpanel" id="bpanel"></div>
-    </div>
-  </div>
-
   <a class="back-link" id="back-link" href="../store-pages/#/stores">Back to store page</a>
   <script src="../store-pages/stores.js?v=62"></script>
   <script src="../store-pages/details.js?v=62"></script>
   <script src="ratings.js?v=2"></script>
   <script src="fronts.js?v=1"></script>
-  <script src="app.js?v=62"></script>
+  <script src="app.js?v=74"></script>
 </body>
 </html>

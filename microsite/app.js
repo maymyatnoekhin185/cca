@@ -62,7 +62,10 @@
       consultantRole: `Flooring consultant, ${short}`,
       tzLine: `All times are local ${state} time`,
       requestSub: `Send your details and the ${short} team will call you to arrange a time that suits.`,
-      workLead: `Projects from homes around ${suburb}. Drag the slider to compare, or pick a category to see more.`,
+      workLead: `Projects from homes around ${suburb}. Pick a category, then drag the slider to compare before and after.`, // Matt's line (18 Dec)
+      bookLead: `Tell us a little about your project and pick a time that suits. A member of our ${suburb} team will come to your home, measure up and give you a written quote.`,
+      followName: `Follow Carpet Court ${short}`,
+      ratingCount: rating ? `Based on ${rating[1]} Google reviews` : "See what our customers say on Google",
       areasHeroImg: storefront || photos[5] || photos[0] || null,
       street: street || suburb,
       aboutLead: `A showroom full of samples in ${suburb}, and a team who come to your home to measure, quote and install.`,
@@ -112,7 +115,9 @@
   }
   function hoursListHTML(st) {
     const today = (new Date().getDay() + 6) % 7, [open, status] = openStatus(st.hours);
-    return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${st.hours.map((h, i) => `<div class="hours__row${i === today ? " is-today" : ""}"><span>${DAY_FULL[i]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
+    // Days in a row with the same hours share one line, e.g. "Mon – Fri", single days in full (May, 23 Dec); the line with today is in Medium
+    const groups = []; st.hours.forEach((h, i) => { const g = groups[groups.length - 1]; if (g && g.h === h) g.to = i; else groups.push({ h, from: i, to: i }); });
+    return `<p class="hours__status${open ? "" : " is-closed"}"><span class="hours__dot"></span>${status}</p><div class="hours__days">${groups.map(({ h, from, to }) => `<div class="hours__row${today >= from && today <= to ? " is-today" : ""}"><span>${to > from ? `${DAYS[from]} – ${DAYS[to]}` : DAY_FULL[from]}</span><span${h === "Closed" ? ' class="closed"' : ""}>${h === "Closed" ? "Closed" : esc(h.split(" - ").map(hm).join(" - "))}</span></div>`).join("")}</div><p class="hours__note">Public holiday hours may vary.</p>`;
   }
   const phHTML = (cls) => `<span class="ph ${cls || ""}" role="img" aria-label="Photo coming soon"><svg class="i32"><use href="#i-photo"/></svg></span>`;
   // Team: up to four sit in a row; more than four: arrows and "See all" under the title, and "See all" goes on in rows of four. No names or photos on staging, so everyone has the grey placeholder (no sample portraits: May, 17 Dec); ?team=14 shows a bigger team
@@ -184,7 +189,10 @@
     const r = st.rating ? Math.round(st.rating[0]) : 0;
     $("#rsum-stars").innerHTML = st.rating ? Array.from({ length: 5 }, (_, i) => `<svg${i < r ? "" : ' class="off"'}><use href="#i-star"/></svg>`).join("") : "";
     $("#rsum-stars").setAttribute("aria-label", st.rating ? `${st.rating[0]} out of 5 stars` : "");
-    $("#google-link").href = `https://www.google.com/search?q=${encodeURIComponent(st.name + " reviews")}`;
+    $("#rsum-score").hidden = !st.rating;
+    $("#rsum-score").innerHTML = st.rating ? `${st.rating[0].toFixed(1)}<span class="rsum__of"> / 5</span>` : "";
+    // Staging has no Google place ids, so both open the store on Google (new tab), where the reviews and "Write a review" are
+    $("#google-link").href = $("#google-review").href = `https://www.google.com/search?q=${encodeURIComponent(st.name + " reviews")}`;
     $("#posts").innerHTML = Array.from({ length: 6 }, (_, i) => st.posts[i]
       ? `<li><a class="post" href="https://www.instagram.com/carpetcourtau/" target="_blank" rel="noopener" aria-label="Open Carpet Court on Instagram"><img src="${st.posts[i]}" alt="" loading="lazy" /><span class="post__hover"><svg class="i32"><use href="#i-instagram"/></svg></span></a></li>`
       : `<li>${phHTML("post")}</li>`).join("");
@@ -206,6 +214,8 @@
     renderWork(st);
     renderBooking(st);
   }
+
+  const bookLink = (a, q) => { a.dataset.q = q; if (current) a.href = `#/${current}/book?${q}`; };
 
   /* ---------- Our work (#2248) ---------- */
   // Sample projects (the wireframe's examples), only for ranges the store sells, set in its real suburbs, until stores send real jobs.
@@ -229,19 +239,20 @@
     const areas = st.areas.length ? st.areas : [st.suburb];
     workList = PROJECTS.filter(p => sells(p.cat)).map((p, i) => ({ ...p, suburb: areas[(i * 7 + 2) % areas.length] }));
     const cats = WORK_CATS.filter(c => workList.some(p => p.cat === c));
-    $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="filter" data-cat="${k}" aria-pressed="false">${l}</button>`).join("");
+    const nIn = (c) => c === "all" ? workList.length : workList.filter(p => p.cat === c).length;
+    $("#work-filters").innerHTML = [["all", "All"], ...cats.map(c => [c, c])].map(([k, l]) => `<button type="button" class="filter" data-cat="${k}" aria-pressed="false">${l}<span class="filter__n" aria-label=", ${nIn(k)} project${nIn(k) === 1 ? "" : "s"}">${nIn(k)}</span></button>`).join("");
     // Same-size cards: the photo is a small before/after (the line follows the pointer only over the photo), the words and the link sit under it
     $("#projects").innerHTML = workList.map(p => `<li class="pcard" data-id="${p.id}" data-cat="${p.cat}"><div class="pcard__pics" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" draggable="false" /><img class="is-before" src="${p.img}" alt="" loading="lazy" draggable="false" /><span class="pcard__line"><span class="pcard__knob"><svg><use href="#i-caret-left"/></svg><svg><use href="#i-caret-right"/></svg></span></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span></div><div class="pcard__body"><p class="pcard__cat">${p.cat} · ${esc(p.suburb)}</p><h3 class="pcard__t">${p.t}</h3><p class="pcard__d">${p.rooms}</p><button type="button" class="pcard__go" data-action="show-project" data-id="${p.id}" aria-label="Compare with slider: ${p.t}">Compare with slider<svg class="i20" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><p class="pcard__on"><svg class="i20" aria-hidden="true"><use href="#i-check"/></svg>Showing above</p></div></li>`).join("");
     const hp = workList.find(p => p.id === "hybrid-open-plan") || workList[1] || workList[0];
     $("#whero-go").hidden = $("#whero-pair").hidden = !hp;
     if (hp) {
       $("#whero-go").dataset.id = hp.id;
-      $("#whero-pair").innerHTML = [["after", "After"], ["before", "Before"]].map(([k, l]) => `<span class="whero__${k}"><img${k === "before" ? ' class="is-before"' : ""} src="${hp.img}" alt="${l}: ${esc(hp.t.toLowerCase())} (sample photo)" /><span class="compare__tag compare__tag--${k}">${l}</span></span>`).join("");
+      $("#whero-pair").innerHTML = `<img class="hero__img" src="${hp.img}" alt="Before and after: ${esc(hp.t.toLowerCase())} (sample photo)" /><img class="hero__img is-before whero__b" src="${hp.img}" alt="" /><span class="whero__line" aria-hidden="true"></span><span class="compare__tag compare__tag--before">Before</span><span class="compare__tag compare__tag--after">After</span>`;
     }
     workCat = "all"; workSel = null;
     setWorkCat("all", null);
   }
-  const WORK_FIRST = 6; // projects shown before "Show more"
+  const WORK_FIRST = 12; // projects shown before "Show more": three rows of four (Matt's frame)
   let workAll = false;
   function setWorkCat(cat, projectId, all = false) {
     if (!workStore) return;
@@ -256,8 +267,9 @@
     const more = $("#projects-more");
     more.hidden = n <= WORK_FIRST; more.setAttribute("aria-expanded", String(all));
     more.textContent = all ? "Show fewer" : `Show ${n - WORK_FIRST} more project${n - WORK_FIRST === 1 ? "" : "s"}`;
-    // The big before and after above stays as it is while filtering; it changes only when a project is picked
-    const pick = workList.find(p => p.id === projectId) || workList.find(p => p.id === workSel) || workList.find(p => cat === "all" || p.cat === cat);
+    // The category bar sits above the slider (Matt, 18 Dec): a category shows its first project there, unless the one showing is already in it
+    const inCat = (p) => cat === "all" || p.cat === cat;
+    const pick = workList.find(p => p.id === projectId) || workList.find(p => p.id === workSel && inCat(p)) || workList.find(inCat);
     showProject(pick ? pick.id : null, false);
   }
   function showProject(id, scroll) {
@@ -270,7 +282,7 @@
     $("#proj-t").textContent = p.t;
     $("#proj-story").textContent = p.story;
     $("#proj-facts").innerHTML = [["Suburb", p.suburb], ["Rooms", p.rooms], ["Product", "Product name"], ["Completed", "Month 20XX"]].map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-    $("#proj-book").dataset.for = p.cat;
+    bookLink($("#proj-book"), `for=${encodeURIComponent(p.cat)}`);
     [["before", "Before"], ["after", "After"]].forEach(([k, l]) => { const im = $(`.compare__${k}`); im.src = p.img; im.alt = `${l}: ${p.t.toLowerCase()} (sample photo)`; });
     setPos(50);
     const base = location.hash.split("?")[0];
@@ -398,7 +410,7 @@
     const mine = partnersIn(st)[name] || [], box = $("#area-partners");
     box.hidden = !mine.length;
     box.innerHTML = `<p class="area-card__ph">Local partners in ${esc(name)}</p>` + mine.slice(0, 2).map(p => `<div class="lp"><img src="${unsplash(p.img)}" alt="" loading="lazy" /><div><p class="lp__t">${p.t}</p><p class="lp__c">${p.major ? "Major partner · " : ""}${p.c}</p></div></div>`).join("") + (mine.length > 2 ? `<p class="lp__c">and ${mine.length - 2} more below</p>` : "");
-    const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; b.dataset.suburb = name;
+    const b = $("#area-book"); b.textContent = `Get a quote in ${name}`; bookLink(b, `suburb=${encodeURIComponent(name)}`);
     const src = `https://maps.google.com/maps?q=${encodeURIComponent(`${name} ${st.state} Australia`)}&z=13&output=embed`;
     const map = $("#area-map");
     if (map.dataset.src !== src) { map.dataset.src = src; map.innerHTML = `<iframe src="${src}" title="Map of ${esc(name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`; }
@@ -444,8 +456,9 @@
   }
 
   /* ---------- Routing (#/<store-id>/, #/<store-id>/about, /areas, /work) ---------- */
-  const PAGES = { "": "home", about: "about", areas: "areas", work: "work" };
-  const TITLES = { home: "Home", about: "About us", areas: "Areas we service", work: "Our work" };
+  const PAGES = { "": "home", about: "about", areas: "areas", work: "work", book: "book" };
+  const TITLES = { home: "Home", about: "About us", areas: "Areas we service", work: "Our work", book: "Book a measure and quote" };
+  let lastPage = null;
   function route() {
     const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
     const [id, key = ""] = path.split("/");
@@ -465,8 +478,12 @@
     }
     renderStore(st);
     const page = PAGES[key] || "home";
+    // Left the booking page after a booking or request was sent: the next visit starts a new one (a refresh keeps the thank-you)
+    if (lastPage === "book" && page !== "book" && bk.done) { bk = fresh(); bkSave(); }
+    lastPage = page;
     $$("[data-href]").forEach(a => { a.href = `#/${st.id}/${a.dataset.href === "home" ? "" : a.dataset.href}${a.dataset.q ? "?" + a.dataset.q : ""}`; });
     const view = page;
+    document.body.dataset.page = page; // CSS: the footer edge follows the section above it
     $$(".view").forEach(v => { v.hidden = v.dataset.view !== view; });
     // Reviews (Home and About us), Start (not on Our work) and Follow us (every page) are one section each: move them into the open page's slot
     $$("[data-shared]").forEach(sec => { const slot = $(`.view[data-view="${view}"] template[data-slot="${sec.dataset.shared}"]`); if (slot) slot.after(sec); });
@@ -475,6 +492,7 @@
       if (a.dataset.nav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = `${TITLES[page]}: ${st.name}`;
+    if (page === "book") openBookPage(new URLSearchParams(query));
     if (page === "work") { const q = new URLSearchParams(query); setWorkCat(q.get("cat") || workCat, q.get("project")); }
     if (page === "about") renderTeam(Math.max(1, Math.min(40, Number(new URLSearchParams(query).get("team")) || 4)));
     if (page === "areas") { const s = new URLSearchParams(query).get("suburb"); selectSuburb(st.areas.includes(s) ? s : areaSel, false); } // again now the page is visible, so the list scrolls to it
@@ -505,140 +523,246 @@
   scrim.addEventListener("click", () => closeMenu(true));
   mobile.addEventListener("change", e => { if (!e.matches) closeMenu(false); });
 
-  /* ---------- Booking popup (#2249): the Store Pages Booking Modal + Booking Panel ---------- */
-  // Steps as in the Style Guide Booking Panel: Pick a time that suits -> Your details -> You're booked in, or
-  // Request a callback -> Thanks, we'll call you soon. Answers are kept per store for the browser session.
-  // Days come from the store's real opening hours; which slots are taken is sample data.
-  const modal = $("#book-modal"), panel = $("#bpanel");
-  let lastFocus = null, bk = null, bkStore = null;
+  /* ---------- Book a measure and quote (#2245): its own page, as Matt's frame (18 Dec), two tabs at the top of the form card (May, 23 Dec) ----------
+     Four numbered steps. Fields are the CC Style Guide Text Input and Select Field (light grey, no border) with a label above.
+     What's typed is kept per store for the browser session. Two versions (May, 23 Dec, from the 17 Dec popup screens):
+     a store with an online diary books a day and an exact time ("You're booked in"); a store without one takes a request
+     and a best time to call ("Thanks, we've got your request"). Days are the store's real open days; times are SAMPLE.
+     Nothing is sent. */
+  const bookView = $('.view[data-view="book"]');
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July", "Aug", "Sept", "Oct", "Nov", "Dec"];
-  const WD3 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const QUOTE_CATS = ["Carpet", "Hybrid", "Timber", "Laminate", "Vinyl", "Blinds", "Curtains and shutters", "Rugs"];
+  const PARTS = [["morning", "Morning", "8am to 12pm"], ["afternoon", "Afternoon", "12pm to 4pm"], ["late", "Late afternoon", "4pm to 6pm"]];
+  const ROOMS = ["1 room", "2 rooms", "3 rooms", "4 rooms", "5 or more rooms", "Whole home"];
+  const PTYPES = ["House", "Townhouse", "Apartment or unit", "Holiday home", "Rental or investment"];
+  const WHEN = ["As soon as possible", "In the next month", "In 1 to 3 months", "Just getting ideas"];
+  const HOLIDAYS = ["12-25", "12-26", "01-01", "01-26"]; // national public holidays on fixed dates: no visits (the stores' own holiday hours aren't on staging)
+  const DAYS_SHOWN = 6, DAY_PAGES = 4; // six open days at a time, about a month ahead
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fromIso = (v) => { const [y, m, d] = v.split("-").map(Number); return new Date(y, m - 1, d); };
   const dow = (d) => (d.getDay() + 6) % 7;
-  const fmtT = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")}${m < 720 ? "am" : "pm"}`;
-  const dLabel = (s) => { const d = fromIso(s); return `${WD3[dow(d)]} ${d.getDate()} ${MON3[d.getMonth()]}`; };
-  function slotsFor(d) { // the Booking Panel's four times, inside the store's hours that day; some taken (sample)
-    const h = bkStore.hours[dow(d)]; if (!h || h === "Closed") return [];
-    const [o, c] = h.split(" - ").map(toMin);
-    return [540, 630, 780, 870].filter(m => m >= o && m <= c - 60).map((m, i) => ({ m, off: (d.getDate() + i) % 4 === 0 }));
+  const dLong = (v) => { const d = fromIso(v); return `${DAY_FULL[dow(d)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const icon = (id, cls = "i20") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const CALL = ["Any time", ...PARTS.map(([, t, h]) => `${t}, ${h}`)]; // best time to call, for stores without a diary
+  const SLOTS = [480, 540, 630, 720, 780, 870, 960]; // sample visit times: 8:00, 9:00, 10:30am, 12:00, 1:00, 2:30, 4:00pm
+  const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }; // as store-pages/data.js
+  const fmtTime = (m) => { const h = Math.floor(m / 60), h12 = ((h + 11) % 12) + 1; return `${h12}:${String(m % 60).padStart(2, "0")}${h < 12 ? "am" : "pm"}`; };
+  let bk = null, bkStore = null, dayPage = 0, dayGone = false;
+  const fresh = () => ({ v: 6, done: false, want: [], address: "", suburb: "", postcode: "", rooms: ROOMS[0], ptype: PTYPES[0], whenDone: WHEN[0], mode: "book", doneMode: "book", day: null, time: null, callTime: CALL[0], cbDay: "Any day", first: "", last: "", mobile: "", email: "", notes: "", news: false });
+  const bkKey = () => "cc-book-" + bkStore.id;
+  function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: kept in memory only */ } }
+  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 6) bk = fresh(); }
+  function renderBooking(st) {
+    bkStore = st; bkLoad();
+    $("#bstore-page").href = `../store-pages/#/store/${st.id}`;
+    $("#bqantas").hidden = !st.services.includes("Qantas Points");
+    // Hero photo: the store's own front (real photos only), else its hero photo, else a grey placeholder
+    const img = st.frontImg || st.heroImg;
+    $("#book-media").innerHTML = img ? `<img class="hero__img" src="${img}" alt="The front of ${esc(st.name)}" />` : phHTML("hero__img");
+    // With an online diary they book a time; without one they send a request and the team calls (same sample flag as Store Details)
+    const diary = diaryOn();
+    $("#book-t").textContent = diary ? "Book your free measure and quote" : "Request your free measure and quote";
+    $("#book-lead").textContent = diary ? st.bookLead : `Tell us a little about your project and the ${st.short} team will call you to arrange a time that suits. They'll come to your home, measure up and give you a written quote.`;
   }
-  function bkRange() { const a = new Date(); a.setHours(0, 0, 0, 0); a.setDate(a.getDate() + 1); const b = new Date(a); b.setDate(b.getDate() + 34); return [a, b]; }
-  const freeDay = (d) => { const [a, b] = bkRange(); return d >= a && d <= b && slotsFor(d).some(s => !s.off); };
-  const fresh = () => ({ v: 2, step: "times", month: null, day: null, time: null, name: "", mobile: "", when: "Any time", for: "" });
-  const bkKey = () => "cc-booking-" + (bkStore && bkStore.id);
-  function bkSave() { try { sessionStorage.setItem(bkKey(), JSON.stringify(bk)); } catch (err) { /* private mode: memory only */ } }
-  function bkLoad() { try { bk = JSON.parse(sessionStorage.getItem(bkKey())); } catch (err) { bk = null; } if (!bk || bk.v !== 2) bk = fresh(); }
-  function renderBooking(st) { bkStore = st; bkLoad(); }
-  const icon = (id, cls = "i20") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
-  const asked = () => bk.for || bk.suburb ? esc((bk.for || "your home").toLowerCase()) + (bk.suburb ? ` in ${esc(bk.suburb)}` : "") : ""; // "your home in Albert Park" from the suburb finder, or "carpet" from a project
-  const what = () => `Free in-home measure${asked() ? ` (${asked()})` : ""} · ${esc(bkStore.name)}`;
-  const summary = (change) => `<div class="bsum">${icon("i-calendar")}<div class="bsum__txt"><p class="bsum__t">${dLabel(bk.day)}, ${fmtT(bk.time)}</p><p class="bsum__s">${what()}</p></div>${change ? `<button type="button" class="bsum__change" data-bk="times">Change</button>` : ""}</div>`;
-  const head = (over, title, sub) => `<div class="sh"><p class="sh__over">${over}</p><h2 class="sh__t" id="bm-title" tabindex="-1">${title}</h2>${sub ? `<p class="sh__sub">${sub}</p>` : ""}</div>`;
-  const field = (name, label, ph, type = "text", extra = "") => `<label class="bfield"><span class="bfield__l">${label}</span><input name="${name}" type="${type}" placeholder="${ph}" value="${esc(bk[name] || "")}" ${extra} /><span class="bfield__err" id="err-${name}"></span></label>`;
-  function calHTML() {
-    const [a, b] = bkRange();
-    if (!bk.month) { const f = new Date(a); while (f <= b && !freeDay(f)) f.setDate(f.getDate() + 1); bk.month = iso(f).slice(0, 7); }
-    const [y, m] = bk.month.split("-").map(Number);
-    const prev = y * 12 + m <= a.getFullYear() * 12 + a.getMonth() + 1, next = y * 12 + m >= b.getFullYear() * 12 + b.getMonth() + 1;
-    const first = dow(new Date(y, m - 1, 1)), days = new Date(y, m, 0).getDate();
-    let cells = `<span class="day" aria-hidden="true"></span>`.repeat(first);
-    for (let d = 1; d <= days; d++) { const dt = new Date(y, m - 1, d), id = iso(dt), sel = bk.day === id;
-      cells += freeDay(dt) ? `<button type="button" class="day day--avail${sel ? " is-selected" : ""}" data-day="${id}" aria-pressed="${sel}" aria-label="${dLabel(id)}${sel ? ", selected" : ""}">${d}</button>` : `<span class="day" aria-label="${dLabel(id)}, unavailable">${d}</span>`; }
-    return `<div class="cal"><div class="cal__month"><p class="cal__name" aria-live="polite">${MONTHS[m - 1]} ${y}</p>
-      <button type="button" class="cal__nav" data-month="-1" aria-label="Previous month" ${prev ? "disabled" : ""}>${icon("i-caret-left")}</button>
-      <button type="button" class="cal__nav" data-month="1" aria-label="Next month" ${next ? "disabled" : ""}>${icon("i-caret-right")}</button></div>
-      <div class="cal__grid" role="group" aria-label="${MONTHS[m - 1]} ${y}">${WD3.map(w => `<span class="cal__wd" aria-hidden="true">${w.toUpperCase()}</span>`).join("")}${cells}</div></div>`;
+  // Book a measure / Request a call back (May, 23 Dec): tabs switch only the form card; a store without a diary has only the request
+  const reqMode = () => !diaryOn() || bk.mode === "request";
+  const cbMode = () => diaryOn() && bk.mode === "request"; // the short call back form (stores without a diary keep the longer request)
+  // Best day to call: the store's next six open days, whatever its diary says
+  function callDays() {
+    const out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    for (let k = 1; k <= 30 && out.length < DAYS_SHOWN; k++) { d.setDate(d.getDate() + 1); const h = bkStore.hours[dow(d)]; if (h && h !== "Closed" && !HOLIDAYS.includes(iso(d).slice(5))) out.push(dLong(iso(d))); }
+    return ["Any day", ...out];
   }
-  function stepHTML() {
-    const s = bk.step;
-    if (s === "times") {
-      const slots = bk.day ? slotsFor(fromIso(bk.day)) : [], left = slots.filter(x => !x.off).length;
-      return head("Book online", "Pick a time that suits", (asked() ? `For ${asked()}. ` : "") + "Live availability from the store's diary") + `<div class="bcard">${calHTML()}
-        ${bk.day ? `<div class="btimes"><p class="times-label"><b>${dLabel(bk.day)}</b><span class="left">· ${left} time${left === 1 ? "" : "s"} left</span></p><div class="times" role="group" aria-label="Times on ${dLabel(bk.day)}">${slots.map(x => `<button type="button" class="slot${bk.time === x.m ? " is-selected" : ""}" data-time="${x.m}" ${x.off ? `disabled aria-label="${fmtT(x.m)}, taken"` : `aria-pressed="${bk.time === x.m}"`}>${fmtT(x.m)}${bk.time === x.m ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>` : `<p class="note">Pick a day to see times.</p>`}
-        <div class="baction"><button type="button" class="btn btn--primary btn--block" data-bk="details" ${bk.time != null ? "" : 'disabled aria-disabled="true"'}>Continue</button><p class="note">${bk.time != null ? "Two fields after this. No account needed." : "Pick a time to continue. Two fields after that, no account needed."}</p></div></div>
-        <hr class="divider" /><p class="note">Rather we called you? The store will ring back the same day.</p><button type="button" class="btn btn--secondary btn--block" data-bk="callback">Request a callback</button>`;
+  function renderTabs() {
+    const show = diaryOn() && !bk.done, req = reqMode(), el = $("#bk-tabs");
+    el.hidden = !show;
+    el.innerHTML = show ? [["book", "Book a measure", "i-ruler"], ["request", "Request a call back", "i-phone"]].map(([m, l, ic]) => { const on = (m === "request") === req; return `<button type="button" class="btab" role="tab" id="bk-tab-${m}" data-mode="${m}" aria-selected="${on}" aria-controls="pane-book" tabindex="${on ? 0 : -1}">${icon(ic)}<span>${l}</span></button>`; }).join("") : "";
+    const kind = bk.done ? bk.doneMode : cbMode() ? "callback" : req ? "request" : "book";
+    $("#bnext1-t").textContent = kind === "book" ? "You're booked in" : "We call you";
+    $("#bnext1-d").textContent = kind === "book" ? "We send a confirmation by SMS and email, and a reminder the day before." : kind === "callback" ? "At the time you picked, to answer your questions and book a visit if you'd like one." : "Usually within one business day, to arrange a day and time.";
+  }
+  // SAMPLE: about 6 in 7 stores have an online diary, as on Store Details; a store with no opening hours can't
+  const hasDiary = () => bkStore.hours.some(h => h && h !== "Closed") && hashStr(bkStore.id) % 7 !== 0;
+  const diaryOn = () => hasDiary() && openDays().length > 0; // and at least one free time in the next weeks
+  // SAMPLE free times on a day: inside the store's hours, about two in three taken off the list the same way every time
+  function timesFor(v) {
+    const d = fromIso(v), h = bkStore.hours[dow(d)] || "", [open, close] = h.split("-").map(toMin);
+    if (open == null || close == null) return [];
+    return SLOTS.filter(t => t >= open && t + 60 <= close && hashStr(bkStore.id + v + t) % 3 !== 0);
+  }
+  const quoteCats = () => QUOTE_CATS.filter(c => c === "Blinds" || c === "Curtains and shutters" ? bkStore.services.includes("Curtains & Blinds") : bkStore.services.includes(c));
+  function openDays() {
+    const out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    for (let k = 1; k <= 60 && out.length < DAYS_SHOWN * DAY_PAGES; k++) { d.setDate(d.getDate() + 1); const h = bkStore.hours[dow(d)]; if (h && h !== "Closed" && !HOLIDAYS.includes(iso(d).slice(5)) && timesFor(iso(d)).length) out.push(iso(d)); }
+    return out;
+  }
+
+  // ----- Pieces of the form: a label above a Style Guide field -----
+  const opt = ` <span class="bfield__opt">(optional)</span>`;
+  const fieldHTML = (name, label, o = {}) => `<div class="bfield ${o.cls || ""}"><label class="bfield__l" for="bk-${name}">${label}${o.opt ? opt : ""}</label><input class="sg-input" id="bk-${name}" name="${name}" type="${o.type || "text"}"${o.ph ? ` placeholder="${o.ph}"` : ""}${o.ac ? ` autocomplete="${o.ac}"` : ""}${o.im ? ` inputmode="${o.im}"` : ""}${o.list ? ` list="${o.list}"` : ""}${o.max ? ` maxlength="${o.max}"` : ""} value="${esc(bk[name] || "")}" /><p class="bfield__err" id="bk-${name}-err"></p></div>`;
+  const selectHTML = (name, label, opts, o = {}) => `<div class="bfield ${o.cls || ""}"><label class="bfield__l" for="bk-${name}">${label}</label><select class="sg-input sg-select" id="bk-${name}" name="${name}">${opts.map(v => `<option${v === bk[name] ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></div>`;
+  const stepHd = (n, t, sub, of = 4) => `<legend class="bstep__h"><span class="bstep__n" aria-hidden="true">${n}</span><span><span class="sr">Step ${n} of ${of}: </span>${t}</span></legend>${sub ? `<p class="bstep__sub">${sub}</p>` : ""}`;
+  function daysHTML() {
+    const all = openDays(), page = all.slice(dayPage * DAYS_SHOWN, dayPage * DAYS_SHOWN + DAYS_SHOWN), last = Math.ceil(all.length / DAYS_SHOWN) - 1;
+    return `<div class="bdays" role="group" aria-label="Day">${page.map(v => { const d = fromIso(v), on = bk.day === v; return `<button type="button" class="bday" data-day="${v}" aria-pressed="${on}" aria-label="${dLong(v)}"><span class="bday__w">${DAYS[dow(d)]}</span><span class="bday__d">${d.getDate()}</span><span class="bday__m">${MONTHS[d.getMonth()].slice(0, 3)}</span></button>`; }).join("")}</div>
+      <div class="bdays__nav"><button type="button" class="btext" data-daypage="-1"${dayPage <= 0 ? " hidden" : ""}>${icon("i-caret-left")}Earlier days</button><button type="button" class="btext" data-daypage="1"${dayPage >= last ? " hidden" : ""}>Later days${icon("i-caret-right")}</button></div>`;
+  }
+  function timesHTML() {
+    if (!bk.day) return `<p class="btimes__hint">Pick a day to see its free times.</p>`;
+    const ts = timesFor(bk.day), groups = [["Morning", ts.filter(t => t < 720)], ["Afternoon", ts.filter(t => t >= 720)]].filter(g => g[1].length);
+    return `<div class="btimes" role="group" aria-label="Free times on ${dLong(bk.day)}">${groups.map(([l, list]) => `<div class="btimes__g"><p class="btimes__l">${l}</p><div class="btimes__row">${list.map(t => `<button type="button" class="btime" data-time="${t}" aria-pressed="${bk.time === t}">${fmtTime(t)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  }
+  // Request a call back (May, 23 Dec): only what the team needs to call back; the home's details are asked on the call or at the visit
+  function callbackFormHTML() {
+    const tel = bkStore.phone.replace(/[^\d+]/g, "");
+    return `<form class="bform" id="bk-form" novalidate>
+      <p class="bform__call">Can't wait? Call the ${esc(bkStore.short)} team now on <a href="tel:${tel}">${esc(bkStore.phone)}</a>.</p>
+      <fieldset class="bstep" id="bk-want">${stepHd(1, `<span id="bk-want-l">What would you like to talk about?</span>${opt}`, "Pick anything you're thinking about, so the team can be ready.", 3)}
+        <div class="bchips" role="group" aria-labelledby="bk-want-l">${quoteCats().map(c => `<button type="button" class="chip bchip" data-chip="want" data-v="${c}" aria-pressed="${bk.want.includes(c)}">${c}</button>`).join("")}</div></fieldset>
+      <fieldset class="bstep">${stepHd(2, "Your details", "", 3)}
+        <div class="bgrid">${fieldHTML("first", "First name", { ph: "First name", ac: "given-name" })}${fieldHTML("last", "Last name", { ph: "Last name", ac: "family-name" })}${fieldHTML("mobile", "Mobile", { type: "tel", ph: "04XX XXX XXX", ac: "tel", im: "tel" })}${fieldHTML("email", "Email", { type: "email", ph: "you@example.com", ac: "email", opt: true })}
+          ${fieldHTML("suburb", "Suburb", { ph: `e.g. ${esc(bkStore.suburb)}`, ac: "address-level2", list: "bk-suburbs" })}${fieldHTML("postcode", "Postcode", { ph: "e.g. 3205", ac: "postal-code", im: "numeric", max: 4 })}</div>
+      </fieldset>
+      <fieldset class="bstep" id="bk-when">${stepHd(3, "When's best to call?", `The ${esc(bkStore.short)} team will call you then to answer your questions, and book a visit if you'd like one.`, 3)}
+        <div class="bgrid">${selectHTML("cbDay", "Best day", callDays())}${selectHTML("callTime", "Best time", CALL)}
+          <div class="bfield span2"><label class="bfield__l" for="bk-notes">Anything we should know?${opt}</label><textarea class="sg-input" id="bk-notes" name="notes" rows="3" placeholder="e.g. the look you're after, or questions you have">${esc(bk.notes)}</textarea></div>
+        </div>
+        <label class="sg-check" for="bk-news"><input id="bk-news" type="checkbox" name="news"${bk.news ? " checked" : ""} /><span>Keep me up to date with Carpet Court offers and inspiration. You can unsubscribe at any time.</span></label>
+      </fieldset>
+      <div class="bfoot"><p class="bfoot__p">By sending this request you agree to our Privacy Policy. We'll only use your details to call you back.</p><button type="submit" class="btn btn--primary bsend">Request a call back${icon("i-arrow-right")}</button></div>
+    </form><datalist id="bk-suburbs">${(bkStore.areas.length ? bkStore.areas : [bkStore.suburb]).map(a => `<option value="${esc(a)}"></option>`).join("")}</datalist>`;
+  }
+  function bookFormHTML() {
+    if (cbMode()) return callbackFormHTML();
+    const diary = !reqMode(), tel = bkStore.phone.replace(/[^\d+]/g, "");
+    return `<form class="bform" id="bk-form" novalidate>
+      <p class="bform__call">Rather talk it through first? Call the ${esc(bkStore.short)} team on <a href="tel:${tel}">${esc(bkStore.phone)}</a>.</p>
+      <fieldset class="bstep" id="bk-want">${stepHd(1, `<span id="bk-want-l">What would you like quoted?</span>`, "Choose everything you're thinking about. You can change your mind on the day.")}
+        <div class="bchips" role="group" aria-labelledby="bk-want-l">${quoteCats().map(c => `<button type="button" class="chip bchip" data-chip="want" data-v="${c}" aria-pressed="${bk.want.includes(c)}">${c}</button>`).join("")}</div><p class="bfield__err" id="bk-want-err"></p></fieldset>
+      <fieldset class="bstep">${stepHd(2, "About your property")}
+        <div class="bgrid">
+          ${fieldHTML("address", "Street address", { ph: "e.g. 12 Smith Street", ac: "address-line1", cls: "span2" })}
+          ${fieldHTML("suburb", "Suburb", { ph: `e.g. ${esc(bkStore.suburb)}`, ac: "address-level2", list: "bk-suburbs" })}${fieldHTML("postcode", "Postcode", { ph: "e.g. 3205", ac: "postal-code", im: "numeric", max: 4 })}
+          ${selectHTML("rooms", "Number of rooms", ROOMS)}${selectHTML("ptype", "Property type", PTYPES)}
+          ${selectHTML("whenDone", "When do you want it done?", WHEN, { cls: "span2" })}
+        </div>
+      </fieldset>
+      ${diary ? `<fieldset class="bstep" id="bk-when">${stepHd(3, "Pick a day and time", "These are the next days with free times in the store's diary. Each visit takes about an hour.")}
+        <div id="bk-days">${daysHTML()}</div><p class="bfield__err" id="bk-day-err">${dayGone ? "The day you picked has passed. Pick another day." : ""}</p>
+        <div id="bk-times">${timesHTML()}</div><p class="bfield__err" id="bk-time-err"></p>
+      </fieldset>` : `<fieldset class="bstep" id="bk-when">${stepHd(3, "When's best to call?", diaryOn() ? `The ${esc(bkStore.short)} team will call you to talk it through and arrange a day and time.` : `There's no online diary at ${esc(bkStore.short)} yet, so the team will call you to arrange a day and time.`)}
+        <div class="bgrid">${selectHTML("callTime", `Best time to call${opt}`, CALL)}</div>
+      </fieldset>`}
+      <fieldset class="bstep">${stepHd(4, "Your details")}
+        <div class="bgrid">${fieldHTML("first", "First name", { ph: "First name", ac: "given-name" })}${fieldHTML("last", "Last name", { ph: "Last name", ac: "family-name" })}${fieldHTML("mobile", "Mobile", { type: "tel", ph: "04XX XXX XXX", ac: "tel", im: "tel" })}${fieldHTML("email", "Email", { type: "email", ph: "you@example.com", ac: "email" })}
+          <div class="bfield span2"><label class="bfield__l" for="bk-notes">Anything we should know?${opt}</label><textarea class="sg-input" id="bk-notes" name="notes" rows="3" placeholder="e.g. stairs, pets, access, the look you're after">${esc(bk.notes)}</textarea></div>
+        </div>
+        <label class="sg-check" for="bk-news"><input id="bk-news" type="checkbox" name="news"${bk.news ? " checked" : ""} /><span>Keep me up to date with Carpet Court offers and inspiration. You can unsubscribe at any time.</span></label>
+      </fieldset>
+      <div class="bfoot"><p class="bfoot__p">By ${diary ? "booking" : "sending this request"} you agree to our Privacy Policy. We'll only use your details to arrange your measure and quote.</p><button type="submit" class="btn btn--primary bsend">${diary ? "Book my free measure" : "Request my free measure &amp; quote"}${icon("i-arrow-right")}</button></div>
+    </form><datalist id="bk-suburbs">${(bkStore.areas.length ? bkStore.areas : [bkStore.suburb]).map(a => `<option value="${esc(a)}"></option>`).join("")}</datalist>`;
+  }
+  function doneHTML() {
+    if (bk.doneMode === "callback") {
+      const [part, hrs] = bk.callTime.split(", "), when = [bk.cbDay !== "Any day" && `on ${bk.cbDay}`, hrs && `in the ${part.toLowerCase()} (${hrs})`].filter(Boolean).join(" ");
+      const rows = [["Best time to call", `${bk.cbDay} · ${bk.callTime}`], ["Suburb", `${bk.suburb} ${bk.postcode}`], bk.want.length && ["To talk about", list(bk.want)]].filter(Boolean);
+      return `<div class="bdone" id="bk-done" tabindex="-1">${icon("i-check-ring", "i48")}<h2 class="bdone__t">Thanks ${esc(bk.first)}, we'll call you soon</h2>
+      <p class="bdone__d">The ${esc(bkStore.short)} team will call you on ${esc(bk.mobile)} ${when ? esc(when) : "within one business day"}.${bk.email ? " We'll also send a confirmation by email." : ""}</p>
+      <dl class="bdone__l">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <div class="bacts"><a class="btn btn--primary" href="#/${bkStore.id}/">Back to Home</a><button type="button" class="btn btn--secondary" data-bk="edit">Edit my request</button></div></div>`;
     }
-    if (s === "details") return `<button type="button" class="bback" data-bk="times">${icon("i-caret-left", "i16")}Back to times</button>` + head("Book online", "Your details", "We'll text you a confirmation and a reminder the day before.") + summary(true) +
-      `<form class="bform" id="bk-form" novalidate>${field("name", "Full name", "Your full name", "text", 'autocomplete="name"')}${field("mobile", "Mobile number", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}<button type="submit" class="btn btn--primary btn--block">Confirm booking</button><p class="note">By booking you agree to our Privacy Policy. No account needed.</p></form>`;
-    if (s === "booked") {
-      const d = fromIso(bk.day), start = new Date(d); start.setMinutes(bk.time); const end = new Date(start.getTime() + 60 * 60000);
-      const z = (t) => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Free measure & quote: " + bkStore.name)}&dates=${z(start)}/${z(end)}&location=${encodeURIComponent(bkStore.address)}`;
-      return `<div class="bdone">${icon("i-check-circle", "i40")}<h2 class="sh__t" id="bm-title" tabindex="-1">You're booked in</h2><p class="sh__sub">The store will see you on ${dLabel(bk.day)} at ${fmtT(bk.time)}. We've texted a confirmation to ${esc(bk.mobile)}.</p></div>${summary(false)}
-        <a class="btn btn--secondary btn--block" href="${gcal}" target="_blank" rel="noopener">Add to calendar</a><a class="btext" href="https://www.google.com/maps/search/?api=1&query=${bkStore.lat},${bkStore.lng}" target="_blank" rel="noopener">Get directions</a>`;
-    }
-    if (s === "callback") return `<button type="button" class="bback" data-bk="times">${icon("i-caret-left", "i16")}Back to booking</button>` + head("Call me back", "Request a callback", `The store will ring you back the same day (${esc(bkStore.hoursShort.replace(/ · Sun closed/, ""))}).`) +
-      `<form class="bform" id="cb-form" novalidate>${field("name", "Full name", "Your full name", "text", 'autocomplete="name"')}${field("mobile", "Mobile number", "04XX XXX XXX", "tel", 'autocomplete="tel" inputmode="tel"')}
-        <div class="bfield"><span class="bfield__l" id="when-l">Best time to call</span><div class="when" role="group" aria-labelledby="when-l">${["Morning", "Afternoon", "Any time"].map(w => `<button type="button" class="slot${bk.when === w ? " is-selected" : ""}" data-when="${w}" aria-pressed="${bk.when === w}">${w}${bk.when === w ? icon("i-check", "i16") : ""}</button>`).join("")}</div></div>
-        <button type="submit" class="btn btn--primary btn--block">Request callback</button></form>`;
-    if (s === "sent") return `<div class="bdone">${icon("i-check-circle", "i40")}<h2 class="sh__t" id="bm-title" tabindex="-1">Thanks, we'll call you soon</h2><p class="sh__sub">${esc(bkStore.name)} will call ${esc(bk.mobile)} ${bk.when === "Morning" ? "in the morning" : bk.when === "Afternoon" ? "in the afternoon" : "the same day"}.</p><button type="button" class="btext" data-bk="times">Back to booking</button></div>`;
-    return "";
+    const booked = bk.doneMode === "book" && !!(bk.day && bk.time != null), where = `${bk.address}, ${bk.suburb} ${bk.postcode}`;
+    const rows = [!booked && ["Best time to call", bk.callTime], ["Where", where], bk.want.length && ["To quote", list(bk.want)]].filter(Boolean);
+    const dl = `<dl class="bdone__l">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+    const acts = (edit) => `<div class="bacts"><a class="btn btn--primary" href="#/${bkStore.id}/">Back to Home</a><button type="button" class="btn btn--secondary" data-bk="edit">${edit}</button></div>`;
+    if (booked) return `<div class="bdone" id="bk-done" tabindex="-1">${icon("i-check-ring", "i48")}<h2 class="bdone__t">You're booked in, ${esc(bk.first)}</h2>
+      <p class="bdone__when">${icon("i-calendar")}<span>${dLong(bk.day)}, ${fmtTime(bk.time)}</span></p>
+      <p class="bdone__d">Your consultant will visit you in ${esc(bk.suburb)} with samples. We'll send a confirmation by SMS and email, plus a reminder the day before.</p>
+      ${dl}${acts("Change my booking")}</div>`;
+    return `<div class="bdone" id="bk-done" tabindex="-1">${icon("i-check-ring", "i48")}<h2 class="bdone__t">Thanks ${esc(bk.first)}, we've got your request</h2>
+      <p class="bdone__d">The ${esc(bkStore.short)} team will call you on ${esc(bk.mobile)} to arrange a time to visit you in ${esc(bk.suburb)} with samples, usually within one business day. We'll also send a confirmation by email.</p>
+      ${dl}${acts("Edit my request")}</div>`;
   }
-  function go(step, focusSel) {
-    if (step === "details" && (!bk.day || bk.time == null)) step = "times";
-    bk.step = step; bkSave();
-    panel.innerHTML = stepHTML(); panel.dataset.step = step;
-    const f = focusSel ? $(focusSel, panel) : $("#bm-title", panel);
-    if (f) f.focus({ preventScroll: !!focusSel });
-    if (!focusSel) $(".bmodal", modal).scrollTop = 0;
+  const renderPane = () => { $("#pane-book").innerHTML = bk.done ? doneHTML() : bookFormHTML(); renderTabs(); };
+  // Arriving on the page: from a project or a suburb that's filled in; a booking that was finished starts again
+  function openBookPage(q) {
+    if (bk.done && (q.get("for") || q.get("suburb"))) bk = fresh();
+    const cat = q.get("for"); if (cat) { const c = quoteCats().find(x => x.toLowerCase().startsWith(cat.toLowerCase())); if (c && !bk.want.includes(c)) bk.want.push(c); }
+    const sub = q.get("suburb"); if (sub) bk.suburb = sub;
+    if (q.get("tab") === "callback") bk.mode = "request"; // old links to the call back tab
+    const all = openDays();
+    dayGone = !!bk.day && !all.includes(bk.day) && !bk.done;
+    if (dayGone) { bk.day = null; bk.time = null; }
+    if (bk.day && bk.time != null && !timesFor(bk.day).includes(bk.time) && !bk.done) bk.time = null;
+    if (!bk.done && !callDays().includes(bk.cbDay)) bk.cbDay = "Any day";
+    dayPage = bk.day ? Math.floor(all.indexOf(bk.day) / DAYS_SHOWN) : 0;
+    bkSave(); renderPane();
+    const base = location.hash.split("?")[0]; if (q.toString()) history.replaceState(null, "", base); // the product or suburb is filled in now
   }
-  function openBook(o = {}) {
-    if (!bkStore) return;
-    closeMenu(false);
-    lastFocus = document.activeElement;
-    if (bk.step === "booked" || bk.step === "sent") bk = fresh(); // a finished booking: start a new one
-    if (o.for) bk.for = o.for;
-    if (o.suburb != null) bk.suburb = o.suburb;
-    modal.hidden = false; document.body.style.overflow = "hidden";
-    go(o.path === "callback" ? "callback" : bk.step);
+
+  // ----- Checks (only on send; a message goes as soon as it's right) -----
+  const RULES = {
+    address: v => v ? "" : "Enter your street address",
+    suburb: v => v ? "" : "Enter your suburb",
+    postcode: v => /^\d{4}$/.test(v) ? "" : "Enter your 4-digit postcode",
+    first: v => v ? "" : "Enter your first name",
+    last: v => v ? "" : "Enter your last name",
+    mobile: v => /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a 10-digit mobile, e.g. 0412 345 678",
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email like name@example.com",
+  };
+  function showErr(el, msg) {
+    const er = $(`#${el.id}-err`); el.closest(".bfield").classList.toggle("is-bad", !!msg); el.setAttribute("aria-invalid", String(!!msg));
+    er.textContent = msg; if (msg) el.setAttribute("aria-describedby", er.id); else el.removeAttribute("aria-describedby");
   }
-  function closeBook() {
-    if (modal.hidden) return;
-    if (bk.step === "booked" || bk.step === "sent") { bk = fresh(); bkSave(); }
-    modal.hidden = true; document.body.style.overflow = "";
-    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
-  }
-  modal.addEventListener("click", e => {
-    if (e.target === modal) { closeBook(); return; }
-    const t = e.target;
-    const day = t.closest("[data-day]"); if (day) { bk.day = day.dataset.day; bk.time = null; go("times", `[data-day="${bk.day}"]`); return; }
-    const time = t.closest("[data-time]"); if (time && !time.disabled) { bk.time = Number(time.dataset.time); go("times", `[data-time="${bk.time}"]`); return; }
-    const mv = t.closest("[data-month]"); if (mv && !mv.disabled) { const [y, m] = bk.month.split("-").map(Number); bk.month = iso(new Date(y, m - 1 + Number(mv.dataset.month), 1)).slice(0, 7); go("times", `[data-month="${mv.dataset.month}"]`); return; }
-    const when = t.closest("[data-when]"); if (when) { bk.when = when.dataset.when; go("callback", `[data-when="${bk.when}"]`); return; }
-    const nav = t.closest("[data-bk]"); if (nav) go(nav.dataset.bk);
-  });
-  modal.addEventListener("input", e => { const el = e.target; if (el.name === "name" || el.name === "mobile") { bk[el.name] = el.value; bkSave(); if (el.getAttribute("aria-invalid") === "true" && !bErr(el)) showErr(el, ""); } });
-  const bErr = (el) => { const v = el.value.trim(); if (el.name === "name") return v ? "" : "Enter your full name"; return /^(\+?61|0)4\d{8}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Enter a 10-digit Australian mobile, e.g. 0412 345 678"; };
-  function showErr(el, msg) { el.setAttribute("aria-invalid", String(!!msg)); el.closest(".bfield").classList.toggle("is-bad", !!msg); const er = $(`#err-${el.name}`, panel); er.textContent = msg; if (msg) el.setAttribute("aria-describedby", er.id); else el.removeAttribute("aria-describedby"); }
-  modal.addEventListener("submit", e => {
+  const groupErr = (id, msg) => { const er = $(`#${id}-err`); if (er) er.textContent = msg; };
+  bookView.addEventListener("submit", e => {
     e.preventDefault();
-    let first = null;
-    $$("input[name]", e.target).forEach(el => { const msg = bErr(el); showErr(el, msg); if (msg && !first) first = el; });
-    if (first) { first.focus(); return; }
-    go(e.target.id === "bk-form" ? "booked" : "sent");
+    const form = e.target, bad = [];
+    const cb = cbMode();
+    if (!cb && quoteCats().length && !bk.want.length) { groupErr("bk-want", "Pick at least one"); bad.push($("[data-chip]", form)); }
+    $$("input[id]", form).filter(el => RULES[el.name]).forEach(el => { const v = el.value.trim(), msg = cb && el.name === "email" && !v ? "" : RULES[el.name](v); showErr(el, msg); if (msg) bad.push(el); });
+    if ($("#bk-days", form)) { // the day and time sit between the address and the details, so they go in that order
+      const at = bad.findIndex(el => ["first", "last", "mobile", "email"].includes(el.name)), add = [];
+      if (!bk.day) { groupErr("bk-day", "Pick a day"); add.push($("[data-day]", form)); }
+      else if (bk.time == null) { groupErr("bk-time", "Pick a time"); add.push($("[data-time]", form)); }
+      bad.splice(at < 0 ? bad.length : at, 0, ...add);
+    }
+    if (bad.length) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    bk.done = true; bk.doneMode = cb ? "callback" : reqMode() ? "request" : "book"; dayGone = false; bkSave(); renderPane();
+    $("#bk-done").focus({ preventScroll: true });
+    $("#bcard").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  modal.addEventListener("keydown", e => {
-    if (e.key !== "Tab") return;
-    const f = $$("button, a[href], input", modal).filter(el => !el.disabled && el.offsetParent !== null); const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  bookView.addEventListener("input", e => {
+    const el = e.target; if (!el.name || !(el.name in bk)) return;
+    bk[el.name] = el.type === "checkbox" ? el.checked : el.value; bkSave();
+    if (el.getAttribute("aria-invalid") === "true" && RULES[el.name] && !RULES[el.name](el.value.trim())) showErr(el, "");
+  });
+  bookView.addEventListener("click", e => {
+    const t = e.target;
+    const chip = t.closest("[data-chip]"); if (chip) { const v = chip.dataset.v, on = !bk.want.includes(v); bk.want = on ? [...bk.want, v] : bk.want.filter(x => x !== v); chip.setAttribute("aria-pressed", String(on)); bkSave(); if (bk.want.length) groupErr("bk-want", ""); return; }
+    const day = t.closest("[data-day]"); if (day) { if (bk.day !== day.dataset.day) bk.time = null; bk.day = day.dataset.day; dayGone = false; bkSave(); $$("[data-day]", bookView).forEach(b => b.setAttribute("aria-pressed", String(b === day))); groupErr("bk-day", ""); $("#bk-times").innerHTML = timesHTML(); return; }
+    const tab = t.closest("[data-mode]"); if (tab) { if (bk.mode !== tab.dataset.mode) { bk.mode = tab.dataset.mode; bkSave(); renderPane(); } $(`#bk-tab-${bk.mode}`).focus(); return; }
+    const tm = t.closest("[data-time]"); if (tm) { bk.time = Number(tm.dataset.time); bkSave(); $$("[data-time]", bookView).forEach(b => b.setAttribute("aria-pressed", String(b === tm))); groupErr("bk-time", ""); return; }
+    const pg = t.closest("[data-daypage]"); if (pg) { dayPage += Number(pg.dataset.daypage); $("#bk-days").innerHTML = daysHTML(); const first = $("[data-day]", bookView); if (first) first.focus(); return; }
+    if (t.closest('[data-bk="edit"]')) { bk.done = false; bkSave(); renderPane(); $("[data-chip], input", $("#bk-form")).focus(); }
   });
 
   document.addEventListener("click", e => {
+    const same = e.target.closest("a[href^=\"#/\"]");
+    if (same && same.getAttribute("href") === location.hash) { e.preventDefault(); closeMenu(false); window.scrollTo({ top: 0, behavior: "smooth" }); $("#app").focus({ preventScroll: true }); return; }
     const t = e.target.closest("[data-action]");
     if (!t) return;
-    if (t.dataset.action === "book") { e.preventDefault(); openBook({ for: t.dataset.for, suburb: t.dataset.suburb }); }
-    if (t.dataset.action === "close-book") closeBook();
     if (t.dataset.action === "show-project") { showProject(t.dataset.id, true); range.focus({ preventScroll: true }); }
-    if (t.dataset.action === "request") { e.preventDefault(); openBook({ path: "callback" }); }
     if (t.dataset.action === "pick-suburb") { e.preventDefault(); selectSuburb(t.dataset.suburb, false); $("#finder").scrollIntoView({ behavior: "smooth" }); }
     if (t.dataset.action === "to-finder") { e.preventDefault(); $("#finder").scrollIntoView({ behavior: "smooth" }); const on = $('#suburbs .sub[aria-pressed="true"]'); if (on) setTimeout(() => on.focus({ preventScroll: true }), 400); }
   });
+  bookView.addEventListener("keydown", e => { // arrow keys move between the two tabs
+    const tab = e.target.closest("[data-mode]"); if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault(); bk.mode = bk.mode === "request" ? "book" : "request"; bkSave(); renderPane(); $(`#bk-tab-${bk.mode}`).focus();
+  });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (!modal.hidden) closeBook(); else closeMenu(true);
+    closeMenu(true);
   });
 
   route();
